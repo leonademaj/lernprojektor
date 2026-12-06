@@ -1,0 +1,45 @@
+.werkstatt { --yellow: #f3c36a; --teal: #87431f; background: #fff7e5; }
+.werkstatt #equation { background: #ffebcb; color: #472714; letter-spacing: -.035em; font-size: clamp(1.42rem, 3.35vw, 3rem); }
+.werkstatt-art {
+  --machine-dark: #673d54;
+  --machine-mid: #9c5765;
+  --machine-accent: #ffd186;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(155deg, #f8dbab 0%, #f5bc87 100%);
+}
+.werkstatt [data-chapter="1"] .werkstatt-art {
+  --machine-dark: #23596a;
+  --machine-mid: #387587;
+  --machine-accent: #e6f4dc;
+  background: linear-gradient(155deg, #d6ebde 0%, #a5cdc8 100%);
+}
+.werkstatt [data-chapter="2"] .werkstatt-art {
+  --machine-dark: #494078;
+  --machine-mid: #685ba0;
+  --machine-accent: #f6db95;
+  background: linear-gradient(155deg, #ece2f3 0%, #cec1eb 100%);
+}
+.werkstatt-art img:not([src]) { display: none; }
+.maschine {
+  width: min(74%, 270px);
+  aspect-ratio: 1.28;
+  border-radius: 22px;
+  border: 8px solid var(--machine-dark);
+  background: var(--machine-mid);
+  box-shadow: inset 0 0 0 5px #ffffff38, 0 18px 0 #0002;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+.maschine i {
+  display: block;
+  width: 20%;
+  aspect-ratio: 1;
+  background: var(--machine-accent);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 4px #ffffff52;
+  transform: translateY(28%);
+}
+.maschine i:nth-child(2) { border-radius: 23%; transform: translateY(-30%) rotate(9deg); }
+.maschine i:nth-child(3) { transform: translateY(-8%); }

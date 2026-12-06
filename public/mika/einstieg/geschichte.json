@@ -1,0 +1,28 @@
+{
+  "titel": "Mika und die kleine Hafenfahrt",
+  "start": "Der Sturm ist vorbei, aber das Licht im Leuchtturm ist aus. Mika fährt zur Insel. Hilfst du mit?",
+  "ende": "Das Licht strahlt über das Wasser. Die Fischerboote finden heim. Vom Steg winken sie Mika zu.",
+  "ende_titel": "Der Hafen leuchtet!",
+  "weiter_letzte": "Licht einschalten",
+  "finale_bild": "./einstieg/bilder/finale.webp",
+  "kapitel": [
+    {
+      "ab": 0,
+      "titel": "Am Steg",
+      "auftakt": "Mika macht das Boot bereit.",
+      "bild": "./einstieg/bilder/hafen.webp"
+    },
+    {
+      "ab": 2,
+      "titel": "Auf der Insel",
+      "auftakt": "Das Boot ist angekommen. Mika sucht den Weg zum Turm.",
+      "bild": "./einstieg/bilder/insel.webp"
+    },
+    {
+      "ab": 4,
+      "titel": "Im Leuchtturm",
+      "auftakt": "Oben wartet die große Lampe.",
+      "bild": "./einstieg/bilder/leuchtturm.webp"
+    }
+  ]
+}

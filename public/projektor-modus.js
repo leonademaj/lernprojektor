@@ -1,0 +1,1 @@
+window.projektorLokal = false;

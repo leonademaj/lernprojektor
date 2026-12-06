@@ -24,7 +24,12 @@
   "redirects": [
     {
       "source": "/einmaleins.html",
-      "destination": "/fino/",
+      "destination": "/fino/?start=1",
+      "permanent": false
+    },
+    {
+      "source": "/steuerung.html",
+      "destination": "/",
       "permanent": false
     }
   ]

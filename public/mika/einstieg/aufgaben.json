@@ -1,0 +1,56 @@
+[
+  {
+    "a": 4, "op": "+", "b": 3,
+    "szene": "Im Boot liegen 4 Schwimmwesten. Mika legt 3 dazu.",
+    "frage": "Wie viele Schwimmwesten liegen jetzt im Boot?",
+    "weitere_antworten": [6, 8],
+    "extra_hinweis": {"bei": 4, "text": "4 Westen waren schon im Boot. Zähle noch 3 weiter."},
+    "hinweis": "Beginne bei 4. Zähle drei Schritte weiter.",
+    "weg": "Von 4 zählst du weiter: 5, 6, 7. Es sind 7 Westen."
+  },
+  {
+    "a": 9, "op": "−", "b": 4,
+    "szene": "Mika hat 9 Äpfel. 4 bleiben für die Hafencrew am Steg. Der Rest kommt mit ins Boot.",
+    "frage": "Wie viele Äpfel nimmt Mika mit?",
+    "weitere_antworten": [4, 6],
+    "extra_hinweis": {"bei": 9, "text": "9 sind alle Äpfel. 4 davon bleiben hier."},
+    "hinweis": "Streiche im Punktefeld 4 von 9 weg. Zähle die übrigen Punkte.",
+    "weg": "Von 9 gehen 4 weg. Es bleiben 5 Äpfel fürs Boot."
+  },
+  {
+    "a": 6, "op": "+", "b": 4,
+    "szene": "Am Weg liegen 6 Trittsteine vor der Kurve und 4 dahinter.",
+    "frage": "Wie viele Trittsteine liegen auf dem ganzen Weg?",
+    "weitere_antworten": [8, 11],
+    "extra_hinweis": {"bei": 6, "text": "6 liegen vor der Kurve. Hinter der Kurve liegen noch 4."},
+    "hinweis": "Bei 6 Punkten fehlen genau 4, bis das erste Zehnerfeld voll ist.",
+    "weg": "6 und 4 ergeben einen vollen Zehner. Auf dem Weg liegen 10 Trittsteine."
+  },
+  {
+    "a": 12, "op": "−", "b": 2,
+    "szene": "Mika nimmt 12 Schlüssel aus dem Kasten. 2 gehören zum Boot und bleiben draußen.",
+    "frage": "Wie viele Schlüssel nimmt Mika in den Turm mit?",
+    "weitere_antworten": [9, 11],
+    "extra_hinweis": {"bei": 12, "text": "12 waren im Kasten. Zähle die 2 Bootsschlüssel nicht mit."},
+    "hinweis": "Neben dem vollen Zehner siehst du noch 2 Punkte. Nimm diese 2 weg.",
+    "weg": "12 sind 10 und 2. Wenn 2 weggehen, bleiben 10 Schlüssel."
+  },
+  {
+    "a": 8, "op": "+", "b": 5,
+    "szene": "In der Lampe stecken 8 Lichtsteine. Mika setzt 5 neue ein.",
+    "frage": "Wie viele Lichtsteine sind jetzt in der Lampe?",
+    "weitere_antworten": [12, 14],
+    "extra_hinweis": {"bei": 10, "text": "Mit 2 neuen Steinen bist du bei 10. Von den 5 neuen fehlen noch 3."},
+    "hinweis": "Teile die 5 neuen Steine in 2 und 3. Fülle zuerst den Zehner.",
+    "weg": "8 plus 2 sind 10. Dann kommen noch 3 dazu. Das sind 13 Lichtsteine."
+  },
+  {
+    "a": 14, "op": "−", "b": 6,
+    "szene": "Für die Lampe hat Mika 14 Sternenplättchen. 6 davon werden beim Anzünden verbraucht.",
+    "frage": "Wie viele Sternenplättchen bleiben übrig?",
+    "weitere_antworten": [7, 9],
+    "extra_hinweis": {"bei": 10, "text": "Bei 10 hast du erst 4 Plättchen abgezogen. Es gehen noch 2 weg."},
+    "hinweis": "Ziehe zuerst 4 ab, damit du bei 10 ankommst. Dann ziehe den Rest ab.",
+    "weg": "14 minus 4 sind 10. Von 10 ziehst du noch 2 ab. Es bleiben 8 Sternenplättchen."
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "titel": "Mika und der Sternenleuchtturm",
+  "start": "Der Sturm zieht ab. Mika schaut vom Kai zum Leuchtturm. Die Lampe ist aus, und draußen warten Fischerboote. Die Hafencrew bringt Mika zur Insel. Hilfst du, das Licht wieder einzuschalten?",
+  "bild_intro": "./bilder/mika-01-sturm.webp",
+  "ende_titel": "Das Licht ist zurück!",
+  "ende": "Ein goldener Strahl gleitet über die Bucht. Ein Fischerboot findet die Hafeneinfahrt. Mika winkt oben vom Turm. Jetzt können die Boote nach Hause.",
+  "finale_bild": "./bilder/mika-05-licht.webp",
+  "weiter_letzte": "Licht einschalten",
+  "kapitel": [
+    {
+      "ab": 0,
+      "titel": "Am Hafen",
+      "auftakt": "Ein Fischer wartet im blauen Boot. Mika reicht ihm die Proviantkiste.",
+      "bild": "./bilder/mika-02-hafen.webp"
+    },
+    {
+      "ab": 2,
+      "titel": "Auf der Insel",
+      "auftakt": "Das Boot legt an. Mika braucht ein langes Seil, um den Korb mit dem Material zum Turm hochzuziehen.",
+      "bild": "./bilder/mika-03-insel.webp"
+    },
+    {
+      "ab": 4,
+      "titel": "Im Leuchtturm",
+      "auftakt": "Der Korb ist oben. Mika kniet vor der großen Lampe und öffnet die Fassung für die Lichtsteine.",
+      "bild": "./bilder/mika-04-turm.webp"
+    }
+  ]
+}

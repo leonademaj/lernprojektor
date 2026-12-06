@@ -1,0 +1,531 @@
+import { connectAnswerVoice } from "/shared/sprachantwort.mjs";
+import { narrationText, registerActionKey } from "./sprache.mjs";
+import { createNarrator } from "./vorlesen.mjs";
+import { answerChoices, chapterIndex, equationFor, evaluateAnswer, initialRound, nextRound } from "./spiel.mjs";
+
+const byId = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const istEinstieg = params.get("runde") === "einstieg" && Boolean(byId("intro-level"));
+const datenpfad = istEinstieg ? "./einstieg/" : "./";
+const intro = byId("intro");
+const game = byId("game");
+const finish = byId("finish");
+const start = byId("start");
+const sound = byId("sound");
+const replayAudio = byId("replay-audio");
+const choices = byId("answer-choices");
+const choiceButtons = [...choices.querySelectorAll("button")];
+const advance = byId("continue");
+const voice = connectAnswerVoice(choices, submitAnswer);
+const chapterVideo = byId("chapter-video");
+const gameFallbackImg = byId("game-fallback-img");
+const finishVideo = byId("finish-video");
+const finishFallbackImg = byId("finish-fallback-img");
+const stops = [...document.querySelectorAll(".stops li")];
+
+let tasks;
+let story;
+let recordings = {};
+let round = initialRound();
+let audio;
+let soundEnabled = false;
+let soundPreferenceChosen = false;
+let lastSpokenParts = [];
+let questionParts = [];
+let typedAnswer = "";
+let currentChapterVideoSrc = "";
+let advanceTimer;
+let recordedSession;
+let vorlauf = false;
+let startLaeuft = false;
+let vorlaufTimer;
+const narrator = createNarrator(window.speechSynthesis, window.SpeechSynthesisUtterance, (speaking) => {
+  replayAudio.classList.toggle("speaking", speaking);
+});
+const navigation = erstelleSpielmenue({
+  zurueckTaste: byId("spielmenue"),
+  wiederholen: () => vorlauf ? spieleAuftakt() : speak(game.hidden ? lastSpokenParts : round.feedback?.advance ?
+    round.feedback.text : questionParts),
+  weiter: () => intro.hidden ? goNext(true) : begin(),
+  kannWiederholen: () => lastSpokenParts.length > 0,
+  kannWeiter: () => finish.hidden && Boolean(tasks),
+  weiterHinweis: () => !finish.hidden ? "Blättere zurück oder gehe zum Hauptmenü."
+    : !game.hidden && !round.feedback?.advance
+      ? "Gelb überspringt die aktuelle Aufgabe. Grün blickt zurück."
+      : "Gelb geht weiter. Grün blickt zurück.",
+  pausieren() {
+    voice.setReady(false);
+    clearTimeout(advanceTimer);
+    clearTimeout(vorlaufTimer);
+    stopSpeech();
+    chapterVideo.pause();
+    finishVideo.pause();
+  },
+  fortsetzen() {
+    if (vorlauf) spieleAuftakt();
+    const video = finish.hidden ? chapterVideo : finishVideo;
+    if (!video.hidden && intro.hidden) video.play().catch(() => {});
+    if (round.feedback?.kind === "correct") advanceTimer = setTimeout(goNext, 900);
+    else if (!game.hidden && !choices.hidden) speak(round.feedback?.text ?? questionParts);
+  },
+});
+
+function updateSoundUI() {
+  sound.setAttribute("aria-pressed", String(soundEnabled));
+  sound.textContent = soundEnabled ? "🔊 Ton an" : "🔇 Ton aus";
+  replayAudio.hidden = !soundEnabled || !lastSpokenParts.length ||
+    (!lastSpokenParts.every((text) => recordings[text]) && !narrator.hasVoice());
+}
+
+async function enableSound() {
+  if (soundEnabled) return;
+  const AudioCtx = window.AudioContext ?? window.webkitAudioContext;
+  if (AudioCtx) {
+    try {
+      audio ??= new AudioCtx();
+      if (audio.state !== "running") await audio.resume();
+    } catch {
+      // Fallback falls blockiert
+    }
+  }
+  soundEnabled = true;
+  updateSoundUI();
+}
+
+function stopSpeech() {
+  const session = recordedSession;
+  recordedSession = null;
+  if (session) {
+    clearTimeout(session.timer);
+    session.player?.pause();
+    replayAudio.classList.remove("speaking");
+  }
+  narrator.stop();
+}
+
+function speak(content, after = () => {
+  voice.setReady(!game.hidden && !choices.hidden && !navigation.istOffen());
+}, delay = 0) {
+  voice.setReady(false);
+  stopSpeech();
+  lastSpokenParts = (Array.isArray(content) ? content : [content]).filter(Boolean).map(narrationText);
+  updateSoundUI();
+  if (!soundEnabled) {
+    after();
+    return;
+  }
+  const parts = lastSpokenParts;
+  const paths = parts.map((text) => recordings[text]);
+  if (!paths.length || paths.some((path) => !path)) {
+    narrator.play(parts, after, delay);
+    return;
+  }
+
+  const session = { timer: null, player: null };
+  recordedSession = session;
+  function read(index) {
+    if (recordedSession !== session) return;
+    if (index === paths.length) {
+      stopSpeech();
+      after();
+      return;
+    }
+    const player = new Audio(paths[index]);
+    session.player = player;
+    player.addEventListener("ended", () => read(index + 1), { once: true });
+    const fallback = () => {
+      if (recordedSession !== session) return;
+      stopSpeech();
+      narrator.play(parts.slice(index), after);
+    };
+    player.addEventListener("error", fallback, { once: true });
+    replayAudio.classList.add("speaking");
+    player.play().catch(fallback);
+  }
+  session.timer = setTimeout(() => read(0), delay);
+}
+
+function playToneSequence(notes, type = "sine", volume = 0.085) {
+  if (!soundEnabled || !audio || audio.state !== "running") return;
+  const now = audio.currentTime;
+  for (const [index, [frequency, duration, delay]] of notes.entries()) {
+    const time = now + (delay ?? index * 0.1);
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+    oscillator.type = type;
+    oscillator.frequency.value = frequency;
+    gain.gain.setValueAtTime(0.0001, time);
+    gain.gain.exponentialRampToValueAtTime(volume, time + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+    oscillator.connect(gain).connect(audio.destination);
+    oscillator.start(time);
+    oscillator.stop(time + duration + 0.02);
+  }
+}
+
+function playEffect(kind) {
+  if (kind === "correct") {
+    playToneSequence([
+      [523.25, 0.25, 0],
+      [659.25, 0.25, 0.095],
+      [783.99, 0.35, 0.19],
+    ]);
+  } else if (kind === "hint" || kind === "solution") {
+    playToneSequence([
+      [440.0, 0.22, 0],
+      [392.0, 0.3, 0.14],
+    ], "triangle", 0.06);
+  } else if (kind === "retry") {
+    playToneSequence([[330.0, 0.18, 0]], "sine", 0.05);
+  } else if (kind === "finale") {
+    playToneSequence([
+      [523.25, 0.22, 0],
+      [659.25, 0.22, 0.11],
+      [783.99, 0.22, 0.22],
+      [1046.5, 0.55, 0.33],
+    ]);
+  }
+}
+
+function setStageMedia(videoEl, fallbackImgEl, src) {
+  if (!src || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    videoEl.hidden = true;
+    videoEl.pause();
+    fallbackImgEl.hidden = false;
+    return;
+  }
+
+  videoEl.onerror = () => {
+    videoEl.hidden = true;
+    fallbackImgEl.hidden = false;
+  };
+
+  videoEl.onloadeddata = () => {
+    if (videoEl.parentElement.closest("[hidden]")) return;
+    fallbackImgEl.hidden = true;
+    videoEl.hidden = false;
+    if (navigation.istOffen()) return;
+    videoEl.play().catch(() => {
+      if (videoEl.getAttribute("src") !== src) return;
+      videoEl.hidden = true;
+      fallbackImgEl.hidden = false;
+    });
+  };
+
+  if (videoEl.getAttribute("src") !== src) {
+    fallbackImgEl.hidden = false;
+    videoEl.hidden = true;
+    videoEl.src = src;
+    videoEl.load();
+  } else if (!videoEl.hidden) {
+    videoEl.play().catch(() => {});
+  }
+}
+
+function setRoute(current, complete = false) {
+  for (const [index, stop] of stops.entries()) {
+    if (index === current) stop.setAttribute("aria-current", "step");
+    else stop.removeAttribute("aria-current");
+  }
+  byId("route-summary").textContent = complete ? "Alle Stationen geschafft!" :
+    current < 0 ? `${stops.length} Stationen · ${tasks.length} Aufgaben` :
+    `Station ${current + 1} von ${stops.length}`;
+}
+
+function starCount(number) {
+  return `${number} ${number === 1 ? "Stern" : "Sterne"}`;
+}
+
+function zeigePunktebild(task) {
+  const bild = byId("punktebild");
+  const addition = task.op === "+";
+  const anzahl = addition ? task.a + task.b : task.a;
+  const titel = document.createElement("p");
+  titel.textContent = addition ? "Punkte mit Rand kommen dazu" : "Durchgestrichene Punkte gehen weg";
+  bild.setAttribute("role", "img");
+  bild.setAttribute("aria-label", `Punktebild: ${task.a} Punkte, ${task.b} ${addition ? "kommen dazu" : "gehen weg"}.`);
+  bild.replaceChildren(titel);
+  const felder = document.createElement("div");
+  felder.className = "punktefelder";
+  felder.setAttribute("aria-hidden", "true");
+  for (let start = 0; start < anzahl; start += 10) {
+    const feld = document.createElement("div");
+    feld.className = "zehnerfeld";
+    for (let index = start; index < start + 10; index++) {
+      const punkt = document.createElement("span");
+      if (index < anzahl) {
+        punkt.className = "belegt";
+        if (addition && index >= task.a) punkt.classList.add("dazu");
+        if (!addition && index >= task.a - task.b) punkt.classList.add("weg");
+      }
+      feld.append(punkt);
+    }
+    felder.append(feld);
+  }
+  bild.append(felder);
+  bild.hidden = false;
+}
+
+function showQuestion() {
+  const task = tasks[round.position];
+  const chapter = chapterIndex(story.kapitel, round.position);
+  const place = story.kapitel[chapter];
+  const sceneText = round.position === place.ab
+    ? `${place.auftakt} ${task.szene}`
+    : task.szene;
+
+  byId("chapter").textContent = place.titel;
+  byId("question-number").textContent = `Aufgabe ${round.position + 1} von ${tasks.length}`;
+  byId("scene").textContent = sceneText;
+  byId("question").textContent = task.frage;
+  byId("equation").textContent = equationFor(task);
+  answerChoices(task).forEach((value, index) => {
+    const button = choiceButtons[index];
+    button.value = String(value);
+    button.querySelector("strong").textContent = task.einheit ? `${value} ${task.einheit}` : value;
+    button.disabled = false;
+  });
+  byId("stars").textContent = starCount(round.stars);
+  game.dataset.chapter = chapter;
+  setRoute(chapter);
+  renderFeedback();
+
+  if (place.bild) gameFallbackImg.src = place.bild;
+  if (istEinstieg) zeigePunktebild(task);
+  const chapterVideoSrc = place.video ?? "";
+  if (currentChapterVideoSrc !== chapterVideoSrc) {
+    currentChapterVideoSrc = chapterVideoSrc;
+    setStageMedia(chapterVideo, gameFallbackImg, currentChapterVideoSrc);
+  }
+
+  questionParts = round.position === 0 && !story.bild_intro ? [story.start, sceneText, task.frage] : [sceneText, task.frage];
+  speak(questionParts);
+  byId("chapter").focus({ preventScroll: true });
+}
+
+function renderFeedback() {
+  const result = round.feedback;
+  const feedback = byId("feedback");
+  feedback.dataset.kind = result?.kind ?? "";
+  feedback.textContent = result?.text ?? "";
+  byId("stars").textContent = starCount(round.stars);
+  choices.hidden = Boolean(result?.advance);
+  advance.hidden = !result?.advance;
+  const weiter = round.position === tasks.length - 1 ? story.weiter_letzte ?? "Abschließen" : "Weiter";
+  advance.textContent = result?.kind === "solution" ? `4 · Gelb · ${weiter}` : weiter;
+  byId("equation").textContent = equationFor(tasks[round.position], Boolean(result?.advance));
+}
+
+function spieleAuftakt() {
+  clearTimeout(vorlaufTimer);
+  vorlaufTimer = setTimeout(starteAufgaben, 25000);
+  speak(story.start, starteAufgaben);
+}
+
+async function begin() {
+  if (!tasks || !story || !game.hidden || startLaeuft) return;
+  if (vorlauf) {
+    starteAufgaben();
+    return;
+  }
+  startLaeuft = true;
+  if (!soundPreferenceChosen) await enableSound();
+  startLaeuft = false;
+  if (story.bild_intro) {
+    vorlauf = true;
+    start.textContent = "1 · Grün · Weiter zu den Aufgaben";
+    spieleAuftakt();
+  } else starteAufgaben();
+}
+
+function starteAufgaben() {
+  if (!game.hidden || navigation.istOffen()) return;
+  vorlauf = false;
+  clearTimeout(vorlaufTimer);
+  clearTimeout(advanceTimer);
+  finishVideo.pause();
+  round = initialRound();
+  navigation.reset();
+  currentChapterVideoSrc = "";
+  typedAnswer = "";
+  intro.hidden = true;
+  finish.hidden = true;
+  game.hidden = false;
+  showQuestion();
+  window.scrollTo(0, 0);
+}
+
+start.addEventListener("click", begin);
+byId("restart").addEventListener("click", () => location.assign("/"));
+
+function submitAnswer(input) {
+  if (navigation.istOffen() || game.hidden || choices.hidden || input === "") return false;
+  const choice = choiceButtons.find((button) => Number(button.value) === Number(input));
+  if (choice?.disabled) return false;
+  const next = evaluateAnswer(round, tasks[round.position], String(input));
+  if (next === round) return false;
+  round = next;
+  typedAnswer = "";
+  if (round.feedback.kind === "hint" && choice) choice.disabled = true;
+  renderFeedback();
+  playEffect(round.feedback.kind);
+  const completed = round;
+  if (completed.feedback.kind === "correct") {
+    const proceed = () => { if (round === completed) goNext(); };
+    advanceTimer = setTimeout(proceed, 12000);
+    speak(completed.feedback.text, () => {
+      if (round !== completed) return;
+      clearTimeout(advanceTimer);
+      advanceTimer = setTimeout(proceed, 900);
+    }, 480);
+  } else {
+    speak(completed.feedback.text, undefined, 480);
+  }
+  if (round.feedback.advance) advance.focus();
+  else byId("chapter").focus({ preventScroll: true });
+  return true;
+}
+
+for (const button of choiceButtons) {
+  button.addEventListener("click", () => submitAnswer(button.value));
+}
+
+function goNext(ueberspringen = false) {
+  if (game.hidden || navigation.istOffen()) return;
+  clearTimeout(advanceTimer);
+  const next = nextRound(round, ueberspringen);
+  if (next === round) return;
+  const task = tasks[round.position];
+  navigation.merke({
+    titel: byId("question-number").textContent,
+    text: `${byId("scene").textContent}\n${task.frage}\n${equationFor(task, true)}`,
+    bild: gameFallbackImg.src,
+  });
+  round = next;
+  typedAnswer = "";
+  if (round.position < tasks.length) {
+    showQuestion();
+  } else {
+    game.hidden = true;
+    chapterVideo.pause();
+    finish.hidden = false;
+    byId("final-stars").textContent = `✦ ${starCount(round.stars)} gesammelt`;
+    byId("ending").textContent = story.ende;
+    setRoute(-1, true);
+    if (story.finale_bild) finishFallbackImg.src = story.finale_bild;
+    setStageMedia(finishVideo, finishFallbackImg, story.finale_video);
+    playEffect("finale");
+    const endeTitel = story.ende_titel ?? "Das Licht ist zurück!";
+    byId("finish-title").textContent = endeTitel;
+    speak([endeTitel, story.ende], undefined, 840);
+    byId("finish-title").focus({ preventScroll: true });
+  }
+  window.scrollTo(0, 0);
+}
+advance.addEventListener("click", () => goNext());
+registerActionKey(() => {
+  if (navigation.istOffen()) return;
+  if (!intro.hidden) begin();
+  else if (!advance.hidden && !game.hidden) goNext();
+  else if (!finish.hidden) location.assign("/");
+});
+
+sound.addEventListener("click", async () => {
+  soundPreferenceChosen = true;
+  if (!soundEnabled) {
+    await enableSound();
+    if (vorlauf) spieleAuftakt();
+    else if (lastSpokenParts.length) speak(lastSpokenParts);
+  } else {
+    soundEnabled = false;
+    stopSpeech();
+    updateSoundUI();
+    if (vorlauf) starteAufgaben();
+    else voice.setReady(!game.hidden && !choices.hidden && !navigation.istOffen());
+  }
+});
+
+replayAudio.addEventListener("click", () => {
+  if (vorlauf) spieleAuftakt();
+  else if (lastSpokenParts.length) speak(lastSpokenParts);
+});
+
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = updateSoundUI;
+}
+
+async function readContent(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("Spieldaten konnten nicht geladen werden.");
+  return response.json();
+}
+
+function projektionEingabe(befehl) {
+  if (/^button:[1-5]$/.test(befehl)) {
+    controller(Number(befehl.slice(-1)));
+    return;
+  }
+  if (befehl === "home") {
+    location.assign("/");
+  } else if (navigation.istOffen()) return;
+  else if (befehl === "ok") {
+    if (!intro.hidden) begin();
+    else if (!finish.hidden) location.assign("/");
+    else if (round.feedback?.advance) goNext();
+    else submitAnswer(typedAnswer);
+  } else if (!game.hidden && !choices.hidden) {
+    if (befehl.startsWith("answer:")) {
+      submitAnswer(befehl.slice(7));
+    } else if (befehl === "repeat") speak(questionParts);
+    else if (befehl === "delete") typedAnswer = typedAnswer.slice(0, -1);
+    else if (/^[0-9]$/.test(befehl) && typedAnswer.length < 3) typedAnswer += befehl;
+  }
+}
+
+function controller(number) {
+  if (navigation.taste(number)) return;
+  if (number === 1 && !intro.hidden) {
+    begin();
+    return;
+  }
+  if (number === 1 && !finish.hidden && story.bild_intro) {
+    location.assign("/");
+    return;
+  }
+  if (game.hidden) return;
+  if (!choices.hidden) choiceButtons[number - 1].click();
+  else if (number === 4 && round.feedback?.kind === "solution") goNext();
+}
+
+document.addEventListener("keydown", (event) => tasterTastatur(event, controller));
+
+try {
+  [tasks, story, recordings] = await Promise.all([
+    readContent(datenpfad + "aufgaben.json"),
+    readContent(datenpfad + "geschichte.json"),
+    readContent(datenpfad + "narration.json").catch(() => ({})),
+  ]);
+  if (istEinstieg) {
+    document.title = story.titel;
+    document.body.classList.add("einstieg");
+    byId("intro-level").textContent = "Matheabenteuer · 1. Klasse";
+    byId("intro-title").textContent = story.titel;
+    byId("lernziel").textContent = "Plus und Minus bis 20";
+    stops.forEach((stop, index) => {
+      stop.querySelector("strong").textContent = story.kapitel[index].titel;
+    });
+  }
+  if (story.bild_intro) {
+    document.body.classList.add("bildergeschichte");
+    intro.querySelector(".hero-art img").src = story.bild_intro;
+  }
+  byId("intro-text").textContent = story.start;
+  setRoute(-1);
+  start.disabled = false;
+  window.beobachteProjektor({ status: window.neueLernkarte, eingabe: projektionEingabe });
+  if (window.projektorLokal && params.get("start") === "1") begin();
+} catch (error) {
+  byId("load-note").textContent = "Das Abenteuer konnte nicht geladen werden. Lade die Seite neu.";
+  console.error(error);
+}

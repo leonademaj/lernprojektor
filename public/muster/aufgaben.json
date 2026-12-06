@@ -1,0 +1,116 @@
+[
+  {
+    "folge": [
+      4,
+      6,
+      8
+    ],
+    "schritte": [
+      2
+    ],
+    "szene": "Auf dem Weg nach oben zeigt der Aufzug: 4, 6, 8.",
+    "frage": "Welche Zahl kommt als Nächstes?",
+    "hinweis": "Von 4 bis 6 und von 6 bis 8 sind es je 2 Schritte nach oben.",
+    "weg": "Bei einem weiteren Zweiersprung von 8 erreichst du die 10.",
+    "weitere_antworten": [
+      6,
+      9,
+      12
+    ]
+  },
+  {
+    "folge": [
+      18,
+      16,
+      14
+    ],
+    "schritte": [
+      -2
+    ],
+    "szene": "Das Zahnrad ist oben. Auf dem Rückweg zeigt der leere Aufzug: 18, 16, 14.",
+    "frage": "Welche Zahl kommt als Nächstes?",
+    "hinweis": "Schau auf die Richtung. Jede Zahl ist um 2 kleiner als die vorherige.",
+    "weg": "Von 14 gehst du 2 zurück. Die nächste Zahl ist 12.",
+    "weitere_antworten": [
+      10,
+      13,
+      16
+    ]
+  },
+  {
+    "folge": [
+      5,
+      10,
+      15
+    ],
+    "schritte": [
+      5
+    ],
+    "szene": "Das obere Band schickt das Zahnrad vorwärts. Auf der Anzeige steht: 5, 10, 15.",
+    "frage": "Welche Zahl kommt als Nächstes?",
+    "hinweis": "Von 10 auf 15 ist es ein Fünfersprung. Mach noch einmal den gleichen Sprung.",
+    "weg": "15 plus 5 sind 20. Die nächste Zahl ist 20.",
+    "weitere_antworten": [
+      10,
+      16,
+      25
+    ]
+  },
+  {
+    "folge": [
+      30,
+      25,
+      20
+    ],
+    "schritte": [
+      -5
+    ],
+    "szene": "Auf dem unteren Band fährt eine leere Kiste zurück. Die Anzeige zeigt: 30, 25, 20.",
+    "frage": "Welche Zahl kommt als Nächstes?",
+    "hinweis": "Die Zahlen werden kleiner. Geh von 20 wieder 5 zurück.",
+    "weg": "20 minus 5 sind 15. Als Nächstes kommt die 15.",
+    "weitere_antworten": [
+      10,
+      19,
+      25
+    ]
+  },
+  {
+    "folge": [
+      10,
+      20,
+      30
+    ],
+    "schritte": [
+      10
+    ],
+    "szene": "Auf dem Weg zum Windrad passiert der Wagen diese Markierungen: 10, 20, 30.",
+    "frage": "Welche Wegmarke kommt als Nächstes?",
+    "hinweis": "Bei jeder Wegmarke kommt ein Zehner dazu.",
+    "weg": "30 plus 10 sind 40. Die nächste Wegmarke zeigt 40.",
+    "weitere_antworten": [
+      20,
+      31,
+      50
+    ]
+  },
+  {
+    "folge": [
+      50,
+      40,
+      30
+    ],
+    "schritte": [
+      -10
+    ],
+    "szene": "Das Zahnrad ist am Windrad. Der leere Wagen fährt zurück: 50, 40, 30.",
+    "frage": "Welche Wegmarke kommt als Nächstes?",
+    "hinweis": "Die Zahlen werden kleiner. Geh einen ganzen Zehner zurück.",
+    "weg": "30 minus 10 sind 20. Die nächste Wegmarke zeigt 20.",
+    "weitere_antworten": [
+      10,
+      29,
+      40
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernprojektor bedienen</title>
+<link rel="stylesheet" href="/start.css">
+<main>
+  <h1>Lernprojektor bedienen</h1>
+  <p id="status" role="status">Verbindung wird hergestellt …</p>
+  <div class="controls">
+    <button id="mac-ton" type="button" aria-pressed="false">Ton am Mac einschalten</button>
+    <button id="mac-mikrofon" type="button" aria-pressed="false" aria-describedby="mikro-hinweis">Antwort sprechen</button>
+    <button id="mac-antwort" type="button" hidden>Antwort senden</button>
+  </div>
+  <audio id="ton" preload="none"></audio>
+  <p id="mikro-hinweis" class="hint">Für gesprochene Antworten kann Chrome den Ton zur Erkennung an seinen Sprachdienst senden.</p>
+  <p id="medien-status" class="hint" role="status"></p>
+  <div class="keypad" aria-label="Antwort eingeben">
+    <button data-command="1">1</button><button data-command="2">2</button><button data-command="3">3</button>
+    <button data-command="4">4</button><button data-command="5">5</button><button data-command="6">6</button>
+    <button data-command="7">7</button><button data-command="8">8</button><button data-command="9">9</button>
+    <button data-command="delete">Löschen</button><button data-command="0">0</button><button data-command="ok">OK</button>
+  </div>
+  <div class="controls">
+    <button data-command="demo">Fino starten</button>
+    <button data-command="mika">Mika starten</button>
+    <button data-command="muster">Musterwerkstatt starten</button>
+    <button data-command="repeat">Frage wiederholen</button>
+    <button data-command="home">Zum Startbildschirm</button>
+  </div>
+  <p id="fehler" role="alert"></p>
+</main>
+<script src="/projektor-modus.js"></script>
+<script src="/bedienung.js"></script>
+<script type="module" src="/steuerung.js"></script>
+</html>

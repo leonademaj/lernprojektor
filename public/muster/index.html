@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f4eb">
+  <meta name="description" content="Ein illustriertes Matheabenteuer für die 2. Klasse. Hilf Nora, das Windrad zum Drehen zu bringen.">
+  <title>Nora und das Rad fürs Werkstattfest</title>
+  <link rel="stylesheet" href="/mika/style.css">
+  <link rel="stylesheet" href="/shared/taster.css">
+  <script defer src="/projektor-modus.js"></script>
+  <script defer src="/bedienung.js"></script>
+  <script defer src="/shared/taster.js"></script>
+  <script type="module" src="/mika/app.mjs"></script>
+</head>
+<body>
+  <div class="site">
+    <header class="top">
+      <a class="brand back-link" href="/"><span class="brand-icon" aria-hidden="true">←</span><span>Zum Startbildschirm</span></a>
+      <div class="audio-controls">
+        <button class="weisse-taste" id="spielmenue" type="button">5 · Weiß · Zurück &amp; Menü</button>
+        <button class="sound" id="replay-audio" type="button" hidden>🔊 Nochmal vorlesen</button>
+        <button class="sound" id="sound" type="button" aria-pressed="false">🔇 Ton aus</button>
+      </div>
+    </header>
+    <main>
+      <section class="hero" id="intro" aria-labelledby="intro-title">
+        <div class="hero-copy">
+          <p class="eyebrow" id="intro-level">Matheabenteuer · 2. Klasse</p>
+          <h1 id="intro-title">Nora und das Rad fürs <span>Werkstattfest</span></h1>
+          <p class="intro-text" id="intro-text">Hilf Nora, das Zahnrad zum Werkstattfest zu bringen.</p>
+          <button type="button" class="main-button" id="start" disabled>Abenteuer starten <span aria-hidden="true">→</span></button>
+          <p class="load-note" id="load-note" role="status"></p>
+        </div>
+        <div class="hero-art">
+          <img src="./bilder/nora-01-werksbank.webp" alt="Nora hält das Zahnrad neben ihrer Werkbank" width="1200" height="900" fetchpriority="high">
+        </div>
+      </section>
+
+      <section id="game" class="hero play" aria-labelledby="chapter" hidden>
+        <div class="hero-art play-art">
+          <img id="game-fallback-img" src="./bilder/nora-01-werksbank.webp" alt="" width="1200" height="900">
+          <video id="chapter-video" muted loop playsinline preload="auto" hidden></video>
+          <div id="punktebild" class="punktebild" hidden></div>
+          <div class="art-label"><span aria-hidden="true">✦</span> <span id="stars">0 Sterne</span></div>
+        </div>
+        <div class="hero-copy play-copy">
+          <p class="eyebrow" id="question-number"></p>
+          <h1 id="chapter" tabindex="-1"></h1>
+          <p class="scene" id="scene"></p>
+          <p class="question" id="question"></p>
+          <p class="equation" id="equation"></p>
+          <p class="feedback" id="feedback" role="status" aria-atomic="true"></p>
+          <div id="answer-choices" class="answer-choices" role="group" aria-label="Wähle die richtige Antwort">
+            <button type="button" class="choice green"><span>1 · Grün</span><strong></strong></button>
+            <button type="button" class="choice red"><span>2 · Rot</span><strong></strong></button>
+            <button type="button" class="choice blue"><span>3 · Blau</span><strong></strong></button>
+            <button type="button" class="choice yellow"><span>4 · Gelb</span><strong></strong></button>
+          </div>
+          <button type="button" class="main-button" id="continue" hidden>Weiter</button>
+        </div>
+      </section>
+
+      <section id="finish" class="hero" aria-labelledby="finish-title" hidden>
+        <div class="hero-copy">
+          <p class="eyebrow" id="final-stars"></p>
+          <h1 id="finish-title" tabindex="-1">Das Windrad dreht sich!</h1>
+          <p class="intro-text" id="ending"></p>
+          <button type="button" class="main-button" id="restart">1 · Grün · Zum Startbildschirm <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="hero-art">
+          <img id="finish-fallback-img" src="./bilder/nora-01-werksbank.webp" alt="Das Windrad dreht sich auf dem Festplatz" width="1200" height="900">
+          <video id="finish-video" muted loop playsinline preload="auto" hidden></video>
+        </div>
+      </section>
+
+      <section class="route" aria-label="Deine Route">
+        <div class="route-heading"><h2>Deine Route</h2><p id="route-summary">3 Stationen · 6 Aufgaben</p></div>
+        <ol class="stops">
+          <li><span class="stop-icon sea" aria-hidden="true">⚓</span><div><strong>Am Lastenaufzug</strong><p>Das Zahnrad nach oben bringen</p></div></li>
+          <li><span class="stop-icon island" aria-hidden="true">❧</span><div><strong>Am Sortierband</strong><p>Die Kiste zum Ausgang schicken</p></div></li>
+          <li><span class="stop-icon light" aria-hidden="true">✦</span><div><strong>Am Transportwagen</strong><p>Zum Festplatz fahren</p></div></li>
+        </ol>
+      </section>
+    </main>
+    <footer><span id="lernziel">Zahlenfolgen mit Zweier-, Fünfer- und Zehnerschritten</span> <span aria-hidden="true">·</span> Ein Lernprojekt der OTH Regensburg</footer>
+  </div>
+</body>
+</html>

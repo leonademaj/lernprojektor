@@ -1,0 +1,338 @@
+#!/usr/bin/env python3
+"""Local web server, read-only NFC adapter and SSH control for the projector."""
+import argparse
+from collections import deque
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+import os
+from pathlib import Path
+import re
+import select
+import subprocess
+import threading
+import time
+from urllib.parse import urlsplit
+from uuid import uuid4
+
+ROOT = Path(__file__).resolve().parent
+PORT = 8765
+CONFIG = Path("/etc/lernprojektor/cards.json")
+COMMANDS = {*"0123456789", "ok", "delete", "repeat", "demo", "mika", "muster", "einstieg", "home"}
+ANSWER = re.compile(r"answer:(?:[0-9]|[1-9][0-9]|100)")
+LOCAL_HOSTS = {f"{host}:{port}" for host in ("127.0.0.1", "localhost") for port in (8765, 9876)}
+AUDIO_SLOT = threading.BoundedSemaphore()
+BUTTON_PINS = {5: 1, 6: 2, 13: 3, 26: 4, 16: 5}
+UID_PATTERN = re.compile(r"[0-9A-F]{8,20}")
+PATHS = json.loads((ROOT / "lernpfade.json").read_text())
+
+
+def card_config():
+    try:
+        return json.loads(CONFIG.read_text())
+    except FileNotFoundError:
+        return {}
+
+
+class State:
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.boot = uuid4().hex
+        self.reader = "waiting"
+        self.card = None
+        self.card_id = 0
+        self.gpio = "unavailable"
+        self.last_button = None
+        self.last_press = float("-inf")
+        self.commands = deque(maxlen=32)
+        self.command_id = 0
+
+    def scan(self, reader, uid=None):
+        with self.lock:
+            self.reader = reader
+            if uid is None:
+                self.card = None
+            elif self.card is None or uid != self.card["uid"]:
+                self.card_id += 1
+                path = PATHS.get(card_config().get(uid))
+                self.card = {"id": self.card_id, "uid": uid, "url": path}
+
+    def push(self, command, *, button=None):
+        with self.lock:
+            now = time.monotonic()
+            if button is not None:
+                # Two button edges close together must not use up both tries.
+                if now - self.last_press < 0.18:
+                    return
+                self.last_press = now
+                self.last_button = button
+            self.command_id += 1
+            self.commands.append((now, self.command_id, command))
+
+    def status(self):
+        with self.lock:
+            return {
+                "boot": self.boot,
+                "reader": self.reader,
+                "card": self.card,
+                "gpio": self.gpio,
+                "lastButton": self.last_button,
+                "commandId": self.command_id,
+                "commands": [[seq, cmd] for at, seq, cmd in self.commands
+                             if time.monotonic() - at < 4],
+            }
+
+
+def open_rp1(lgpio):
+    # The RP1 may have different gpiochip numbers depending on the Pi OS kernel.
+    for path in sorted(Path("/dev").glob("gpiochip[0-9]*")):
+        try:
+            handle = lgpio.gpiochip_open(int(path.name.removeprefix("gpiochip")))
+        except lgpio.error:
+            continue
+        try:
+            label = lgpio.gpio_get_chip_info(handle)[3]
+            if isinstance(label, bytes):
+                label = label.decode()
+            if label.split("@")[0] == "pinctrl-rp1":
+                return handle
+        except lgpio.error:
+            pass
+        lgpio.gpiochip_close(handle)
+    raise RuntimeError("RP1-GPIO-Chip nicht verfügbar")
+
+
+def setup_buttons(state):
+    model = Path("/proc/device-tree/model")
+    if not model.is_file() or b"Raspberry Pi 5" not in model.read_bytes():
+        return None
+
+    handle = None
+    callbacks = []
+    try:
+        import lgpio
+
+        def pressed(_chip, gpio, level, _timestamp):
+            if level == 0:
+                number = BUTTON_PINS[gpio]
+                state.push(f"button:{number}", button=number)
+
+        handle = open_rp1(lgpio)
+        for pin in BUTTON_PINS:
+            lgpio.gpio_claim_alert(handle, pin, lgpio.FALLING_EDGE, lgpio.SET_PULL_UP)
+            lgpio.gpio_set_debounce_micros(handle, pin, 50_000)
+        for pin in BUTTON_PINS:
+            callbacks.append(lgpio.callback(handle, pin, lgpio.FALLING_EDGE, pressed))
+        state.gpio = "ready"
+        print("GPIO-Tasten bereit: 1=5, 2=6, 3=13, 4=26, 5=16 (BCM)", flush=True)
+        return handle, callbacks
+    except Exception as error:
+        for callback in callbacks:
+            callback.cancel()
+        if handle is not None:
+            lgpio.gpiochip_close(handle)
+        state.gpio = "error"
+        print(f"GPIO-Tasten: {error}", flush=True)
+        return None
+
+
+def watch_reader(state, reader_filter):
+    try:
+        from smartcard.System import readers
+        from smartcard.Exceptions import CardConnectionException, NoCardException
+    except ImportError:
+        state.scan("disabled")
+        return
+
+    while True:
+        connection = None
+        try:
+            available = [r for r in readers() if reader_filter.lower() in str(r).lower()]
+            if not available:
+                state.scan("waiting")
+            else:
+                connection = available[0].createConnection()
+                try:
+                    connection.connect()
+                    data, sw1, sw2 = connection.transmit([0xFF, 0xCA, 0, 0, 0])
+                    uid = bytes(data).hex().upper()
+                    if (sw1, sw2) == (0x90, 0) and UID_PATTERN.fullmatch(uid):
+                        state.scan("ready", uid)
+                    else:
+                        state.scan("unsupported")
+                except NoCardException:
+                    state.scan("ready")
+                except CardConnectionException:
+                    # Some drivers return a connection error while the RF field is empty.
+                    state.scan("ready")
+        except Exception as error:
+            if state.status()["reader"] != "error":
+                print(f"NFC: {error}", flush=True)
+            state.scan("error")
+        finally:
+            if connection is not None:
+                try:
+                    connection.disconnect()
+                except CardConnectionException:
+                    pass
+        time.sleep(0.35)
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, state, **kwargs):
+        self.state = state
+        super().__init__(*args, directory=str(ROOT / "public"), **kwargs)
+
+    def end_headers(self):
+        self.send_header("Content-Security-Policy",
+                         "default-src 'self'; style-src 'self' 'unsafe-inline'; "
+                         "img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; "
+                         "base-uri 'none'; form-action 'none'")
+        microphone = "(self)" if urlsplit(self.path).path == "/steuerung.html" else "()"
+        self.send_header("Permissions-Policy", f"microphone={microphone}, camera=(), geolocation=()")
+        self.send_header("Referrer-Policy", "no-referrer")
+        super().end_headers()
+
+    def json_reply(self, value):
+        data = json.dumps(value).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        path = urlsplit(self.path).path
+        if path == "/projektor-modus.js":
+            data = b"window.projektorLokal = true;\n"
+            self.send_response(200)
+            self.send_header("Content-Type", "text/javascript")
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(data)
+        elif path == "/api/status":
+            self.json_reply(self.state.status())
+        elif path == "/api/audio":
+            self.stream_audio()
+        else:
+            super().do_GET()
+
+    def stream_audio(self):
+        if self.headers.get("Host") not in LOCAL_HOSTS or self.headers.get("Sec-Fetch-Site") not in (None, "same-origin"):
+            self.send_error(403)
+            return
+        if not (ROOT / "mac-audio").is_file() or not AUDIO_SLOT.acquire(blocking=False):
+            self.send_error(503)
+            return
+        audio = None
+        try:
+            pulse = f"unix:/run/user/{os.getuid()}/pulse/native"
+            audio = subprocess.Popen(
+                ["ffmpeg", "-nostdin", "-loglevel", "error", "-f", "pulse",
+                 "-server", pulse, "-i", "lernprojektor.monitor", "-ac", "1",
+                 "-codec:a", "libmp3lame", "-b:a", "64k", "-write_xing", "0",
+                 "-id3v2_version", "0", "-flush_packets", "1", "-f", "mp3", "pipe:1"],
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            )
+            fd = audio.stdout.fileno()
+            first = os.read(fd, 4096) if select.select([fd], [], [], 5)[0] else b""
+            if not first:
+                self.send_error(503)
+                return
+            self.connection.settimeout(8)
+            self.send_response(200)
+            self.send_header("Content-Type", "audio/mpeg")
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(first)
+            while select.select([fd], [], [], 8)[0]:
+                chunk = os.read(fd, 4096)
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
+        except (BrokenPipeError, ConnectionResetError, TimeoutError):
+            pass
+        except FileNotFoundError:
+            self.send_error(503)
+        finally:
+            if audio is not None:
+                audio.kill()
+                audio.wait()
+                audio.stdout.close()
+            AUDIO_SLOT.release()
+
+    def do_POST(self):
+        if self.path != "/api/input":
+            self.send_error(404)
+            return
+        origin = self.headers.get("Origin")
+        host = self.headers.get("Host")
+        size = self.headers.get("Content-Length", "")
+        if (host not in LOCAL_HOSTS or origin != f"http://{host}"
+                or self.headers.get("Content-Type") != "application/json"
+                or not size.isdecimal() or not 1 <= int(size) <= 64):
+            self.send_error(400)
+            return
+        try:
+            command = json.loads(self.rfile.read(int(size))).get("command")
+        except (ValueError, AttributeError):
+            command = None
+        if not isinstance(command, str) or (command not in COMMANDS and not ANSWER.fullmatch(command)):
+            self.send_error(400)
+            return
+        self.state.push(command)
+        self.json_reply({"ok": True})
+
+    def log_message(self, fmt, *args):
+        if self.path != "/api/status":
+            super().log_message(fmt, *args)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--reader", default="", help="Optionaler Name oder Namensbestandteil des PC/SC-Readers")
+    parser.add_argument("--bind-card", nargs=2, metavar=("UID", "LERNPFAD"))
+    # Simuliert eine aufgelegte Karte für den lokalen Entwicklungstest.
+    parser.add_argument("--test-card")
+    args = parser.parse_args()
+    if args.bind_card:
+        uid, path = args.bind_card
+        uid = uid.replace(":", "").replace(" ", "").upper()
+        if not UID_PATTERN.fullmatch(uid) or len(uid) % 2:
+            parser.error("UID in Hexadezimalform eingeben")
+        if path not in PATHS:
+            parser.error(f"Lernpfad wählen ({', '.join(PATHS)})")
+        cards = card_config()
+        cards[uid] = path
+        CONFIG.parent.mkdir(parents=True, exist_ok=True)
+        temporary = CONFIG.with_suffix(".tmp")
+        temporary.write_text(json.dumps(cards, indent=2) + "\n")
+        temporary.replace(CONFIG)
+        print(f"{uid} → {path}")
+        return
+    state = State()
+    if args.test_card:
+        uid = args.test_card.upper()
+        if not UID_PATTERN.fullmatch(uid):
+            parser.error("Test-UID in Hexadezimalform eingeben")
+        state.scan("ready", uid)
+    else:
+        threading.Thread(target=watch_reader, args=(state, args.reader), daemon=True).start()
+    gpio_buttons = setup_buttons(state)
+    server = ThreadingHTTPServer(("127.0.0.1", PORT), partial(Handler, state=state))
+    print(f"Lernprojektor läuft auf http://127.0.0.1:{PORT}", flush=True)
+    try:
+        server.serve_forever()
+    finally:
+        if gpio_buttons is not None:
+            import lgpio
+            handle, callbacks = gpio_buttons
+            for callback in callbacks:
+                callback.cancel()
+            lgpio.gpiochip_close(handle)
+
+
+if __name__ == "__main__":
+    main()

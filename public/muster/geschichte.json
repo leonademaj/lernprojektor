@@ -1,0 +1,29 @@
+{
+  "titel": "Nora und das Rad fürs Werkstattfest",
+  "start": "Draußen hängt schon die Wimpelkette. Doch das große Windrad steht still. Nora hält das fehlende Zahnrad in der Hand. Hilfst du, es durch die Werkstatt zum Festplatz zu bringen?",
+  "bild_intro": "./bilder/nora-01-werksbank.webp",
+  "ende_titel": "Das Windrad dreht sich!",
+  "ende": "Das Zahnrad sitzt. Ein Flügel bewegt sich, dann dreht sich das ganze Windrad. Nora lächelt. Die Kinder auf dem Hof freuen sich. Das Werkstattfest kann beginnen.",
+  "finale_bild": "./bilder/nora-05-fest.webp",
+  "weiter_letzte": "Windrad starten",
+  "kapitel": [
+    {
+      "ab": 0,
+      "titel": "Am Lastenaufzug",
+      "auftakt": "Nora legt das Zahnrad auf die hölzerne Plattform. Auf dem Weg nach oben leuchten nacheinander Zahlen auf.",
+      "bild": "./bilder/nora-02-aufzug.webp"
+    },
+    {
+      "ab": 2,
+      "titel": "Am Sortierband",
+      "auftakt": "Nora stellt die Kiste mit dem Zahnrad aufs obere Band. Auf dem unteren Band kommen leere Kisten zurück.",
+      "bild": "./bilder/nora-03-sortierband.webp"
+    },
+    {
+      "ab": 4,
+      "titel": "Am Transportwagen",
+      "auftakt": "Das Zahnrad liegt im Wagen. Nora schiebt ihn über den Hof. Die Zahlen an den Wegmarken zeigen, wie weit der Wagen schon gekommen ist.",
+      "bild": "./bilder/nora-04-transportwagen.webp"
+    }
+  ]
+}

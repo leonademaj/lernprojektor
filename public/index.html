@@ -1,49 +1,30 @@
 <!doctype html>
 <html lang="de">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f4eb">
-  <meta name="description" content="Wähle dein Matheabenteuer. Übe Plus und Minus mit Mika oder löse Sachaufgaben zum kleinen Einmaleins.">
-  <title>Matheabenteuer · Lernprojektor</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./auswahl.mjs"></script>
-</head>
-<body>
-  <div class="site">
-    <header class="top"><div class="brand"><span class="brand-icon" aria-hidden="true">✦</span>Lernprojektor</div><button class="sound" type="button" data-automatic-voice aria-pressed="false" aria-describedby="voice-note" hidden>Sprachsteuerung an</button></header>
-    <main class="picker">
-      <header class="picker-heading">
-        <p class="eyebrow">Mathe · Lernabenteuer</p>
-        <h1>Wähle dein Abenteuer</h1>
-      </header>
-      <div class="path-grid">
-        <a class="path-card" href="./leuchtturm.html">
-          <img class="path-art" src="./assets/leuchtturm.webp" alt="" width="1200" height="900" fetchpriority="high">
-          <div class="path-copy">
-            <p class="eyebrow">Plus und Minus bis 100</p>
-            <h2>Mika und der Sternenleuchtturm</h2>
-            <p>Hilf Mika, das Licht wieder einzuschalten. Zwölf Aufgaben führen dich durch den Hafen, über die Insel und in den Turm.</p>
-            <span class="main-button">Abenteuer starten <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-        <a class="path-card" href="./fino/">
-          <img class="path-art" src="./fino/bilder/B1.jpg" alt="" loading="lazy">
-          <div class="path-copy">
-            <p class="eyebrow">Kleines Einmaleins</p>
-            <h2>Fino und Pip · Pip will nach Hause</h2>
-            <p>Hilf Fino und Pip auf dem Weg zum Hafen. Unterwegs löst du Aufgaben zur Zweier-, Fünfer- und Zehnerreihe.</p>
-            <span class="main-button">Geschichte starten <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-      </div>
-      <div class="voice-controls">
-        <button class="sound voice-button" type="button" aria-pressed="false" hidden>🎙 Sprechen</button>
-        <p class="voice-status" role="status" aria-atomic="true"></p>
-        <p id="voice-note" class="voice-note" hidden>Sag „Leuchtturm“ oder „Fino“. Dein Browser kann Gesprochenes an seinen Spracherkennungsdienst senden.</p>
-      </div>
-    </main>
-    <footer>Ein Lernprojekt der OTH Regensburg</footer>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernprojektor</title>
+<link rel="stylesheet" href="/start.css">
+<link rel="stylesheet" href="/shared/taster.css">
+<main class="path-home">
+  <h1>Lernprojektor</h1>
+  <p id="status" role="status">Matheabenteuer · 2. Klasse</p>
+  <div class="farbfelder pfade" aria-label="Lernabenteuer">
+    <a class="choice green" id="mika" href="/mika/?start=1">
+      <img src="/mika/bilder/mika-01-sturm.webp" alt="">
+      <span>1 · Grün</span><strong>Mika</strong><span>Der Sternenleuchtturm</span><span>Plus und Minus bis 50</span>
+    </a>
+    <a class="choice blue" id="demo" href="/fino/?start=1">
+      <img src="/fino/bilder/B1a.jpg" alt="">
+      <span>3 · Blau</span><strong>Fino</strong><span>Pip will nach Hause</span><span>Einmaleins mit 2, 5 und 10</span>
+    </a>
+    <a class="choice yellow" id="muster" href="/muster/?start=1">
+      <img src="/muster/bilder/nora-01-werksbank.webp" alt="">
+      <span>4 · Gelb</span><strong>Nora</strong><span>Das Rad fürs Werkstattfest</span><span>Zahlenfolgen mit 2, 5 und 10</span>
+    </a>
   </div>
-</body>
+</main>
+<script src="/projektor-modus.js"></script>
+<script src="/bedienung.js"></script>
+<script src="/shared/taster.js"></script>
+<script src="/start.js"></script>
 </html>
