@@ -1,88 +1,113 @@
 [
   {
     "a": 12,
-    "op": "+",
     "b": 2,
-    "szene": "Im Boot sind schon 12 Proviantpäckchen. Mika lädt 2 weitere ein.",
-    "frage": "Wie viele Päckchen sind jetzt an Bord?",
-    "hinweis": "Starte bei 12 und zähle zwei Schritte weiter.",
-    "weg": "Nach 12 kommen 13 und 14. Jetzt sind 14 Päckchen an Bord.",
+    "op": "+",
+    "szene": "Zwölf Steine liegen schon im Boot. Mika legt zwei dazu.",
+    "frage": "Wie viele Lichtsteine sind dann im Boot?",
+    "hinweis": "Starte bei zwölf. Zähl jeden neuen Stein einmal dazu.",
+    "weg": "Nach zwölf kommt dreizehn. Nach dreizehn kommt vierzehn.",
     "weitere_antworten": [
       10,
       12,
       13
-    ]
-  },
-  {
-    "a": 18,
-    "op": "−",
-    "b": 2,
-    "szene": "In der zweiten Kiste liegen 18 Äpfel. 2 bleiben für die Hafencrew am Steg. Der Rest fährt mit.",
-    "frage": "Wie viele Äpfel nimmt Mika mit?",
-    "hinweis": "Starte bei 18 und zähle zwei Schritte zurück.",
-    "weg": "Von 18 gehst du über 17 zurück zu 16. Mika nimmt 16 Äpfel mit.",
-    "weitere_antworten": [
-      17,
-      18,
-      20
-    ]
-  },
-  {
-    "a": 17,
-    "op": "+",
-    "b": 5,
-    "szene": "Das blaue Seil ist 17 Meter lang. Mika verlängert es mit 5 Metern vom braunen Seil.",
-    "frage": "Wie lang ist das verlängerte Seil?",
-    "hinweis": "Zerlege die 5 in 3 und 2. Geh zuerst bis zur 20.",
-    "weg": "17 plus 3 sind 20. Dazu kommen noch 2. Das Seil ist 22 Meter lang.",
-    "weitere_antworten": [
-      12,
-      20,
-      23
     ],
-    "einheit": "m"
+    "darstellung": "hafen-dazu",
+    "bild": "./lichtsteine/mika-1.webp"
+  },
+  {
+    "a": 14,
+    "b": 2,
+    "op": "−",
+    "szene": "Zwei Steine bleiben für die Laternen am Kai.",
+    "frage": "Wie viele Lichtsteine fahren zur Insel mit?",
+    "hinweis": "Schau auf die Kiste. Zähl für jeden entnommenen Stein zurück.",
+    "weg": "Vierzehn minus eins sind dreizehn. Noch einer weg ergibt zwölf.",
+    "weitere_antworten": [
+      13,
+      14,
+      16
+    ],
+    "darstellung": "hafen-weg",
+    "bild": "./lichtsteine/mika-2.webp",
+    "uebergang": {
+      "bild": "./lichtsteine/mika-3.webp",
+      "text": "Mika winkt. Das Boot legt ab."
+    }
   },
   {
     "a": 24,
-    "op": "−",
     "b": 5,
-    "szene": "Das braune Seil war 24 Meter lang. Mika hat davon 5 Meter für die Verlängerung genommen.",
-    "frage": "Wie viele Meter vom braunen Seil bleiben übrig?",
-    "hinweis": "Geh von 24 zuerst 4 Schritte zurück bis 20. Wie viel fehlt dann noch von den 5?",
-    "weg": "24 minus 4 sind 20. Noch einen Meter abziehen. Es bleiben 19 Meter übrig.",
+    "op": "−",
+    "szene": "Mika nimmt fünf Meter vom braunen Seil.",
+    "frage": "Wie viele Meter bleiben vom braunen Seil übrig?",
+    "hinweis": "Geh zuerst zum vollen Zehner zurück. Zieh dann den Rest ab.",
+    "weg": "Vierundzwanzig minus vier sind zwanzig. Einen Meter weniger macht neunzehn.",
     "weitere_antworten": [
       18,
       20,
       29
     ],
+    "darstellung": "seil-weg",
+    "bild": "./lichtsteine/mika-4.webp",
     "einheit": "m"
   },
   {
-    "a": 27,
+    "a": 17,
+    "b": 5,
     "op": "+",
-    "b": 10,
-    "szene": "In einer Kiste liegen 27 Lichtsteine. Im Korb kommen 10 weitere nach oben.",
-    "frage": "Wie viele Lichtsteine sind es zusammen?",
-    "hinweis": "Ein Zehner kommt dazu. Die 7 Einer bleiben.",
-    "weg": "27 plus 10 sind 37. Mika hat jetzt 37 Lichtsteine.",
+    "szene": "Das blaue Seil hat siebzehn Meter. Fünf braune kommen dazu.",
+    "frage": "Wie lang ist das verlängerte Seil?",
+    "hinweis": "Füll erst die blaue Reihe. Zähl dann weiter.",
+    "weg": "Siebzehn plus drei sind zwanzig. Zwei dazu ergeben zweiundzwanzig Meter.",
     "weitere_antworten": [
-      17,
-      28,
-      47
-    ]
+      12,
+      20,
+      21
+    ],
+    "darstellung": "seil-dazu",
+    "bild": "./lichtsteine/mika-4.webp",
+    "einheit": "m",
+    "uebergang": {
+      "bild": "./lichtsteine/mika-5.webp",
+      "text": "Jetzt kann Mika ziehen. Die Truhe fährt hinauf."
+    }
   },
   {
-    "a": 37,
-    "op": "−",
+    "a": 12,
     "b": 10,
-    "szene": "Mika nimmt den ersten Lichtstein in die Hand. Für die Lampe braucht Mika insgesamt 10 der 37 Lichtsteine.",
-    "frage": "Wie viele Lichtsteine bleiben als Vorrat?",
-    "hinweis": "Zieh einen ganzen Zehner ab. Die 7 Einer bleiben.",
-    "weg": "37 minus 10 sind 27. In der Kiste bleiben 27 Lichtsteine.",
+    "op": "+",
+    "szene": "Hier sind die zwölf Steine vom Boot. Zehn warten daneben.",
+    "frage": "Wie viele Lichtsteine hat Mika jetzt zusammen?",
+    "hinweis": "Zähl die vollen Fächer. Die losen Steine bleiben gleich.",
+    "weg": "Zwei volle Fächer sind zwanzig. Zwei lose Steine machen zweiundzwanzig.",
     "weitere_antworten": [
-      26,
-      36,
-      47
-    ]
+      2,
+      13,
+      20
+    ],
+    "darstellung": "turm-dazu",
+    "bild": "./lichtsteine/mika-6.webp"
+  },
+  {
+    "a": 22,
+    "b": 20,
+    "op": "−",
+    "szene": "Die beiden vollen Fächer kommen in die Lampe.",
+    "frage": "Wie viele Lichtsteine bleiben auf dem Tisch?",
+    "hinweis": "Ein volles Fach hat zehn. Beide Fächer gehen weg.",
+    "weg": "Zweiundzwanzig minus zehn sind zwölf. Zwölf minus zehn sind zwei.",
+    "weitere_antworten": [
+      0,
+      12,
+      20
+    ],
+    "darstellung": "turm-weg",
+    "bild": "./lichtsteine/mika-6.webp",
+    "uebergang": {
+      "bild": "./lichtsteine/mika-6.webp",
+      "text": "Jetzt strahlt das Leuchtfeuer über das Meer.",
+      "lichtstrahl": true
+    }
   }
 ]

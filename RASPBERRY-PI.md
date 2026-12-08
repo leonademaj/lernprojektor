@@ -4,7 +4,7 @@ Die App, Bilder, MP3-Dateien, Aufgaben und Lösungen liegen nach der Installatio
 
 | Starttaste | Lernpfad | Rundenspiel |
 | --- | --- | --- |
-| Grün | Mika und der Sternenleuchtturm | Sechs Aufgaben bis 50 mit Plus und Minus in Zweier-, Fünfer- und Zehnerschritten |
+| Grün | Mika und der Sternenleuchtturm | Sechs Aufgaben mit Lichtsteinen und Seillängen am Hafen, auf der Insel und im Leuchtturm |
 | Blau | Fino und Pip · Pip will nach Hause | Zehn Sachaufgaben zur Zweier-, Fünfer- und Zehnerreihe, mit Finos Originalbildern und Ton |
 | Gelb | Nora und das Rad fürs Werkstattfest | Sechs Aufgaben zu steigenden und fallenden Zahlenfolgen in Zweier-, Fünfer- und Zehnerschritten |
 
@@ -14,7 +14,7 @@ Die Auswahl ist für Klasse 2 gedacht. Mika und Nora haben je einen bebilderten 
 
 Du brauchst Raspberry Pi OS **mit Desktop, labwc und Chromium**, einen Beamer oder Monitor am Micro-HDMI-Ausgang und SSH für die Ersteinrichtung ohne Tastatur oder Maus. Mac und Pi müssen für den Zugriff im selben lokalen Netzwerk erreichbar sein.
 
-Lade den auf Vercel geprüften GitHub-Stand als ZIP herunter und speichere ihn als `Lernprojektor.zip` in deinen Downloads. Ersetze `BENUTZER` und `HOSTNAME` durch die Werte aus Raspberry Pi Imager. Wähle für eine neue Installation einen frischen Ordner.
+Lade das Raspberry-Pi-Paket als ZIP herunter und speichere ihn als `Lernprojektor.zip` in deinen Downloads. Ersetze `BENUTZER` und `HOSTNAME` durch die Werte aus Raspberry Pi Imager. Wähle für eine neue Installation einen frischen Ordner.
 
 ```bash
 scp ~/Downloads/Lernprojektor.zip BENUTZER@HOSTNAME.local:~/
@@ -33,7 +33,7 @@ Wenn du die ZIP per microSD überträgst, kopiere sie auf `bootfs`. Kopiere sie 
 
 ### Alle drei Lernpfade mit dem Taster-Board steuern
 
-Am Startbildschirm startet **Grün Mika**, **Blau Fino** und **Gelb Nora**. Im Spiel entsprechen die vier sichtbaren Antwortfelder den vier Tasterfarben. Richtige Antworten führen automatisch weiter. Nach dem ersten Fehlversuch erscheint ein Tipp. Nach dem zweiten Fehlversuch wird der Rechenweg erklärt. **Gelb** geht nach der Erklärung weiter. Eine falsche Auswahl, für die das Spiel schon einen Hinweis gegeben hat, ist für diese Frage deaktiviert.
+Am Startbildschirm startet **Grün Mika**, **Blau Fino** und **Gelb Nora**. Im Spiel entsprechen die vier sichtbaren Antwortfelder den vier Tasterfarben. Richtige Antworten führen automatisch weiter. Mika spricht nach dem ersten Fehlversuch einen kurzen Tipp. Nach dem zweiten erklärt die Stimme den Rechenweg und die Handlung geht automatisch weiter. Bei den übrigen Lernpfaden zeigt das Spiel den gewohnten Hinweis und erklärt nach dem zweiten Fehler den Lösungsweg.
 
 Mit **Weiß** öffnest du das Menü **Zurück & Menü**. Weiß schließt es wieder. Im Menü gelten diese Funktionen:
 

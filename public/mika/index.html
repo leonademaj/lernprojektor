@@ -33,13 +33,14 @@
           <p class="load-note" id="load-note" role="status"></p>
         </div>
         <div class="hero-art">
-          <img src="./bilder/mika-01-sturm.webp" alt="Mika steht am Kai und blickt zum Leuchtturm" width="1200" height="900" fetchpriority="high">
+          <img src="./lichtsteine/mika-1.webp" alt="Mika steht am Kai und blickt zum Leuchtturm" width="1200" height="900" fetchpriority="high">
         </div>
       </section>
 
       <section id="game" class="hero play" aria-labelledby="chapter" hidden>
         <div class="hero-art play-art">
           <img id="game-fallback-img" src="./assets/leuchtturm.webp" alt="" width="1200" height="900">
+          <canvas id="mika-ebene" class="mika-ebene" aria-hidden="true" hidden></canvas>
           <video id="chapter-video" muted loop playsinline preload="auto" hidden></video>
           <div id="punktebild" class="punktebild" hidden></div>
           <div class="art-label"><span aria-hidden="true">✦</span> <span id="stars">0 Sterne</span></div>
@@ -70,6 +71,7 @@
         </div>
         <div class="hero-art">
           <img id="finish-fallback-img" src="./assets/leuchtturm.webp" alt="Der Leuchtturm strahlt über das Meer" width="1200" height="900">
+          <canvas id="mika-finale" class="mika-ebene" aria-hidden="true" hidden></canvas>
           <video id="finish-video" muted loop playsinline preload="auto" hidden></video>
         </div>
       </section>
@@ -78,7 +80,7 @@
         <div class="route-heading"><h2>Deine Route</h2><p id="route-summary">3 Stationen · 6 Aufgaben</p></div>
         <ol class="stops">
           <li><span class="stop-icon sea" aria-hidden="true">⚓</span><div><strong>Im Hafen</strong><p>Das Boot startklar machen</p></div></li>
-          <li><span class="stop-icon island" aria-hidden="true">❧</span><div><strong>Auf der Insel</strong><p>Den Weg zum Turm finden</p></div></li>
+          <li><span class="stop-icon island" aria-hidden="true">❧</span><div><strong>Auf der Insel</strong><p>Das Zugseil verlängern</p></div></li>
           <li><span class="stop-icon light" aria-hidden="true">✦</span><div><strong>Im Leuchtturm</strong><p>Das Licht wieder einschalten</p></div></li>
         </ol>
       </section>
