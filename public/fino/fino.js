@@ -513,6 +513,7 @@ if (projektion) {
   document.getElementById("spielmenue").hidden = false;
   navigation = erstelleSpielmenue({
     zurueckTaste: document.getElementById("spielmenue"),
+    tonTaste: tonSchalter,
     wiederholen,
     weiter() {
       if (warteAufWeiter) warteAufWeiter();
@@ -570,6 +571,10 @@ function controller(nummer) {
   if (navigation.taste(nummer)) return;
   if (nummer === 1 && !document.getElementById("start").hidden) {
     starte();
+    return;
+  }
+  if (nummer === 1 && !document.getElementById("ende").hidden) {
+    location.assign("/");
     return;
   }
   if (warteAufWeiter && nummer === 4) warteAufWeiter();

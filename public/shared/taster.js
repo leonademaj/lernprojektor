@@ -26,7 +26,7 @@ function mischeAuswahl(kandidaten) {
 }
 
 function erstelleSpielmenue({
-  zurueckTaste, wiederholen, weiter, kannWiederholen, kannWeiter,
+  zurueckTaste, tonTaste, wiederholen, weiter, kannWiederholen, kannWeiter,
   weiterHinweis, pausieren, fortsetzen,
 }) {
   const verlauf = [];
@@ -46,6 +46,7 @@ function erstelleSpielmenue({
     </figure>
     <div class="farbfelder" aria-label="Spielnavigation"></div>
     <button type="button" class="weisse-taste">5 · Weiß · Zurück zum Spiel</button>`;
+  if (tonTaste) dialog.append(tonTaste);
   document.body.append(dialog);
 
   const titel = dialog.querySelector("h2");

@@ -2,7 +2,7 @@ import { connectAnswerVoice } from "/shared/sprachantwort.mjs";
 import { paintMika, paintMikaFinal } from "./lichtsteine.mjs";
 import { narrationText, registerActionKey } from "./sprache.mjs";
 import { createNarrator } from "./vorlesen.mjs";
-import { answerChoices, chapterIndex, equationFor, evaluateAnswer, initialRound, nextRound } from "./spiel.mjs";
+import { answerChoices, chapterIndex, equationFor, evaluateAnswer, initialRound, nextRound, solutionFor } from "./spiel.mjs";
 
 const byId = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -51,8 +51,11 @@ function visualMika() {
 const narrator = createNarrator(window.speechSynthesis, window.SpeechSynthesisUtterance, (speaking) => {
   replayAudio.classList.toggle("speaking", speaking);
 });
+const menuTaste = byId("spielmenue");
+game.append(menuTaste);
 const navigation = erstelleSpielmenue({
-  zurueckTaste: byId("spielmenue"),
+  zurueckTaste: menuTaste,
+  tonTaste: sound,
   wiederholen: () => vorlauf ? spieleAuftakt() : visualMika() && mikaPhase ? mikaAbschnitt(mikaPhase) : speak(game.hidden ? lastSpokenParts : round.feedback?.advance ?
     round.feedback.text : questionParts),
   weiter: () => intro.hidden ? goNext(true) : begin(),
@@ -285,6 +288,36 @@ function zeigePunktebild(task) {
   bild.hidden = false;
 }
 
+function zeigeMusterbild(task, geloest) {
+  const bild = byId("punktebild");
+  const schritt = task.schritte[0];
+  const gruppengroesse = Math.abs(schritt);
+  const mengen = [...task.folge, geloest ? solutionFor(task) : null];
+  bild.classList.add("musterbild");
+  bild.dir = schritt < 0 ? "rtl" : "ltr";
+  bild.setAttribute("role", "img");
+  bild.setAttribute("aria-label", `Punktfolge: ${mengen.map((wert) => wert ?? "freie Stelle").join(", ")}`);
+  bild.replaceChildren(...mengen.map((wert) => {
+    const karte = document.createElement("div");
+    karte.className = wert === null ? "muster-karte muster-luecke" : "muster-karte";
+    karte.setAttribute("aria-hidden", "true");
+    for (let start = 0; start < (wert ?? 0); start += gruppengroesse) {
+      const gruppe = document.createElement("span");
+      gruppe.className = "muster-gruppe";
+      gruppe.style.setProperty("--muster-spalten", String(Math.min(gruppengroesse, 5)));
+      const anzahl = Math.min(gruppengroesse, wert - start);
+      for (let index = 0; index < anzahl; index += 1) {
+        const punkt = document.createElement("span");
+        punkt.className = "muster-punkt";
+        gruppe.append(punkt);
+      }
+      karte.append(gruppe);
+    }
+    return karte;
+  }));
+  bild.hidden = false;
+}
+
 function showQuestion() {
   const task = tasks[round.position];
   const chapter = chapterIndex(story.kapitel, round.position);
@@ -302,7 +335,8 @@ function showQuestion() {
   answerChoices(task).forEach((value, index) => {
     const button = choiceButtons[index];
     button.value = String(value);
-    button.querySelector("strong").textContent = task.einheit ? `${value} ${task.einheit}` : value;
+    button.querySelector("strong").textContent = value;
+    button.setAttribute("aria-label", `${button.querySelector("span").textContent}: ${value}${task.einheit ? ` ${task.einheit}` : ""}`);
     button.disabled = false;
   });
   byId("stars").textContent = starCount(round.stars);
@@ -341,7 +375,9 @@ function renderFeedback() {
   advance.hidden = visualMika() || !result?.advance;
   const weiter = round.position === tasks.length - 1 ? story.weiter_letzte ?? "Abschließen" : "Weiter";
   advance.textContent = result?.kind === "solution" ? `4 · Gelb · ${weiter}` : weiter;
-  byId("equation").textContent = visualMika() && !["result", "transition"].includes(mikaPhase) ? "" : equationFor(tasks[round.position], Boolean(result?.advance));
+  const task = tasks[round.position];
+  byId("equation").textContent = visualMika() && !["result", "transition"].includes(mikaPhase) ? "" : equationFor(task, Boolean(result?.advance));
+  if (task.folge) zeigeMusterbild(task, Boolean(result?.advance));
 }
 
 function spieleAuftakt() {
