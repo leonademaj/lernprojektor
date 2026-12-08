@@ -8,19 +8,20 @@
   <title>Nora und das Rad fürs Werkstattfest</title>
   <link rel="stylesheet" href="/mika/style.css">
   <link rel="stylesheet" href="/shared/taster.css">
+  <link rel="stylesheet" href="/shared/spielansicht.css">
   <script defer src="/projektor-modus.js"></script>
   <script defer src="/bedienung.js"></script>
   <script defer src="/shared/taster.js"></script>
   <script type="module" src="/mika/app.mjs"></script>
 </head>
-<body>
-  <div class="site">
-    <header class="top">
-      <a class="brand back-link" href="/"><span class="brand-icon" aria-hidden="true">←</span><span>Zum Startbildschirm</span></a>
-      <div class="audio-controls">
+<body class="spielansicht">
+  <div class="site spiel-breite">
+    <header class="top spiel-kopf">
+      <a class="brand back-link spiel-zurueck" href="/"><span class="brand-icon spiel-zurueck-icon" aria-hidden="true">←</span><span>Zum Startbildschirm</span></a>
+      <div class="audio-controls spiel-aktionen">
         <button class="weisse-taste" id="spielmenue" type="button">5 · Weiß · Zurück &amp; Menü</button>
-        <button class="sound" id="replay-audio" type="button" hidden>🔊 Nochmal vorlesen</button>
-        <button class="sound" id="sound" type="button" aria-pressed="false">🔇 Ton aus</button>
+        <button class="sound spiel-ton" id="replay-audio" type="button" hidden>🔊 Nochmal vorlesen</button>
+        <button class="sound spiel-ton" id="sound" type="button" aria-pressed="false">🔇 Ton aus</button>
       </div>
     </header>
     <main>
@@ -37,27 +38,27 @@
         </div>
       </section>
 
-      <section id="game" class="hero play" aria-labelledby="chapter" hidden>
-        <div class="hero-art play-art">
+      <section id="game" class="hero play spielkarte" aria-labelledby="chapter" hidden>
+        <div class="hero-art play-art spielbild">
           <img id="game-fallback-img" src="./bilder/nora-01-werksbank.webp" alt="" width="1200" height="900">
           <video id="chapter-video" muted loop playsinline preload="auto" hidden></video>
           <div id="punktebild" class="punktebild" hidden></div>
           <div class="art-label"><span aria-hidden="true">✦</span> <span id="stars">0 Sterne</span></div>
         </div>
-        <div class="hero-copy play-copy">
-          <p class="eyebrow" id="question-number"></p>
-          <h1 id="chapter" tabindex="-1"></h1>
+        <div class="hero-copy play-copy spielseite">
+          <p class="eyebrow spiel-fortschritt" id="question-number"></p>
+          <h1 class="spiel-titel" id="chapter" tabindex="-1"></h1>
           <p class="scene" id="scene"></p>
-          <p class="question" id="question"></p>
-          <p class="equation" id="equation"></p>
+          <p class="question spiel-frage" id="question"></p>
+          <p class="equation spiel-rechnung" id="equation"></p>
           <p class="feedback" id="feedback" role="status" aria-atomic="true"></p>
-          <div id="answer-choices" class="answer-choices" role="group" aria-label="Wähle die richtige Antwort">
+          <div id="answer-choices" class="answer-choices spiel-antworten" role="group" aria-label="Wähle die richtige Antwort">
             <button type="button" class="choice green"><span>1 · Grün</span><strong></strong></button>
             <button type="button" class="choice red"><span>2 · Rot</span><strong></strong></button>
             <button type="button" class="choice blue"><span>3 · Blau</span><strong></strong></button>
             <button type="button" class="choice yellow"><span>4 · Gelb</span><strong></strong></button>
           </div>
-          <button type="button" class="main-button" id="continue" hidden>Weiter</button>
+          <button type="button" class="main-button spiel-weiter" id="continue" hidden>Weiter</button>
         </div>
       </section>
 

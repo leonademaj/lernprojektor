@@ -60,9 +60,10 @@ const SPRECHER = { erzaehlerin:"Erzählerin", fino:"Fino", pip:"Pip", kreischi:"
 let stopp = null;
 let aktuellerTon = null;
 let pausierterTon = null;
+let tonAn = true;
 let navigation = null;
 let antwortTasten = [];
-const voice = projektion ? connectAnswerVoice(document.querySelector("#panel .status"), (wert) => {
+const voice = projektion ? connectAnswerVoice(document.getElementById("fino-stimme"), (wert) => {
   if (!wartet || navigation.istOffen() || antwortTasten.some((taste) => Number(taste.value) === wert && taste.disabled)) {
     return false;
   }
@@ -76,6 +77,7 @@ async function spieleDatei(src, onZeit) {
   await navigation?.warteBisGeschlossen();
   return new Promise(ok => {
     const a = new Audio(src);
+    a.muted = !tonAn;
     aktuellerTon = a;
     let fertig = false;
     let letzterZeitpunkt = performance.now();
@@ -131,7 +133,15 @@ async function sage(zeile) {
 }
 function setzeSpricht(z) {
   document.getElementById("spricht").textContent = z ? `${SPRECHER[z.sprecher] || z.sprecher}: ${z.text}` : "";
-  document.getElementById("untertitel").textContent = z ? z.text : "";
+  const text = z?.text ?? "";
+  const frageAb = projektion && z?.id?.includes("_frage_") ? text.lastIndexOf(". ") + 2 : 0;
+  document.getElementById("untertitel").textContent = text.slice(frageAb > 1 ? frageAb : 0);
+  if (projektion) {
+    const szene = document.getElementById("fino-szene");
+    szene.textContent = frageAb > 1 ? text.slice(0, frageAb).trim() : "";
+    szene.hidden = !szene.textContent;
+    document.getElementById("fino-wiederholen").disabled = !z;
+  }
 }
 
 
@@ -271,8 +281,11 @@ async function aufgabe(ab, nr) {
     text: `${frage.text}\n${n} × ${a.faktor} = ${loesung}`,
     bild: bildPfad(ab.bild),
   });
+  const gesamt = EP.abschnitte.reduce((summe, abschnitt) => summe + (abschnitt.aufgabe?.anzahl ?? 0), 0);
+  const vorher = EP.abschnitte.slice(0, EP.abschnitte.indexOf(ab))
+    .reduce((summe, abschnitt) => summe + (abschnitt.aufgabe?.anzahl ?? 0), 0);
   document.getElementById("ort").textContent =
-    `${ab.name} · Aufgabe ${nr} von ${a.anzahl}` + (projektion ? "" : ` · Stufe ${stufe}`);
+    projektion ? `Aufgabe ${vorher + nr} von ${gesamt}` : `${ab.name} · Aufgabe ${nr} von ${a.anzahl} · Stufe ${stufe}`;
   document.getElementById("loesung").innerHTML = `${n} × ${a.faktor} = <em>${loesung}</em>`;
   zeigeZaehlbild(a.tier, n);
   document.getElementById("fino-hinweis").hidden = true;
@@ -340,7 +353,14 @@ async function aufgabe(ab, nr) {
 
 async function abschnitt(ab) {
   log("abschnitt", { name: ab.id });
-  document.getElementById("ort").textContent = ab.name;
+  document.getElementById("ort").textContent = projektion ? "Fino und Pip" : ab.name;
+  if (projektion) {
+    const stationen = {
+      intro: "Pip will nach Hause", h1: "Am Möwensteg", s1: "Am Wasser",
+      h2: "Bei den Seesternen", s2: "Über die Brücke", h3: "Bei den Krebsen", ab: "Am Hafen",
+    };
+    document.getElementById("fino-kapitel").textContent = stationen[ab.id] ?? ab.name;
+  }
   document.getElementById("loesung").innerHTML = "&nbsp;";
   zeigeBild(ab.bild);
   const merkeSzene = () => navigation?.merke({
@@ -473,14 +493,27 @@ Promise.all([pruefeBilder(), pruefeSprites()]).then(() => {
 });
 
 if (projektion) {
-  document.body.classList.add("projektion");
+  document.body.classList.add("projektion", "spielansicht");
+  const status = document.querySelector("#panel .status");
+  const hinweis = document.getElementById("fino-hinweis");
+  status.insertBefore(document.getElementById("untertitel"), hinweis);
+  status.insertBefore(document.getElementById("rueck"), hinweis);
+  const wiederholen = () => {
+    if (wartet) aktion("wiederholen");
+    else if (aktuellerTon) aktuellerTon.currentTime = 0;
+  };
+  document.getElementById("fino-wiederholen").addEventListener("click", wiederholen);
+  const tonSchalter = document.getElementById("fino-ton");
+  tonSchalter.addEventListener("click", () => {
+    tonAn = !tonAn;
+    if (aktuellerTon) aktuellerTon.muted = !tonAn;
+    tonSchalter.setAttribute("aria-pressed", String(tonAn));
+    tonSchalter.textContent = tonAn ? "🔊 Ton an" : "🔇 Ton aus";
+  });
   document.getElementById("spielmenue").hidden = false;
   navigation = erstelleSpielmenue({
     zurueckTaste: document.getElementById("spielmenue"),
-    wiederholen() {
-      if (wartet) aktion("wiederholen");
-      else if (aktuellerTon) aktuellerTon.currentTime = 0;
-    },
+    wiederholen,
     weiter() {
       if (warteAufWeiter) warteAufWeiter();
       else if (wartet) aktion("weiter");

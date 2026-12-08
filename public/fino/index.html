@@ -148,16 +148,25 @@ body:not(.projektion) #fino-abschluss { display: none; }
   body.projektion #panel { grid-template-columns: 1fr; gap: 6px; max-height: 48vh; }
 }
 </style>
+<link rel="stylesheet" href="/shared/spielansicht.css">
 </head>
-<body class="untertitel-aus">
-<div id="buehne" aria-live="off">
+<body class="untertitel-aus fino">
+<header class="spiel-breite spiel-kopf fino-projektionskopf">
+  <a class="spiel-zurueck" href="/"><span class="spiel-zurueck-icon" aria-hidden="true">←</span><span>Zum Startbildschirm</span></a>
+  <div class="spiel-aktionen">
+    <button id="spielmenue" class="weisse-taste" type="button" hidden>5 · Weiß · Zurück &amp; Menü</button>
+    <button id="fino-wiederholen" class="spiel-ton" type="button" disabled>🔊 Nochmal vorlesen</button>
+    <button id="fino-ton" class="spiel-ton" type="button" aria-pressed="true">🔊 Ton an</button>
+  </div>
+</header>
+<main class="spiel-breite spielkarte">
+<div id="buehne" class="spielbild" aria-live="off">
   <div class="ebene" id="ebeneA"></div>
   <div class="ebene" id="ebeneB"></div>
   <div id="zaehlbild" aria-hidden="true"></div>
-  <div id="untertitel"></div>
+  <div id="untertitel" class="spiel-frage"></div>
 </div>
 <div id="rueck" role="status"></div>
-<button id="spielmenue" class="weisse-taste" type="button" hidden>5 · Weiß · Zurück &amp; Menü</button>
 
 <section class="dialog" id="start">
   <div class="karte">
@@ -205,12 +214,14 @@ body:not(.projektion) #fino-abschluss { display: none; }
   </div>
 </section>
 
-<section id="panel" aria-label="Bedienfeld für das Testteam">
+<section id="panel" class="spielseite" aria-label="Bedienfeld für das Testteam">
   <div class="status">
     <span class="pille" id="pille">Bereit</span>
-    <div class="ort" id="ort">–</div>
+    <div class="ort spiel-fortschritt" id="ort">–</div>
+    <h1 class="spiel-titel fino-projektionstitel" id="fino-kapitel">Fino und Pip</h1>
     <div class="loesung" id="loesung">&nbsp;</div>
     <div class="spricht" id="spricht"></div>
+    <p class="scene fino-projektionstitel" id="fino-szene" hidden></p>
     <p id="fino-hinweis" role="status" hidden></p>
   </div>
   <div class="eingabe">
@@ -225,8 +236,9 @@ body:not(.projektion) #fino-abschluss { display: none; }
       <button data-a="wiederholen" class="breit">Wiederholen</button>
     </div>
   </div>
-  <div id="fino-auswahl" class="farbfelder" aria-label="Wähle die richtige Antwort" hidden></div>
-  <button type="button" class="haupt" id="fino-weiter" hidden>4 · Gelb · Weiter</button>
+  <div id="fino-auswahl" class="farbfelder spiel-antworten" aria-label="Wähle die richtige Antwort" hidden></div>
+  <div id="fino-stimme"></div>
+  <button type="button" class="haupt spiel-weiter" id="fino-weiter" hidden>4 · Gelb · Weiter</button>
   <div class="steuer">
     <div class="notiz">
       <input id="notiz" placeholder="Beobachtung, z. B. schaut weg" aria-label="Notiz">
@@ -240,6 +252,7 @@ body:not(.projektion) #fino-abschluss { display: none; }
     </div>
   </div>
 </section>
+</main>
 <button class="zweit" id="zeigen">Bedienfeld</button>
 
 <script src="/projektor-modus.js"></script>
