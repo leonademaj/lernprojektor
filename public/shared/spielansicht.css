@@ -1,47 +1,52 @@
-:root:has(.spielansicht) {
-  background: #10191d;
-}
+:root:has(.spielansicht) { background: #15292e; }
 
 body.spielansicht {
+  --seite: 42%;
+  --tinte: #203334;
+  --papier: #fff9e9;
+  --abstand: clamp(12px, 2.4vmin, 28px);
   margin: 0;
-  background: #10191d;
+  background: #15292e;
+  color: var(--tinte);
+  color-scheme: light;
+  font-family: "Trebuchet MS", system-ui, sans-serif;
   overflow: hidden;
-  --bild-rand: clamp(10px, 2vmin, 22px);
-  --antwort-hoehe: clamp(44px, 10vmin, 84px);
 }
 
-.spielansicht .site,
-.spielansicht main.spielkarte {
-  width: 100%;
-  height: 100dvh;
-  margin: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
+.spielansicht .site { width: 100%; margin: 0; }
+.spielansicht .spiel-kopf { display: contents; }
+.spielansicht .spiel-aktionen {
+  position: fixed;
+  z-index: 25;
+  inset: var(--abstand) var(--abstand) auto auto;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  align-items: center;
+  gap: .45rem;
+  max-width: calc(100% - 2 * var(--abstand));
 }
 
 .spielansicht .hero {
   position: fixed;
   inset: 0;
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--seite));
+  grid-template-areas: "bild text";
   min-height: 0;
-  margin: 0;
   border: 0;
   border-radius: 0;
-  overflow: hidden;
-  background: #10191d;
+  background: #15292e;
   animation: none;
 }
 
 .spielansicht .hero-art,
 .fino.spielansicht #buehne {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100dvh;
+  grid-area: bild;
+  position: relative;
   min-height: 0;
   aspect-ratio: auto;
-  background: #10191d;
+  background: radial-gradient(ellipse at center, #334b4b, #15292e 78%);
 }
 
 .spielansicht .hero-art img,
@@ -54,114 +59,142 @@ body.spielansicht {
   animation: none;
 }
 
-.spielansicht .spiel-kopf,
-.spielansicht .spiel-aktionen,
 .spielansicht .hero-copy,
 .fino.spielansicht #panel {
-  display: contents;
-}
-
-.spielansicht .spiel-zurueck,
-.spielansicht .spiel-kopf #replay-audio,
-.spielansicht .route,
-.spielansicht .site footer,
-.spielansicht .art-label,
-.spielansicht .projector-voice,
-.spielansicht #punktebild > p,
-.fino.spielansicht #pille,
-.fino.spielansicht #zeigen {
-  display: none;
-}
-
-/* Kapitel und Ansagen bleiben für Screenreader verfügbar. */
-.spielansicht .hero-copy > :is(h1, p):not(.load-note),
-.fino.spielansicht #panel .status > :is(h1, p, div),
-.spielansicht .spiel-antworten > .choice > span {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-
-.spielansicht .load-note:not(:empty) {
-  position: fixed;
-  bottom: var(--bild-rand);
-  left: var(--bild-rand);
-  z-index: 20;
-  padding: .6rem 1rem;
-  color: #281d15;
-  background: #fffaf0;
-  border-radius: 10px;
-}
-
-/* Das Bild ist zugleich die Mausklick-Fläche. Die Farbtasten funktionieren unabhängig davon. */
-.spielansicht :is(#spielmenue, #start.main-button, #restart, #continue, #los, #fino-weiter, #fino-bild-zurueck) {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100dvh;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: transparent;
-  box-shadow: none;
-  font-size: 0;
-  cursor: pointer;
-  transform: none;
-}
-
-.spielansicht #spielmenue { z-index: 3; }
-.spielansicht :is(#start.main-button, #restart, #continue, #los, #fino-weiter, #fino-bild-zurueck) { z-index: 4; }
-.spielansicht :is(#spielmenue, #start.main-button, #restart, #continue, #los, #fino-weiter, #fino-bild-zurueck):focus-visible {
-  outline: 3px solid #ffdc84;
-  outline-offset: -5px;
-}
-
-.spielansicht .spiel-antworten {
-  position: fixed;
-  z-index: 5;
-  inset: auto var(--bild-rand) var(--bild-rand);
+  grid-area: text;
+  position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  align-items: start;
+  justify-content: stretch;
+  gap: clamp(6px, 1.2vmin, 14px);
+  min-height: 0;
+  max-height: none;
+  padding: clamp(54px, 9vmin, 86px) var(--abstand) var(--abstand);
+  overflow: auto;
+  background: var(--papier);
+  border: 0;
+  border-left: 1px solid #d5c5a5;
+}
+
+.spielansicht :is(.spiel-zurueck, .route, .site footer, .art-label),
+.fino.spielansicht :is(#pille, #zeigen, #untertitel, #loesung, #spricht) { display: none; }
+
+.spielansicht .hero-copy h1,
+.fino.spielansicht .karte h1 {
+  font: 750 clamp(1.7rem, 5vmin, 4rem)/1.07 Georgia, serif;
+  letter-spacing: -.035em;
+  color: var(--tinte);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.spielansicht .hero-copy h1 span { color: inherit; display: inline; }
+.spielansicht #chapter,
+.fino.spielansicht #fino-kapitel {
+  font: 750 clamp(1.25rem, 3.6vmin, 2.65rem)/1.07 Georgia, serif;
+  letter-spacing: -.025em;
+}
+
+.spielansicht :is(.intro-text, .scene, .spiel-frage, .spiel-fortschritt),
+.fino.spielansicht .karte p {
+  margin: 0;
+  max-width: none;
+  color: #354845;
+  line-height: 1.3;
+  font-size: clamp(1rem, 2.5vmin, 1.8rem);
+}
+
+.spielansicht .spiel-frage {
+  font-weight: 800;
+  color: var(--tinte);
+  font-size: clamp(1.15rem, 3.15vmin, 2.2rem);
+}
+
+.spielansicht .spiel-fortschritt,
+.spielansicht .eyebrow {
+  font: 800 clamp(.8rem, 1.9vmin, 1.15rem)/1.2 system-ui, sans-serif;
+  color: #3c655b;
+  margin: 0;
+  letter-spacing: .035em;
+}
+
+.spielansicht .spiel-rechnung {
+  margin: 0;
+  padding: .12em .25em;
+  border-radius: 10px;
+  background: #e5eee3;
+  color: #224b42;
+  text-align: center;
+  font: 800 clamp(1.65rem, 5.3vmin, 3.6rem)/1.14 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.spielansicht .feedback {
+  position: static;
+  margin: 0;
+  padding: .4em .65em;
+  border-radius: 8px;
+  color: #50391b;
+  background: #ffe8b5;
+  font: 700 clamp(.98rem, 2.4vmin, 1.65rem)/1.28 system-ui, sans-serif;
+  max-width: none;
+}
+.spielansicht .feedback:empty { display: none; }
+.spielansicht .feedback[data-kind="correct"] { background: #dcedd8; color: #204b38; }
+
+.spielansicht #spielmenue {
+  position: static;
+  min-height: 34px;
+  padding: .38em .7em;
+  font-size: clamp(.85rem, 2vmin, 1.1rem);
+}
+
+.spielansicht :is(.main-button, #los, #fino-bild-zurueck, #fino-weiter) {
+  display: inline-flex;
   width: fit-content;
-  max-width: calc(100% - 2 * var(--bild-rand));
-  grid-template-columns: repeat(4, minmax(0, min(18vw, 108px)));
-  gap: clamp(5px, 1.3vmin, 12px);
-  margin: 0 auto;
+  max-width: 100%;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: .55em .9em;
+  border: 0;
+  border-radius: 10px;
+  background: #f3c757;
+  color: #322500;
+  box-shadow: none;
+  text-decoration: none;
+  font: 800 clamp(1rem, 2.5vmin, 1.6rem)/1.2 system-ui, sans-serif;
+}
+
+.spielansicht :is(#start.main-button, #restart, #los, #fino-bild-zurueck) { background: #206344; color: white; }
+.spielansicht .spiel-antworten {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(4px, 1vmin, 10px);
+  width: 100%;
+  margin: 0;
 }
 
 .spielansicht .spiel-antworten > .choice {
-  min-height: var(--antwort-hoehe);
-  padding: .2rem .38rem;
-  border: 2px solid currentColor;
-  border-radius: 12px;
+  min-height: clamp(53px, 10.5vmin, 96px);
+  padding: .2rem .15rem;
+  border-radius: 10px;
   place-items: center;
   text-align: center;
-  box-shadow: 0 2px 6px #10191d80;
 }
 
+.spielansicht .spiel-antworten > .choice > span { font-size: clamp(.69rem, 1.7vmin, 1.1rem); }
 .spielansicht .spiel-antworten > .choice > strong {
-  font-size: clamp(1.45rem, 5vmin, 2.85rem);
-  line-height: 1;
+  font: 800 clamp(1.32rem, 4.4vmin, 3rem)/1.03 system-ui, sans-serif;
   white-space: nowrap;
 }
-
-.spielansicht .spiel-antworten > .choice:focus-visible {
-  outline: 3px solid #ffdc84;
-  outline-offset: 3px;
-}
+.spielansicht .spiel-antworten > .choice:focus-visible { outline: 3px solid #155c70; outline-offset: 2px; }
 
 .spielansicht .taster-menue .spiel-ton {
   padding: .6rem .9rem;
-  margin-top: .9rem;
-  margin-inline-start: .45rem;
+  margin: .9rem 0 0 .45rem;
   border: 1px solid #9aafb5;
   border-radius: 10px;
   background: #fff;
@@ -170,91 +203,159 @@ body.spielansicht {
   font-weight: 750;
 }
 
-.spielansicht .musterbild,
-.spielansicht.einstieg #punktebild {
-  position: fixed;
-  z-index: 2;
-  inset: auto var(--bild-rand) calc(var(--antwort-hoehe) + 2 * var(--bild-rand));
-  width: fit-content;
-  max-width: calc(100% - 2 * var(--bild-rand));
-  margin: auto;
-}
-
-.spielansicht .musterbild {
-  display: flex;
-  gap: clamp(5px, 1.2vmin, 12px);
-  justify-content: center;
-}
-
-.muster-karte {
-  width: clamp(50px, 20vw, 176px);
-  min-height: clamp(51px, 12vmin, 116px);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-content: center;
-  gap: clamp(2px, .7vmin, 7px);
-  padding: clamp(3px, .75vmin, 8px);
-  border: 2px solid #684525;
-  border-radius: 8px;
-  background: #f5d894;
-  box-shadow: 0 2px 8px #10191d80;
-}
-
-.muster-luecke {
-  border: 2px dashed #ffe6aa;
-  background: #342a22be;
-}
-
-.muster-gruppe {
-  display: grid;
-  grid-template-columns: repeat(var(--muster-spalten), auto);
-  gap: clamp(1px, .32vmin, 4px);
-  align-content: start;
-  padding: 2px;
-}
-
-.muster-punkt {
-  width: clamp(3px, 1vmin, 9px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #573616;
-}
-
-.fino-projektionskopf,
-.fino-projektionstitel,
-body:not(.spielansicht) #fino-bild-zurueck { display: none; }
-
-.fino.spielansicht :is(#start, #ende) {
-  padding: 0;
-  background: transparent;
-  pointer-events: none;
-}
-
-.fino.spielansicht :is(#start, #ende) .karte { display: contents; }
-.fino.spielansicht #start .karte > :not(#los),
-.fino.spielansicht #ende .karte > :not(#fino-bild-zurueck) { display: none; }
-.fino.spielansicht :is(#los, #fino-bild-zurueck) { pointer-events: auto; }
-.fino.spielansicht #untertitel { display: none; }
-
-.fino.spielansicht #zaehlbild {
-  max-width: calc(100% - 24px);
-  padding: 8px 10px;
-}
-
-.fino.spielansicht #zaehlbild .tier { width: min(12vw, 120px); }
-.fino.spielansicht #zaehlbild .tier.breit { width: min(15vw, 166px); }
-.fino.spielansicht #zaehlbild .tier b { color: #281803; background: #ffce66; }
-
-@media (max-width: 520px) {
-  .spielansicht .muster-gruppe { padding: 1px; }
-  .muster-punkt { width: clamp(2px, 1vw, 5px); }
-}
-
-.spielansicht .musterbild {
+.spielansicht #punktebild {
+  position: static;
   padding: 0;
   background: transparent;
   box-shadow: none;
 }
+.spielansicht #punktebild p {
+  margin: 0 0 .32em;
+  font-size: clamp(.83rem, 2vmin, 1.3rem);
+  line-height: 1.25;
+}
+.spielansicht .punktefelder { display: flex; flex-wrap: wrap; gap: .38rem; }
+.spielansicht .zehnerfeld { flex: 0 0 auto; gap: 2px; padding: 3px; }
+.spielansicht .zehnerfeld span { width: clamp(8px, 1.95vmin, 22px); }
+.spielansicht .punktebild[data-material="seil"] .zehnerfeld span { border-radius: 3px; }
+.spielansicht .punktebild[data-material="lichtstein"] .zehnerfeld span { border-radius: 35% 50% 34% 50%; }
 
-.fino.spielansicht #zaehlbild .tier b { display: none; }
+.musterbild {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 1.65fr));
+  text-align: center;
+  align-items: end;
+}
+.muster-schritt { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1fr); align-items: end; }
+.muster-pfeil {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: clamp(44px, 9vmin, 80px);
+  color: #3b5f59;
+  font: 800 clamp(1rem, 2.8vmin, 1.75rem)/1.05 system-ui, sans-serif;
+}
+.muster-pfeil small { min-height: 1em; font-size: .73em; white-space: nowrap; }
+.muster-karte {
+  display: grid;
+  place-items: center;
+  min-height: clamp(44px, 9vmin, 80px);
+  border: 2px solid #ac723f;
+  border-radius: 9px;
+  color: #3f2a17;
+  background: #f8dfaf;
+  font: 800 clamp(1.45rem, 5vmin, 3.6rem)/1 system-ui, sans-serif;
+}
+.muster-luecke { border-style: dashed; background: #fffdfa; }
+.muster-ergebnis { border-color: #3c7254; background: #dcedd8; color: #204b38; }
+
+.fino-projektionskopf,
+.fino-projektionstitel,
+body:not(.spielansicht) :is(#fino-erzaehlung, #fino-frage, #fino-material, #fino-bild-zurueck) { display: none; }
+.fino.spielansicht .fino-projektionskopf { display: contents; }
+.fino.spielansicht :is(#fino-kapitel, #fino-szene, #fino-rechnung) { display: block; }
+.fino.spielansicht main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--seite));
+  grid-template-areas: "bild text";
+  height: 100dvh;
+}
+.fino.spielansicht:not(.fino-aufgabe) main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "bild"; }
+.fino.spielansicht:not(.fino-aufgabe) #panel { display: none; }
+.fino.spielansicht #panel { z-index: auto; inset: auto; transform: none; }
+.fino.spielansicht #panel .status { display: contents; }
+.fino.spielansicht #fino-kapitel,
+.fino.spielansicht #fino-frage { margin: 0; }
+.fino.spielansicht #fino-stimme:empty,
+.fino.spielansicht #fino-auswahl[hidden] + #fino-stimme { display: none; }
+.fino.spielansicht #fino-erzaehlung {
+  position: absolute;
+  inset: auto var(--abstand) var(--abstand);
+  width: fit-content;
+  max-width: min(60rem, calc(100% - 2 * var(--abstand)));
+  margin-inline: auto;
+  padding: .4em .8em;
+  border-radius: 9px;
+  background: #10292cf2;
+  color: #fff9e9;
+  font: 700 clamp(1rem, 3vmin, 1.8rem)/1.28 system-ui, sans-serif;
+  text-align: center;
+}
+.fino.spielansicht #fino-erzaehlung:empty,
+.fino.spielansicht.fino-aufgabe #fino-erzaehlung { display: none; }
+.fino.spielansicht #rueck { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fino.spielansicht #zaehlbild {
+  position: static;
+  transform: none;
+  padding: .3rem;
+  background: #f3e7cb;
+  box-shadow: none;
+  max-width: none;
+}
+.fino.spielansicht #zaehlbild .reihe5 { gap: .25rem; }
+.fino.spielansicht #zaehlbild .tier { width: min(15%, 71px, 9vmin); }
+.fino.spielansicht #zaehlbild .tier.breit { width: min(18%, 95px, 12vmin); }
+.fino.spielansicht #zaehlbild .tier b {
+  bottom: -3px;
+  padding-inline: .25em;
+  min-width: 1.6em;
+  font-size: clamp(.8rem, 2.3vmin, 1.4rem);
+  color: #322500;
+  background: #f3c757;
+}
+.fino.spielansicht #fino-hinweis { margin: 0; }
+.fino.spielansicht #fino-hinweis[data-kind="correct"] { color: #204b38; }
+.fino.spielansicht :is(#start, #ende) {
+  left: auto;
+  width: var(--seite);
+  padding: clamp(54px, 9vmin, 86px) var(--abstand) var(--abstand);
+  background: var(--papier);
+  border-left: 1px solid #d5c5a5;
+  z-index: 20;
+}
+.fino.spielansicht :is(#start, #ende) .karte { display: contents; }
+.fino.spielansicht :is(#start, #ende) { align-content: center; justify-items: start; gap: clamp(6px, 1.2vmin, 14px); }
+.fino.spielansicht :is(#start, #ende) :is(h1 small, .zweit, .reihe, .team-only) { display: none; }
+.fino.spielansicht #ende h1 { order: -2; }
+.fino.spielansicht #fino-abschluss { order: -1; }
+.fino.spielansicht:has(#start:not([hidden]), #ende:not([hidden])) #buehne { margin-right: var(--seite); }
+
+@media (orientation: portrait) {
+  body.spielansicht { overflow: auto; }
+  .spielansicht .hero,
+  .fino.spielansicht.fino-aufgabe main {
+    position: relative;
+    grid-template-columns: 1fr;
+    grid-template-areas: "bild" "text";
+    height: auto;
+    min-height: 100dvh;
+    align-content: start;
+  }
+  .spielansicht .hero-art,
+  .fino.spielansicht.fino-aufgabe #buehne { height: min(47vw, 36dvh); }
+  .spielansicht .hero-copy,
+  .fino.spielansicht #panel { border: 0; padding: var(--abstand); overflow: visible; }
+  .fino.spielansicht :is(#start, #ende) {
+    inset: min(62vw, 42dvh) 0 auto;
+    width: 100%;
+    border: 0;
+    padding: var(--abstand);
+  }
+  .fino.spielansicht:has(#start:not([hidden]), #ende:not([hidden])) #buehne {
+    height: min(62vw, 42dvh);
+    margin-right: 0;
+  }
+}
+
+.spielansicht :is(#replay-audio, #fino-wiederholen) {
+  position: static;
+  min-height: 34px;
+  padding: .38em .7em;
+  border: 1px solid #6e7c86;
+  border-radius: 10px;
+  background: #fff;
+  color: #1d2730;
+  font: 750 clamp(.8rem, 1.8vmin, 1.02rem)/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.spielansicht :is(#replay-audio, #fino-wiederholen):disabled { display: none; }

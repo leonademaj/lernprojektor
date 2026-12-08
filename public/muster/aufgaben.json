@@ -8,7 +8,7 @@
     "schritte": [
       2
     ],
-    "szene": "Auf dem Weg nach oben zeigt der Aufzug: 4, 6, 8.",
+    "szene": "Das Zahnrad fährt im Aufzug nach oben.",
     "frage": "Welche Zahl kommt als Nächstes?",
     "hinweis": "Von 4 bis 6 und von 6 bis 8 sind es je 2 Schritte nach oben.",
     "weg": "Bei einem weiteren Zweiersprung von 8 erreichst du die 10.",
@@ -16,7 +16,8 @@
       6,
       9,
       12
-    ]
+    ],
+    "ergebnis": "Der Aufzug hält bei 10. Das Zahnrad ist oben."
   },
   {
     "folge": [
@@ -27,7 +28,7 @@
     "schritte": [
       -2
     ],
-    "szene": "Das Zahnrad ist oben. Auf dem Rückweg zeigt der leere Aufzug: 18, 16, 14.",
+    "szene": "Der leere Aufzug fährt wieder hinunter. Die Zahlen werden kleiner.",
     "frage": "Welche Zahl kommt als Nächstes?",
     "hinweis": "Schau auf die Richtung. Jede Zahl ist um 2 kleiner als die vorherige.",
     "weg": "Von 14 gehst du 2 zurück. Die nächste Zahl ist 12.",
@@ -35,7 +36,8 @@
       10,
       13,
       16
-    ]
+    ],
+    "ergebnis": "Bei 12 hält der leere Aufzug."
   },
   {
     "folge": [
@@ -46,7 +48,7 @@
     "schritte": [
       5
     ],
-    "szene": "Das obere Band schickt das Zahnrad vorwärts. Auf der Anzeige steht: 5, 10, 15.",
+    "szene": "Nora schickt die Kiste mit dem Zahnrad auf dem oberen Band weiter.",
     "frage": "Welche Zahl kommt als Nächstes?",
     "hinweis": "Von 10 auf 15 ist es ein Fünfersprung. Mach noch einmal den gleichen Sprung.",
     "weg": "15 plus 5 sind 20. Die nächste Zahl ist 20.",
@@ -54,7 +56,8 @@
       10,
       16,
       25
-    ]
+    ],
+    "ergebnis": "Bei 20 landet die Kiste am Ende des Bands."
   },
   {
     "folge": [
@@ -65,7 +68,7 @@
     "schritte": [
       -5
     ],
-    "szene": "Auf dem unteren Band fährt eine leere Kiste zurück. Die Anzeige zeigt: 30, 25, 20.",
+    "szene": "Auf dem unteren Band fährt eine leere Kiste zurück.",
     "frage": "Welche Zahl kommt als Nächstes?",
     "hinweis": "Die Zahlen werden kleiner. Geh von 20 wieder 5 zurück.",
     "weg": "20 minus 5 sind 15. Als Nächstes kommt die 15.",
@@ -73,7 +76,8 @@
       10,
       19,
       25
-    ]
+    ],
+    "ergebnis": "Die leere Kiste fährt bis zur 15 zurück."
   },
   {
     "folge": [
@@ -84,7 +88,7 @@
     "schritte": [
       10
     ],
-    "szene": "Auf dem Weg zum Windrad passiert der Wagen diese Markierungen: 10, 20, 30.",
+    "szene": "Nora schiebt das Zahnrad zum Windrad. Am Weg stehen Schilder mit Zahlen.",
     "frage": "Welche Wegmarke kommt als Nächstes?",
     "hinweis": "Bei jeder Wegmarke kommt ein Zehner dazu.",
     "weg": "30 plus 10 sind 40. Die nächste Wegmarke zeigt 40.",
@@ -92,7 +96,8 @@
       20,
       31,
       50
-    ]
+    ],
+    "ergebnis": "Bei 40 ist das Windrad schon in Sicht."
   },
   {
     "folge": [
@@ -103,7 +108,7 @@
     "schritte": [
       -10
     ],
-    "szene": "Das Zahnrad ist am Windrad. Der leere Wagen fährt zurück: 50, 40, 30.",
+    "szene": "Das Zahnrad ist beim Windrad. Der leere Wagen fährt auf demselben Weg zurück.",
     "frage": "Welche Wegmarke kommt als Nächstes?",
     "hinweis": "Die Zahlen werden kleiner. Geh einen ganzen Zehner zurück.",
     "weg": "30 minus 10 sind 20. Die nächste Wegmarke zeigt 20.",
@@ -111,6 +116,7 @@
       10,
       29,
       40
-    ]
+    ],
+    "ergebnis": "Bei 20 hält der leere Wagen. Nora setzt das Zahnrad ein."
   }
 ]

@@ -30,7 +30,7 @@
           <p class="eyebrow" id="intro-level">Matheabenteuer · 2. Klasse</p>
           <h1 id="intro-title">Mika und der <span>Sternen&shy;leuchtturm</span></h1>
           <p class="intro-text" id="intro-text">Nach einem Sturm ist der Leuchtturm dunkel. Hilf Mika, ihn wieder zum Leuchten zu bringen!</p>
-          <button type="button" class="main-button" id="start" disabled>Abenteuer starten <span aria-hidden="true">→</span></button>
+          <button type="button" class="main-button" id="start" disabled>1 · Grün · Abenteuer starten</button>
           <p class="load-note" id="load-note" role="status"></p>
         </div>
         <div class="hero-art">
@@ -43,7 +43,6 @@
           <img id="game-fallback-img" src="./assets/leuchtturm.webp" alt="" width="1200" height="900">
           <canvas id="mika-ebene" class="mika-ebene" aria-hidden="true" hidden></canvas>
           <video id="chapter-video" muted loop playsinline preload="auto" hidden></video>
-          <div id="punktebild" class="punktebild" hidden></div>
           <div class="art-label"><span aria-hidden="true">✦</span> <span id="stars">0 Sterne</span></div>
         </div>
         <div class="hero-copy play-copy spielseite">
@@ -52,6 +51,7 @@
           <p class="scene" id="scene"></p>
           <p class="question spiel-frage" id="question"></p>
           <p class="equation spiel-rechnung" id="equation"></p>
+          <div id="punktebild" class="punktebild" hidden></div>
           <p class="feedback" id="feedback" role="status" aria-atomic="true"></p>
           <div id="answer-choices" class="answer-choices spiel-antworten" role="group" aria-label="Wähle die richtige Antwort">
             <button type="button" class="choice green"><span>1 · Grün</span><strong></strong></button>
@@ -86,7 +86,7 @@
         </ol>
       </section>
     </main>
-    <footer><span id="lernziel">Plus und Minus bis 100</span> <span aria-hidden="true">·</span> Ein Lernprojekt der OTH Regensburg</footer>
+    <footer><span id="lernziel">Plus und Minus bis 30</span> <span aria-hidden="true">·</span> Ein Lernprojekt der OTH Regensburg</footer>
   </div>
 </body>
 </html>

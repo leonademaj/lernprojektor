@@ -3,6 +3,7 @@ import { connectAnswerVoice } from "/shared/sprachantwort.mjs";
 const params = new URLSearchParams(location.search);
 const projektion = params.get("team") !== "1";
 const startButton = document.getElementById("los");
+if (!projektion) startButton.textContent = "Episode starten";
 
 const EP = {"id": "ep01", "titel": "Pip will nach Hause", "abschnitte": [{"id": "intro", "typ": "story", "name": "Intro", "bild": "B1a", "audio": "audio/ep01_intro.mp3", "bildwechsel": [{"t": 12.0, "bild": "B1"}], "zeilen": [{"id": "ep01_intro_01", "sprecher": "erzaehlerin", "text": "Es ist ein windiger Morgen am Meer. Die Wellen rauschen, und Fino stapft mit seinem kleinen Rucksack über den Sand."}, {"id": "ep01_intro_02", "sprecher": "fino", "text": "Ich liebe den Strand! Muscheln, Steine, Seetang … Hm? Was glitzert denn da vorne?"}, {"id": "ep01_intro_03", "sprecher": "erzaehlerin", "text": "Zwischen zwei Steinen liegt ein kleines Stück Eis. Und darauf sitzt jemand. Jemand Kleines, Schwarz-Weißes, der ganz doll zittert."}, {"id": "ep01_intro_04", "sprecher": "pip", "text": "Hallo. Ich bin Pip. Ich bin ein Pinguin. Und ich … ich hab mich verirrt."}, {"id": "ep01_intro_05", "sprecher": "pip", "text": "Ich bin auf meiner Eisscholle eingeschlafen. Als ich aufgewacht bin, war mein Zuhause weg. Und meine Scholle wird immer kleiner!"}, {"id": "ep01_intro_06", "sprecher": "fino", "text": "Keine Angst, Pip. Ich bin Fino. Wo wohnst du denn?"}, {"id": "ep01_intro_07", "sprecher": "pip", "text": "Ganz weit im Süden. Auf der Eisinsel. Da, wo es immer schön kalt ist."}, {"id": "ep01_intro_08", "sprecher": "fino", "text": "Dann brauchen wir ein Schiff! Im Hafen fahren Schiffe überallhin. Aber der Hafen ist weit weg. Wir müssen da sein, bevor die Sonne untergeht."}, {"id": "ep01_intro_09", "sprecher": "fino", "text": "Hilfst du uns? Wenn ich dich etwas frage, drückst du auf den großen Knopf und sagst mir die Zahl. Los geht's!"}]}, {"id": "h1", "typ": "hindernis", "name": "Hindernis 1 · Möwen", "bild": "B2", "zeilen": [{"id": "ep01_h1_01", "sprecher": "erzaehlerin", "text": "Fino und Pip laufen den Strand entlang bis zu einem langen Holzsteg. Aber auf dem Steg sitzen Möwen. Ganz viele Möwen. Und sie machen einen Riesenlärm."}, {"id": "ep01_h1_02", "sprecher": "kreischi", "text": "Halt! Stopp! Hier kommt keiner vorbei! Ich bin Kreischi, die Chefin vom Steg. Und wir haben ein Problem!"}, {"id": "ep01_h1_03", "sprecher": "fino", "text": "Was für ein Problem?"}, {"id": "ep01_h1_04", "sprecher": "kreischi", "text": "Wir Möwen zählen nie unsere Köpfe. Wir zählen immer unsere Flügel! Das ist Möwen-Tradition. Aber dabei kommen wir ständig durcheinander. Wer uns beim Zählen hilft, darf über den Steg."}, {"id": "ep01_h1_05", "sprecher": "fino", "text": "Jede Möwe hat zwei Flügel. Das schaffen wir zusammen!"}], "aufgabe": {"faktor": 2, "anzahl": 3, "bonus": 0, "fragen": {"A": "{Anzahl} Möwen sitzen auf dem Geländer. Jede Möwe hat zwei Flügel. Wie viele Flügel sind das zusammen?", "B": "Jetzt landen {anzahl} Möwen auf dem Steg. Jede hat zwei Flügel. Wie viele Flügel sind das?"}, "tipp": "Zähl in Zweierschritten, für jede Möwe einen Schritt. Zwei, vier, sechs … und weiter!", "loesung": "{Anzahl} Möwen mit je zwei Flügeln. Wir zählen in Zweierschritten: {reihe}. {Anzahl} mal zwei ist {ergebnis}.", "loesungSprecher": "fino", "lob": ["Kraaah! Das stimmt!", "Richtig! Endlich zählt mal einer ordentlich!", "Genau so viele Flügel! Super!"], "lobSprecher": "kreischi", "tier": "moewe"}}, {"id": "s1", "typ": "story", "name": "Story 1", "bild": "B3", "zeilen": [{"id": "ep01_s1_01", "sprecher": "kreischi", "text": "Kraaah! Ihr seid die besten Flügelzähler, die ich kenne. Ihr dürft vorbei!"}, {"id": "ep01_s1_02", "sprecher": "erzaehlerin", "text": "Die Möwen machen Platz. Fino und Pip laufen über den Steg. Doch am Ende des Stegs ist … nichts mehr. Nur Wasser. Bis zu den Felsen auf der anderen Seite."}, {"id": "ep01_s1_03", "sprecher": "pip", "text": "Kein Problem! Pass auf!"}, {"id": "ep01_s1_04", "sprecher": "erzaehlerin", "text": "Platsch! Pip springt ins Wasser. Er taucht unter, schnell wie ein Pfeil, und taucht drüben am Felsen wieder auf."}, {"id": "ep01_s1_05", "sprecher": "pip", "text": "Ich kann tauchen! Das können Pinguine am allerbesten!"}, {"id": "ep01_s1_06", "sprecher": "fino", "text": "Toll, Pip. Aber ich bin ein Fuchs. Füchse werden nass und schlecht gelaunt. Wie komme ich da rüber?"}, {"id": "ep01_s1_07", "sprecher": "erzaehlerin", "text": "Da bewegt sich etwas zwischen den Felsen. Etwas Oranges. Mit ganz vielen Armen …"}]}, {"id": "h2", "typ": "hindernis", "name": "Hindernis 2 · Seesterne", "bild": "B4", "zeilen": [{"id": "ep01_h2_01", "sprecher": "oma_stella", "text": "Na, wen haben wir denn da? Einen nassen Pinguin und einen trockenen Fuchs. Ich bin Oma Stella."}, {"id": "ep01_h2_02", "sprecher": "oma_stella", "text": "Ich helfe dir, kleiner Fuchs. Meine Enkel und ich bauen dir eine Brücke. Wir halten uns mit unseren Armen an den Felsen fest. Jeder Seestern hat fünf Arme."}, {"id": "ep01_h2_03", "sprecher": "oma_stella", "text": "Aber die Brücke hält nur, wenn ich weiß, wie viele Arme sich festhalten. Ich bin schon alt und zähle so langsam. Hilfst du mir?"}], "aufgabe": {"faktor": 5, "anzahl": 4, "bonus": 1, "fragen": {"A": "{Anzahl} Seesterne halten sich am Felsen fest. Jeder hat fünf Arme. Wie viele Arme halten sich fest?", "B": "Am nächsten Felsen sind es {anzahl} Seesterne. Jeder hat fünf Arme. Wie viele Arme sind das?"}, "tipp": "Jeder Seestern hat so viele Arme, wie du Finger an einer Hand hast. Zähl in Fünferschritten: fünf, zehn, fünfzehn … und weiter.", "loesung": "{Anzahl} Seesterne mit je fünf Armen. Wir zählen in Fünferschritten: {reihe}. {Anzahl} mal fünf ist {ergebnis}.", "loesungSprecher": "oma_stella", "lob": ["Wunderbar, mein Kind.", "Genau richtig. Die Brücke hält!", "Du zählst schneller als alle meine Enkel!"], "lobSprecher": "oma_stella", "tier": "seestern"}}, {"id": "s2", "typ": "story", "name": "Story 2", "bild": "B5", "zeilen": [{"id": "ep01_s2_01", "sprecher": "oma_stella", "text": "Die Brücke hält! Lauf, kleiner Fuchs, lauf!"}, {"id": "ep01_s2_02", "sprecher": "erzaehlerin", "text": "Fino balanciert über die Seestern-Brücke. Es kitzelt an den Pfoten. Fast ist er drüben … da rutscht ihm der Rucksack von der Schulter. Platsch! Der Rucksack versinkt im Wasser."}, {"id": "ep01_s2_03", "sprecher": "fino", "text": "Oh nein! Da ist mein Proviant drin! Und meine Karte vom Hafen!"}, {"id": "ep01_s2_04", "sprecher": "pip", "text": "Ich hol ihn!"}, {"id": "ep01_s2_05", "sprecher": "erzaehlerin", "text": "Pip taucht hinab. Tief, tiefer, bis auf den Grund. Ein paar Sekunden ist alles still. … Dann, blubb, taucht er wieder auf. Den Rucksack hat er im Schnabel."}, {"id": "ep01_s2_06", "sprecher": "fino", "text": "Pip, du bist der Beste!"}, {"id": "ep01_s2_07", "sprecher": "erzaehlerin", "text": "Die Sonne steht schon tief. Fino schaut auf die nasse Karte. Der Hafen ist ganz nah. Aber vor dem Hafen ist ein großes Tor. Und davor hört man ein Klappern. Klick-klack. Klick-klack …"}]}, {"id": "h3", "typ": "hindernis", "name": "Hindernis 3 · Krebse", "bild": "B6", "zeilen": [{"id": "ep01_h3_01", "sprecher": "knut", "text": "Halt! Wer will in meinen Hafen? Ich bin Knut, der Torwächter."}, {"id": "ep01_h3_02", "sprecher": "fino", "text": "Wir müssen zum Schiff in den Süden! Pip muss nach Hause!"}, {"id": "ep01_h3_03", "sprecher": "knut", "text": "Hm. Das Tor geht nur auf, wenn meine Krebse richtig gezählt sind. Jeder Krebs hat zehn Beine, die Scheren zählen mit. Wir marschieren in Gruppen. Sag mir, wie viele Beine durch das Tor gehen. Dann mache ich auf."}], "aufgabe": {"faktor": 10, "anzahl": 3, "bonus": 0, "fragen": {"A": "Jetzt marschieren {anzahl} Krebse durch das Tor. Jeder hat zehn Beine. Wie viele Beine sind das?", "B": "Klick-klack! Hier kommen {anzahl} Krebse. Jeder Krebs hat zehn Beine. Wie viele Beine trippeln da?"}, "tipp": "Zähl in Zehnerschritten, für jeden Krebs einen Schritt. Zehn, zwanzig, dreißig … und weiter.", "loesung": "{Anzahl} Krebse mit je zehn Beinen. {Reihe}. {Anzahl} mal zehn ist {ergebnis}.", "loesungSprecher": "knut", "lob": ["Stimmt. Weiter so.", "Hm. Richtig gezählt.", "Klick-klack, das passt!"], "lobSprecher": "knut", "tier": "krebs"}}, {"id": "ab", "typ": "story", "name": "Abschluss", "bild": "B7", "zeilen": [{"id": "ep01_ab_01", "sprecher": "knut", "text": "Richtig gezählt. Tor auf!"}, {"id": "ep01_ab_02", "sprecher": "erzaehlerin", "text": "Quietschend geht das große Tor auf. Dahinter liegt der Hafen, voller Boote. Und ganz am Ende liegt ein Schiff mit einem roten Segel: die Wellenreiter."}, {"id": "ep01_ab_03", "sprecher": "ottilie", "text": "Ahoi, ihr zwei! Ich bin Kapitänin Ottilie. In den Süden wollt ihr? Zur Eisinsel? Da fahre ich morgen früh hin."}, {"id": "ep01_ab_04", "sprecher": "ottilie", "text": "Aber ich sag's euch ehrlich: Der Weg ist weit. Und unterwegs kommen wir an der Nebelbucht vorbei. Da hat sich schon mancher verirrt …"}, {"id": "ep01_ab_05", "sprecher": "pip", "text": "Fino? Kommst du mit?"}, {"id": "ep01_ab_06", "sprecher": "fino", "text": "Na klar, Pip. Ich lass dich doch nicht allein."}, {"id": "ep01_ab_07", "sprecher": "erzaehlerin", "text": "Die Sonne geht unter. Fino und Pip kuscheln sich in eine alte Kiste an Deck. Pips Schal ist warm, und das Meer schaukelt leise."}, {"id": "ep01_ab_08", "sprecher": "fino", "text": "Danke, dass du uns geholfen hast. Ohne dich wären wir nie über den Steg gekommen. Morgen fahren wir los. Kommst du wieder mit? Gute Nacht!"}, {"id": "ep01_ab_09", "sprecher": "erzaehlerin", "text": "Und während die Sterne aufgehen, schlafen Fino und Pip ein. Fortsetzung folgt."}]}]};
 
@@ -134,12 +135,9 @@ async function sage(zeile) {
 function setzeSpricht(z) {
   document.getElementById("spricht").textContent = z ? `${SPRECHER[z.sprecher] || z.sprecher}: ${z.text}` : "";
   const text = z?.text ?? "";
-  const frageAb = projektion && z?.id?.includes("_frage_") ? text.lastIndexOf(". ") + 2 : 0;
-  document.getElementById("untertitel").textContent = text.slice(frageAb > 1 ? frageAb : 0);
+  document.getElementById("untertitel").textContent = text;
   if (projektion) {
-    const szene = document.getElementById("fino-szene");
-    szene.textContent = frageAb > 1 ? text.slice(0, frageAb).trim() : "";
-    szene.hidden = !szene.textContent;
+    document.getElementById("fino-erzaehlung").textContent = text;
     document.getElementById("fino-wiederholen").disabled = !z;
   }
 }
@@ -181,7 +179,10 @@ async function zeigeZaehlbild(art, n) {
   const reihen = n <= 5 ? [n] : [5, n - 5];   // Fünferstruktur: 7 = 5 + 2
   box.innerHTML = reihen.map(r => `<div class="reihe5">${Array.from({ length: r }, () => `<div class="tier${art === "seestern" ? "" : " breit"}">${tierHTML(art)}<b></b></div>`).join("")}</div>`).join("");
   box.classList.add("an");
-  for (const el of box.querySelectorAll(".tier")) { el.classList.add("da"); await warte(220); }
+  for (const el of box.querySelectorAll(".tier")) {
+    el.classList.add("da");
+    if (!projektion) await warte(220);
+  }
 }
 async function zaehleMit(faktor) {
   const marken = document.querySelectorAll("#zaehlbild .tier b");
@@ -205,7 +206,10 @@ function setzeModus(dran) {
     : (dran ? "Kind ist dran" : "Box spricht");
   p.classList.toggle("dran", dran);
   document.querySelectorAll("#block button").forEach(b => b.disabled = !dran);
-  if (projektion) document.getElementById("fino-auswahl").hidden = !dran;
+  if (projektion) {
+    document.getElementById("fino-auswahl").inert = !dran;
+    document.getElementById("fino-wiederholen").disabled = !dran;
+  }
   voice?.setReady(dran);
 }
 function zeigeEingabe() { document.getElementById("anzeige").textContent = eingabeText || "–"; }
@@ -287,18 +291,54 @@ async function aufgabe(ab, nr) {
   document.getElementById("ort").textContent =
     projektion ? `Aufgabe ${vorher + nr} von ${gesamt}` : `${ab.name} · Aufgabe ${nr} von ${a.anzahl} · Stufe ${stufe}`;
   document.getElementById("loesung").innerHTML = `${n} × ${a.faktor} = <em>${loesung}</em>`;
+  const hilfe = document.getElementById("fino-hinweis");
+  const rechnung = document.getElementById("fino-rechnung");
+  const weiter = document.getElementById("fino-weiter");
+  const auswahl = document.getElementById("fino-auswahl");
+  const offeneRechnung = `${n} × ${a.faktor} = ?`;
+  function zeigeErgebnis(text, kind) {
+    if (!projektion) return;
+    rechnung.textContent = `${n} × ${a.faktor} = ${loesung}`;
+    auswahl.hidden = true;
+    hilfe.textContent = text;
+    hilfe.dataset.kind = kind;
+    hilfe.hidden = false;
+  }
+  function schliesseAufgabe() {
+    document.body.classList.remove("fino-aufgabe");
+    auswahl.hidden = true;
+    weiter.hidden = true;
+    versteckeZaehlbild();
+  }
+  if (projektion) {
+    const frageAb = frage.text.lastIndexOf(". ") + 2;
+    const szene = document.getElementById("fino-szene");
+    szene.textContent = frage.text.slice(0, frageAb).trim();
+    szene.hidden = !szene.textContent;
+    document.getElementById("fino-frage").textContent = frage.text.slice(frageAb);
+    rechnung.textContent = offeneRechnung;
+    rechnung.hidden = false;
+    auswahl.hidden = false;
+    document.body.classList.add("fino-aufgabe");
+  }
   zeigeZaehlbild(a.tier, n);
-  document.getElementById("fino-hinweis").hidden = true;
+  if (projektion) {
+    const zaehlbild = document.getElementById("zaehlbild");
+    const tiere = { moewe: "Möwen", seestern: "Seesterne", krebs: "Krebse" };
+    zaehlbild.removeAttribute("aria-hidden");
+    zaehlbild.setAttribute("role", "img");
+    zaehlbild.setAttribute("aria-label", `${n} ${tiere[a.tier]}`);
+  }
+  hilfe.hidden = true;
   await sage(frage); pruefeAbbruch();
   let versuch = 0, t0 = performance.now();
   while (true) {
-    if (projektion) setzeSpricht(frage);
     const e = await warteAufKind(); pruefeAbbruch();
     if (e.art === "wiederholen") { log("wiederholt", { abschnitt: hid, aufgabe: nr }); await sage(frage); pruefeAbbruch(); t0 = performance.now(); continue; }
     if (e.art === "weiter") {
       log("uebersprungen", { abschnitt: hid, aufgabe: nr });
       merkeAufgabe();
-      versteckeZaehlbild();
+      schliesseAufgabe();
       return;
     }
     versuch++;
@@ -306,49 +346,56 @@ async function aufgabe(ab, nr) {
     log("antwort", { abschnitt: hid, aufgabe: nr, stufe, anzahl: n, faktor: a.faktor, loesung, eingabe: e.art,
       wert: e.wert ?? null, richtig, versuch, sekunden: Math.round((performance.now() - t0) / 100) / 10 });
     if (richtig) {
-      document.getElementById("fino-hinweis").hidden = true;
       rueckmeldung("Richtig", "var(--richtig)");
       const k = 1 + Math.floor(Math.random() * a.lob.length);
+      zeigeErgebnis("Richtig!", "correct");
       await sage({ id: `${EP.id}_${hid}_lob_${k}`, sprecher: a.lobSprecher, text: a.lob[k - 1] });
+      if (projektion) await warteAufNaechsteAufgabe(2300);
       merkeAufgabe();
-      versteckeZaehlbild(); passeAn(versuch === 1, true); return;
+      schliesseAufgabe(); passeAn(versuch === 1, true); return;
     }
     const falscheTaste = antwortTasten.find(taste => taste.value === String(e.wert));
     if (falscheTaste) falscheTaste.disabled = true;
     rueckmeldung(e.art === "zahl" ? `${e.wert} ist falsch` : (e.art === "weiss_nicht" ? "Weiß nicht" : "Keine Antwort"), "var(--falsch)");
     if (versuch === 1) {
-      await sage({ id: `${EP.id}_${hid}_tipp`, sprecher: a.loesungSprecher, text: a.tipp }); pruefeAbbruch();
       if (projektion) {
-        const hilfe = document.getElementById("fino-hinweis");
-        hilfe.textContent = a.tipp;
+        hilfe.textContent = `Zähl pro Tier ${a.faktor} weiter. Zeig dabei auf jedes Tier.`;
+        hilfe.dataset.kind = "hint";
         hilfe.hidden = false;
       }
+      await sage({ id: `${EP.id}_${hid}_tipp`, sprecher: a.loesungSprecher, text: a.tipp }); pruefeAbbruch();
       t0 = performance.now(); continue;
     }
     if (S.zaehlbilder) zaehleMit(a.faktor);
     const erklaerung = { id: `${EP.id}_${hid}_loesung_${pad(n)}`, sprecher: a.loesungSprecher, text: fuelle(a.loesung, w) };
-    if (projektion) {
-      const hinweis = document.getElementById("fino-hinweis");
-      hinweis.textContent = erklaerung.text;
-      hinweis.hidden = false;
-    }
+    const zwischensummen = Array.from({ length: n }, (_, i) => a.faktor * (i + 1));
+    zeigeErgebnis(`Zähle mit. ${zwischensummen.join(", ")}.`, "solution");
     await sage(erklaerung);
     pruefeAbbruch();
     if (projektion) {
-      await navigation.warteBisGeschlossen();
-      setzeSpricht(frage);
-      const weiter = document.getElementById("fino-weiter");
-      weiter.hidden = false;
-      document.getElementById("pille").textContent = "Rechenweg";
-      await new Promise(resolve => { warteAufWeiter = resolve; });
-      pruefeAbbruch();
-      warteAufWeiter = null;
-      weiter.hidden = true;
-      document.getElementById("fino-hinweis").hidden = true;
+      await warteAufNaechsteAufgabe();
       merkeAufgabe();
     }
-    versteckeZaehlbild(); passeAn(false, false); return;
+    schliesseAufgabe(); passeAn(false, false); return;
   }
+}
+
+async function warteAufNaechsteAufgabe(automatischNach) {
+  await navigation.warteBisGeschlossen();
+  const weiter = document.getElementById("fino-weiter");
+  weiter.hidden = false;
+  await new Promise(resolve => {
+    warteAufWeiter = resolve;
+    if (automatischNach) {
+      setTimeout(async () => {
+        await navigation.warteBisGeschlossen();
+        resolve();
+      }, automatischNach);
+    }
+  });
+  warteAufWeiter = null;
+  weiter.hidden = true;
+
 }
 
 async function abschnitt(ab) {
@@ -415,6 +462,7 @@ function zeigeEnde() {
   document.getElementById("endeNotizen").innerHTML = S.log.filter(e => e.ereignis === "notiz")
     .map(e => `<li>${(e.t / 60).toFixed(1).replace(".", ",")} Min.: ${e.text.replace(/</g, "&lt;")}</li>`).join("");
   document.getElementById("protokoll").value = JSON.stringify({ kind: S.kind, episode: EP.id, startstufe: S.startstufe, log: S.log }, null, 1);
+  document.body.classList.remove("fino-aufgabe");
   document.getElementById("ende").hidden = false;
 }
 
@@ -494,10 +542,7 @@ Promise.all([pruefeBilder(), pruefeSprites()]).then(() => {
 
 if (projektion) {
   document.body.classList.add("projektion", "spielansicht");
-  const status = document.querySelector("#panel .status");
-  const hinweis = document.getElementById("fino-hinweis");
-  status.insertBefore(document.getElementById("untertitel"), hinweis);
-  status.insertBefore(document.getElementById("rueck"), hinweis);
+  document.getElementById("fino-material").append(document.getElementById("zaehlbild"));
   const wiederholen = () => {
     if (wartet) aktion("wiederholen");
     else if (aktuellerTon) aktuellerTon.currentTime = 0;

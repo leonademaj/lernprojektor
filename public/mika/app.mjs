@@ -42,7 +42,6 @@ let startLaeuft = false;
 let vorlaufTimer;
 let mikaPhase;
 let mikaHintPlaying = false;
-let mikaMaterialTimer;
 const mikaLayer = byId("mika-ebene");
 
 function visualMika() {
@@ -52,13 +51,11 @@ const narrator = createNarrator(window.speechSynthesis, window.SpeechSynthesisUt
   replayAudio.classList.toggle("speaking", speaking);
 });
 const menuTaste = byId("spielmenue");
-game.append(menuTaste);
 const navigation = erstelleSpielmenue({
   zurueckTaste: menuTaste,
   tonTaste: sound,
-  wiederholen: () => vorlauf ? spieleAuftakt() : visualMika() && mikaPhase ? mikaAbschnitt(mikaPhase) : speak(game.hidden ? lastSpokenParts : round.feedback?.advance ?
-    round.feedback.text : questionParts),
-  weiter: () => intro.hidden ? goNext(true) : begin(),
+  wiederholen: wiederholeAudio,
+  weiter: () => !intro.hidden ? begin() : round.feedback?.advance ? weiterZurNaechstenSzene() : goNext(true),
   kannWiederholen: () => lastSpokenParts.length > 0,
   kannWeiter: () => finish.hidden && Boolean(tasks),
   weiterHinweis: () => !finish.hidden ? "Blättere zurück oder gehe zum Hauptmenü."
@@ -69,7 +66,6 @@ const navigation = erstelleSpielmenue({
     voice.setReady(false);
     clearTimeout(advanceTimer);
     clearTimeout(vorlaufTimer);
-    clearTimeout(mikaMaterialTimer);
     stopSpeech();
     chapterVideo.pause();
     finishVideo.pause();
@@ -81,13 +77,12 @@ const navigation = erstelleSpielmenue({
     if (visualMika() && !game.hidden) {
       if (mikaPhase) mikaAbschnitt(mikaPhase);
       else {
-        paintMika(mikaLayer, tasks[round.position]);
         if (mikaHintPlaying) spielMikaHinweis();
         else speak(questionParts);
       }
       return;
     }
-    if (round.feedback?.kind === "correct") advanceTimer = setTimeout(goNext, 900);
+    if (round.feedback?.kind === "correct") advanceTimer = setTimeout(goNext, 3000);
     else if (!game.hidden && !choices.hidden) speak(round.feedback?.text ?? questionParts);
   },
 });
@@ -258,14 +253,21 @@ function starCount(number) {
   return `${number} ${number === 1 ? "Stern" : "Sterne"}`;
 }
 
-function zeigePunktebild(task) {
+function zeigePunktebild(task, geloest) {
   const bild = byId("punktebild");
   const addition = task.op === "+";
-  const anzahl = addition ? task.a + task.b : task.a;
+  const anzahl = geloest ? solutionFor(task) : addition ? task.a + task.b : task.a;
+  const seil = task.einheit === "m";
+  bild.dataset.material = seil ? "seil" : visualMika() ? "lichtstein" : "punkte";
   const titel = document.createElement("p");
-  titel.textContent = addition ? "Punkte mit Rand kommen dazu" : "Durchgestrichene Punkte gehen weg";
+  titel.textContent = geloest ? (task.ergebnis ?? "") : [
+    seil ? "Jedes Kästchen steht für 1 Meter." : "Ein volles Feld hat 10.",
+    addition ? "Gelb kommt dazu." : "Durchgestrichen geht weg.",
+  ].join(" ");
   bild.setAttribute("role", "img");
-  bild.setAttribute("aria-label", `Punktebild: ${task.a} Punkte, ${task.b} ${addition ? "kommen dazu" : "gehen weg"}.`);
+  const einheit = seil ? "Meter" : visualMika() ? "Lichtsteine" : "Punkte";
+  bild.setAttribute("aria-label", geloest ? `${anzahl} ${einheit}`
+    : `${task.a} ${einheit}. ${task.b} ${addition ? "kommen dazu" : "gehen weg"}.`);
   bild.replaceChildren(titel);
   const felder = document.createElement("div");
   felder.className = "punktefelder";
@@ -277,8 +279,11 @@ function zeigePunktebild(task) {
       const punkt = document.createElement("span");
       if (index < anzahl) {
         punkt.className = "belegt";
-        if (addition && index >= task.a) punkt.classList.add("dazu");
-        if (!addition && index >= task.a - task.b) punkt.classList.add("weg");
+        if (!geloest && addition && index >= task.a) punkt.classList.add("dazu");
+        const ganzesFach = task.b % 10 === 0;
+        if (!geloest && !addition && (ganzesFach ? index < task.b : index >= task.a - task.b)) {
+          punkt.classList.add("weg");
+        }
       }
       feld.append(punkt);
     }
@@ -288,32 +293,32 @@ function zeigePunktebild(task) {
   bild.hidden = false;
 }
 
-function zeigeMusterbild(task, geloest) {
+function zeigeMusterbild(task, geloest, hilfe) {
   const bild = byId("punktebild");
   const schritt = task.schritte[0];
-  const gruppengroesse = Math.abs(schritt);
-  const mengen = [...task.folge, geloest ? solutionFor(task) : null];
+  const sprung = `${schritt < 0 ? "−" : "+"}${Math.abs(schritt)}`;
+  const zahlen = [...task.folge, geloest ? solutionFor(task) : null];
   bild.classList.add("musterbild");
-  bild.dir = schritt < 0 ? "rtl" : "ltr";
   bild.setAttribute("role", "img");
-  bild.setAttribute("aria-label", `Punktfolge: ${mengen.map((wert) => wert ?? "freie Stelle").join(", ")}`);
-  bild.replaceChildren(...mengen.map((wert) => {
-    const karte = document.createElement("div");
-    karte.className = wert === null ? "muster-karte muster-luecke" : "muster-karte";
-    karte.setAttribute("aria-hidden", "true");
-    for (let start = 0; start < (wert ?? 0); start += gruppengroesse) {
-      const gruppe = document.createElement("span");
-      gruppe.className = "muster-gruppe";
-      gruppe.style.setProperty("--muster-spalten", String(Math.min(gruppengroesse, 5)));
-      const anzahl = Math.min(gruppengroesse, wert - start);
-      for (let index = 0; index < anzahl; index += 1) {
-        const punkt = document.createElement("span");
-        punkt.className = "muster-punkt";
-        gruppe.append(punkt);
-      }
-      karte.append(gruppe);
-    }
-    return karte;
+  bild.setAttribute("aria-label", zahlen.map((zahl) => zahl ?? "Welche Zahl fehlt?").join(" → ") +
+    (hilfe ? `. Schritt: ${sprung}.` : ""));
+  bild.replaceChildren(...zahlen.map((zahl, index) => {
+    const karte = document.createElement("span");
+    karte.className = "muster-karte";
+    if (zahl === null) karte.classList.add("muster-luecke");
+    if (geloest && index === zahlen.length - 1) karte.classList.add("muster-ergebnis");
+    karte.textContent = zahl ?? "?";
+    if (!index) return karte;
+
+    const feld = document.createElement("span");
+    feld.className = "muster-schritt";
+    const pfeil = document.createElement("span");
+    pfeil.className = "muster-pfeil";
+    const label = document.createElement("small");
+    if (hilfe) label.textContent = sprung;
+    pfeil.append(label, "→");
+    feld.append(pfeil, karte);
+    return feld;
   }));
   bild.hidden = false;
 }
@@ -322,20 +327,19 @@ function showQuestion() {
   const task = tasks[round.position];
   const chapter = chapterIndex(story.kapitel, round.position);
   const place = story.kapitel[chapter];
-  const sceneText = [round.position === place.ab ? place.auftakt : "", task.szene].filter(Boolean).join(" ");
+  const auftakt = round.position === place.ab ? place.auftakt : "";
+  const sceneText = [auftakt, task.szene].filter(Boolean).join(" ");
   mikaPhase = null;
   mikaHintPlaying = false;
-  clearTimeout(mikaMaterialTimer);
 
   byId("chapter").textContent = place.titel;
   byId("question-number").textContent = `Aufgabe ${round.position + 1} von ${tasks.length}`;
-  byId("scene").textContent = sceneText;
+  byId("scene").textContent = visualMika() || task.folge ? task.szene : sceneText;
   byId("question").textContent = task.frage;
-  byId("equation").textContent = equationFor(task);
   answerChoices(task).forEach((value, index) => {
     const button = choiceButtons[index];
     button.value = String(value);
-    button.querySelector("strong").textContent = value;
+    button.querySelector("strong").textContent = `${value}${task.einheit ? ` ${task.einheit}` : ""}`;
     button.setAttribute("aria-label", `${button.querySelector("span").textContent}: ${value}${task.einheit ? ` ${task.einheit}` : ""}`);
     button.disabled = false;
   });
@@ -347,10 +351,8 @@ function showQuestion() {
   if (task.bild || place.bild) gameFallbackImg.src = task.bild || place.bild;
   if (visualMika()) {
     mikaLayer.hidden = false;
-    paintMika(mikaLayer, task, "material");
-    mikaMaterialTimer = setTimeout(() => paintMika(mikaLayer, task), 1350);
+    paintMika(mikaLayer, task);
   }
-  if (istEinstieg) zeigePunktebild(task);
   const chapterVideoSrc = place.video ?? "";
   if (currentChapterVideoSrc !== chapterVideoSrc) {
     currentChapterVideoSrc = chapterVideoSrc;
@@ -358,7 +360,8 @@ function showQuestion() {
   }
 
   questionParts = visualMika()
-    ? [round.position === place.ab ? place.auftakt : "", task.szene, task.frage].filter(Boolean)
+    ? [auftakt, task.szene, task.frage].filter(Boolean)
+    : task.folge ? [`${sceneText} Die Zahlen sind: ${task.folge.join(", ")}.`, task.frage]
     : round.position === 0 && !story.bild_intro ? [story.start, sceneText, task.frage] : [sceneText, task.frage];
   speak(questionParts);
   byId("chapter").focus({ preventScroll: true });
@@ -368,16 +371,31 @@ function renderFeedback() {
   const result = round.feedback;
   const feedback = byId("feedback");
   feedback.dataset.kind = result?.kind ?? "";
-  feedback.textContent = visualMika() ? "" : result?.text ?? "";
-  if (visualMika() && result?.kind === "retry") feedback.textContent = result.text;
+  const task = tasks[round.position];
+  const transition = mikaPhase === "transition";
+  feedback.textContent = transition ? task.uebergang.text : result?.kind === "correct"
+    ? ["Richtig!", visualMika() ? "" : task.ergebnis].filter(Boolean).join(" ")
+    : result?.kind === "solution" ? [task.weg, !visualMika() && task.ergebnis].filter(Boolean).join(" ")
+    : result?.hint || result?.text || "";
+  byId("question").textContent = transition ? "" : task.frage;
+  byId("scene").hidden = transition;
   byId("stars").textContent = starCount(round.stars);
   choices.hidden = Boolean(result?.advance);
-  advance.hidden = visualMika() || !result?.advance;
+  advance.hidden = !result?.advance;
   const weiter = round.position === tasks.length - 1 ? story.weiter_letzte ?? "Abschließen" : "Weiter";
-  advance.textContent = result?.kind === "solution" ? `4 · Gelb · ${weiter}` : weiter;
-  const task = tasks[round.position];
-  byId("equation").textContent = visualMika() && !["result", "transition"].includes(mikaPhase) ? "" : equationFor(task, Boolean(result?.advance));
-  if (task.folge) zeigeMusterbild(task, Boolean(result?.advance));
+  advance.textContent = `4 · Gelb · ${weiter}`;
+  const equation = byId("equation");
+  equation.hidden = Boolean(task.folge) || transition;
+  const geloest = Boolean(result?.advance);
+  if (!task.folge) {
+    equation.textContent = equationFor(task, geloest) + (geloest && task.einheit ? ` ${task.einheit}` : "");
+  }
+  if (task.folge) zeigeMusterbild(task, geloest, round.failures > 0);
+  else if (visualMika() || istEinstieg) {
+    const bild = byId("punktebild");
+    if (transition) bild.hidden = true;
+    else zeigePunktebild(task, geloest && mikaPhase !== "solution");
+  }
 }
 
 function spieleAuftakt() {
@@ -440,10 +458,11 @@ function mikaAbschnitt(phase) {
   const task = tasks[round.position];
   const givenRound = round;
   mikaPhase = phase;
-  clearTimeout(mikaMaterialTimer);
   clearTimeout(advanceTimer);
   const transition = phase === "transition";
-  if (transition) gameFallbackImg.src = task.uebergang.bild;
+  if (transition) {
+    gameFallbackImg.src = task.uebergang.bild;
+  }
   paintMika(mikaLayer, task, phase);
   renderFeedback();
 
@@ -453,13 +472,14 @@ function mikaAbschnitt(phase) {
     else if (!transition && task.uebergang) mikaAbschnitt("transition");
     else goNext();
   };
-  const words = phase === "solution" ? task.weg : transition ? task.uebergang.text : null;
-  const minimum = phase === "result" ? 2050 : 1600;
+  const words = phase === "solution" ? task.weg : transition ? task.uebergang.text : task.ergebnis;
+  const minimum = phase === "result" ? 3800 : 2800;
+  const started = performance.now();
   if (words && soundEnabled) {
     advanceTimer = setTimeout(progress, 12000);
     speak(words, () => {
       clearTimeout(advanceTimer);
-      advanceTimer = setTimeout(progress, 450);
+      advanceTimer = setTimeout(progress, Math.max(450, minimum - (performance.now() - started)));
     });
   } else {
     stopSpeech();
@@ -476,11 +496,11 @@ function submitAnswer(input) {
   round = next;
   typedAnswer = "";
   if (visualMika()) {
-    clearTimeout(mikaMaterialTimer);
-    paintMika(mikaLayer, tasks[round.position]);
     renderFeedback();
-    if (round.feedback.kind === "hint") spielMikaHinweis();
-    else if (round.feedback.kind === "correct") {
+    if (round.feedback.kind === "hint") {
+      if (choice) choice.disabled = true;
+      spielMikaHinweis();
+    } else if (round.feedback.kind === "correct") {
       playEffect("correct");
       mikaAbschnitt("result");
     } else if (round.feedback.kind === "solution") mikaAbschnitt("solution");
@@ -495,13 +515,18 @@ function submitAnswer(input) {
   if (completed.feedback.kind === "correct") {
     const proceed = () => { if (round === completed) goNext(); };
     advanceTimer = setTimeout(proceed, 12000);
-    speak(completed.feedback.text, () => {
+    const outcome = tasks[round.position].ergebnis;
+    speak(outcome ? ["Richtig!", outcome] : completed.feedback.text, () => {
       if (round !== completed) return;
       clearTimeout(advanceTimer);
-      advanceTimer = setTimeout(proceed, 900);
+      advanceTimer = setTimeout(proceed, 3000);
     }, 480);
   } else {
-    speak(completed.feedback.text, undefined, 480);
+    const task = tasks[round.position];
+    const parts = task.folge && completed.feedback.kind === "solution"
+      ? [task.weg, task.ergebnis]
+      : completed.feedback.text;
+    speak(parts, undefined, 480);
   }
   if (round.feedback.advance) advance.focus();
   else byId("chapter").focus({ preventScroll: true });
@@ -515,7 +540,6 @@ for (const button of choiceButtons) {
 function goNext(ueberspringen = false) {
   if (game.hidden || navigation.istOffen()) return;
   clearTimeout(advanceTimer);
-  clearTimeout(mikaMaterialTimer);
   mikaHintPlaying = false;
   mikaPhase = null;
   const next = nextRound(round, ueberspringen);
@@ -552,11 +576,17 @@ function goNext(ueberspringen = false) {
   }
   window.scrollTo(0, 0);
 }
-advance.addEventListener("click", () => goNext());
+function weiterZurNaechstenSzene() {
+  const task = tasks[round.position];
+  if (mikaPhase === "solution") mikaAbschnitt("result");
+  else if (mikaPhase === "result" && task.uebergang) mikaAbschnitt("transition");
+  else goNext();
+}
+advance.addEventListener("click", weiterZurNaechstenSzene);
 registerActionKey(() => {
   if (navigation.istOffen()) return;
   if (!intro.hidden) begin();
-  else if (!advance.hidden && !game.hidden) goNext();
+  else if (!advance.hidden && !game.hidden) weiterZurNaechstenSzene();
   else if (!finish.hidden) location.assign("/");
 });
 
@@ -579,12 +609,14 @@ sound.addEventListener("click", async () => {
   }
 });
 
-replayAudio.addEventListener("click", () => {
+function wiederholeAudio() {
   if (vorlauf) spieleAuftakt();
-  else if (visualMika() && mikaPhase) mikaAbschnitt(mikaPhase);
-  else if (visualMika() && mikaHintPlaying) spielMikaHinweis();
+  else if (mikaPhase) mikaAbschnitt(mikaPhase);
+  else if (mikaHintPlaying) spielMikaHinweis();
+  else if (!game.hidden && !round.feedback?.advance) speak(questionParts);
   else if (lastSpokenParts.length) speak(lastSpokenParts);
-});
+}
+replayAudio.addEventListener("click", wiederholeAudio);
 
 if ("speechSynthesis" in window) {
   window.speechSynthesis.getVoices();
@@ -608,12 +640,12 @@ function projektionEingabe(befehl) {
   else if (befehl === "ok") {
     if (!intro.hidden) begin();
     else if (!finish.hidden) location.assign("/");
-    else if (round.feedback?.advance && !visualMika()) goNext();
+    else if (round.feedback?.advance) weiterZurNaechstenSzene();
     else submitAnswer(typedAnswer);
   } else if (!game.hidden && !choices.hidden) {
     if (befehl.startsWith("answer:")) {
       submitAnswer(befehl.slice(7));
-    } else if (befehl === "repeat") speak(questionParts);
+    } else if (befehl === "repeat") wiederholeAudio();
     else if (befehl === "delete") typedAnswer = typedAnswer.slice(0, -1);
     else if (/^[0-9]$/.test(befehl) && typedAnswer.length < 3) typedAnswer += befehl;
   }
@@ -631,7 +663,7 @@ function controller(number) {
   }
   if (game.hidden) return;
   if (!choices.hidden) choiceButtons[number - 1].click();
-  else if (number === 4 && round.feedback?.kind === "solution" && !visualMika()) goNext();
+  else if (number === 4 && !advance.hidden) weiterZurNaechstenSzene();
 }
 
 document.addEventListener("keydown", (event) => tasterTastatur(event, controller));

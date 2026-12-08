@@ -1,6 +1,6 @@
 {
   "titel": "Mika und der Sternenleuchtturm",
-  "start": "Über dem Meer fehlt der Lichtstrahl. Mika bringt Lichtsteine zur Insel.",
+  "start": "Der Leuchtturm ist dunkel. Damit die Boote die Insel sehen, bringt Mika Lichtsteine zur Lampe. Hilfst du mit?",
   "bild_intro": "./lichtsteine/mika-1.webp",
   "ende_titel": "Das Licht ist zurück!",
   "ende": "Der Leuchtturm schickt sein Licht hinaus aufs Meer.",
@@ -15,12 +15,12 @@
     {
       "ab": 2,
       "titel": "Auf der Insel",
-      "auftakt": "Die Truhe hängt. Das Seilende ist zu hoch."
+      "auftakt": "Auf der Insel wartet die Truhe unten am Turm. Mika muss sie hochziehen, doch das blaue Seil ist zu kurz."
     },
     {
       "ab": 4,
       "titel": "Im Leuchtturm",
-      "auftakt": "Mika ist oben im Turm."
+      "auftakt": "Die Truhe ist oben. Jetzt braucht Mika die Lichtsteine für die Lampe."
     }
   ]
 }

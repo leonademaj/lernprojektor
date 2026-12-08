@@ -30,7 +30,7 @@
           <p class="eyebrow" id="intro-level">Matheabenteuer · 2. Klasse</p>
           <h1 id="intro-title">Nora und das Rad fürs <span>Werkstattfest</span></h1>
           <p class="intro-text" id="intro-text">Hilf Nora, das Zahnrad zum Werkstattfest zu bringen.</p>
-          <button type="button" class="main-button" id="start" disabled>Abenteuer starten <span aria-hidden="true">→</span></button>
+          <button type="button" class="main-button" id="start" disabled>1 · Grün · Abenteuer starten</button>
           <p class="load-note" id="load-note" role="status"></p>
         </div>
         <div class="hero-art">
@@ -42,7 +42,6 @@
         <div class="hero-art play-art spielbild">
           <img id="game-fallback-img" src="./bilder/nora-01-werksbank.webp" alt="" width="1200" height="900">
           <video id="chapter-video" muted loop playsinline preload="auto" hidden></video>
-          <div id="punktebild" class="punktebild" hidden></div>
           <div class="art-label"><span aria-hidden="true">✦</span> <span id="stars">0 Sterne</span></div>
         </div>
         <div class="hero-copy play-copy spielseite">
@@ -51,6 +50,7 @@
           <p class="scene" id="scene"></p>
           <p class="question spiel-frage" id="question"></p>
           <p class="equation spiel-rechnung" id="equation"></p>
+          <div id="punktebild" class="punktebild" hidden></div>
           <p class="feedback" id="feedback" role="status" aria-atomic="true"></p>
           <div id="answer-choices" class="answer-choices spiel-antworten" role="group" aria-label="Wähle die richtige Antwort">
             <button type="button" class="choice green"><span>1 · Grün</span><strong></strong></button>

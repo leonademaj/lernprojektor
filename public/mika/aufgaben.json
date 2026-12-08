@@ -3,111 +3,117 @@
     "a": 12,
     "b": 2,
     "op": "+",
-    "szene": "Zwölf Steine liegen schon im Boot. Mika legt zwei dazu.",
+    "szene": "Im Boot liegen 12 Lichtsteine. Mika legt 2 dazu.",
     "frage": "Wie viele Lichtsteine sind dann im Boot?",
-    "hinweis": "Starte bei zwölf. Zähl jeden neuen Stein einmal dazu.",
-    "weg": "Nach zwölf kommt dreizehn. Nach dreizehn kommt vierzehn.",
+    "hinweis": "Zeig auf die zwei gelben Lichtsteine. Zähl von zwölf aus weiter.",
+    "weg": "Zwölf plus zwei sind vierzehn. Zähl weiter: dreizehn, vierzehn.",
     "weitere_antworten": [
       10,
       12,
       13
     ],
-    "darstellung": "hafen-dazu",
-    "bild": "./lichtsteine/mika-1.webp"
+    "bild": "./lichtsteine/mika-1.webp",
+    "ergebnis": "Jetzt sind 14 Lichtsteine im Boot.",
+    "darstellung": "hafen-dazu"
   },
   {
     "a": 14,
     "b": 2,
     "op": "−",
-    "szene": "Zwei Steine bleiben für die Laternen am Kai.",
+    "szene": "Im Boot liegen 14 Lichtsteine. Mika nimmt 2 für die Laternen am Kai heraus.",
     "frage": "Wie viele Lichtsteine fahren zur Insel mit?",
-    "hinweis": "Schau auf die Kiste. Zähl für jeden entnommenen Stein zurück.",
-    "weg": "Vierzehn minus eins sind dreizehn. Noch einer weg ergibt zwölf.",
+    "hinweis": "Zähl von vierzehn aus für jeden durchgestrichenen Stein eins zurück.",
+    "weg": "Vierzehn minus eins sind dreizehn. Noch eins zurück sind zwölf.",
     "weitere_antworten": [
       13,
       14,
       16
     ],
-    "darstellung": "hafen-weg",
     "bild": "./lichtsteine/mika-2.webp",
     "uebergang": {
       "bild": "./lichtsteine/mika-3.webp",
       "text": "Mika winkt. Das Boot legt ab."
-    }
+    },
+    "ergebnis": "Mit 12 Lichtsteinen fährt Mika los.",
+    "darstellung": "hafen-weg"
   },
   {
     "a": 24,
     "b": 5,
     "op": "−",
-    "szene": "Mika nimmt fünf Meter vom braunen Seil.",
+    "szene": "Mika braucht ein Stück Seil. Vom braunen Seil mit 24 Metern schneidet Mika 5 Meter ab.",
     "frage": "Wie viele Meter bleiben vom braunen Seil übrig?",
-    "hinweis": "Geh zuerst zum vollen Zehner zurück. Zieh dann den Rest ab.",
+    "hinweis": "Zieh erst vier Meter ab. Dann bist du bei zwanzig. Wie viel musst du noch abziehen?",
     "weg": "Vierundzwanzig minus vier sind zwanzig. Einen Meter weniger macht neunzehn.",
     "weitere_antworten": [
       18,
       20,
       29
     ],
-    "darstellung": "seil-weg",
     "bild": "./lichtsteine/mika-4.webp",
-    "einheit": "m"
+    "einheit": "m",
+    "ergebnis": "Vom braunen Seil bleiben 19 Meter.",
+    "darstellung": "seil-weg"
   },
   {
     "a": 17,
     "b": 5,
     "op": "+",
-    "szene": "Das blaue Seil hat siebzehn Meter. Fünf braune kommen dazu.",
+    "szene": "Das blaue Seil ist 17 Meter lang. Mika knotet 5 Meter braunes Seil daran.",
     "frage": "Wie lang ist das verlängerte Seil?",
-    "hinweis": "Füll erst die blaue Reihe. Zähl dann weiter.",
-    "weg": "Siebzehn plus drei sind zwanzig. Zwei dazu ergeben zweiundzwanzig Meter.",
+    "hinweis": "Schau auf das zweite Feld. Wie viele von den gelben Stücken füllen es bis zwanzig?",
+    "weg": "Siebzehn plus drei sind zwanzig. Zwei Meter dazu ergeben zweiundzwanzig Meter.",
     "weitere_antworten": [
       12,
       20,
       21
     ],
-    "darstellung": "seil-dazu",
     "bild": "./lichtsteine/mika-4.webp",
     "einheit": "m",
     "uebergang": {
       "bild": "./lichtsteine/mika-5.webp",
       "text": "Jetzt kann Mika ziehen. Die Truhe fährt hinauf."
-    }
+    },
+    "ergebnis": "Das Seil ist jetzt 22 Meter lang.",
+    "darstellung": "seil-dazu"
   },
   {
     "a": 12,
     "b": 10,
     "op": "+",
-    "szene": "Hier sind die zwölf Steine vom Boot. Zehn warten daneben.",
+    "szene": "Mika bringt 12 Lichtsteine vom Boot mit. Oben im Turm liegen noch 10.",
     "frage": "Wie viele Lichtsteine hat Mika jetzt zusammen?",
-    "hinweis": "Zähl die vollen Fächer. Die losen Steine bleiben gleich.",
-    "weg": "Zwei volle Fächer sind zwanzig. Zwei lose Steine machen zweiundzwanzig.",
+    "hinweis": "Zähl die vollen Zehnerfelder. Dann zähl die losen Lichtsteine dazu.",
+    "weg": "Zwei volle Zehnerfelder sind zwanzig. Zwei lose Lichtsteine ergeben zweiundzwanzig.",
     "weitere_antworten": [
       2,
       13,
       20
     ],
-    "darstellung": "turm-dazu",
-    "bild": "./lichtsteine/mika-6.webp"
+    "bild": "./lichtsteine/mika-6.webp",
+    "ergebnis": "Mika hat 22 Lichtsteine für die Lampe.",
+    "darstellung": "turm-dazu"
   },
   {
     "a": 22,
     "b": 20,
     "op": "−",
-    "szene": "Die beiden vollen Fächer kommen in die Lampe.",
+    "szene": "Auf dem Tisch liegen 22 Lichtsteine. Mika legt 20 davon in die Lampe.",
     "frage": "Wie viele Lichtsteine bleiben auf dem Tisch?",
-    "hinweis": "Ein volles Fach hat zehn. Beide Fächer gehen weg.",
-    "weg": "Zweiundzwanzig minus zehn sind zwölf. Zwölf minus zehn sind zwei.",
+    "hinweis": "Streich zwei volle Zehnerfelder weg. Schau, welche Lichtsteine übrig bleiben.",
+    "weg": "Zweiundzwanzig minus zehn sind zwölf. Noch zehn weniger sind zwei.",
     "weitere_antworten": [
       0,
       12,
       20
     ],
-    "darstellung": "turm-weg",
     "bild": "./lichtsteine/mika-6.webp",
     "uebergang": {
       "bild": "./lichtsteine/mika-6.webp",
       "text": "Jetzt strahlt das Leuchtfeuer über das Meer.",
       "lichtstrahl": true
-    }
+    },
+    "ergebnis": "2 Lichtsteine bleiben auf dem Tisch.",
+    "darstellung": "turm-weg"
   }
 ]

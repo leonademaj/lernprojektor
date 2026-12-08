@@ -164,7 +164,8 @@ body:not(.projektion) #fino-abschluss { display: none; }
   <div class="ebene" id="ebeneA"></div>
   <div class="ebene" id="ebeneB"></div>
   <div id="zaehlbild" aria-hidden="true"></div>
-  <div id="untertitel" class="spiel-frage"></div>
+  <div id="untertitel"></div>
+  <div id="fino-erzaehlung"></div>
 </div>
 <div id="rueck" role="status"></div>
 
@@ -188,7 +189,7 @@ body:not(.projektion) #fino-abschluss { display: none; }
     <label class="check team-only" for="zb"><input type="checkbox" id="zb" checked> Zählbilder bei den Aufgaben zeigen (für die Variante „nur Audio“ aus)</label>
     <label class="check team-only" for="ut"><input type="checkbox" id="ut"> Untertitel auf der Bühne zeigen (für Kinder aus lassen)</label>
     <div class="bestand team-only" id="bestand">Prüfe Bilder …</div>
-    <button class="haupt" id="los" disabled>Episode starten</button>
+    <button class="haupt" id="los" disabled>1 · Grün · Abenteuer starten</button>
     <a class="zweit" href="/">Zum Startbildschirm</a>
     <div class="tasten team-only">
       <kbd>0–9</kbd> Zahl · <kbd>Enter</kbd> bestätigen (leer = keine Antwort) · <kbd>?</kbd> weiß nicht · <kbd>W</kbd> wiederholen ·
@@ -199,7 +200,7 @@ body:not(.projektion) #fino-abschluss { display: none; }
 
 <section class="dialog" id="ende" hidden>
   <div class="karte">
-    <a id="fino-bild-zurueck" href="/" aria-label="Zum Startbildschirm">Zum Startbildschirm</a>
+    <a id="fino-bild-zurueck" href="/" aria-label="Zum Startbildschirm">1 · Grün · Zum Startbildschirm</a>
     <h1><small>Auswertung</small><span id="endeTitel">Episode beendet</span></h1>
     <p id="fino-abschluss">Am Hafen wartet die Wellenreiter. Morgen bringen Fino und Kapitänin Ottilie Pip nach Süden.</p>
     <div class="zahlen" id="endeZahlen"></div>
@@ -223,7 +224,10 @@ body:not(.projektion) #fino-abschluss { display: none; }
     <div class="loesung" id="loesung">&nbsp;</div>
     <div class="spricht" id="spricht"></div>
     <p class="scene fino-projektionstitel" id="fino-szene" hidden></p>
-    <p id="fino-hinweis" role="status" hidden></p>
+    <p id="fino-frage" class="spiel-frage"></p>
+    <p class="spiel-rechnung fino-projektionstitel" id="fino-rechnung" hidden></p>
+    <div id="fino-material"></div>
+    <p id="fino-hinweis" class="feedback" role="status" hidden></p>
   </div>
   <div class="eingabe">
     <div id="anzeige" aria-live="polite">–</div>
