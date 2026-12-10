@@ -182,4 +182,4 @@ journalctl -u lernprojektor.service -n 25 --no-pager
 
 ## Komplette Neuinstallation und NFC-Einzeltest
 
-`sudo python3 nfc_test.py` prüft nur das PN532-Modul. `bash neuinstallation.sh` räumt ältere Installationen und Autostarts in `~/lernprojektor-alt-…` (nichts wird gelöscht) und installiert frisch mit NFC und Tastenanlernen.
+`sudo python3 nfc_test.py` prüft nur das PN532-Modul. `bash neuinstallation.sh` räumt ältere Installationen und Autostarts in `~/lernprojektor-alt-…` (nichts wird gelöscht) und installiert frisch mit NFC. Die Tastenbelegung bleibt erhalten.

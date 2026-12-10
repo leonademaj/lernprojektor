@@ -1,7 +1,9 @@
 #!/bin/bash
 # Komplette Neuinstallation: findet ältere Installationen und Autostarts, räumt sie
 # in einen Sicherungsordner (nichts wird gelöscht) und installiert danach frisch.
-# Aufruf: bash neuinstallation.sh            (mit NFC und Tasten anlernen)
+# Tastenbelegung und im Terminal angelegte Karten (/etc/lernprojektor) bleiben.
+# Aufruf: bash neuinstallation.sh              (mit NFC)
+#         bash neuinstallation.sh --nfc --tasten (zusätzlich Tasten neu anlernen)
 set -uo pipefail
 [[ $EUID -ne 0 ]] || { echo "Bitte ohne sudo starten: bash neuinstallation.sh" >&2; exit 1; }
 
@@ -9,7 +11,7 @@ quelle=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 W=${WURZEL:-}   # nur für Tests
 alt="$HOME/lernprojektor-alt-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$alt"
-optionen=("$@"); [[ $# -gt 0 ]] || optionen=(--nfc --tasten)
+optionen=("$@"); [[ $# -gt 0 ]] || optionen=(--nfc)
 
 muster='lernprojektor|lernspiel|lernbox|projektor|fino|mika|chromium[^#]*(--kiosk|--app=|localhost|127\.0\.0\.1|file://)'
 melde() { echo "$*" | tee -a "$alt/bericht.txt"; }
@@ -57,7 +59,7 @@ fi
 
 # 5. Laufende Anzeige beenden und alte Programmordner wegräumen
 pkill -x chromium 2>/dev/null; pkill -x chromium-browser 2>/dev/null
-for ordner in "$W"/opt/*[Ll]ern* "$W"/opt/*[Pp]rojektor* "$W"/var/lib/lernprojektor "$W"/etc/lernprojektor \
+for ordner in "$W"/opt/*[Ll]ern* "$W"/opt/*[Pp]rojektor* "$W"/var/lib/lernprojektor \
               "$HOME"/.local/share/lernprojektor; do
     [[ -e $ordner ]] || continue
     melde "GEFUNDEN Ordner: $ordner"
