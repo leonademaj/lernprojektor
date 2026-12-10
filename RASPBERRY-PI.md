@@ -179,3 +179,7 @@ journalctl -u lernprojektor.service -n 25 --no-pager
 
 - [Raspberry Pi · Chromium im Kioskmodus](https://www.raspberrypi.com/tutorials/how-to-use-a-raspberry-pi-in-kiosk-mode/)
 - [ACS · ACR122U API, Abschnitt 4.1 Get Data](https://www.epsys.no/downloads/pdf/API_ACR122U_v1.4.pdf)
+
+## Komplette Neuinstallation und NFC-Einzeltest
+
+`sudo python3 nfc_test.py` prüft nur das PN532-Modul. `bash neuinstallation.sh` räumt ältere Installationen und Autostarts in `~/lernprojektor-alt-…` (nichts wird gelöscht) und installiert frisch mit NFC und Tastenanlernen.
