@@ -7,7 +7,66 @@ function oeffne(url) {
   location.replace(url);
 }
 
+// Lernkarten direkt am Gerät zuordnen: Karte auflegen, Farbtaste drücken. Nur auf dem Pi.
+let aufliegend = null;
+let zuordnung = null;      // Kennung der Karte, für die die Auswahl offen ist
+let gespeichert = null;    // Kennung, die gerade gespeichert wurde
+const tafel = document.createElement("div");
+tafel.id = "zuordnung";
+tafel.hidden = true;
+document.querySelector("main").prepend(tafel);
+
+function zeigeZuordnung(text) {
+  tafel.hidden = !text;
+  tafel.textContent = text;
+}
+
+function schliesseZuordnung() {
+  zuordnung = null;
+  zeigeZuordnung("");
+}
+
+function oeffneZuordnung() {
+  zuordnung = aufliegend.uid;
+  zeigeZuordnung((aufliegend.url ? "Karte neu zuordnen" : "Neue Lernkarte") +
+    "\n1 Grün = Mika  ·  3 Blau = Fino  ·  4 Gelb = Nora\n2 Rot = ohne Abenteuer  ·  5 Weiß = abbrechen");
+}
+
+async function speichereKarte(modul) {
+  const uid = zuordnung;
+  zuordnung = null;
+  const antwort = await fetch("/api/karte", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ uid, modul }) }).catch(() => null);
+  gespeichert = uid;
+  zeigeZuordnung(!antwort?.ok ? "Nicht gespeichert. Bitte die Karte neu auflegen."
+    : "✓ Gespeichert. Karte abnehmen und wieder auflegen.");
+}
+
+function pruefeKarte(karte) {
+  if (!window.projektorLokal) return;
+  aufliegend = karte;
+  if (!karte) {
+    gespeichert = null;
+    schliesseZuordnung();
+  } else if (!karte.url && zuordnung !== karte.uid && gespeichert !== karte.uid) {
+    oeffneZuordnung();
+  }
+}
+
 function wählePfad(nummer) {
+  if (zuordnung) {
+    const modul = { 1: "mika", 2: null, 3: "fino", 4: "muster" }[nummer];
+    if (nummer === 5) {
+      gespeichert = zuordnung;
+      schliesseZuordnung();
+    } else if (modul !== undefined) speichereKarte(modul);
+    return;
+  }
+  if (nummer === 5 && aufliegend) {
+    gespeichert = null;
+    oeffneZuordnung();
+    return;
+  }
   const pfad = { 1: "mika", 3: "demo", 4: "muster" }[nummer];
   if (pfad) oeffne(document.getElementById(pfad).href);
 }
@@ -18,6 +77,7 @@ function zeigeStatus(daten) {
     return;
   }
   const karte = daten.card;
+  pruefeKarte(karte);
   if (karte?.url) {
     const url = neueLernkarte(daten);
     if (url) oeffne(url);
@@ -44,7 +104,8 @@ beobachteProjektor({
 if (window.projektorLokal) {
   const hoere = daten => fetch("/api/hoeren", { method: "POST", keepalive: true,
     headers: { "Content-Type": "application/json" }, body: JSON.stringify(daten) }).catch(() => {});
-  const melde = () => { if (!wechsel) hoere({ start: true }); };
+  // Während eine Karte zugeordnet wird, startet kein Wort ein Abenteuer.
+  const melde = () => { if (!wechsel) hoere(zuordnung ? { zahlen: [] } : { start: true }); };
   melde();
   setInterval(melde, 3000);
   window.addEventListener("pagehide", () => { wechsel = true; hoere({ zahlen: [] }); });

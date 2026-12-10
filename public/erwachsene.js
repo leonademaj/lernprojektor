@@ -88,8 +88,8 @@ async function zeigeGeraet() {
     werte.Dienst = s ? "läuft" : "nicht erreichbar";
     if (s) {
       werte.Tasten = `${{ ready: "bereit", unavailable: "kein Pi 5", error: "Fehler (siehe diagnose.sh)" }[s.gpio] ?? s.gpio}${s.lastButton ? ` · zuletzt ${s.lastButton}` : ""}`;
-      werte.Kartenleser = { ready: "bereit", waiting: "nicht gefunden", disabled: "nicht eingerichtet (install.sh --nfc)",
-        error: "Fehler (siehe diagnose.sh)", unsupported: "Karte wird nicht unterstützt" }[s.reader] ?? s.reader;
+      werte.Kartenleser = (s.leser ? s.leser + " · " : "") + ({ ready: "bereit", waiting: "nicht gefunden", disabled: "nicht eingerichtet (install.sh --nfc)",
+        error: "Fehler (siehe diagnose.sh)", unsupported: "Karte wird nicht unterstützt" }[s.reader] ?? s.reader);
       werte.Karte = s.card ? s.card.uid : "keine aufgelegt";
       werte.Sprachantworten = !s.sprache ? "nicht installiert"
         : s.mikrofonFehler ? "Mikrofon liefert keinen Ton" : s.hoert ? "hört gerade zu" : "bereit";

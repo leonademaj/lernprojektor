@@ -16,7 +16,7 @@ from urllib.parse import unquote
 REPO = Path(__file__).resolve().parent.parent
 ZIEL = Path(tempfile.mkdtemp(prefix="lernprojektor-test-"))
 shutil.copytree(REPO / "public", ZIEL / "public")
-for datei in ("server.py", "sprache.py", "lernpfade.json"):
+for datei in ("server.py", "sprache.py", "pn532.py", "lernpfade.json"):
     shutil.copy(REPO / datei, ZIEL / datei)
 (ZIEL / "public/version.txt").write_text("testbau")
 sys.path.insert(0, str(ZIEL))

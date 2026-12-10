@@ -136,24 +136,15 @@ Zum Abschalten: `sudo rm -r /opt/lernprojektor/modell-de && sudo systemctl resta
 
 ### NFC-Hardware
 
-Die Anbindung ist für einen **USB-PC/SC-Leser mit Unterstützung für den UID-Befehl `FF CA 00 00 00`** vorbereitet, beispielsweise den ACS ACR122U. Verwende NFC-Karten mit gleichbleibender Kennung und prüfe die Kombination mit eurem konkreten Leser vor dem Gehäuseeinbau.
+Verkabelung, Schalter und Kartenzuordnung stehen in [ANSCHLUSS.md](ANSCHLUSS.md). Unterstützt werden das **PN532-Modul über I2C** (Adresse `0x24`) und als Alternative ein USB-PC/SC-Leser mit dem UID-Befehl `FF CA 00 00 00`, zum Beispiel der ACS ACR122U. Beide richtet `bash install.sh --nfc` ein, danach einmal `sudo reboot`. Dafür braucht der Pi einmalig Internet.
 
-```bash
-cd ~/lernprojektor-freigabe/lernprojektor-*
-bash install.sh --nfc
-```
-
-Dieser Schritt installiert die benötigten PC/SC-Pakete und benötigt einmalig Zugriff auf die Paketquellen, sofern die Pakete noch fehlen. Starte danach einmal mit `sudo reboot` neu.
-
-**Karten zuordnen:** Leser in USB einstecken, am Mac die [Erwachsenenseite](http://127.0.0.1:9876/erwachsene.html) öffnen (SSH-Tunnel aus Abschnitt 2), eine Karte auflegen und **Mika**, **Fino** oder **Nora** anklicken. **Zuordnung entfernen** macht die Karte wieder frei. Danach die Karte kurz wegnehmen: Beim nächsten Auflegen auf dem Startbildschirm startet das Abenteuer.
-
-Ohne Mac geht es auch im Terminal. Die Kennung zeigt `curl -fsS http://127.0.0.1:8765/api/status`:
+Karten lassen sich am Gerät, auf der Erwachsenenseite oder im Terminal zuordnen:
 
 ```bash
 sudo python3 /opt/lernprojektor/server.py --bind-card KARTENKENNUNG fino
 ```
 
-Eine Zuordnung von der Erwachsenenseite hat Vorrang vor der im Terminal angelegten. Eine während des Spiels aufgelegte Karte unterbricht das Abenteuer nicht. Auf die Karte wird nichts geschrieben, die Software liest nur ihre werksseitige Kennung, und die Zuordnung liegt auf dem Pi.
+Eine Zuordnung vom Gerät oder von der Erwachsenenseite hat Vorrang vor der im Terminal angelegten. Eine während des Spiels aufgelegte Karte unterbricht das Abenteuer nicht. Auf die Karte wird nichts geschrieben, die Software liest nur ihre werksseitige Kennung, und die Zuordnung liegt auf dem Pi.
 
 Ohne Leser lässt sich der Direktstart in der Vercel-Vorschau über `/?nfc-test` ausprobieren. Dort startet das Abenteuer nach der Karte noch mit Grün, weil Browser Ton erst nach einer Eingabe auf der Seite erlauben.
 

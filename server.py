@@ -16,6 +16,7 @@ import time
 from urllib.parse import urlsplit
 from uuid import uuid4
 
+import pn532
 import sprache
 
 ROOT = Path(__file__).resolve().parent
@@ -67,6 +68,7 @@ class State:
         self.lock = threading.Lock()
         self.boot = uuid4().hex
         self.reader = "waiting"
+        self.leser = None  # Art des gefundenen Lesers
         self.card = None
         self.card_id = 0
         self.gpio = "unavailable"
@@ -106,6 +108,7 @@ class State:
             return {
                 "boot": self.boot,
                 "reader": self.reader,
+                "leser": self.leser,
                 "card": self.card,
                 "gpio": self.gpio,
                 "lastButton": self.last_button,
@@ -229,45 +232,86 @@ def setup_buttons(state):
         return None
 
 
-def watch_reader(state, reader_filter):
+def lese_pn532(state, leser, pause=0.25):
+    """PN532 abfragen, bis er mehrmals hintereinander nicht mehr antwortet."""
+    state.leser = "PN532 (I2C)"
+    fehlt = fehler = 0
+    while fehler < 5:
+        try:
+            uid = leser.uid()
+            fehler = 0
+        except OSError as error:
+            fehler += 1
+            print(f"NFC: {error}", flush=True)
+            time.sleep(pause)
+            continue
+        if uid and UID_PATTERN.fullmatch(uid):
+            fehlt = 0
+            state.scan("ready", uid)
+        else:
+            fehlt += 1
+            # Ein einzelner Aussetzer zählt nicht als "Karte weg".
+            if fehlt >= 3 or state.card is None:
+                state.scan("ready")
+        time.sleep(pause)
+    state.scan("error")
+
+
+def lese_usb(state, reader_filter):
+    """Ein Abfrageschritt für einen USB-Leser (PC/SC)."""
     try:
         from smartcard.System import readers
         from smartcard.Exceptions import CardConnectionException, NoCardException
     except ImportError:
-        state.scan("disabled")
-        return
-
-    while True:
-        connection = None
+        return False
+    connection = None
+    try:
+        available = [r for r in readers() if reader_filter.lower() in str(r).lower()]
+        if not available:
+            return False
+        state.leser = "USB"
+        connection = available[0].createConnection()
         try:
-            available = [r for r in readers() if reader_filter.lower() in str(r).lower()]
-            if not available:
-                state.scan("waiting")
+            connection.connect()
+            data, sw1, sw2 = connection.transmit([0xFF, 0xCA, 0, 0, 0])
+            uid = bytes(data).hex().upper()
+            if (sw1, sw2) == (0x90, 0) and UID_PATTERN.fullmatch(uid):
+                state.scan("ready", uid)
             else:
-                connection = available[0].createConnection()
+                state.scan("unsupported")
+        except NoCardException:
+            state.scan("ready")
+        except CardConnectionException:
+            # Some drivers return a connection error while the RF field is empty.
+            state.scan("ready")
+    except Exception as error:
+        if state.status()["reader"] != "error":
+            print(f"NFC: {error}", flush=True)
+        state.scan("error")
+    finally:
+        if connection is not None:
+            try:
+                connection.disconnect()
+            except CardConnectionException:
+                pass
+    return True
+
+
+def watch_reader(state, reader_filter):
+    naechste_suche = 0
+    while True:
+        if time.monotonic() >= naechste_suche:
+            naechste_suche = time.monotonic() + 3
+            modul = pn532.oeffne()
+            if modul is not None:
+                print("NFC: PN532 am I2C-Bus bereit", flush=True)
                 try:
-                    connection.connect()
-                    data, sw1, sw2 = connection.transmit([0xFF, 0xCA, 0, 0, 0])
-                    uid = bytes(data).hex().upper()
-                    if (sw1, sw2) == (0x90, 0) and UID_PATTERN.fullmatch(uid):
-                        state.scan("ready", uid)
-                    else:
-                        state.scan("unsupported")
-                except NoCardException:
-                    state.scan("ready")
-                except CardConnectionException:
-                    # Some drivers return a connection error while the RF field is empty.
-                    state.scan("ready")
-        except Exception as error:
-            if state.status()["reader"] != "error":
-                print(f"NFC: {error}", flush=True)
-            state.scan("error")
-        finally:
-            if connection is not None:
-                try:
-                    connection.disconnect()
-                except CardConnectionException:
-                    pass
+                    lese_pn532(state, modul)
+                finally:
+                    modul.bus.close()
+        if not lese_usb(state, reader_filter):
+            state.leser = None
+            state.scan("waiting")
         time.sleep(0.35)
 
 

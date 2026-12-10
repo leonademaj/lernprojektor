@@ -14,7 +14,8 @@ Klappt etwas nicht: `bash diagnose.sh` ausführen und die `diagnose.txt` weiterg
 - [ ] Alle fünf Tasten wirken, die Farben stimmen mit dem Bild überein
 - [ ] Ton kommt aus dem gewünschten Ausgang, jede Stimme ist verständlich (besonders die Übergänge bei Nora)
 - [ ] Beamerbild vollständig sichtbar, Zahlen und Punktefelder vom Kinderplatz aus lesbar
-- [ ] Jede Karte auf der Erwachsenenseite zuordnen, danach startet Auflegen das richtige Abenteuer
+- [ ] `python3 pruefe_hardware.py` meldet jede Taste mit der richtigen Farbe und jede Karte
+- [ ] Jede Karte zuordnen (auflegen, Farbtaste drücken), danach startet Auflegen das richtige Abenteuer
 - [ ] Lautstärke so einstellen, dass die Stimme am Kinderplatz gut zu hören ist
 - [ ] Mitten im Spiel Strom trennen, neu starten: „weiterspielen“ erscheint und führt zur richtigen Aufgabe
 - [ ] Mit Mikrofon: jedes Abenteuer per Namen starten, fünf Zahlen sprechen, „Hauptmenü“ sagen, zweimal etwas Unsinniges sagen, einmal währenddessen eine Taste drücken

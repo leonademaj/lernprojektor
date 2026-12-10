@@ -12,6 +12,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import pn532  # noqa: E402
 import server  # noqa: E402
 import sprache  # noqa: E402
 
@@ -115,6 +116,64 @@ class Dienst(unittest.TestCase):
         self.assertEqual(sprache.START["blau"], "demo")
         self.assertEqual(sprache.aufgabe([14])["hauptmenü"], "home")
         self.assertEqual(sprache.aufgabe([]), {})
+
+
+class Chip:
+    """Nachgebildeter PN532 am I2C-Bus: prüft die Befehlsrahmen und antwortet wie im Handbuch."""
+
+    def __init__(self, karten=()):
+        self.karten = list(karten)
+        self.wartend = []
+        self.befehle = []
+
+    def write(self, daten):
+        assert daten[:3] == b"\x00\x00\xff" and (daten[3] + daten[4]) & 0xFF == 0
+        inhalt = daten[5:5 + daten[3]]
+        assert inhalt[0] == 0xD4 and sum(daten[5:6 + daten[3]]) & 0xFF == 0
+        code = inhalt[1]
+        self.befehle.append(bytes(inhalt[1:]))
+        antwort = {0x14: b"", 0x32: b"", 0x02: b"\x32\x01\x06\x07"}.get(code)
+        if code == 0x4A:
+            uid = self.karten.pop(0) if self.karten else None
+            antwort = b"\x00" if uid is None else bytes([1, 1, 0, 4, 8, len(uid) // 2]) + bytes.fromhex(uid)
+        self.wartend = [pn532.QUITTUNG, pn532.rahmen([0xD5, code + 1, *antwort])]
+
+    def read(self, anzahl):
+        if anzahl == 1:
+            return b"\x01"
+        return (b"\x01" + self.wartend.pop(0)).ljust(anzahl, b"\x00")[:anzahl]
+
+
+class Kartenleser(unittest.TestCase):
+    def test_rahmen_wie_im_handbuch(self):
+        # GetFirmwareVersion aus dem NXP-Handbuch
+        self.assertEqual(pn532.rahmen([0xD4, 0x02]), bytes.fromhex("0000ff02fed4022a00"))
+
+    def test_kennung_lesen(self):
+        chip = Chip(["04A1B2C3", None, "04112233445566"])
+        leser = pn532.PN532(chip)
+        self.assertEqual(leser.starte(), "PN532 1.6")
+        self.assertEqual([leser.uid(), leser.uid(), leser.uid()], ["04A1B2C3", None, "04112233445566"])
+        self.assertEqual(chip.befehle[-1], bytes([0x32, 0x01, 0x00]))
+
+    def test_liegende_karte_startet_einmal(self):
+        karte = "04A1B2C3"
+        folge = [karte, karte, None, karte, None, None, None, karte]
+        gesehen = []
+
+        class Leser:
+            def uid(self):
+                if not folge:
+                    raise OSError("Ende")
+                gesehen.append(state.card and state.card["id"])
+                return folge.pop(0)
+
+        state = server.State()
+        server.lese_pn532(state, Leser(), pause=0)
+        # Ein einzelner Aussetzer bleibt dieselbe Karte, erst längeres Fehlen zählt als neu aufgelegt.
+        self.assertEqual(gesehen, [None, 1, 1, 1, 1, 1, 1, None])
+        self.assertEqual(state.card_id, 2)
+        self.assertEqual(state.reader, "error")
 
 
 class Sprache(unittest.TestCase):

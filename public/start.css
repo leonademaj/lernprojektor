@@ -21,3 +21,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #6be4db; outline-offs
 .muster-vorschau i { display: grid; place-items: center; min-width: 20%; aspect-ratio: 1; background: #fff3d4; font-weight: 850; font-size: clamp(1.05rem, 3.2vw, 2.2rem); font-style: normal; border-radius: .35rem; }
 .muster-vorschau i:nth-child(even) { transform: translateY(-20%); }
 @media (max-width: 700px) { .path-home .pfade { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#zuordnung { position: fixed; z-index: 10; inset: auto 2vmin 2vmin; padding: 1em; border-radius: 14px; background: #fff9e9;
+  color: #203334; white-space: pre-line; text-align: center; font: 800 clamp(1.1rem, 3.2vmin, 2.2rem)/1.5 system-ui, sans-serif;
+  box-shadow: 0 6px 30px #0008; }
+#zuordnung[hidden] { display: none; }

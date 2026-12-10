@@ -11,7 +11,7 @@ ziel=/opt/lernprojektor
 benutzer=$(id -un)
 
 # Dateien der App, die ein Update ersetzt (Spielstände, Karten und Sprachmodell bleiben unberührt).
-teile=(public server.py sprache.py lernpfade.json kiosk.sh)
+teile=(public server.py sprache.py pn532.py lernpfade.json kiosk.sh)
 
 if [[ ${1:-} == --zurueck ]]; then
     [[ -d $ziel.vorher ]] || { echo "Es gibt keinen vorherigen Stand." >&2; exit 1; }
@@ -48,6 +48,12 @@ if "$gpio"; then
     sudo apt-get install -y python3-lgpio
 fi
 if "$nfc"; then
+    # PN532-Modul an den GPIO-Pins: I2C einschalten und dem Dienst-Benutzer erlauben.
+    sudo apt-get install -y i2c-tools
+    if command -v raspi-config >/dev/null; then sudo raspi-config nonint do_i2c 0; fi
+    echo i2c-dev | sudo tee /etc/modules-load.d/lernprojektor-i2c.conf >/dev/null
+    sudo usermod -aG i2c "$benutzer"
+    # Alternativ ein USB-Leser (PC/SC).
     sudo apt-get install -y pcscd libccid python3-pyscard
     sudo systemctl enable --now pcscd.socket
     # Der Dienst läuft ohne Desktop-Sitzung. Ohne diese Regel verweigert pcscd den Zugriff.
@@ -87,7 +93,7 @@ if [[ -f $ziel/server.py ]]; then
         if [[ -e $ziel/$teil ]]; then sudo cp -a -- "$ziel/$teil" "$ziel.vorher/"; fi
     done
 fi
-sudo cp -R -- "$quelle/public" "$quelle/server.py" "$quelle/lernpfade.json" "$quelle/sprache.py" "$quelle/kiosk.sh" "$ziel/"
+sudo cp -R -- "$quelle/public" "$quelle/server.py" "$quelle/lernpfade.json" "$quelle/sprache.py" "$quelle/pn532.py" "$quelle/kiosk.sh" "$ziel/"
 sudo chmod 755 "$ziel/kiosk.sh"
 
 # Offline-Spracherkennung: einmalig Internet bei der Einrichtung, danach nicht mehr.

@@ -35,6 +35,6 @@ tests/durchlauf.sh                   # alle Abenteuer auf einem nachgebildeten P
 
 ## Danach auf den Raspberry Pi
 
-Lade den geprüften GitHub-Stand als ZIP herunter und entpacke ihn auf dem Pi. Der enthaltene Installer richtet den lokalen Dienst und Chromium im Kioskmodus ein. Bilder, Audios und Aufgaben werden direkt aus `public/` übernommen. Beim Spielen braucht der Pi kein Internet. Physische Taster, NFC und die Steuerung per SSH-Tunnel hängen am lokalen Dienst. Installation und Hardwareprüfung stehen in [RASPBERRY-PI.md](RASPBERRY-PI.md).
+Lade den geprüften GitHub-Stand als ZIP herunter und entpacke ihn auf dem Pi. Der enthaltene Installer richtet den lokalen Dienst und Chromium im Kioskmodus ein. Bilder, Audios und Aufgaben werden direkt aus `public/` übernommen. Beim Spielen braucht der Pi kein Internet. Physische Taster, NFC und die Steuerung per SSH-Tunnel hängen am lokalen Dienst. Verkabelung der Tasten und des NFC-Moduls steht in [ANSCHLUSS.md](ANSCHLUSS.md), Installation und Hardwareprüfung in [RASPBERRY-PI.md](RASPBERRY-PI.md).
 
 Für einen Test ohne Hardware startet `python3 server.py` den Pi-Modus unter [http://127.0.0.1:8765](http://127.0.0.1:8765).

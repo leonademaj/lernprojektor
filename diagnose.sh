@@ -16,7 +16,10 @@ abschnitt() { printf '\n=== %s ===\n' "$1"; }
     journalctl -u lernprojektor.service -n 40 --no-pager 2>&1
     abschnitt "USB"
     lsusb 2>&1
-    abschnitt "Kartenleser (PC/SC)"
+    abschnitt "I2C (PN532 erscheint als 24)"
+    ls /dev/i2c-* 2>&1; id -nG
+    i2cdetect -y 1 2>&1
+    abschnitt "Kartenleser (USB, PC/SC)"
     systemctl is-active pcscd.socket
     /usr/bin/python3 -c 'from smartcard.System import readers; print(readers())' 2>&1
     abschnitt "Ton und Mikrofon"

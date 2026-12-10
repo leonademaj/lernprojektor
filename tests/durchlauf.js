@@ -107,7 +107,21 @@ let fails=0; const ok=(c,t)=>{console.log((c?'OK   ':'FEHL ')+t); if(!c)fails++}
  ok(await p.$('text=Testkarte')===null,'keine Testkarten auf dem Pi');
  await ctl('card/BBBBBBBB');await sleep(900);
  ok(path()==='/'&&(await p.textContent('#status')).includes('noch keinem'),'unbekannte Karte: Hinweis, Menü bleibt');
- await ctl('card/');await sleep(600);
+ await ctl('card/');await sleep(1200);
+ ok(await p.$('#zuordnung:visible')===null,'Karte weg: Auswahl schließt');
+ // Karte nur mit den Tasten zuordnen
+ await ctl('card/DDDDDDDD');await sleep(900);
+ ok(await p.$('#zuordnung:visible')!==null,'neue Karte: Auswahl am Gerät');
+ await p.screenshot({path:`${S}/start-neue-karte.png`});
+ await press(3);ok(path()==='/'&&(await p.textContent('#zuordnung')).includes('Gespeichert'),'neue Karte: Blau speichert Fino, startet noch nichts');
+ await ctl('card/');await sleep(1000);await ctl('card/DDDDDDDD');await sleep(1800);
+ ok(path()==='/fino/','zugeordnete Karte startet Fino');
+ await p.goto(P+'/');await sleep(1500);ok(path()==='/','liegende Karte startet nach Rückkehr nicht erneut');
+ await press(5);ok((await p.textContent('#zuordnung')).includes('neu zuordnen'),'Weiß: liegende Karte neu zuordnen');
+ await press(2);await ctl('card/');await sleep(1000);await ctl('card/DDDDDDDD');await sleep(1200);
+ ok(path()==='/'&&(await p.textContent('#zuordnung')).includes('Neue Lernkarte'),'Rot: Zuordnung entfernt');
+ await press(5);await sleep(900);ok(await p.$('#zuordnung:visible')===null,'Weiß: Auswahl abgebrochen');
+ await ctl('card/');await sleep(1000);
  if(process.argv[2]!=='runden') for(const [uid,ziel,name] of [['AAAAAAA1','/mika/','mika'],['AAAAAAA2','/fino/','fino'],['AAAAAAA3','/muster/','nora']]){
   await ctl('card/'+uid);await sleep(2500);
   ok(path()===ziel,name+': Karte startet das Abenteuer');
