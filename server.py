@@ -191,6 +191,10 @@ class Handler(SimpleHTTPRequestHandler):
         microphone = "(self)" if urlsplit(self.path).path == "/steuerung.html" else "()"
         self.send_header("Permissions-Policy", f"microphone={microphone}, camera=(), geolocation=()")
         self.send_header("Referrer-Policy", "no-referrer")
+        # Nach einem Update darf Chromium keine alten Spieldateien weiterverwenden.
+        path = urlsplit(self.path).path
+        if not path.startswith("/api/") and path != "/projektor-modus.js":
+            self.send_header("Cache-Control", "no-cache")
         super().end_headers()
 
     def json_reply(self, value):

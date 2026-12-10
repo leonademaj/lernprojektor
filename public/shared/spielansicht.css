@@ -359,3 +359,14 @@ body:not(.spielansicht) :is(#fino-erzaehlung, #fino-frage, #fino-material, #fino
   cursor: pointer;
 }
 .spielansicht :is(#replay-audio, #fino-wiederholen):disabled { display: none; }
+
+/* Fino: Hilfetext lesbar (index.html setzt sonst Hellgelb auf Hellgelb) */
+.fino.spielansicht #fino-hinweis { color: #50391b; }
+.fino.spielansicht #fino-hinweis[data-kind="correct"] { color: #204b38; }
+/* Fino: nur ein Untertitel beim Erzählen */
+body.fino.spielansicht #untertitel:not(:empty) { display: none; }
+
+/* Erzählen: nur das Bild, die Stimme erzählt. Text erscheint bei ausgeschaltetem Ton. */
+.spielansicht.erzaehlt #intro { grid-template-columns: minmax(0, 1fr); grid-template-areas: "bild"; }
+.spielansicht.erzaehlt #intro .hero-copy { display: none; }
+.fino.spielansicht:has(#fino-ton[aria-pressed="true"]) #fino-erzaehlung { display: none; }

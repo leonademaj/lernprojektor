@@ -14,7 +14,7 @@ Die Auswahl ist für Klasse 2 gedacht. Mika und Nora haben je einen bebilderten 
 
 Du brauchst Raspberry Pi OS **mit Desktop, labwc und Chromium**, einen Beamer oder Monitor am Micro-HDMI-Ausgang und SSH für die Ersteinrichtung ohne Tastatur oder Maus. Mac und Pi müssen für den Zugriff im selben lokalen Netzwerk erreichbar sein.
 
-Lade das Raspberry-Pi-Paket als ZIP herunter und speichere ihn als `Lernprojektor.zip` in deinen Downloads. Ersetze `BENUTZER` und `HOSTNAME` durch die Werte aus Raspberry Pi Imager. Wähle für eine neue Installation einen frischen Ordner.
+Lade das Raspberry-Pi-Paket als ZIP herunter ([getesteter Vorschauzweig](https://github.com/leonademaj/lernprojektor/archive/refs/heads/vercel-pi-test.zip)) und speichere ihn als `Lernprojektor.zip` in deinen Downloads. Ersetze `BENUTZER` und `HOSTNAME` durch die Werte aus Raspberry Pi Imager. Wähle für eine neue Installation einen frischen Ordner.
 
 ```bash
 scp ~/Downloads/Lernprojektor.zip BENUTZER@HOSTNAME.local:~/
@@ -30,6 +30,8 @@ Auf einem Pi 5 installiert der Installer `python3-lgpio`, falls es fehlt. Dafür
 Für den automatischen Start beim Einschalten wähle in `sudo raspi-config` unter **System Options** den Start zum Desktop und aktiviere **Desktop Auto Login** für denselben Benutzer. Starte dann mit `sudo reboot` neu.
 
 Wenn du die ZIP per microSD überträgst, kopiere sie auf `bootfs`. Kopiere sie auf dem Pi von `/boot/firmware/Lernprojektor.zip` in dein Benutzerverzeichnis und führe anschließend die Schritte ab `mkdir` aus.
+
+Unten auf dem Startbildschirm steht **Stand** mit sieben Zeichen. Dieselbe Kennung zeigt die Vercel-Vorschau. Stimmen beide überein, laufen auf Pi und Vorschau dieselben Dateien.
 
 ### Alle drei Lernpfade mit dem Taster-Board steuern
 
@@ -111,13 +113,15 @@ cd ~/lernprojektor-freigabe/lernprojektor-*
 bash install.sh --nfc
 ```
 
-Dieser Schritt installiert die benötigten PC/SC-Pakete und benötigt einmalig Zugriff auf die Paketquellen, sofern die Pakete noch fehlen. Leser in USB einstecken, Karte auflegen und im Mac-Bedienfeld die **Kartenkennung** ablesen. Alternativ zeigt `curl -fsS http://127.0.0.1:8765/api/status` die Kennung direkt im SSH-Terminal des Pi.
+Dieser Schritt installiert die benötigten PC/SC-Pakete und benötigt einmalig Zugriff auf die Paketquellen, sofern die Pakete noch fehlen. Starte danach einmal mit `sudo reboot` neu. Leser in USB einstecken, Karte auflegen und im Mac-Bedienfeld die **Kartenkennung** ablesen. Alternativ zeigt `curl -fsS http://127.0.0.1:8765/api/status` die Kennung direkt im SSH-Terminal des Pi.
 
 ```bash
 sudo python3 /opt/lernprojektor/server.py --bind-card KARTENKENNUNG fino
 ```
 
-Setze die abgelesene Kennung anstelle von `KARTENKENNUNG` ein. Für Mika lies die zweite Karte aus und führe den gleichen Befehl mit deren Kennung und `mika` aus. Nimm die Karte kurz weg und lege sie auf dem Startbildschirm erneut auf. Der zugeordnete Lernpfad startet automatisch. Eine während des Spiels aufgelegte Karte unterbricht das Abenteuer nicht. Entferne und präsentiere die Karte am Startbildschirm erneut, wenn du ein weiteres Abenteuer starten möchtest. Die Zuordnungen liegen auf dem Pi unter `/etc/lernprojektor/cards.json`. Die Software liest ausschließlich die werksseitige Kennung.
+Setze die abgelesene Kennung anstelle von `KARTENKENNUNG` ein. Für Mika lies die zweite Karte aus und führe den gleichen Befehl mit deren Kennung und `mika` aus. Nimm die Karte kurz weg und lege sie auf dem Startbildschirm erneut auf. Der zugeordnete Lernpfad startet automatisch. Eine während des Spiels aufgelegte Karte unterbricht das Abenteuer nicht. Entferne und präsentiere die Karte am Startbildschirm erneut, wenn du ein weiteres Abenteuer starten möchtest. Die Zuordnungen liegen auf dem Pi unter `/etc/lernprojektor/cards.json`. Die Software liest ausschließlich die werksseitige Kennung. Auf die Karte wird nichts geschrieben.
+
+Ohne Leser lässt sich der Direktstart in der Vercel-Vorschau über `/?nfc-test` ausprobieren. Dort startet das Abenteuer nach der Karte noch mit Grün, weil Browser Ton erst nach einer Eingabe auf der Seite erlauben.
 
 Für weitere Lernpfade liegen die Mediendateien im Ordner `public/`. Eine neue Episode braucht dort eine eigene Startseite und einen Eintrag in `lernpfade.json`. Ein Lernpfad kann mehreren Karten zugeordnet werden. Fino übt drei der Kernaufgabenreihen aus **LehrplanPLUS Grundschule Mathematik 1/2, M1/2 1.2**. [Fachlehrplan Mathematik 1/2](https://www.lehrplanplus.bayern.de/fachlehrplan/grundschule/1_2/mathematik)
 

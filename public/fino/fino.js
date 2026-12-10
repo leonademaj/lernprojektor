@@ -273,7 +273,7 @@ async function aufgabe(ab, nr) {
     const werte = mischeAuswahl([
       loesung, loesung - a.faktor, loesung + a.faktor, n + a.faktor,
       loesung - 2 * a.faktor, loesung + 2 * a.faktor, loesung - 1, loesung + 1,
-    ]);
+    ].filter(wert => wert > 0));
     antwortTasten.forEach((taste, index) => {
       taste.value = String(werte[index]);
       taste.querySelector("strong").textContent = taste.value;

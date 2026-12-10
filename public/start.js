@@ -12,21 +12,23 @@ function wählePfad(nummer) {
   if (pfad) oeffne(document.getElementById(pfad).href);
 }
 
+function zeigeStatus(daten) {
+  if (!daten) {
+    statusText.textContent = "Verbindung zum Lernprojektor wird hergestellt …";
+    return;
+  }
+  const karte = daten.card;
+  if (karte?.url) {
+    const url = neueLernkarte(daten);
+    if (url) oeffne(url);
+    statusText.textContent = "Matheabenteuer · 2. Klasse";
+  } else if (karte) {
+    statusText.textContent = "Diese Lernkarte ist noch keinem Lernpfad zugeordnet.";
+  } else statusText.textContent = "Matheabenteuer · 2. Klasse";
+}
+
 beobachteProjektor({
-  status(daten) {
-    if (!daten) {
-      statusText.textContent = "Verbindung zum Lernprojektor wird hergestellt …";
-      return;
-    }
-    const karte = daten.card;
-    if (karte?.url) {
-      const url = neueLernkarte(daten);
-      if (url) oeffne(url);
-      statusText.textContent = "Matheabenteuer · 2. Klasse";
-    } else if (karte) {
-      statusText.textContent = "Diese Lernkarte ist noch keinem Lernpfad zugeordnet.";
-    } else statusText.textContent = "Matheabenteuer · 2. Klasse";
-  },
+  status: zeigeStatus,
   eingabe(befehl) {
     if (befehl === "einstieg") {
       oeffne("/mika/?runde=einstieg&start=1");
@@ -41,3 +43,29 @@ beobachteProjektor({
 document.addEventListener("keydown", event => {
   tasterTastatur(event, wählePfad);
 });
+
+// Welcher Stand läuft? Wird von Vercel beim Bauen und auf dem Pi von install.sh geschrieben.
+fetch("/version.txt", { cache: "no-store" })
+  .then(antwort => antwort.ok ? antwort.text() : "")
+  .then(stand => {
+    if (stand.trim()) document.querySelector("#version").textContent = "Stand " + stand.trim();
+  })
+  .catch(() => {});
+
+// Nur in der Vorschau mit /?nfc-test: Karte auflegen ohne Leser, über denselben Weg wie auf dem Pi.
+if (!window.projektorLokal && new URLSearchParams(location.search).has("nfc-test")) {
+  const leiste = document.createElement("p");
+  leiste.textContent = "Testkarte auflegen: ";
+  const karten = { Mika: "mika", Fino: "demo", Nora: "muster", Unbekannt: null };
+  for (const [name, id] of Object.entries(karten)) {
+    const taste = document.createElement("button");
+    taste.type = "button";
+    taste.textContent = name;
+    taste.addEventListener("click", () => {
+      const url = id && document.getElementById(id).getAttribute("href");
+      zeigeStatus({ boot: "test-" + Date.now(), card: { id: 1, url } });
+    });
+    leiste.append(taste, " ");
+  }
+  document.querySelector("main").append(leiste);
+}

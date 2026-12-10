@@ -34,6 +34,19 @@ fi
 if "$nfc"; then
     sudo apt-get install -y pcscd libccid python3-pyscard
     sudo systemctl enable --now pcscd.socket
+    # Der Dienst läuft ohne Desktop-Sitzung. Ohne diese Regel verweigert pcscd den Zugriff.
+    sudo install -d /etc/polkit-1/rules.d
+    sudo tee /etc/polkit-1/rules.d/49-lernprojektor.rules >/dev/null <<RULE
+polkit.addRule(function(action, subject) {
+    if ((action.id == "org.debian.pcsc-lite.access_pcsc" ||
+         action.id == "org.debian.pcsc-lite.access_card") && subject.user == "$benutzer") {
+        return polkit.Result.YES;
+    }
+});
+RULE
+    # Die Kernel-NFC-Treiber belegen Leser wie den ACR122U, bevor pcscd ihn nutzen kann.
+    printf 'blacklist pn533_usb\nblacklist pn533\nblacklist nfc\n' |
+        sudo tee /etc/modprobe.d/lernprojektor-nfc.conf >/dev/null
 fi
 if "$mac_audio"; then
     sudo apt-get install -y ffmpeg pulseaudio-utils
@@ -52,6 +65,13 @@ command -v labwc >/dev/null || {
 sudo install -d -m 755 "$ziel"
 sudo cp -R -- "$quelle/public" "$quelle/server.py" "$quelle/lernpfade.json" "$quelle/kiosk.sh" "$ziel/"
 sudo chmod 755 "$ziel/kiosk.sh"
+
+# Stand sichtbar machen: aus dem GitHub-ZIP (VERSION) oder aus einem Git-Checkout.
+stand=$(cat "$quelle/VERSION" 2>/dev/null || true)
+if [[ ! $stand =~ ^[0-9a-f]{40}$ ]]; then
+    stand=$(git -C "$quelle" rev-parse HEAD 2>/dev/null || echo unbekannt)
+fi
+echo "${stand:0:7}" | sudo tee "$ziel/public/version.txt" >/dev/null
 if "$mac_audio"; then
     sudo touch "$ziel/mac-audio"
 fi
@@ -88,4 +108,4 @@ fi
 sudo systemctl daemon-reload
 sudo systemctl enable lernprojektor.service
 sudo systemctl restart lernprojektor.service
-echo "Installiert. Der Vollbildstart erfolgt bei der nächsten Desktop-Anmeldung."
+echo "Installiert (Stand ${stand:0:7}). Jetzt neu starten: sudo reboot"

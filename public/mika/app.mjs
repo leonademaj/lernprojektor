@@ -416,6 +416,7 @@ async function begin() {
   if (story.bild_intro) {
     vorlauf = true;
     start.textContent = "1 · Grün · Weiter zu den Aufgaben";
+    document.body.classList.add("erzaehlt");
     spieleAuftakt();
   } else starteAufgaben();
 }
@@ -423,6 +424,7 @@ async function begin() {
 function starteAufgaben() {
   if (!game.hidden || navigation.istOffen()) return;
   vorlauf = false;
+  document.body.classList.remove("erzaehlt");
   clearTimeout(vorlaufTimer);
   clearTimeout(advanceTimer);
   finishVideo.pause();
