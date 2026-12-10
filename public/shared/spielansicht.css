@@ -367,6 +367,8 @@ body:not(.spielansicht) :is(#fino-erzaehlung, #fino-frage, #fino-material, #fino
 body.fino.spielansicht #untertitel:not(:empty) { display: none; }
 
 /* Erzählen: nur das Bild, die Stimme erzählt. Text erscheint bei ausgeschaltetem Ton. */
-.spielansicht.erzaehlt #intro { grid-template-columns: minmax(0, 1fr); grid-template-areas: "bild"; }
-.spielansicht.erzaehlt #intro .hero-copy { display: none; }
+.spielansicht.erzaehlt :is(#intro, #game) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "bild"; }
+.spielansicht.erzaehlt :is(#intro, #game) .hero-copy { display: none; }
+/* Wie bei Fino: keine Kopfzeile auf der Startkarte, keine Sterne im Finale. */
+.spielansicht :is(#intro .eyebrow, #final-stars) { display: none; }
 .fino.spielansicht:has(#fino-ton[aria-pressed="true"]) #fino-erzaehlung { display: none; }

@@ -42,6 +42,7 @@ let startLaeuft = false;
 let vorlaufTimer;
 let mikaPhase;
 let mikaHintPlaying = false;
+let station = null;
 const mikaLayer = byId("mika-ebene");
 
 function visualMika() {
@@ -55,7 +56,7 @@ const navigation = erstelleSpielmenue({
   zurueckTaste: menuTaste,
   tonTaste: sound,
   wiederholen: wiederholeAudio,
-  weiter: () => !intro.hidden ? begin() : round.feedback?.advance ? weiterZurNaechstenSzene() : goNext(true),
+  weiter: () => !intro.hidden ? begin() : station ? endeStation() : round.feedback?.advance ? weiterZurNaechstenSzene() : goNext(true),
   kannWiederholen: () => lastSpokenParts.length > 0,
   kannWeiter: () => finish.hidden && Boolean(tasks),
   weiterHinweis: () => !finish.hidden ? "Blättere zurück oder gehe zum Hauptmenü."
@@ -74,12 +75,17 @@ const navigation = erstelleSpielmenue({
     if (vorlauf) spieleAuftakt();
     const video = finish.hidden ? chapterVideo : finishVideo;
     if (!video.hidden && intro.hidden) video.play().catch(() => {});
+    if (station) {
+      spieleStation();
+      return;
+    }
+    if (mikaHintPlaying) {
+      spielHinweis();
+      return;
+    }
     if (visualMika() && !game.hidden) {
       if (mikaPhase) mikaAbschnitt(mikaPhase);
-      else {
-        if (mikaHintPlaying) spielMikaHinweis();
-        else speak(questionParts);
-      }
+      else speak(questionParts);
       return;
     }
     if (round.feedback?.kind === "correct") advanceTimer = setTimeout(goNext, 3000);
@@ -331,6 +337,9 @@ function showQuestion() {
   const sceneText = [auftakt, task.szene].filter(Boolean).join(" ");
   mikaPhase = null;
   mikaHintPlaying = false;
+  // Neue Station: erst nur Bild und Stimme, wie bei Fino.
+  station = soundEnabled && round.position > 0 && round.position === place.ab && auftakt ? auftakt : null;
+  document.body.classList.toggle("erzaehlt", Boolean(station));
 
   byId("chapter").textContent = place.titel;
   byId("question-number").textContent = `Aufgabe ${round.position + 1} von ${tasks.length}`;
@@ -350,7 +359,7 @@ function showQuestion() {
 
   if (task.bild || place.bild) gameFallbackImg.src = task.bild || place.bild;
   if (visualMika()) {
-    mikaLayer.hidden = false;
+    mikaLayer.hidden = Boolean(station);
     paintMika(mikaLayer, task);
   }
   const chapterVideoSrc = place.video ?? "";
@@ -359,12 +368,29 @@ function showQuestion() {
     setStageMedia(chapterVideo, gameFallbackImg, currentChapterVideoSrc);
   }
 
+  const vorweg = round.position > 0 ? "" : auftakt;
   questionParts = visualMika()
-    ? [auftakt, task.szene, task.frage].filter(Boolean)
-    : task.folge ? [`${sceneText} Die Zahlen sind: ${task.folge.join(", ")}.`, task.frage]
+    ? [vorweg, task.szene, task.frage].filter(Boolean)
+    : task.folge ? [`${[vorweg, task.szene].filter(Boolean).join(" ")} Die Zahlen sind: ${task.folge.join(", ")}.`, task.frage]
     : round.position === 0 && !story.bild_intro ? [story.start, sceneText, task.frage] : [sceneText, task.frage];
-  speak(questionParts);
+  if (station) spieleStation();
+  else speak(questionParts);
   byId("chapter").focus({ preventScroll: true });
+}
+
+function spieleStation() {
+  clearTimeout(advanceTimer);
+  advanceTimer = setTimeout(endeStation, 15000);
+  speak(station, endeStation);
+}
+
+function endeStation() {
+  if (!station || navigation.istOffen()) return;
+  clearTimeout(advanceTimer);
+  station = null;
+  document.body.classList.remove("erzaehlt");
+  if (visualMika()) mikaLayer.hidden = false;
+  speak(questionParts);
 }
 
 function renderFeedback() {
@@ -442,7 +468,7 @@ function starteAufgaben() {
 start.addEventListener("click", begin);
 byId("restart").addEventListener("click", () => location.assign("/"));
 
-function spielMikaHinweis() {
+function spielHinweis() {
   const givenRound = round;
   const ready = () => {
     if (round !== givenRound || navigation.istOffen()) return;
@@ -453,7 +479,7 @@ function spielMikaHinweis() {
   mikaHintPlaying = true;
   clearTimeout(advanceTimer);
   advanceTimer = setTimeout(ready, 12000);
-  speak(round.feedback.hint, ready);
+  speak(visualMika() ? round.feedback.hint : round.feedback.text, ready);
 }
 
 function mikaAbschnitt(phase) {
@@ -462,6 +488,7 @@ function mikaAbschnitt(phase) {
   mikaPhase = phase;
   clearTimeout(advanceTimer);
   const transition = phase === "transition";
+  document.body.classList.toggle("erzaehlt", transition && soundEnabled);
   if (transition) {
     gameFallbackImg.src = task.uebergang.bild;
   }
@@ -471,6 +498,8 @@ function mikaAbschnitt(phase) {
   const progress = () => {
     if (givenRound !== round || phase !== mikaPhase || navigation.istOffen()) return;
     if (phase === "solution") mikaAbschnitt("result");
+    // Nach dem Lösungsweg wartet das Spiel auf Gelb, wie bei Fino und Nora.
+    else if (phase === "result" && round.feedback?.kind === "solution") return;
     else if (!transition && task.uebergang) mikaAbschnitt("transition");
     else goNext();
   };
@@ -490,7 +519,7 @@ function mikaAbschnitt(phase) {
 }
 
 function submitAnswer(input) {
-  if (navigation.istOffen() || game.hidden || choices.hidden || mikaHintPlaying || input === "") return false;
+  if (navigation.istOffen() || game.hidden || choices.hidden || station || mikaHintPlaying || input === "") return false;
   const choice = choiceButtons.find((button) => Number(button.value) === Number(input));
   if (choice?.disabled) return false;
   const next = evaluateAnswer(round, tasks[round.position], String(input));
@@ -501,7 +530,7 @@ function submitAnswer(input) {
     renderFeedback();
     if (round.feedback.kind === "hint") {
       if (choice) choice.disabled = true;
-      spielMikaHinweis();
+      spielHinweis();
     } else if (round.feedback.kind === "correct") {
       playEffect("correct");
       mikaAbschnitt("result");
@@ -513,6 +542,11 @@ function submitAnswer(input) {
   if (round.feedback.kind === "hint" && choice) choice.disabled = true;
   renderFeedback();
   playEffect(round.feedback.kind);
+  if (round.feedback.kind === "hint") {
+    spielHinweis();
+    byId("chapter").focus({ preventScroll: true });
+    return true;
+  }
   const completed = round;
   if (completed.feedback.kind === "correct") {
     const proceed = () => { if (round === completed) goNext(); };
@@ -546,6 +580,8 @@ function goNext(ueberspringen = false) {
   mikaPhase = null;
   const next = nextRound(round, ueberspringen);
   if (next === round) return;
+  station = null;
+  document.body.classList.remove("erzaehlt");
   const task = tasks[round.position];
   navigation.merke({
     titel: byId("question-number").textContent,
@@ -598,23 +634,25 @@ sound.addEventListener("click", async () => {
     await enableSound();
     if (vorlauf) spieleAuftakt();
     else if (visualMika() && mikaPhase) mikaAbschnitt(mikaPhase);
-    else if (visualMika() && mikaHintPlaying) spielMikaHinweis();
+    else if (mikaHintPlaying) spielHinweis();
     else if (lastSpokenParts.length) speak(lastSpokenParts);
   } else {
     soundEnabled = false;
     stopSpeech();
     updateSoundUI();
     if (vorlauf) starteAufgaben();
+    else if (station) endeStation();
     else if (visualMika() && mikaPhase) mikaAbschnitt(mikaPhase);
-    else if (visualMika() && mikaHintPlaying) spielMikaHinweis();
+    else if (mikaHintPlaying) spielHinweis();
     else voice.setReady(!game.hidden && !choices.hidden && !navigation.istOffen());
   }
 });
 
 function wiederholeAudio() {
   if (vorlauf) spieleAuftakt();
+  else if (station) spieleStation();
   else if (mikaPhase) mikaAbschnitt(mikaPhase);
-  else if (mikaHintPlaying) spielMikaHinweis();
+  else if (mikaHintPlaying) spielHinweis();
   else if (!game.hidden && !round.feedback?.advance) speak(questionParts);
   else if (lastSpokenParts.length) speak(lastSpokenParts);
 }
@@ -663,7 +701,7 @@ function controller(number) {
     location.assign("/");
     return;
   }
-  if (game.hidden) return;
+  if (game.hidden || station) return;
   if (!choices.hidden) choiceButtons[number - 1].click();
   else if (number === 4 && !advance.hidden) weiterZurNaechstenSzene();
 }

@@ -35,7 +35,7 @@ Unten auf dem Startbildschirm steht **Stand** mit sieben Zeichen. Dieselbe Kennu
 
 ### Alle drei Lernpfade mit dem Taster-Board steuern
 
-Am Startbildschirm startet **Grün Mika**, **Blau Fino** und **Gelb Nora**. Im Spiel entsprechen die vier sichtbaren Antwortfelder den vier Tasterfarben. Richtige Antworten führen automatisch weiter. Mika spricht nach dem ersten Fehlversuch einen kurzen Tipp. Nach dem zweiten erklärt die Stimme den Rechenweg und die Handlung geht automatisch weiter. Bei den übrigen Lernpfaden zeigt das Spiel den gewohnten Hinweis und erklärt nach dem zweiten Fehler den Lösungsweg.
+Am Startbildschirm startet **Grün Mika**, **Blau Fino** und **Gelb Nora**. Im Spiel entsprechen die vier sichtbaren Antwortfelder den vier Tasterfarben. Alle drei Lernpfade folgen denselben Regeln: Erzählt wird nur mit Bild und Stimme. Richtige Antworten führen automatisch weiter. Nach dem ersten Fehler kommt ein Tipp, währenddessen zählt kein Tastendruck als Antwort. Nach dem zweiten erklärt die Stimme den Rechenweg, weiter geht es mit Gelb.
 
 Mit **Weiß** öffnest du das Menü **Zurück & Menü**. Weiß schließt es wieder. Im Menü gelten diese Funktionen:
 
