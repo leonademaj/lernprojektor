@@ -10,6 +10,20 @@ quelle=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 ziel=/opt/lernprojektor
 benutzer=$(id -un)
 
+# Dateien der App, die ein Update ersetzt (Spielstände, Karten und Sprachmodell bleiben unberührt).
+teile=(public server.py sprache.py lernpfade.json kiosk.sh)
+
+if [[ ${1:-} == --zurueck ]]; then
+    [[ -d $ziel.vorher ]] || { echo "Es gibt keinen vorherigen Stand." >&2; exit 1; }
+    for teil in "${teile[@]}"; do
+        sudo rm -rf -- "${ziel:?}/$teil"
+        if [[ -e $ziel.vorher/$teil ]]; then sudo cp -a -- "$ziel.vorher/$teil" "$ziel/"; fi
+    done
+    sudo systemctl restart lernprojektor.service
+    echo "Zurück auf Stand $(cat "$ziel/public/version.txt" 2>/dev/null || echo unbekannt). Jetzt neu starten: sudo reboot"
+    exit 0
+fi
+
 nfc=false
 mac_audio=false
 sprache=false
@@ -18,7 +32,7 @@ for option in "$@"; do
         --nfc) nfc=true ;;
         --mac-audio) mac_audio=true ;;
         --sprache) sprache=true ;;
-        *) echo "Aufruf: bash install.sh [--nfc] [--mac-audio] [--sprache]" >&2; exit 1 ;;
+        *) echo "Aufruf: bash install.sh [--nfc] [--mac-audio] [--sprache] | --zurueck" >&2; exit 1 ;;
     esac
 done
 
@@ -65,6 +79,14 @@ command -v labwc >/dev/null || {
 }
 
 sudo install -d -m 755 "$ziel"
+# Den laufenden Stand sichern, damit "bash install.sh --zurueck" ihn wiederherstellen kann.
+if [[ -f $ziel/server.py ]]; then
+    sudo rm -rf -- "${ziel:?}.vorher"
+    sudo install -d -m 755 "$ziel.vorher"
+    for teil in "${teile[@]}"; do
+        if [[ -e $ziel/$teil ]]; then sudo cp -a -- "$ziel/$teil" "$ziel.vorher/"; fi
+    done
+fi
 sudo cp -R -- "$quelle/public" "$quelle/server.py" "$quelle/lernpfade.json" "$quelle/sprache.py" "$quelle/kiosk.sh" "$ziel/"
 sudo chmod 755 "$ziel/kiosk.sh"
 

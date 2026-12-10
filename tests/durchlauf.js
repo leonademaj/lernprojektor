@@ -12,7 +12,7 @@ let fails=0; const ok=(c,t)=>{console.log((c?'OK   ':'FEHL ')+t); if(!c)fails++}
  p.on('response',r=>{if(r.status()>=400)errs.push(r.status()+' '+r.url())});
  if(!S)p.screenshot=async()=>{};
  p.on('dialog',d=>d.accept());
- await p.addInitScript(()=>{const o=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(localStorage.schnell)this.playbackRate=16;const l=JSON.parse(localStorage.log||'[]');l.push([location.pathname,this.src.split('/').pop(),document.body.classList.contains('erzaehlt')]);localStorage.log=JSON.stringify(l);return o.call(this)}});
+ await p.addInitScript(()=>{const o=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){localStorage.letzteLautstaerke=this.volume;if(localStorage.schnell)this.playbackRate=16;const l=JSON.parse(localStorage.log||'[]');l.push([location.pathname,this.src.split('/').pop(),document.body.classList.contains('erzaehlt')]);localStorage.log=JSON.stringify(l);return o.call(this)}});
  const press=async n=>{await ctl('button/'+n);await sleep(700)};
  const bis=async(f,ms=60000)=>{const t=Date.now();while(Date.now()-t<ms){const w=await p.evaluate(f).catch(()=>null);if(w)return w;await sleep(300)}return null};
  const api=u=>fetch(P+u).then(a=>a.json());
@@ -23,6 +23,17 @@ let fails=0; const ok=(c,t)=>{console.log((c?'OK   ':'FEHL ')+t); if(!c)fails++}
  const wort=n=>{const e='null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn'.split(' '),z='zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig'.split(' ');return n===100?'hundert':n<20?e[n]:n%10===0?z[n/10-2]:(n%10===1?'ein':e[n%10])+'und'+z[Math.floor(n/10)-2]};
  const sage=async w=>{await ctl('sage/'+encodeURIComponent(w));await sleep(1200)};
 
+ const zuHoch=new Set(), geprueft=new Set();
+ async function passt(name,art='frage'){
+  await sleep(600);
+  for(const [w,h] of [[1024,768],[1920,1080],[1280,720]]){
+   await p.setViewportSize({width:w,height:h});await sleep(150);
+   const mehr=await p.evaluate(()=>{const e=document.querySelector('#fino-auswahl')?.closest('#panel')||document.querySelector('#answer-choices').closest('.hero-copy');return e.scrollHeight-e.clientHeight});
+   if(mehr>1)zuHoch.add(`${name} ${art} ${w}x${h} (+${mehr}px)`);
+   if(S&&!geprueft.has(name+art+w)){geprueft.add(name+art+w);await p.screenshot({path:`${S}/${name}-${art}-${w}.png`})}
+  }
+ }
+
  async function zusatz(){
   await p.goto(P+'/erwachsene.html');await sleep(1200);
   const zeilen=await p.$$eval('#runden tr',r=>r.map(z=>[...z.cells].map(c=>c.textContent)));
@@ -31,23 +42,52 @@ let fails=0; const ok=(c,t)=>{console.log((c?'OK   ':'FEHL ')+t); if(!c)fails++}
   ok(fertig('Mika')[2]==='6'&&fertig('Fino')[2]==='10'&&Number(fertig('Mika')[4])>=2&&Number(fertig('Mika')[5])>=1,'Erwachsenenseite: Zählwerte passen '+fertig('Mika').slice(2,9).join('/'));
   ok((await p.textContent('#geraet')).includes('Stand'+'testbau'),'Erwachsenenseite: Gerätewerte');
   await p.screenshot({path:`${S}/erwachsene.png`,fullPage:true});
+  // Lernkarte auf der Erwachsenenseite zuordnen
+  await ctl('card/CCCCCCCC');await sleep(2600);
+  ok((await p.textContent('#karte')).includes('noch nicht zugeordnet'),'Karte: neue Karte wird angezeigt');
+  await p.click('#zuordnen [data-modul="muster"]');await sleep(800);
+  ok((await p.textContent('#karte')).includes('startet Nora'),'Karte: auf der Erwachsenenseite zugeordnet');
+  await p.screenshot({path:`${S}/erwachsene-karte.png`,fullPage:true});
+  await ctl('card/');await sleep(500);await p.goto(P+'/');await sleep(900);await ctl('card/CCCCCCCC');await sleep(1800);
+  ok(path()==='/muster/','Karte: neu zugeordnete Karte startet Nora');
+  await ctl('card/');await sleep(500);
+  await p.goto(P+'/erwachsene.html');await sleep(1000);await ctl('card/CCCCCCCC');await sleep(2600);
+  await p.click('#zuordnen [data-modul=""]');await sleep(800);
+  ok((await p.textContent('#karte')).includes('noch nicht zugeordnet'),'Karte: Zuordnung entfernt');
+  await ctl('card/');
+  // Lautstärke gilt für die Ansagen
+  await p.fill('#laut','40');await p.dispatchEvent('#laut','change');await sleep(600);
+  await p.goto(P+'/mika/?start=1');
+  ok((await api('/api/status')).lautstaerke===40&&await bis(()=>Number(localStorage.letzteLautstaerke)===0.4,15000),'Lautstärke 40 % kommt bei den Ansagen an');
+  await menu();
+  await p.goto(P+'/erwachsene.html');await sleep(1000);
+  await p.fill('#laut','100');await p.dispatchEvent('#laut','change');
   await p.click('#loeschen');await sleep(800);
   ok((await p.$$('#runden tr')).length===0&&(await api('/api/protokoll')).length===0,'Protokoll löschen');
 
-  for(const [n,ziel,name] of [[1,'/mika/','mika'],[3,'/fino/','fino'],[4,'/muster/','nora']]){
-   await p.goto(P+'/');await sleep(900);await press(n);await sleep(1000);
+  ok(zuHoch.size===0,'Aufgabenspalte passt bei 1024x768, 1280x720, 1920x1080 '+[...zuHoch].join(', '));
+  for(const [n,ziel,name,ruf] of [[1,'/mika/','mika','mika'],[3,'/fino/','fino','blau'],[4,'/muster/','nora','nora']]){
+   await p.goto(P+'/');await sleep(1500);
+   ok((await api('/api/status')).hoert,name+': Startbildschirm hört zu');
+   await sage('banane');ok(path()==='/',name+': Unklares startet nichts');
+   await sage(ruf);await sleep(800);
+   ok(path()===ziel,name+`: "${ruf}" startet das Abenteuer`);
    ok(await offen(),name+': Dienst hört bei offener Aufgabe zu');
    ok(await p.$('#hoert:visible')!==null,name+': Zeichen "Ich höre zu"');
    const vor=await p.evaluate(nummer);
    await sage('banane');await sage('wiederholen');
    ok(await p.evaluate(nummer)===vor&&await offen(),name+': Unklares lässt die Aufgabe offen, "wiederholen" liest neu vor');
-   await sage(wort(await loesung()));
-   let weiter=false;for(let i=0;i<150&&!weiter;i++){if(await p.$('#continue:visible, #fino-weiter:visible'))await press(4);weiter=Number(await p.evaluate(nummer))===2;await sleep(300)}
+   const zahl=await loesung();await ctl('sage/'+encodeURIComponent(wort(zahl)));
+   ok(await bis(()=>document.querySelector('#hoert')?.textContent.startsWith('✓ Verstanden'),4000),name+': zeigt das Verstandene an');
+   await sleep(600);let weiter=false;for(let i=0;i<150&&!weiter;i++){if(await p.$('#continue:visible, #fino-weiter:visible'))await press(4);weiter=Number(await p.evaluate(nummer))===2;await sleep(300)}
    ok(weiter,name+': gesprochene richtige Zahl wird gewertet');
    const eintraege=await api('/api/protokoll');
    ok(eintraege.some(e=>e.eingabe==='sprache'&&e.richtig&&e.modul===(name==='nora'?'muster':name)),name+': Protokoll vermerkt Sprache');
-   await offen();await menu();await sleep(800);
-   ok(path()==='/'&&!(await api('/api/status')).hoert,name+': im Menü hört der Dienst nicht');
+   await offen();await press(5);await sleep(600);
+   ok(!(await api('/api/status')).hoert,name+': im Spielmenü hört der Dienst nicht');
+   await press(5);await offen();
+   await ctl('sage/'+encodeURIComponent('hauptmenü'));await sleep(1500);
+   ok(path()==='/',name+': "hauptmenü" führt zum Start');
    await press(n);await sleep(2500);
    const knopf=await p.evaluate(()=>document.querySelector('#start, #los')&&[...document.querySelectorAll('#start, #los, #von-vorn')].filter(e=>e.tagName==='BUTTON'&&e.getClientRects().length).map(e=>e.textContent.trim()).join(' | '));
    ok(/Weiter/.test(knopf)&&/Von vorn/.test(knopf),name+': Angebot nach Neustart: '+knopf);
@@ -97,13 +137,14 @@ let fails=0; const ok=(c,t)=>{console.log((c?'OK   ':'FEHL ')+t); if(!c)fails++}
    if(s.fin)break;
    if(!gepr&&await p.$('body.erzaehlt #game:not([hidden])')){gepr=true;await p.screenshot({path:`${S}/${name}-uebergang.png`});await press(5);ok(await p.$('dialog[open]')!==null,name+': Menü im Übergang');await press(5);await sleep(300)}
    const key=s.v?s.q+s.k.slice(0,3):'';
+   if(s.v&&key!==last&&s.v.every(x=>!x[1])) await passt(name);
    if(s.v&&key!==last&&s.v.every(x=>!x[1])){
      last=key;count++;await sleep(500);
      let sol;if(s.k.length)sol=2*s.k[2]-s.k[1];else{const m=s.q.match(/(\d+)\D*?([+−×])\s*(\d+)/);sol=m[2]=='+'?+m[1]+ +m[3]:m[2]=='×'?m[1]*m[3]:m[1]-m[3]}
      if(name==='fino'&&s.v.some(x=>x[0]===0))ok(false,'Fino bietet 0 an');
      const r=s.v.findIndex(x=>x[0]===sol)+1, w=s.v.map((x,i)=>i+1).filter(i=>i!==r);
      if(!review){review=true;await press(5);await press(1);await press(5);await press(5);await press(3);await sleep(500);ok(await p.$('dialog[open]')===null&&await p.$('#answer-choices:visible, #fino-auswahl:visible')!==null,name+': Menü, Rückblick, Wiederholen, zurück zur Aufgabe')}
-     if(count<=2){await press(w[0]);await sleep(900);if(count===2){const nr=()=>p.evaluate(()=>document.querySelector('#question-number, #ort').textContent);const vor=await nr();await press(w[1]);await sleep(10000);ok(await nr()===vor&&await p.$('#continue:visible, #fino-weiter:visible')!==null,name+': nach 2. Fehler wartet das Spiel auf Gelb');continue}}
+     if(count<=2){await press(w[0]);await sleep(900);await passt(name,'tipp');if(count===2){const nr=()=>p.evaluate(()=>document.querySelector('#question-number, #ort').textContent);const vor=await nr();await press(w[1]);await sleep(10000);await passt(name,'weg');ok(await nr()===vor&&await p.$('#continue:visible, #fino-weiter:visible')!==null,name+': nach 2. Fehler wartet das Spiel auf Gelb');continue}}
      await press(r);
    } else if(s.weiter){await sleep(600);await press(4)}
    await sleep(400);

@@ -40,6 +40,16 @@ beobachteProjektor({
   }
 });
 
+// Auf dem Pi darf das Kind das Abenteuer auch ansagen (nur mit installierter Spracherkennung).
+if (window.projektorLokal) {
+  const hoere = daten => fetch("/api/hoeren", { method: "POST", keepalive: true,
+    headers: { "Content-Type": "application/json" }, body: JSON.stringify(daten) }).catch(() => {});
+  const melde = () => { if (!wechsel) hoere({ start: true }); };
+  melde();
+  setInterval(melde, 3000);
+  window.addEventListener("pagehide", () => { wechsel = true; hoere({ zahlen: [] }); });
+}
+
 document.addEventListener("keydown", event => {
   tasterTastatur(event, wählePfad);
 });

@@ -5,3 +5,8 @@
 .erwachsene .tabelle { overflow-x: auto; margin-bottom: 1rem; }
 .erwachsene table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .erwachsene :is(th, td) { padding: .35rem .5rem; border-bottom: 1px solid #35505a; }
+.erwachsene .regler { display: flex; justify-content: center; align-items: center; gap: 1rem; }
+.erwachsene input[type=range] { width: min(100%, 22rem); }
+.erwachsene [aria-pressed="true"] { outline: 4px solid #fff; }
+.erwachsene button:disabled { opacity: .45; }
+.erwachsene [hidden] { display: none; }

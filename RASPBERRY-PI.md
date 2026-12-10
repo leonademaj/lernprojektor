@@ -106,7 +106,7 @@ Wird ein Abenteuer verlassen oder der Pi ausgeschaltet, bietet derselbe Lernpfad
 
 ## Für Erwachsene: Gerät und Beobachtungen
 
-Öffne am Mac über den SSH-Tunnel aus Abschnitt 2 [http://127.0.0.1:9876/erwachsene.html](http://127.0.0.1:9876/erwachsene.html). Die Seite zeigt Stand, Tasten, Kartenleser und Sprache sowie je Runde: beantwortete Aufgaben, sofort richtige Antworten, Tipps, Lösungswege, Wiederholungen, Übersprungenes und die mittlere Antwortzeit. **Als CSV speichern** liefert alle Einzelereignisse. Es werden keine Namen und keine Tonaufnahmen gespeichert, die Daten liegen nur auf dem Pi unter `/var/lib/lernprojektor/`.
+Öffne am Mac über den SSH-Tunnel aus Abschnitt 2 [http://127.0.0.1:9876/erwachsene.html](http://127.0.0.1:9876/erwachsene.html). Dort stellst du auch die **Lautstärke** der Ansagen ein und ordnest Lernkarten zu. Die Seite zeigt Stand, Tasten, Kartenleser und Sprache sowie je Runde: beantwortete Aufgaben, sofort richtige Antworten, Tipps, Lösungswege, Wiederholungen, Übersprungenes und die mittlere Antwortzeit. **Als CSV speichern** liefert alle Einzelereignisse. Es werden keine Namen und keine Tonaufnahmen gespeichert, die Daten liegen nur auf dem Pi unter `/var/lib/lernprojektor/`.
 
 ## Antworten sprechen (optional, ohne Internet)
 
@@ -123,7 +123,14 @@ bash install.sh --sprache
 sudo reboot
 ```
 
-Wartet eine Aufgabe auf die Antwort, erscheint **🎤 Ich höre zu**. Das Kind sagt die Zahl oder „wiederholen“. Erkannt werden nur die vier sichtbaren Zahlen. Alles andere lässt die Aufgabe offen. Während erzählt wird und im Menü hört der Pi nicht zu, und ein Tastendruck beendet das Zuhören. Die Tasten funktionieren immer. Der Browser der Kinder braucht dafür keine Mikrofonfreigabe.
+Sobald der Pi zuhört, erscheint **🎤 Ich höre zu**, nach einem erkannten Wort **✓ Verstanden**.
+
+| Wo | Das Kind sagt |
+| --- | --- |
+| Startbildschirm | „Mika“, „Fino“, „Nora“ oder „Grün“, „Blau“, „Gelb“ |
+| Offene Aufgabe | eine der vier sichtbaren Zahlen, „wiederholen“ oder „Hauptmenü“ |
+
+Alles andere ändert nichts. Während erzählt wird, im Spielmenü und im Finale hört der Pi nicht zu. Ein Tastendruck beendet das Zuhören, so wird nichts doppelt gewertet. Die Tasten funktionieren immer. Ob das kleine Modell jeden Namen kennt, zeigt erst der Test am Gerät; die Farbwörter sind die Ausweichmöglichkeit. Meldungen zu unbekannten Wörtern stehen in `journalctl -u lernprojektor.service`.
 
 Zum Abschalten: `sudo rm -r /opt/lernprojektor/modell-de && sudo systemctl restart lernprojektor.service`
 
@@ -136,19 +143,42 @@ cd ~/lernprojektor-freigabe/lernprojektor-*
 bash install.sh --nfc
 ```
 
-Dieser Schritt installiert die benötigten PC/SC-Pakete und benötigt einmalig Zugriff auf die Paketquellen, sofern die Pakete noch fehlen. Starte danach einmal mit `sudo reboot` neu. Leser in USB einstecken, Karte auflegen und im Mac-Bedienfeld die **Kartenkennung** ablesen. Alternativ zeigt `curl -fsS http://127.0.0.1:8765/api/status` die Kennung direkt im SSH-Terminal des Pi.
+Dieser Schritt installiert die benötigten PC/SC-Pakete und benötigt einmalig Zugriff auf die Paketquellen, sofern die Pakete noch fehlen. Starte danach einmal mit `sudo reboot` neu.
+
+**Karten zuordnen:** Leser in USB einstecken, am Mac die [Erwachsenenseite](http://127.0.0.1:9876/erwachsene.html) öffnen (SSH-Tunnel aus Abschnitt 2), eine Karte auflegen und **Mika**, **Fino** oder **Nora** anklicken. **Zuordnung entfernen** macht die Karte wieder frei. Danach die Karte kurz wegnehmen: Beim nächsten Auflegen auf dem Startbildschirm startet das Abenteuer.
+
+Ohne Mac geht es auch im Terminal. Die Kennung zeigt `curl -fsS http://127.0.0.1:8765/api/status`:
 
 ```bash
 sudo python3 /opt/lernprojektor/server.py --bind-card KARTENKENNUNG fino
 ```
 
-Setze die abgelesene Kennung anstelle von `KARTENKENNUNG` ein. Für Mika lies die zweite Karte aus und führe den gleichen Befehl mit deren Kennung und `mika` aus. Nimm die Karte kurz weg und lege sie auf dem Startbildschirm erneut auf. Der zugeordnete Lernpfad startet automatisch. Eine während des Spiels aufgelegte Karte unterbricht das Abenteuer nicht. Entferne und präsentiere die Karte am Startbildschirm erneut, wenn du ein weiteres Abenteuer starten möchtest. Die Zuordnungen liegen auf dem Pi unter `/etc/lernprojektor/cards.json`. Die Software liest ausschließlich die werksseitige Kennung. Auf die Karte wird nichts geschrieben.
+Eine Zuordnung von der Erwachsenenseite hat Vorrang vor der im Terminal angelegten. Eine während des Spiels aufgelegte Karte unterbricht das Abenteuer nicht. Auf die Karte wird nichts geschrieben, die Software liest nur ihre werksseitige Kennung, und die Zuordnung liegt auf dem Pi.
 
 Ohne Leser lässt sich der Direktstart in der Vercel-Vorschau über `/?nfc-test` ausprobieren. Dort startet das Abenteuer nach der Karte noch mit Grün, weil Browser Ton erst nach einer Eingabe auf der Seite erlauben.
 
 Für weitere Lernpfade liegen die Mediendateien im Ordner `public/`. Eine neue Episode braucht dort eine eigene Startseite und einen Eintrag in `lernpfade.json`. Ein Lernpfad kann mehreren Karten zugeordnet werden. Fino übt drei der Kernaufgabenreihen aus **LehrplanPLUS Grundschule Mathematik 1/2, M1/2 1.2**. [Fachlehrplan Mathematik 1/2](https://www.lehrplanplus.bayern.de/fachlehrplan/grundschule/1_2/mathematik)
 
+## Aktualisieren und zurückkehren
+
+Ein Update ist dieselbe Installation mit der neuen ZIP in einem frischen Ordner. Spielstände, Protokoll, Kartenzuordnungen und das Sprachmodell bleiben erhalten. Der bisherige Stand wird dabei gesichert. Läuft der neue nicht wie erwartet:
+
+```bash
+bash install.sh --zurueck
+sudo reboot
+```
+
+Das stellt genau den Stand vor dem letzten Update wieder her.
+
 ## Status prüfen
+
+Bei Problemen sammelt ein Befehl alles Nötige in `diagnose.txt`, ohne etwas zu ändern:
+
+```bash
+bash diagnose.sh
+```
+
+Die Datei enthält Gerätedaten, Dienstmeldungen, angeschlossene USB-Geräte und Kartenkennungen, aber keine Passwörter. Einzeln:
 
 ```bash
 systemctl status lernprojektor.service

@@ -9,6 +9,19 @@
   <h1>Für Erwachsene</h1>
   <h2>Gerät</h2>
   <dl id="geraet"></dl>
+  <h2>Lautstärke</h2>
+  <p class="regler"><input id="laut" type="range" min="10" max="100" step="10" aria-label="Lautstärke der Ansagen"> <output id="laut-wert"></output></p>
+  <section id="karten" hidden>
+    <h2>Lernkarten</h2>
+    <p id="karte" role="status"></p>
+    <div class="controls" id="zuordnen">
+      <button type="button" data-modul="mika">Mika</button>
+      <button type="button" data-modul="fino">Fino</button>
+      <button type="button" data-modul="muster">Nora</button>
+      <button type="button" data-modul="">Zuordnung entfernen</button>
+    </div>
+    <p class="hint" id="kartenliste"></p>
+  </section>
   <h2>Beobachtungen</h2>
   <p class="hint">Anonym, nur auf diesem Gerät. Eine Zeile je Runde.</p>
   <div class="tabelle"><table>

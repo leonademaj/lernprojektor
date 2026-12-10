@@ -708,6 +708,7 @@ function projektionEingabe(befehl) {
     return;
   }
   if (befehl === "home") {
+    window.lern.protokoll("abbruch");
     location.assign("/");
   } else if (navigation.istOffen()) return;
   else if (befehl === "ok") {

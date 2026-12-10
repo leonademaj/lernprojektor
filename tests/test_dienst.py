@@ -83,6 +83,40 @@ class Dienst(unittest.TestCase):
         self.assertFalse(self.hole("/api/status")["sprache"])
 
 
+    def test_karte_zuordnen(self):
+        alt = server.CONFIG
+        server.CONFIG = server.DATEN / "vorgabe.json"
+        self.addCleanup(setattr, server, "CONFIG", alt)
+        server.CONFIG.write_text(json.dumps({"AAAAAAA1": "mika"}))
+        self.assertEqual(self.sende("/api/karte", {"uid": "AAAAAAA1", "modul": "fino"}), 400)  # liegt nicht auf
+        self.state.scan("ready", "AAAAAAA1")
+        self.assertEqual(self.sende("/api/karte", {"uid": "BBBBBBBB", "modul": "fino"}), 400)
+        self.assertEqual(self.sende("/api/karte", {"uid": "AAAAAAA1", "modul": "x"}), 400)
+        self.assertEqual(self.sende("/api/karte", {"uid": "AAAAAAA1", "modul": ["fino"]}), 400)
+        self.assertEqual(self.sende("/api/karte", {"uid": "AAAAAAA1", "modul": "fino"}), 200)
+        self.assertEqual(self.hole("/api/karten"), {"AAAAAAA1": "fino"})
+        # Wirkt beim nächsten Auflegen, die liegende Karte startet nichts.
+        self.assertEqual(self.state.card["url"], "/mika/?start=1")
+        self.state.scan("ready")
+        self.state.scan("ready", "AAAAAAA1")
+        self.assertEqual(self.state.card["url"], "/fino/?start=1")
+        self.assertEqual(self.sende("/api/karte", {"uid": "AAAAAAA1", "modul": None}), 200)
+        self.assertEqual(self.hole("/api/karten"), {})
+
+    def test_lautstaerke(self):
+        self.assertEqual(self.hole("/api/status")["lautstaerke"], 100)
+        self.assertEqual(self.sende("/api/einstellungen", {"lautstaerke": 60}), 200)
+        self.assertEqual(self.hole("/api/status")["lautstaerke"], 60)
+        for falsch in (0, 101, "60", True):
+            self.assertEqual(self.sende("/api/einstellungen", {"lautstaerke": falsch}), 400)
+
+    def test_zuhoeren_am_start(self):
+        self.assertEqual(self.sende("/api/hoeren", {"start": True}), 200)
+        self.assertEqual(sprache.START["blau"], "demo")
+        self.assertEqual(sprache.aufgabe([14])["hauptmenü"], "home")
+        self.assertEqual(sprache.aufgabe([]), {})
+
+
 class Sprache(unittest.TestCase):
     def ohr(self, text, **optionen):
         befehle = []
@@ -113,15 +147,16 @@ class Sprache(unittest.TestCase):
 
     def test_erkannte_zahl_einmal(self):
         ohr, befehle = self.ohr(["vierzehn"])
-        ohr.hoere([10, 14])
+        ohr.hoere(sprache.aufgabe([10, 14]))
         self.assertTrue(self.warte(lambda: befehle))
         time.sleep(0.3)
         self.assertEqual(befehle, ["sprache:14"])
+        self.assertEqual(ohr.verstanden[1], "14")
         self.assertFalse(ohr.hoert)
 
     def test_andere_zahl_zaehlt_nicht(self):
         ohr, befehle = self.ohr(["fünfzehn"])
-        ohr.hoere([10, 14])
+        ohr.hoere(sprache.aufgabe([10, 14]))
         time.sleep(0.4)
         self.assertEqual(befehle, [])
         self.assertTrue(ohr.hoert)
@@ -131,7 +166,7 @@ class Sprache(unittest.TestCase):
         ohr, befehle = self.ohr(text)
         state = server.State()
         state.ohr = ohr
-        ohr.hoere([14])
+        ohr.hoere(sprache.aufgabe([14]))
         state.push("button:1", button=1)
         text.append("vierzehn")
         time.sleep(0.4)
@@ -140,19 +175,19 @@ class Sprache(unittest.TestCase):
 
     def test_ohne_meldung_endet_es(self):
         ohr, _ = self.ohr([], dauer=0.3)
-        ohr.hoere([14])
+        ohr.hoere(sprache.aufgabe([14]))
         for _ in range(5):
             time.sleep(0.15)
-            ohr.hoere([14])
+            ohr.hoere(sprache.aufgabe([14]))
         self.assertTrue(ohr.hoert)
         self.assertEqual(ohr.durchgang, 1)
         self.assertTrue(self.warte(lambda: not ohr.hoert))
 
     def test_fehlendes_mikrofon(self):
         ohr = sprache.Ohr(lambda befehl: None, lambda woerter: None, aufnahme=[sys.executable, "-c", ""])
-        ohr.hoere([14])
+        ohr.hoere(sprache.aufgabe([14]))
         self.assertTrue(self.warte(lambda: ohr.gestoert_bis > 0 and not ohr.hoert))
-        ohr.hoere([14])
+        ohr.hoere(sprache.aufgabe([14]))
         self.assertFalse(ohr.hoert)
 
 

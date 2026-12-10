@@ -1,7 +1,8 @@
 """Offline-Sprachantworten auf dem Pi: Mikrofon über arecord, Erkennung mit Vosk.
 
-Gehört wird nur, während eine Aufgabe auf die Antwort wartet, und nur auf die
-gerade sichtbaren Zahlen. Alles andere lässt die Aufgabe offen. Es wird nichts
+Gehört wird nur auf dem Startbildschirm (Namen oder Farben der Abenteuer) und
+während eine Aufgabe auf die Antwort wartet (die sichtbaren Zahlen,
+"wiederholen", "hauptmenü"). Alles andere ändert nichts. Es wird nichts
 gespeichert und nichts ins Netz übertragen.
 """
 import json
@@ -10,7 +11,9 @@ import threading
 import time
 
 AUFNAHME = ["arecord", "-q", "-t", "raw", "-f", "S16_LE", "-r", "16000", "-c", "1"]
-WIEDERHOLEN = ("wiederholen", "noch mal", "noch einmal")
+# Wort -> Befehl an die Spielseite
+START = {"mika": "mika", "fino": "demo", "nora": "muster", "grün": "mika", "blau": "demo", "gelb": "muster"}
+SONSTIGE = {"wiederholen": "repeat", "noch mal": "repeat", "noch einmal": "repeat", "hauptmenü": "home"}
 EINER = ("null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn "
          "vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn").split()
 ZEHNER = "zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig".split()
@@ -27,6 +30,17 @@ def zahlwort(zahl):
     return ("ein" if eins == 1 else EINER[eins]) + "und" + ZEHNER[zehn - 2]
 
 
+def aufgabe(zahlen):
+    """Befehle, solange eine Aufgabe mit diesen Antwortzahlen offen ist."""
+    if not zahlen:
+        return {}
+    return {**{zahlwort(zahl): f"sprache:{zahl}" for zahl in zahlen}, **SONSTIGE}
+
+
+def anzeige(wort, befehl):
+    return befehl.removeprefix("sprache:") if befehl.startswith("sprache:") else wort.capitalize()
+
+
 def vosk_erkenner(modell_pfad):
     from vosk import KaldiRecognizer, Model, SetLogLevel
     SetLogLevel(-1)
@@ -40,33 +54,32 @@ class Ohr:
         self.lock = threading.Lock()
         self.durchgang = 0
         self.hoert = False
-        self.zahlen, self.ende = [], 0
+        self.befehle, self.ende = {}, 0
         self.gestoert_bis = 0  # nach einem Mikrofonfehler kurz Ruhe geben
+        self.verstanden = None  # (Nummer, Anzeigetext, Zeitpunkt)
 
-    def hoere(self, zahlen):
-        """Zuhören beginnen oder verlängern; eine leere Liste beendet es.
+    def hoere(self, befehle):
+        """Zuhören beginnen oder verlängern; ohne Befehle endet es.
 
         Die Spielseite meldet sich alle paar Sekunden. Bleibt sie stumm (Seite weg,
         Absturz), endet das Zuhören nach kurzer Zeit von selbst.
         """
         with self.lock:
-            if zahlen and time.monotonic() < self.gestoert_bis:
+            if befehle and time.monotonic() < self.gestoert_bis:
                 return
             self.ende = time.monotonic() + self.dauer
-            if zahlen and self.hoert and zahlen == self.zahlen:
+            if befehle and self.hoert and befehle == self.befehle:
                 return
-            self.zahlen = zahlen
+            self.befehle = befehle
             self.durchgang += 1
-            nummer, self.hoert = self.durchgang, bool(zahlen)
-        if zahlen:
-            threading.Thread(target=self._lauf, args=(nummer, zahlen), daemon=True).start()
+            nummer, self.hoert = self.durchgang, bool(befehle)
+        if befehle:
+            threading.Thread(target=self._lauf, args=(nummer, befehle), daemon=True).start()
 
     def stopp(self):
-        self.hoere([])
+        self.hoere({})
 
-    def _lauf(self, nummer, zahlen):
-        befehle = {zahlwort(zahl): f"sprache:{zahl}" for zahl in zahlen}
-        befehle.update(dict.fromkeys(WIEDERHOLEN, "repeat"))
+    def _lauf(self, nummer, befehle):
         prozess = None
         try:
             erkenner = self.erkenner(list(befehle))
@@ -77,13 +90,15 @@ class Ohr:
                     raise OSError("Das Mikrofon liefert keinen Ton")
                 self.gestoert_bis = 0
                 if erkenner.AcceptWaveform(block):
-                    befehl = befehle.get(json.loads(erkenner.Result()).get("text", ""))
+                    wort = json.loads(erkenner.Result()).get("text", "")
+                    befehl = befehle.get(wort)
                     if befehl:
                         with self.lock:
                             # Eine Taste oder ein neuer Durchgang war schneller: verwerfen.
                             if nummer == self.durchgang:
                                 self.durchgang += 1
                                 self.hoert = False
+                                self.verstanden = (self.durchgang, anzeige(wort, befehl), time.monotonic())
                                 self.melde(befehl)
                         break
         except Exception as fehler:

@@ -1,5 +1,7 @@
 # Testplan für den Pi zu Hause
 
+Klappt etwas nicht: `bash diagnose.sh` ausführen und die `diagnose.txt` weitergeben.
+
 ## Vorher
 
 - [ ] `bash install.sh --nfc` (mit Mikrofon zusätzlich `--sprache`), dann `sudo reboot`
@@ -12,9 +14,10 @@
 - [ ] Alle fünf Tasten wirken, die Farben stimmen mit dem Bild überein
 - [ ] Ton kommt aus dem gewünschten Ausgang, jede Stimme ist verständlich (besonders die Übergänge bei Nora)
 - [ ] Beamerbild vollständig sichtbar, Zahlen und Punktefelder vom Kinderplatz aus lesbar
-- [ ] Karte auflegen startet das richtige Abenteuer
+- [ ] Jede Karte auf der Erwachsenenseite zuordnen, danach startet Auflegen das richtige Abenteuer
+- [ ] Lautstärke so einstellen, dass die Stimme am Kinderplatz gut zu hören ist
 - [ ] Mitten im Spiel Strom trennen, neu starten: „weiterspielen“ erscheint und führt zur richtigen Aufgabe
-- [ ] Mit Mikrofon: fünf Zahlen sprechen, zweimal etwas Unsinniges sagen, einmal währenddessen eine Taste drücken
+- [ ] Mit Mikrofon: jedes Abenteuer per Namen starten, fünf Zahlen sprechen, „Hauptmenü“ sagen, zweimal etwas Unsinniges sagen, einmal währenddessen eine Taste drücken
 
 ## Mit einem Kind
 

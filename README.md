@@ -24,7 +24,7 @@ python3 -m http.server 9875 --bind 127.0.0.1 --directory public
 
 Öffne [http://127.0.0.1:9875](http://127.0.0.1:9875).
 
-Ein verlassenes Abenteuer lässt sich fortsetzen. Unter `/erwachsene.html` stehen die anonymen Beobachtungen je Runde (in der Vorschau nur im eigenen Browser). Die Zuordnung zum Lehrplan steht in [LEHRPLAN.md](LEHRPLAN.md), der Ablauf für den Test zu Hause in [TESTPLAN.md](TESTPLAN.md).
+Ein verlassenes Abenteuer lässt sich fortsetzen. Unter `/erwachsene.html` stehen Lautstärke und die anonymen Beobachtungen je Runde (in der Vorschau nur im eigenen Browser), auf dem Pi zusätzlich Gerätestatus und Kartenzuordnung. Die Zuordnung zum Lehrplan steht in [LEHRPLAN.md](LEHRPLAN.md), der Ablauf für den Test zu Hause in [TESTPLAN.md](TESTPLAN.md).
 
 ## Automatische Prüfungen
 

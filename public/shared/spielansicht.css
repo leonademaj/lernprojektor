@@ -214,9 +214,9 @@ body.spielansicht {
   font-size: clamp(.83rem, 2vmin, 1.3rem);
   line-height: 1.25;
 }
-.spielansicht .punktefelder { display: flex; flex-wrap: wrap; gap: .38rem; }
-.spielansicht .zehnerfeld { flex: 0 0 auto; gap: 2px; padding: 3px; }
-.spielansicht .zehnerfeld span { width: clamp(8px, 1.95vmin, 22px); }
+.spielansicht .punktefelder { display: flex; flex-wrap: wrap; gap: .5rem; }
+.spielansicht .zehnerfeld { flex: 0 0 auto; gap: 3px; padding: 4px; }
+.spielansicht .zehnerfeld span { width: clamp(11px, 2.9vmin, 32px); }
 .spielansicht .punktebild[data-material="seil"] .zehnerfeld span { border-radius: 3px; }
 .spielansicht .punktebild[data-material="lichtstein"] .zehnerfeld span { border-radius: 35% 50% 34% 50%; }
 
@@ -293,8 +293,8 @@ body:not(.spielansicht) :is(#fino-erzaehlung, #fino-frage, #fino-material, #fino
   max-width: none;
 }
 .fino.spielansicht #zaehlbild .reihe5 { gap: .25rem; }
-.fino.spielansicht #zaehlbild .tier { width: min(15%, 71px, 9vmin); }
-.fino.spielansicht #zaehlbild .tier.breit { width: min(18%, 95px, 12vmin); }
+.fino.spielansicht #zaehlbild .tier { width: min(19%, 120px, 12vmin); }
+.fino.spielansicht #zaehlbild .tier.breit { width: min(19%, 150px, 15vmin); }
 .fino.spielansicht #zaehlbild .tier b {
   bottom: -3px;
   padding-inline: .25em;

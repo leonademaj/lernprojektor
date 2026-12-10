@@ -8,18 +8,19 @@ function neueLernkarte(daten) {
   return karte.url;
 }
 
-// Sichtbares Zeichen, wann der Pi zuhört.
-function zeigeZuhoeren(an) {
+// Sichtbares Zeichen, wann der Pi zuhört und was er verstanden hat.
+function zeigeZuhoeren(an, verstanden) {
   let zeichen = document.getElementById("hoert");
-  if (!zeichen && an) {
+  if (!zeichen && (an || verstanden)) {
     zeichen = document.createElement("div");
     zeichen.id = "hoert";
-    zeichen.textContent = "🎤 Ich höre zu";
     zeichen.style.cssText = "position:fixed;left:2vmin;bottom:2vmin;z-index:30;padding:.4em .8em;" +
       "border-radius:2em;background:#10292c;color:#fff;font:700 clamp(1rem,3vmin,1.8rem) system-ui";
     document.body.append(zeichen);
   }
-  if (zeichen) zeichen.hidden = !an;
+  if (!zeichen) return;
+  zeichen.textContent = verstanden ? `✓ Verstanden: ${verstanden.text}` : "🎤 Ich höre zu";
+  zeichen.hidden = !an && !verstanden;
 }
 
 // Eingaben aus dem Mac-Bedienfeld nur nach Öffnen der aktuellen Seite übernehmen.
@@ -32,7 +33,8 @@ function beobachteProjektor({ status, eingabe }) {
       const antwort = await fetch("/api/status", { cache: "no-store", signal: AbortSignal.timeout(1800) });
       if (!antwort.ok) throw new Error("Lokaler Dienst nicht verfügbar");
       const daten = await antwort.json();
-      zeigeZuhoeren(daten.hoert);
+      zeigeZuhoeren(daten.hoert, daten.verstanden);
+      window.lern?.lautstaerke(daten.lautstaerke);
       status?.(daten);
       if (boot === daten.boot) {
         for (const [nummer, befehl] of daten.commands) {

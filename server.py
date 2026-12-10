@@ -36,11 +36,30 @@ UID_PATTERN = re.compile(r"[0-9A-F]{8,20}")
 PATHS = json.loads((ROOT / "lernpfade.json").read_text())
 
 
-def card_config():
+def lese_json(pfad):
     try:
-        return json.loads(CONFIG.read_text())
-    except FileNotFoundError:
+        wert = json.loads(pfad.read_text())
+    except (FileNotFoundError, ValueError):
         return {}
+    return wert if isinstance(wert, dict) else {}
+
+
+def schreibe_json(name, wert):
+    DATEN.mkdir(parents=True, exist_ok=True)
+    temporary = DATEN / (name + ".tmp")
+    temporary.write_text(json.dumps(wert))
+    temporary.replace(DATEN / name)
+
+
+def card_config():
+    # Zuordnungen von der Erwachsenenseite gehen den per Befehl angelegten vor.
+    alle = {**lese_json(CONFIG), **lese_json(DATEN / "karten.json")}
+    return {uid: pfad for uid, pfad in alle.items() if pfad}
+
+
+def lautstaerke():
+    wert = lese_json(DATEN / "einstellungen.json").get("lautstaerke")
+    return wert if type(wert) is int else 100
 
 
 class State:
@@ -93,17 +112,22 @@ class State:
                 "sprache": self.ohr is not None,
                 "hoert": self.ohr is not None and self.ohr.hoert,
                 "mikrofonFehler": self.ohr is not None and self.ohr.gestoert_bis > 0,
+                "verstanden": self.verstanden(),
+                "lautstaerke": lautstaerke(),
                 "commandId": self.command_id,
                 "commands": [[seq, cmd] for at, seq, cmd in self.commands
                              if time.monotonic() - at < 4],
             }
 
+    def verstanden(self):
+        zuletzt = self.ohr and self.ohr.verstanden
+        if zuletzt and time.monotonic() - zuletzt[2] < 3:
+            return {"id": zuletzt[0], "text": zuletzt[1]}
+        return None
+
 
 def lese_stand():
-    try:
-        return json.loads((DATEN / "stand.json").read_text())
-    except (FileNotFoundError, ValueError):
-        return {}
+    return lese_json(DATEN / "stand.json")
 
 
 def lese_protokoll():
@@ -129,11 +153,13 @@ def speichere_stand(daten):
             alle.pop(modul, None)
         else:
             alle[modul] = stand
-        DATEN.mkdir(parents=True, exist_ok=True)
-        temporary = DATEN / "stand.tmp"
-        temporary.write_text(json.dumps(alle))
-        temporary.replace(DATEN / "stand.json")
+        schreibe_json("stand.json", alle)
     return True
+
+
+def ordne_karte(uid, modul):
+    with DATEI_LOCK:
+        schreibe_json("karten.json", {**lese_json(DATEN / "karten.json"), uid: modul})
 
 
 def schreibe_protokoll(daten):
@@ -287,6 +313,8 @@ class Handler(SimpleHTTPRequestHandler):
             self.json_reply(self.state.status())
         elif path in ("/api/protokoll", "/api/stand"):
             self.json_reply(lese_protokoll() if path == "/api/protokoll" else lese_stand())
+        elif path == "/api/karten":
+            self.json_reply(card_config())
         elif path == "/api/audio":
             self.stream_audio()
         else:
@@ -337,7 +365,7 @@ class Handler(SimpleHTTPRequestHandler):
             AUDIO_SLOT.release()
 
     def do_POST(self):
-        if self.path not in ("/api/input", "/api/protokoll", "/api/stand", "/api/hoeren"):
+        if self.path not in tuple(f"/api/{name}" for name in ("input", "protokoll", "stand", "hoeren", "karte", "einstellungen")):
             self.send_error(404)
             return
         origin = self.headers.get("Origin")
@@ -365,11 +393,31 @@ class Handler(SimpleHTTPRequestHandler):
             return speichere_stand(daten)
         if self.path == "/api/hoeren":
             zahlen = daten.get("zahlen")
-            if not (isinstance(zahlen, list) and len(zahlen) <= 4
+            if daten == {"start": True}:
+                befehle = sprache.START
+            elif (isinstance(zahlen, list) and len(zahlen) <= 4
                     and all(type(z) is int and 0 <= z <= 100 for z in zahlen)):
+                befehle = sprache.aufgabe(zahlen)
+            else:
                 return False
             if self.state.ohr is not None:
-                self.state.ohr.hoere(zahlen)
+                self.state.ohr.hoere(befehle)
+            return True
+        if self.path == "/api/karte":
+            # Nur die gerade aufliegende Karte lässt sich ändern.
+            karte, modul = self.state.status()["card"], daten.get("modul")
+            if set(daten) != {"modul", "uid"} or not karte or daten["uid"] != karte["uid"]:
+                return False
+            if not (modul is None or (isinstance(modul, str) and modul in PATHS)):
+                return False
+            ordne_karte(karte["uid"], modul)
+            return True
+        if self.path == "/api/einstellungen":
+            wert = daten.get("lautstaerke")
+            if set(daten) != {"lautstaerke"} or type(wert) is not int or not 10 <= wert <= 100:
+                return False
+            with DATEI_LOCK:
+                schreibe_json("einstellungen.json", daten)
             return True
         command = daten.get("command")
         if not isinstance(command, str) or (command not in COMMANDS and not ANSWER.fullmatch(command)):
@@ -396,7 +444,7 @@ def main():
             parser.error("UID in Hexadezimalform eingeben")
         if path not in PATHS:
             parser.error(f"Lernpfad wählen ({', '.join(PATHS)})")
-        cards = card_config()
+        cards = json.loads(CONFIG.read_text()) if CONFIG.exists() else {}
         cards[uid] = path
         CONFIG.parent.mkdir(parents=True, exist_ok=True)
         temporary = CONFIG.with_suffix(".tmp")

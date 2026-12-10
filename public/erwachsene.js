@@ -43,6 +43,42 @@ async function zeigeProtokoll() {
   link.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" }));
 }
 
+let karte = null;
+
+async function zeigeKarten(aufliegend) {
+  karte = aufliegend;
+  const zuordnungen = await fetch("/api/karten", { cache: "no-store" }).then(a => a.json()).catch(() => ({}));
+  document.querySelector("#karten").hidden = false;
+  const name = zuordnungen[karte?.uid];
+  document.querySelector("#karte").textContent = !karte
+    ? "Lege eine Karte auf den Leser, um sie zuzuordnen."
+    : `Karte ${karte.uid} · ${name ? "startet " + namen[name] : "noch nicht zugeordnet"}`;
+  for (const taste of document.querySelectorAll("#zuordnen button")) {
+    taste.disabled = !karte;
+    taste.setAttribute("aria-pressed", String(Boolean(karte) && taste.dataset.modul === name));
+  }
+  document.querySelector("#kartenliste").textContent = Object.entries(zuordnungen)
+    .map(([uid, modul]) => `${uid}: ${namen[modul] ?? modul}`).join(" · ") || "Noch keine Karte zugeordnet.";
+}
+
+document.querySelector("#zuordnen").addEventListener("click", async (ereignis) => {
+  const modul = ereignis.target.dataset.modul;
+  if (modul === undefined || !karte) return;
+  const antwort = await fetch("/api/karte", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ uid: karte.uid, modul: modul || null }) }).catch(() => null);
+  await zeigeKarten(karte);
+  if (!antwort?.ok) document.querySelector("#karte").textContent = "Nicht gespeichert. Liegt die Karte noch auf?";
+});
+
+const laut = document.querySelector("#laut");
+const zeigeLaut = () => document.querySelector("#laut-wert").textContent = laut.value + " %";
+laut.addEventListener("input", zeigeLaut);
+laut.addEventListener("change", () => lern.merkeLautstaerke(Number(laut.value)));
+const startwert = window.projektorLokal
+  ? fetch("/api/status", { cache: "no-store" }).then(a => a.json()).then(s => s.lautstaerke).catch(() => 100)
+  : Promise.resolve(lern.leseLautstaerke());
+startwert.then(wert => { laut.value = wert; zeigeLaut(); });
+
 async function zeigeGeraet() {
   const werte = {};
   const stand = await fetch("/version.txt", { cache: "no-store" }).then(a => a.ok ? a.text() : "").catch(() => "");
@@ -51,11 +87,13 @@ async function zeigeGeraet() {
     const s = await fetch("/api/status", { cache: "no-store" }).then(a => a.json()).catch(() => null);
     werte.Dienst = s ? "läuft" : "nicht erreichbar";
     if (s) {
-      werte.Tasten = `${s.gpio}${s.lastButton ? ` · zuletzt ${s.lastButton}` : ""}`;
-      werte.Kartenleser = s.reader;
+      werte.Tasten = `${{ ready: "bereit", unavailable: "kein Pi 5", error: "Fehler (siehe diagnose.sh)" }[s.gpio] ?? s.gpio}${s.lastButton ? ` · zuletzt ${s.lastButton}` : ""}`;
+      werte.Kartenleser = { ready: "bereit", waiting: "nicht gefunden", disabled: "nicht eingerichtet (install.sh --nfc)",
+        error: "Fehler (siehe diagnose.sh)", unsupported: "Karte wird nicht unterstützt" }[s.reader] ?? s.reader;
       werte.Karte = s.card ? s.card.uid : "keine aufgelegt";
       werte.Sprachantworten = !s.sprache ? "nicht installiert"
         : s.mikrofonFehler ? "Mikrofon liefert keinen Ton" : s.hoert ? "hört gerade zu" : "bereit";
+      await zeigeKarten(s.card);
     }
   } else werte.Umgebung = "Vorschau im Browser (Gerätewerte nur auf dem Pi)";
   document.querySelector("#geraet").replaceChildren(...Object.entries(werte).flatMap(([name, wert]) => {

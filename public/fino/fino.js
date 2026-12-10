@@ -630,7 +630,10 @@ if (projektion) {
     eingabe(befehl) {
       if (/^button:[1-5]$/.test(befehl)) {
         controller(Number(befehl.slice(-1)));
-      } else if (befehl === "home") location.assign("/");
+      } else if (befehl === "home") {
+        window.lern.protokoll("abbruch");
+        location.assign("/");
+      }
       else if (navigation.istOffen()) return;
       else if (befehl === "ok" && warteAufWeiter) warteAufWeiter();
       else if (befehl.startsWith("sprache:") && wartet) {
