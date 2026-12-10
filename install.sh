@@ -11,7 +11,7 @@ ziel=/opt/lernprojektor
 benutzer=$(id -un)
 
 # Dateien der App, die ein Update ersetzt (Spielstände, Karten und Sprachmodell bleiben unberührt).
-teile=(public server.py sprache.py pn532.py lernpfade.json kiosk.sh)
+teile=(public server.py sprache.py pn532.py tasten.py lernpfade.json kiosk.sh)
 
 if [[ ${1:-} == --zurueck ]]; then
     [[ -d $ziel.vorher ]] || { echo "Es gibt keinen vorherigen Stand." >&2; exit 1; }
@@ -27,12 +27,14 @@ fi
 nfc=false
 mac_audio=false
 sprache=false
+tasten=false
 for option in "$@"; do
     case "$option" in
         --nfc) nfc=true ;;
         --mac-audio) mac_audio=true ;;
         --sprache) sprache=true ;;
-        *) echo "Aufruf: bash install.sh [--nfc] [--mac-audio] [--sprache] | --zurueck" >&2; exit 1 ;;
+        --tasten) tasten=true ;;
+        *) echo "Aufruf: bash install.sh [--nfc] [--mac-audio] [--sprache] [--tasten] | --zurueck" >&2; exit 1 ;;
     esac
 done
 
@@ -93,7 +95,7 @@ if [[ -f $ziel/server.py ]]; then
         if [[ -e $ziel/$teil ]]; then sudo cp -a -- "$ziel/$teil" "$ziel.vorher/"; fi
     done
 fi
-sudo cp -R -- "$quelle/public" "$quelle/server.py" "$quelle/lernpfade.json" "$quelle/sprache.py" "$quelle/pn532.py" "$quelle/kiosk.sh" "$ziel/"
+sudo cp -R -- "$quelle/public" "$quelle/server.py" "$quelle/lernpfade.json" "$quelle/sprache.py" "$quelle/pn532.py" "$quelle/tasten.py" "$quelle/kiosk.sh" "$ziel/"
 sudo chmod 755 "$ziel/kiosk.sh"
 
 # Offline-Spracherkennung: einmalig Internet bei der Einrichtung, danach nicht mehr.
@@ -161,6 +163,17 @@ fi
 
 sudo systemctl daemon-reload
 sudo systemctl enable lernprojektor.service
+# Verkabelung lernen. Der Dienst darf die Pins dabei nicht belegen.
+if "$tasten"; then
+    sudo systemctl stop lernprojektor.service
+    gelernt=$(mktemp)
+    if (cd /tmp && PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 "$ziel/tasten.py") >"$gelernt"; then
+        sudo install -D -m 644 "$gelernt" /etc/lernprojektor/tasten.json
+    else
+        echo "ACHTUNG: Keine Taste erkannt, die Belegung bleibt unverändert." >&2
+    fi
+    rm -f "$gelernt"
+fi
 sudo systemctl restart lernprojektor.service
 if "$sprache_fehlt"; then
     echo "ACHTUNG: Die Spracherkennung wurde nicht eingerichtet (siehe Meldungen oben). Alles andere läuft mit den Tasten." >&2

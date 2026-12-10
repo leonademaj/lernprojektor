@@ -11,7 +11,7 @@ URL = "http://127.0.0.1:8765/api/status"
 def main():
     alt = nummer = None
     karte = ""
-    print("Drücke nacheinander alle Tasten und lege eine Karte auf.")
+    print("Drücke nacheinander alle Tasten. Ein NFC-Modul ist dafür nicht nötig. Ende mit Strg+C.")
     while True:
         try:
             with urlopen(URL, timeout=2) as antwort:

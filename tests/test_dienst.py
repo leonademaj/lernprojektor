@@ -1,5 +1,6 @@
 """Schnittstellen des Pi-Dienstes und Sprachlogik. Aufruf: python3 -m unittest discover tests"""
 import json
+import queue
 import sys
 import tempfile
 import threading
@@ -15,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import pn532  # noqa: E402
 import server  # noqa: E402
 import sprache  # noqa: E402
+import tasten  # noqa: E402
 
 STUMM = [sys.executable, "-c",
          "import sys,time\nwhile True:\n sys.stdout.buffer.write(bytes(4000)); sys.stdout.flush(); time.sleep(0.05)"]
@@ -116,6 +118,37 @@ class Dienst(unittest.TestCase):
         self.assertEqual(sprache.START["blau"], "demo")
         self.assertEqual(sprache.aufgabe([14])["hauptmenü"], "home")
         self.assertEqual(sprache.aufgabe([]), {})
+
+
+class Tasten(unittest.TestCase):
+    def lerne(self, *folgen):
+        druecke = queue.Queue()
+        offen = list(folgen)
+        # Jede Aufforderung "Drücke jetzt" löst die nächsten simulierten Tastendrücke aus.
+        def melde(text):
+            if "Drücke jetzt" in text and offen:
+                for gpio in offen.pop(0):
+                    druecke.put(gpio)
+        alt = tasten.melde
+        tasten.melde = melde
+        self.addCleanup(setattr, tasten, "melde", alt)
+        return tasten.lerne(druecke, wartezeit=0.05, ruhe=0)
+
+    def test_lernt_beliebige_pins_und_ignoriert_doppelte(self):
+        self.assertEqual(self.lerne([20], [20, 21], [12], [26], [16]),
+                         {1: 20, 2: 21, 3: 12, 4: 26, 5: 16})
+
+    def test_fehlende_taste_behaelt_standard(self):
+        self.assertEqual(self.lerne([20], [], [13], [26], [16]), {1: 20, 3: 13, 4: 26, 5: 16})
+        with tempfile.TemporaryDirectory() as ordner:
+            datei = Path(ordner) / "tasten.json"
+            datei.write_text(json.dumps({"1": 20, "3": 13, "9": 4, "4": "x"}))
+            alt = server.TASTEN
+            server.TASTEN = datei
+            self.addCleanup(setattr, server, "TASTEN", alt)
+            self.assertEqual(server.tasten_pins(), {20: 1, 13: 3, 6: 2, 26: 4, 16: 5})
+            datei.unlink()
+            self.assertEqual(server.tasten_pins(), server.BUTTON_PINS)
 
 
 class Chip:

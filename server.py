@@ -32,7 +32,8 @@ COMMANDS = {*"0123456789", "ok", "delete", "repeat", "demo", "mika", "muster", "
 ANSWER = re.compile(r"answer:(?:[0-9]|[1-9][0-9]|100)")
 LOCAL_HOSTS = {f"{host}:{port}" for host in ("127.0.0.1", "localhost") for port in (8765, 9876)}
 AUDIO_SLOT = threading.BoundedSemaphore()
-BUTTON_PINS = {5: 1, 6: 2, 13: 3, 26: 4, 16: 5}
+BUTTON_PINS = {5: 1, 6: 2, 13: 3, 26: 4, 16: 5}  # BCM → Taste, wenn nichts gelernt wurde
+TASTEN = Path("/etc/lernprojektor/tasten.json")  # gelernte Verkabelung (install.sh --tasten)
 UID_PATTERN = re.compile(r"[0-9A-F]{8,20}")
 PATHS = json.loads((ROOT / "lernpfade.json").read_text())
 
@@ -50,6 +51,18 @@ def schreibe_json(name, wert):
     temporary = DATEN / (name + ".tmp")
     temporary.write_text(json.dumps(wert))
     temporary.replace(DATEN / name)
+
+
+def tasten_pins():
+    gelernt = {}
+    for taste, gpio in lese_json(TASTEN).items():
+        if taste in {"1", "2", "3", "4", "5"} and type(gpio) is int and 4 <= gpio <= 27:
+            gelernt[gpio] = int(taste)
+    # Nicht gelernte Tasten behalten ihren Standardpin, solange er frei ist.
+    for gpio, taste in BUTTON_PINS.items():
+        if taste not in gelernt.values() and gpio not in gelernt:
+            gelernt[gpio] = taste
+    return gelernt
 
 
 def card_config():
@@ -208,19 +221,22 @@ def setup_buttons(state):
     try:
         import lgpio
 
+        pins = tasten_pins()
+
         def pressed(_chip, gpio, level, _timestamp):
             if level == 0:
-                number = BUTTON_PINS[gpio]
+                number = pins[gpio]
                 state.push(f"button:{number}", button=number)
 
         handle = open_rp1(lgpio)
-        for pin in BUTTON_PINS:
+        for pin in pins:
             lgpio.gpio_claim_alert(handle, pin, lgpio.FALLING_EDGE, lgpio.SET_PULL_UP)
             lgpio.gpio_set_debounce_micros(handle, pin, 50_000)
-        for pin in BUTTON_PINS:
+        for pin in pins:
             callbacks.append(lgpio.callback(handle, pin, lgpio.FALLING_EDGE, pressed))
         state.gpio = "ready"
-        print("GPIO-Tasten bereit: 1=5, 2=6, 3=13, 4=26, 5=16 (BCM)", flush=True)
+        belegung = ", ".join(f"{taste}={gpio}" for gpio, taste in sorted(pins.items(), key=lambda p: p[1]))
+        print(f"GPIO-Tasten bereit: {belegung} (BCM)", flush=True)
         return handle, callbacks
     except Exception as error:
         for callback in callbacks:

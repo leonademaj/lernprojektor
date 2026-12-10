@@ -45,6 +45,8 @@ Vom **unteren linken Bein** jedes Knopfs (ein Loch in derselben Spalte, auf der 
 
 Schräg gegenüberliegende Beine zu verwenden hat einen Grund: So schaltet der Knopf immer erst beim Drücken, egal wie herum er steckt.
 
+**Sind die Tasten anders verkabelt?** Dann muss nichts umgesteckt werden: `bash install.sh --tasten` fragt nacheinander Grün, Rot, Blau, Gelb und Weiß ab und merkt sich die benutzten Pins (`/etc/lernprojektor/tasten.json`). Nötig sind nur die gemeinsame GND-Leitung und je Knopf ein Signalkabel an einem freien GPIO-Pin.
+
 ## 5. PN532-NFC-Modul
 
 **Schalter zuerst:** `SET0` auf **H**, `SET1` auf **L** (nach dem Aufdruck am Modul). Das wählt I2C.
