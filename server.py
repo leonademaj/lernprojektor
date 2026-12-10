@@ -2,6 +2,7 @@
 """Local web server, read-only NFC adapter and SSH control for the projector."""
 import argparse
 from collections import deque
+from datetime import datetime
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -15,9 +16,17 @@ import time
 from urllib.parse import urlsplit
 from uuid import uuid4
 
+import sprache
+
 ROOT = Path(__file__).resolve().parent
 PORT = 8765
 CONFIG = Path("/etc/lernprojektor/cards.json")
+# systemd legt das Verzeichnis an (StateDirectory); lokal liegt es neben dem Dienst.
+DATEN = Path(os.environ.get("STATE_DIRECTORY") or ROOT / "daten")
+MODELL = ROOT / "modell-de"
+FELDER = {"modul", "runde", "ereignis", "aufgabe", "versuch", "richtig", "sekunden", "eingabe"}
+MODULE = {"mika", "muster", "fino", "einstieg"}
+DATEI_LOCK = threading.Lock()
 COMMANDS = {*"0123456789", "ok", "delete", "repeat", "demo", "mika", "muster", "einstieg", "home"}
 ANSWER = re.compile(r"answer:(?:[0-9]|[1-9][0-9]|100)")
 LOCAL_HOSTS = {f"{host}:{port}" for host in ("127.0.0.1", "localhost") for port in (8765, 9876)}
@@ -46,6 +55,7 @@ class State:
         self.last_press = float("-inf")
         self.commands = deque(maxlen=32)
         self.command_id = 0
+        self.ohr = None
 
     def scan(self, reader, uid=None):
         with self.lock:
@@ -58,6 +68,9 @@ class State:
                 self.card = {"id": self.card_id, "uid": uid, "url": path}
 
     def push(self, command, *, button=None):
+        # Ein Tastendruck beendet das Zuhören, damit nur einmal gewertet wird.
+        if button is not None and self.ohr is not None:
+            self.ohr.stopp()
         with self.lock:
             now = time.monotonic()
             if button is not None:
@@ -77,10 +90,64 @@ class State:
                 "card": self.card,
                 "gpio": self.gpio,
                 "lastButton": self.last_button,
+                "sprache": self.ohr is not None,
+                "hoert": self.ohr is not None and self.ohr.hoert,
+                "mikrofonFehler": self.ohr is not None and self.ohr.gestoert_bis > 0,
                 "commandId": self.command_id,
                 "commands": [[seq, cmd] for at, seq, cmd in self.commands
                              if time.monotonic() - at < 4],
             }
+
+
+def lese_stand():
+    try:
+        return json.loads((DATEN / "stand.json").read_text())
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
+def lese_protokoll():
+    eintraege = []
+    try:
+        for zeile in (DATEN / "protokoll.jsonl").read_text().splitlines():
+            try:
+                eintraege.append(json.loads(zeile))
+            except ValueError:
+                pass  # halbe Zeile nach dem Ausschalten
+    except FileNotFoundError:
+        pass
+    return eintraege
+
+
+def speichere_stand(daten):
+    modul, stand = daten.get("modul"), daten.get("stand")
+    if modul not in MODULE or not (stand is None or isinstance(stand, dict)):
+        return False
+    with DATEI_LOCK:
+        alle = lese_stand()
+        if stand is None:
+            alle.pop(modul, None)
+        else:
+            alle[modul] = stand
+        DATEN.mkdir(parents=True, exist_ok=True)
+        temporary = DATEN / "stand.tmp"
+        temporary.write_text(json.dumps(alle))
+        temporary.replace(DATEN / "stand.json")
+    return True
+
+
+def schreibe_protokoll(daten):
+    with DATEI_LOCK:
+        DATEN.mkdir(parents=True, exist_ok=True)
+        if daten == {"loeschen": True}:
+            (DATEN / "protokoll.jsonl").unlink(missing_ok=True)
+            return True
+        if daten.get("modul") not in MODULE or not set(daten) <= FELDER:
+            return False
+        eintrag = {"zeit": datetime.now().astimezone().isoformat(timespec="seconds"), **daten}
+        with (DATEN / "protokoll.jsonl").open("a") as datei:
+            datei.write(json.dumps(eintrag) + "\n")
+    return True
 
 
 def open_rp1(lgpio):
@@ -218,6 +285,8 @@ class Handler(SimpleHTTPRequestHandler):
             self.wfile.write(data)
         elif path == "/api/status":
             self.json_reply(self.state.status())
+        elif path in ("/api/protokoll", "/api/stand"):
+            self.json_reply(lese_protokoll() if path == "/api/protokoll" else lese_stand())
         elif path == "/api/audio":
             self.stream_audio()
         else:
@@ -268,29 +337,48 @@ class Handler(SimpleHTTPRequestHandler):
             AUDIO_SLOT.release()
 
     def do_POST(self):
-        if self.path != "/api/input":
+        if self.path not in ("/api/input", "/api/protokoll", "/api/stand", "/api/hoeren"):
             self.send_error(404)
             return
         origin = self.headers.get("Origin")
         host = self.headers.get("Host")
         size = self.headers.get("Content-Length", "")
+        limit = 64 if self.path == "/api/input" else 400
         if (host not in LOCAL_HOSTS or origin != f"http://{host}"
                 or self.headers.get("Content-Type") != "application/json"
-                or not size.isdecimal() or not 1 <= int(size) <= 64):
+                or not size.isdecimal() or not 1 <= int(size) <= limit):
             self.send_error(400)
             return
         try:
-            command = json.loads(self.rfile.read(int(size))).get("command")
-        except (ValueError, AttributeError):
-            command = None
-        if not isinstance(command, str) or (command not in COMMANDS and not ANSWER.fullmatch(command)):
+            daten = json.loads(self.rfile.read(int(size)))
+        except ValueError:
+            daten = None
+        if not isinstance(daten, dict) or not self.verarbeite(daten):
             self.send_error(400)
             return
-        self.state.push(command)
         self.json_reply({"ok": True})
 
+    def verarbeite(self, daten):
+        if self.path == "/api/protokoll":
+            return schreibe_protokoll(daten)
+        if self.path == "/api/stand":
+            return speichere_stand(daten)
+        if self.path == "/api/hoeren":
+            zahlen = daten.get("zahlen")
+            if not (isinstance(zahlen, list) and len(zahlen) <= 4
+                    and all(type(z) is int and 0 <= z <= 100 for z in zahlen)):
+                return False
+            if self.state.ohr is not None:
+                self.state.ohr.hoere(zahlen)
+            return True
+        command = daten.get("command")
+        if not isinstance(command, str) or (command not in COMMANDS and not ANSWER.fullmatch(command)):
+            return False
+        self.state.push(command)
+        return True
+
     def log_message(self, fmt, *args):
-        if self.path != "/api/status":
+        if self.path not in ("/api/status", "/api/hoeren", "/api/protokoll", "/api/stand"):
             super().log_message(fmt, *args)
 
 
@@ -325,6 +413,12 @@ def main():
     else:
         threading.Thread(target=watch_reader, args=(state, args.reader), daemon=True).start()
     gpio_buttons = setup_buttons(state)
+    if MODELL.is_dir():
+        try:
+            state.ohr = sprache.Ohr(state.push, sprache.vosk_erkenner(MODELL))
+            print("Sprachantworten bereit (offline)", flush=True)
+        except Exception as error:
+            print(f"Sprache: {error}", flush=True)
     server = ThreadingHTTPServer(("127.0.0.1", PORT), partial(Handler, state=state))
     print(f"Lernprojektor läuft auf http://127.0.0.1:{PORT}", flush=True)
     try:

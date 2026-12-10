@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernprojektor · Für Erwachsene</title>
+<link rel="stylesheet" href="/start.css">
+<link rel="stylesheet" href="/erwachsene.css">
+<main class="erwachsene">
+  <h1>Für Erwachsene</h1>
+  <h2>Gerät</h2>
+  <dl id="geraet"></dl>
+  <h2>Beobachtungen</h2>
+  <p class="hint">Anonym, nur auf diesem Gerät. Eine Zeile je Runde.</p>
+  <div class="tabelle"><table>
+    <thead><tr><th>Beginn</th><th>Abenteuer</th><th>Beantwortet</th><th>Sofort richtig</th><th>Tipps</th><th>Lösungswege</th><th>Wiederholt</th><th>Übersprungen</th><th>Ø Sekunden</th><th>Ende</th></tr></thead>
+    <tbody id="runden"></tbody>
+  </table></div>
+  <div class="controls">
+    <a class="button" id="csv" download="beobachtungen.csv">Als CSV speichern</a>
+    <button id="loeschen" type="button">Protokoll löschen</button>
+    <a class="button" href="/">Zum Startbildschirm</a>
+  </div>
+</main>
+<script src="/projektor-modus.js"></script>
+<script src="/shared/speicher.js"></script>
+<script src="/erwachsene.js"></script>
+</html>

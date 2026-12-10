@@ -98,6 +98,7 @@ function erstelleSpielmenue({
     if (farbtasten[nummer - 1].disabled) return;
     if (nummer === 2) {
       if (bestaetigung) {
+        window.lern?.protokoll("abbruch");
         location.assign("/");
         return;
       }

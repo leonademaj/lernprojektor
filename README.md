@@ -24,6 +24,15 @@ python3 -m http.server 9875 --bind 127.0.0.1 --directory public
 
 Öffne [http://127.0.0.1:9875](http://127.0.0.1:9875).
 
+Ein verlassenes Abenteuer lässt sich fortsetzen. Unter `/erwachsene.html` stehen die anonymen Beobachtungen je Runde (in der Vorschau nur im eigenen Browser). Die Zuordnung zum Lehrplan steht in [LEHRPLAN.md](LEHRPLAN.md), der Ablauf für den Test zu Hause in [TESTPLAN.md](TESTPLAN.md).
+
+## Automatische Prüfungen
+
+```sh
+python3 -m unittest discover tests   # Dienst, Sprachlogik, Inhalte
+tests/durchlauf.sh                   # alle Abenteuer auf einem nachgebildeten Pi (Node + Playwright, ca. 8 Minuten)
+```
+
 ## Danach auf den Raspberry Pi
 
 Lade den geprüften GitHub-Stand als ZIP herunter und entpacke ihn auf dem Pi. Der enthaltene Installer richtet den lokalen Dienst und Chromium im Kioskmodus ein. Bilder, Audios und Aufgaben werden direkt aus `public/` übernommen. Beim Spielen braucht der Pi kein Internet. Physische Taster, NFC und die Steuerung per SSH-Tunnel hängen am lokalen Dienst. Installation und Hardwareprüfung stehen in [RASPBERRY-PI.md](RASPBERRY-PI.md).

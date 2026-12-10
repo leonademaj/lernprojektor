@@ -100,9 +100,32 @@ sudo reboot
 
 Öffne nach dem Neustart den SSH-Tunnel und klicke im Bedienfeld **Ton am Mac einschalten**. Der Mac spielt den Ton des Kiosk-Browsers über den gewählten macOS-Audioausgang ab. Der Ton bleibt auch auf dem lokalen Pi-Audioausgang verfügbar. Für die Demo kannst du den Beamer bei Bedarf am Gerät stummschalten. Ist `--mac-audio` aktiv, muss der Pi am Desktop angemeldet sein, damit sein Audiodienst läuft.
 
-## Spätere Erweiterungen
+## Fortsetzen nach dem Ausschalten
 
-Weiß öffnet das Zurück-Menü. Eine lokale Spracherkennung über das USB-Mikrofon am Pi gehört zu einem späteren Hardware-Test. In der Vercel-Vorschau kann die Browser-Spracherkennung bereits zum Testen der Antworten verwendet werden.
+Wird ein Abenteuer verlassen oder der Pi ausgeschaltet, bietet derselbe Lernpfad innerhalb von 24 Stunden **Grün: weiterspielen** und **Gelb: von vorn** an. Gespeichert wird die offene Aufgabe, nicht die Antwort. Nach dem Finale beginnt das Abenteuer wieder vorn. Mit gespeichertem Stand startet auch eine Karte nicht sofort, sondern zeigt diese Wahl.
+
+## Für Erwachsene: Gerät und Beobachtungen
+
+Öffne am Mac über den SSH-Tunnel aus Abschnitt 2 [http://127.0.0.1:9876/erwachsene.html](http://127.0.0.1:9876/erwachsene.html). Die Seite zeigt Stand, Tasten, Kartenleser und Sprache sowie je Runde: beantwortete Aufgaben, sofort richtige Antworten, Tipps, Lösungswege, Wiederholungen, Übersprungenes und die mittlere Antwortzeit. **Als CSV speichern** liefert alle Einzelereignisse. Es werden keine Namen und keine Tonaufnahmen gespeichert, die Daten liegen nur auf dem Pi unter `/var/lib/lernprojektor/`.
+
+## Antworten sprechen (optional, ohne Internet)
+
+Diese Funktion ist noch nicht mit einem echten Mikrofon am Pi erprobt. Sie braucht ein USB-Mikrofon und das 64-Bit-Raspberry-Pi-OS. Prüfe zuerst die Aufnahme:
+
+```bash
+arecord -d 3 -f S16_LE -r 16000 -c 1 probe.wav && aplay probe.wav
+```
+
+Installiere dann einmalig mit Internetzugang die Erkennung [Vosk](https://alphacephei.com/vosk/) samt kleinem deutschen Modell:
+
+```bash
+bash install.sh --sprache
+sudo reboot
+```
+
+Wartet eine Aufgabe auf die Antwort, erscheint **🎤 Ich höre zu**. Das Kind sagt die Zahl oder „wiederholen“. Erkannt werden nur die vier sichtbaren Zahlen. Alles andere lässt die Aufgabe offen. Während erzählt wird und im Menü hört der Pi nicht zu, und ein Tastendruck beendet das Zuhören. Die Tasten funktionieren immer. Der Browser der Kinder braucht dafür keine Mikrofonfreigabe.
+
+Zum Abschalten: `sudo rm -r /opt/lernprojektor/modell-de && sudo systemctl restart lernprojektor.service`
 
 ### NFC-Hardware
 

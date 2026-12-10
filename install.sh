@@ -12,11 +12,13 @@ benutzer=$(id -un)
 
 nfc=false
 mac_audio=false
+sprache=false
 for option in "$@"; do
     case "$option" in
         --nfc) nfc=true ;;
         --mac-audio) mac_audio=true ;;
-        *) echo "Aufruf: bash install.sh [--nfc] [--mac-audio]" >&2; exit 1 ;;
+        --sprache) sprache=true ;;
+        *) echo "Aufruf: bash install.sh [--nfc] [--mac-audio] [--sprache]" >&2; exit 1 ;;
     esac
 done
 
@@ -25,7 +27,7 @@ if [[ -r /proc/device-tree/model ]] && grep -aq "Raspberry Pi 5" /proc/device-tr
         ! /usr/bin/python3 -c 'import lgpio' 2>/dev/null; then
     gpio=true
 fi
-if "$nfc" || "$mac_audio" || "$gpio"; then
+if "$nfc" || "$mac_audio" || "$gpio" || "$sprache"; then
     sudo apt-get update
 fi
 if "$gpio"; then
@@ -63,8 +65,30 @@ command -v labwc >/dev/null || {
 }
 
 sudo install -d -m 755 "$ziel"
-sudo cp -R -- "$quelle/public" "$quelle/server.py" "$quelle/lernpfade.json" "$quelle/kiosk.sh" "$ziel/"
+sudo cp -R -- "$quelle/public" "$quelle/server.py" "$quelle/lernpfade.json" "$quelle/sprache.py" "$quelle/kiosk.sh" "$ziel/"
 sudo chmod 755 "$ziel/kiosk.sh"
+
+# Offline-Spracherkennung: einmalig Internet bei der Einrichtung, danach nicht mehr.
+# Scheitert sie, wird der Rest trotzdem fertig installiert.
+sprache_einrichten() {
+    sudo apt-get install -y alsa-utils python3-venv unzip &&
+    { [[ -x $ziel/venv/bin/python ]] || sudo python3 -m venv --system-site-packages "$ziel/venv"; } &&
+    sudo "$ziel/venv/bin/pip" install vosk==0.3.45 &&
+    { [[ -d $ziel/modell-de ]] || {
+        tmp=$(mktemp -d) &&
+        curl -fL -o "$tmp/modell.zip" https://alphacephei.com/vosk/models/vosk-model-small-de-0.15.zip &&
+        unzip -q "$tmp/modell.zip" -d "$tmp" &&
+        sudo chmod -R a+rX "$tmp/vosk-model-small-de-0.15" &&
+        sudo cp -R "$tmp/vosk-model-small-de-0.15" "$ziel/modell-de" &&
+        rm -rf "$tmp"
+    }; }
+}
+sprache_fehlt=false
+if "$sprache" && ! sprache_einrichten; then
+    sprache_fehlt=true
+fi
+python=/usr/bin/python3
+[[ -x $ziel/venv/bin/python ]] && python=$ziel/venv/bin/python
 
 # Stand sichtbar machen: aus dem GitHub-ZIP (VERSION) oder aus einem Git-Checkout.
 stand=$(cat "$quelle/VERSION" 2>/dev/null || true)
@@ -86,8 +110,10 @@ Type=simple
 User=$benutzer
 RuntimeDirectory=lernprojektor
 RuntimeDirectoryMode=0700
+StateDirectory=lernprojektor
+Environment=XDG_RUNTIME_DIR=/run/user/$(id -u)
 WorkingDirectory=/run/lernprojektor
-ExecStart=/usr/bin/python3 /opt/lernprojektor/server.py
+ExecStart=$python /opt/lernprojektor/server.py
 Restart=on-failure
 RestartSec=2
 
@@ -108,4 +134,7 @@ fi
 sudo systemctl daemon-reload
 sudo systemctl enable lernprojektor.service
 sudo systemctl restart lernprojektor.service
+if "$sprache_fehlt"; then
+    echo "ACHTUNG: Die Spracherkennung wurde nicht eingerichtet (siehe Meldungen oben). Alles andere läuft mit den Tasten." >&2
+fi
 echo "Installiert (Stand ${stand:0:7}). Jetzt neu starten: sudo reboot"

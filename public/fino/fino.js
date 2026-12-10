@@ -68,7 +68,7 @@ const voice = projektion ? connectAnswerVoice(document.getElementById("fino-stim
   if (!wartet || navigation.istOffen() || antwortTasten.some((taste) => Number(taste.value) === wert && taste.disabled)) {
     return false;
   }
-  wartet({ art: "zahl", wert });
+  wartet({ art: "zahl", wert, quelle: "sprache" });
   return true;
 }) : null;
 let warteAufWeiter = null;
@@ -194,6 +194,14 @@ function versteckeZaehlbild() { const b = document.getElementById("zaehlbild"); 
 let S = null;
 function log(ereignis, daten = {}) {
   S.log.push({ t: Math.round((performance.now() - S.start) / 100) / 10, ereignis, ...daten });
+  if (!projektion) return;
+  if (["antwort", "wiederholt", "uebersprungen"].includes(ereignis)) {
+    const { versuch, richtig, sekunden, quelle } = daten;
+    window.lern.protokoll(ereignis, { aufgabe: S.aufgabe, versuch, richtig, sekunden, eingabe: quelle });
+  } else if (ereignis === "ende" && daten.grund === "fertig") {
+    window.lern.protokoll("ende");
+    window.lern.merke("fino", null);
+  }
 }
 class Abbruch extends Error {}
 function pruefeAbbruch() { if (S.abbruch) throw new Abbruch(); }
@@ -291,6 +299,8 @@ async function aufgabe(ab, nr) {
   document.getElementById("ort").textContent =
     projektion ? `Aufgabe ${vorher + nr} von ${gesamt}` : `${ab.name} · Aufgabe ${nr} von ${a.anzahl} · Stufe ${stufe}`;
   document.getElementById("loesung").innerHTML = `${n} × ${a.faktor} = <em>${loesung}</em>`;
+  S.aufgabe = vorher + nr;
+  if (projektion && S.aufgabe > 1) window.lern.merke("fino", { abschnitt: hid, nr });
   const hilfe = document.getElementById("fino-hinweis");
   const rechnung = document.getElementById("fino-rechnung");
   const weiter = document.getElementById("fino-weiter");
@@ -344,7 +354,7 @@ async function aufgabe(ab, nr) {
     versuch++;
     const richtig = e.art === "zahl" && e.wert === loesung;
     log("antwort", { abschnitt: hid, aufgabe: nr, stufe, anzahl: n, faktor: a.faktor, loesung, eingabe: e.art,
-      wert: e.wert ?? null, richtig, versuch, sekunden: Math.round((performance.now() - t0) / 100) / 10 });
+      wert: e.wert ?? null, quelle: e.quelle ?? "taste", richtig, versuch, sekunden: Math.round((performance.now() - t0) / 100) / 10 });
     if (richtig) {
       rueckmeldung("Richtig", "var(--richtig)");
       const k = 1 + Math.floor(Math.random() * a.lob.length);
@@ -429,12 +439,17 @@ async function abschnitt(ab) {
   }
   pruefeAbbruch();
   merkeSzene();
-  if (ab.typ === "hindernis") for (let i = 1; i <= ab.aufgabe.anzahl; i++) { await aufgabe(ab, i); pruefeAbbruch(); }
+  if (ab.typ === "hindernis") {
+    const erste = S.weiter?.abschnitt === ab.id ? S.weiter.nr : 1;
+    S.weiter = null;
+    for (let i = erste; i <= ab.aufgabe.anzahl; i++) { await aufgabe(ab, i); pruefeAbbruch(); }
+  }
 }
 
 async function episode() {
   try {
-    for (const ab of EP.abschnitte) { await abschnitt(ab); pruefeAbbruch(); await warte(500); }
+    const ab_hier = S.weiter ? EP.abschnitte.findIndex(ab => ab.id === S.weiter.abschnitt) : 0;
+    for (const ab of EP.abschnitte.slice(Math.max(0, ab_hier))) { await abschnitt(ab); pruefeAbbruch(); await warte(500); }
     log("ende", { grund: "fertig" });
   } catch (e) {
     if (!(e instanceof Abbruch)) { console.error(e); log("fehler", { text: String(e) }); }
@@ -475,11 +490,25 @@ function starte() {
   S = { kind, startstufe: stufe, stufe, folge: 0, gestellt: new Set(), log: [], start: performance.now(), abbruch: false,
         zaehlbilder: document.getElementById("zb").checked };
   log("start", { kind, episode: EP.id, stufe });
+  if (projektion) {
+    S.weiter = gespeichert;
+    gespeichert = null;
+    document.getElementById("von-vorn").hidden = true;
+    window.lern.neueRunde("fino");
+    window.lern.protokoll("start");
+  }
   document.getElementById("start").hidden = true;
   setzeModus(false);
   episode();
 }
 startButton.addEventListener("click", starte);
+let gespeichert = null;
+function verwirfStand() {
+  gespeichert = null;
+  window.lern.merke("fino", null);
+  starte();
+}
+document.getElementById("von-vorn").addEventListener("click", verwirfStand);
 document.getElementById("fino-weiter").addEventListener("click", () => warteAufWeiter?.());
 document.getElementById("block").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -533,11 +562,16 @@ document.addEventListener("keydown", e => {
 new ResizeObserver(() => { if (!document.body.classList.contains("panel-aus")) document.documentElement.style.setProperty("--panelhoehe", document.getElementById("panel").offsetHeight + "px"); }).observe(document.getElementById("panel"));
 setzeModus(false); document.getElementById("pille").textContent = "Bereit";
 zeigeBild("B1a");
-Promise.all([pruefeBilder(), pruefeSprites()]).then(() => {
+Promise.all([pruefeBilder(), pruefeSprites(), projektion ? window.lern.stand("fino") : null]).then(([, , stand]) => {
+  if (stand && EP.abschnitte.some(ab => ab.id === stand.abschnitt)) {
+    gespeichert = stand;
+    startButton.textContent = "1 · Grün · Weiterspielen";
+    document.getElementById("von-vorn").hidden = false;
+  }
   aktuellesBild = null;
   zeigeBild("B1a");
   startButton.disabled = false;
-  if (projektion && window.projektorLokal && params.get("start") === "1") starte();
+  if (projektion && window.projektorLokal && params.get("start") === "1" && !gespeichert) starte();
 });
 
 if (projektion) {
@@ -599,7 +633,12 @@ if (projektion) {
       } else if (befehl === "home") location.assign("/");
       else if (navigation.istOffen()) return;
       else if (befehl === "ok" && warteAufWeiter) warteAufWeiter();
-      else if (befehl.startsWith("answer:") && wartet) {
+      else if (befehl.startsWith("sprache:") && wartet) {
+        const wert = Number(befehl.slice(8));
+        if (antwortTasten.some(taste => Number(taste.value) === wert && !taste.disabled)) {
+          wartet({ art: "zahl", wert, quelle: "sprache" });
+        }
+      } else if (befehl.startsWith("answer:") && wartet) {
         eingabeText = befehl.slice(7);
         zeigeEingabe();
         aktion("ok");
@@ -620,6 +659,10 @@ function controller(nummer) {
   }
   if (nummer === 1 && !document.getElementById("ende").hidden) {
     location.assign("/");
+    return;
+  }
+  if (nummer === 4 && gespeichert && !document.getElementById("start").hidden) {
+    verwirfStand();
     return;
   }
   if (warteAufWeiter && nummer === 4) warteAufWeiter();

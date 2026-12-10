@@ -17,7 +17,7 @@ const replayAudio = byId("replay-audio");
 const choices = byId("answer-choices");
 const choiceButtons = [...choices.querySelectorAll("button")];
 const advance = byId("continue");
-const voice = connectAnswerVoice(choices, submitAnswer);
+const voice = connectAnswerVoice(choices, (wert) => submitAnswer(wert, "sprache"));
 const chapterVideo = byId("chapter-video");
 const gameFallbackImg = byId("game-fallback-img");
 const finishVideo = byId("finish-video");
@@ -43,6 +43,10 @@ let vorlaufTimer;
 let mikaPhase;
 let mikaHintPlaying = false;
 let station = null;
+const modul = location.pathname.includes("muster") ? "muster" : istEinstieg ? "einstieg" : "mika";
+const vonVorn = byId("von-vorn");
+let gespeichert = null;
+let fragezeit = 0;
 const mikaLayer = byId("mika-ebene");
 
 function visualMika() {
@@ -335,6 +339,8 @@ function showQuestion() {
   const place = story.kapitel[chapter];
   const auftakt = round.position === place.ab ? place.auftakt : "";
   const sceneText = [auftakt, task.szene].filter(Boolean).join(" ");
+  if (round.position > 0) window.lern.merke(modul, { position: round.position, stars: round.stars });
+  fragezeit = performance.now();
   mikaPhase = null;
   mikaHintPlaying = false;
   // Neue Station: erst nur Bild und Stimme, wie bei Fino.
@@ -388,6 +394,7 @@ function endeStation() {
   if (!station || navigation.istOffen()) return;
   clearTimeout(advanceTimer);
   station = null;
+  fragezeit = performance.now();
   document.body.classList.remove("erzaehlt");
   if (visualMika()) mikaLayer.hidden = false;
   speak(questionParts);
@@ -439,7 +446,7 @@ async function begin() {
   startLaeuft = true;
   if (!soundPreferenceChosen) await enableSound();
   startLaeuft = false;
-  if (story.bild_intro) {
+  if (story.bild_intro && !gespeichert) {
     vorlauf = true;
     start.textContent = "1 · Grün · Weiter zu den Aufgaben";
     document.body.classList.add("erzaehlt");
@@ -454,7 +461,11 @@ function starteAufgaben() {
   clearTimeout(vorlaufTimer);
   clearTimeout(advanceTimer);
   finishVideo.pause();
-  round = initialRound();
+  round = { ...initialRound(), ...gespeichert };
+  gespeichert = null;
+  vonVorn.hidden = true;
+  window.lern.neueRunde(modul);
+  window.lern.protokoll("start", { aufgabe: round.position + 1 });
   navigation.reset();
   currentChapterVideoSrc = "";
   typedAnswer = "";
@@ -466,6 +477,14 @@ function starteAufgaben() {
 }
 
 start.addEventListener("click", begin);
+
+function verwirfStand() {
+  gespeichert = null;
+  vonVorn.hidden = true;
+  window.lern.merke(modul, null);
+  begin();
+}
+vonVorn.addEventListener("click", verwirfStand);
 byId("restart").addEventListener("click", () => location.assign("/"));
 
 function spielHinweis() {
@@ -518,7 +537,7 @@ function mikaAbschnitt(phase) {
   }
 }
 
-function submitAnswer(input) {
+function submitAnswer(input, eingabe = "taste") {
   if (navigation.istOffen() || game.hidden || choices.hidden || station || mikaHintPlaying || input === "") return false;
   const choice = choiceButtons.find((button) => Number(button.value) === Number(input));
   if (choice?.disabled) return false;
@@ -526,6 +545,14 @@ function submitAnswer(input) {
   if (next === round) return false;
   round = next;
   typedAnswer = "";
+  const { kind } = round.feedback;
+  if (kind !== "retry") {
+    window.lern.protokoll("antwort", {
+      aufgabe: round.position + 1, versuch: round.failures + (kind === "correct" ? 1 : 0),
+      richtig: kind === "correct", eingabe, sekunden: Math.round((performance.now() - fragezeit) / 100) / 10,
+    });
+    fragezeit = performance.now();
+  }
   if (visualMika()) {
     renderFeedback();
     if (round.feedback.kind === "hint") {
@@ -580,6 +607,7 @@ function goNext(ueberspringen = false) {
   mikaPhase = null;
   const next = nextRound(round, ueberspringen);
   if (next === round) return;
+  if (ueberspringen && !round.feedback?.advance) window.lern.protokoll("uebersprungen", { aufgabe: round.position + 1 });
   station = null;
   document.body.classList.remove("erzaehlt");
   const task = tasks[round.position];
@@ -594,6 +622,8 @@ function goNext(ueberspringen = false) {
     showQuestion();
   } else {
     game.hidden = true;
+    window.lern.protokoll("ende");
+    window.lern.merke(modul, null);
     chapterVideo.pause();
     finish.hidden = false;
     byId("final-stars").textContent = `✦ ${starCount(round.stars)} gesammelt`;
@@ -649,6 +679,9 @@ sound.addEventListener("click", async () => {
 });
 
 function wiederholeAudio() {
+  if (!game.hidden && !station && !round.feedback?.advance) {
+    window.lern.protokoll("wiederholt", { aufgabe: round.position + 1 });
+  }
   if (vorlauf) spieleAuftakt();
   else if (station) spieleStation();
   else if (mikaPhase) mikaAbschnitt(mikaPhase);
@@ -683,7 +716,9 @@ function projektionEingabe(befehl) {
     else if (round.feedback?.advance) weiterZurNaechstenSzene();
     else submitAnswer(typedAnswer);
   } else if (!game.hidden && !choices.hidden) {
-    if (befehl.startsWith("answer:")) {
+    if (befehl.startsWith("sprache:")) {
+      submitAnswer(befehl.slice(8), "sprache");
+    } else if (befehl.startsWith("answer:")) {
       submitAnswer(befehl.slice(7));
     } else if (befehl === "repeat") wiederholeAudio();
     else if (befehl === "delete") typedAnswer = typedAnswer.slice(0, -1);
@@ -695,6 +730,10 @@ function controller(number) {
   if (navigation.taste(number)) return;
   if (number === 1 && !intro.hidden) {
     begin();
+    return;
+  }
+  if (number === 4 && !intro.hidden && !vonVorn.hidden) {
+    verwirfStand();
     return;
   }
   if (number === 1 && !finish.hidden && story.bild_intro) {
@@ -735,9 +774,15 @@ try {
   }
   byId("intro-text").textContent = story.start;
   setRoute(-1);
+  const stand = await window.lern.stand(modul);
+  if (stand?.position > 0 && stand.position < tasks.length) {
+    gespeichert = { position: stand.position, stars: stand.stars || 0 };
+    start.textContent = `1 · Grün · Weiter bei Aufgabe ${stand.position + 1}`;
+    vonVorn.hidden = false;
+  }
   start.disabled = false;
   window.beobachteProjektor({ status: window.neueLernkarte, eingabe: projektionEingabe });
-  if (window.projektorLokal && params.get("start") === "1") begin();
+  if (window.projektorLokal && params.get("start") === "1" && !gespeichert) begin();
 } catch (error) {
   byId("load-note").textContent = "Das Abenteuer konnte nicht geladen werden. Lade die Seite neu.";
   console.error(error);

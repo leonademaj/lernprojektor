@@ -1,7 +1,28 @@
 import { connectRecognition, spokenNumber } from "/sprache.mjs";
 
+// Auf dem Pi erkennt der lokale Dienst die Antwort; er hört nur, solange eine Aufgabe offen ist.
+function piSprache() {
+  let bereit = false;
+  let reihe = Promise.resolve();
+  const sende = (zahlen) => fetch("/api/hoeren", { method: "POST", keepalive: true,
+    headers: { "Content-Type": "application/json" }, body: JSON.stringify({ zahlen }) }).catch(() => {});
+  const zahlen = () => !bereit ? [] : [...document.querySelectorAll("#answer-choices button.choice, #fino-auswahl button.choice")]
+    .filter((taste) => !taste.disabled && taste.value !== "").map((taste) => Number(taste.value));
+  // Nacheinander senden, damit "zuhören" und "still sein" nie vertauscht ankommen.
+  const melde = () => { reihe = reihe.then(() => sende(zahlen())); };
+  setInterval(() => { if (bereit) melde(); }, 3000);
+  window.addEventListener("pagehide", () => { bereit = false; sende([]); });
+  return {
+    setReady(wert) {
+      bereit = wert;
+      melde();
+    },
+  };
+}
+
 export function connectAnswerVoice(container, submit) {
-  if (window.projektorLokal || !(window.SpeechRecognition ?? window.webkitSpeechRecognition)) {
+  if (window.projektorLokal) return piSprache();
+  if (!(window.SpeechRecognition ?? window.webkitSpeechRecognition)) {
     return { setReady() {} };
   }
 

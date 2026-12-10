@@ -1,0 +1,160 @@
+"""Schnittstellen des Pi-Dienstes und Sprachlogik. Aufruf: python3 -m unittest discover tests"""
+import json
+import sys
+import tempfile
+import threading
+import time
+import unittest
+from functools import partial
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import server  # noqa: E402
+import sprache  # noqa: E402
+
+STUMM = [sys.executable, "-c",
+         "import sys,time\nwhile True:\n sys.stdout.buffer.write(bytes(4000)); sys.stdout.flush(); time.sleep(0.05)"]
+
+
+class Leise(server.Handler):
+    def log_message(self, *args):
+        pass
+
+
+class Dienst(unittest.TestCase):
+    def setUp(self):
+        ordner = tempfile.TemporaryDirectory()
+        self.addCleanup(ordner.cleanup)
+        server.DATEN = Path(ordner.name)
+        self.state = server.State()
+        http = ThreadingHTTPServer(("127.0.0.1", 0), partial(Leise, state=self.state))
+        self.host = f"127.0.0.1:{http.server_port}"
+        alt = server.LOCAL_HOSTS
+        server.LOCAL_HOSTS = {self.host}
+        self.addCleanup(setattr, server, "LOCAL_HOSTS", alt)
+        threading.Thread(target=http.serve_forever, daemon=True).start()
+        self.addCleanup(http.server_close)
+        self.addCleanup(http.shutdown)
+
+    def sende(self, pfad, daten, origin=None):
+        anfrage = Request(f"http://{self.host}{pfad}", json.dumps(daten).encode(),
+                          {"Content-Type": "application/json", "Origin": origin or f"http://{self.host}"})
+        try:
+            with urlopen(anfrage) as antwort:
+                return antwort.status
+        except HTTPError as fehler:
+            return fehler.code
+
+    def hole(self, pfad):
+        with urlopen(f"http://{self.host}{pfad}") as antwort:
+            return json.load(antwort)
+
+    def test_protokoll(self):
+        eintrag = {"modul": "mika", "runde": "abc", "ereignis": "antwort", "richtig": True}
+        self.assertEqual(self.sende("/api/protokoll", eintrag), 200)
+        self.assertEqual(self.sende("/api/protokoll", {**eintrag, "name": "Kind"}), 400)
+        self.assertEqual(self.sende("/api/protokoll", {**eintrag, "modul": "x"}), 400)
+        self.assertEqual(self.sende("/api/protokoll", eintrag, origin="http://fremd.example"), 400)
+        gelesen = self.hole("/api/protokoll")
+        self.assertEqual(len(gelesen), 1)
+        self.assertIn("zeit", gelesen[0])
+        with (server.DATEN / "protokoll.jsonl").open("a") as datei:
+            datei.write('{"halb')
+        self.assertEqual(len(self.hole("/api/protokoll")), 1)
+        self.assertEqual(self.sende("/api/protokoll", {"loeschen": True}), 200)
+        self.assertEqual(self.hole("/api/protokoll"), [])
+
+    def test_spielstand(self):
+        self.assertEqual(self.sende("/api/stand", {"modul": "fino", "stand": {"nr": 2}}), 200)
+        self.assertEqual(self.hole("/api/stand"), {"fino": {"nr": 2}})
+        self.assertEqual(self.sende("/api/stand", {"modul": "../x", "stand": {}}), 400)
+        self.assertEqual(self.sende("/api/stand", {"modul": "fino", "stand": None}), 200)
+        self.assertEqual(self.hole("/api/stand"), {})
+
+    def test_eingaben(self):
+        self.assertEqual(self.sende("/api/input", {"command": "answer:14"}), 200)
+        self.assertEqual(self.sende("/api/input", {"command": "sprache:14"}), 400)
+        self.assertEqual(self.sende("/api/hoeren", {"zahlen": [1, 2, 3, 4]}), 200)
+        self.assertEqual(self.sende("/api/hoeren", {"zahlen": [101]}), 400)
+        self.assertEqual(self.sende("/api/hoeren", {"zahlen": ["1"]}), 400)
+        self.assertFalse(self.hole("/api/status")["sprache"])
+
+
+class Sprache(unittest.TestCase):
+    def ohr(self, text, **optionen):
+        befehle = []
+
+        class Erkenner:
+            def __init__(self, woerter):
+                self.woerter = woerter
+
+            def AcceptWaveform(self, block):
+                return bool(text)
+
+            def Result(self):
+                return json.dumps({"text": text[0]})
+
+        ohr = sprache.Ohr(befehle.append, Erkenner, aufnahme=STUMM, **optionen)
+        self.addCleanup(ohr.stopp)
+        return ohr, befehle
+
+    def warte(self, bedingung):
+        ende = time.monotonic() + 3
+        while not bedingung() and time.monotonic() < ende:
+            time.sleep(0.02)
+        return bedingung()
+
+    def test_zahlwoerter(self):
+        self.assertEqual([sprache.zahlwort(z) for z in (0, 12, 20, 21, 30, 47, 100)],
+                         ["null", "zwölf", "zwanzig", "einundzwanzig", "dreißig", "siebenundvierzig", "hundert"])
+
+    def test_erkannte_zahl_einmal(self):
+        ohr, befehle = self.ohr(["vierzehn"])
+        ohr.hoere([10, 14])
+        self.assertTrue(self.warte(lambda: befehle))
+        time.sleep(0.3)
+        self.assertEqual(befehle, ["sprache:14"])
+        self.assertFalse(ohr.hoert)
+
+    def test_andere_zahl_zaehlt_nicht(self):
+        ohr, befehle = self.ohr(["fünfzehn"])
+        ohr.hoere([10, 14])
+        time.sleep(0.4)
+        self.assertEqual(befehle, [])
+        self.assertTrue(ohr.hoert)
+
+    def test_taste_beendet_zuhoeren(self):
+        text = []
+        ohr, befehle = self.ohr(text)
+        state = server.State()
+        state.ohr = ohr
+        ohr.hoere([14])
+        state.push("button:1", button=1)
+        text.append("vierzehn")
+        time.sleep(0.4)
+        self.assertEqual(befehle, [])
+        self.assertFalse(ohr.hoert)
+
+    def test_ohne_meldung_endet_es(self):
+        ohr, _ = self.ohr([], dauer=0.3)
+        ohr.hoere([14])
+        for _ in range(5):
+            time.sleep(0.15)
+            ohr.hoere([14])
+        self.assertTrue(ohr.hoert)
+        self.assertEqual(ohr.durchgang, 1)
+        self.assertTrue(self.warte(lambda: not ohr.hoert))
+
+    def test_fehlendes_mikrofon(self):
+        ohr = sprache.Ohr(lambda befehl: None, lambda woerter: None, aufnahme=[sys.executable, "-c", ""])
+        ohr.hoere([14])
+        self.assertTrue(self.warte(lambda: ohr.gestoert_bis > 0 and not ohr.hoert))
+        ohr.hoere([14])
+        self.assertFalse(ohr.hoert)
+
+
+if __name__ == "__main__":
+    unittest.main()

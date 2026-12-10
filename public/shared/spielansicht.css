@@ -372,3 +372,8 @@ body.fino.spielansicht #untertitel:not(:empty) { display: none; }
 /* Wie bei Fino: keine Kopfzeile auf der Startkarte, keine Sterne im Finale. */
 .spielansicht :is(#intro .eyebrow, #final-stars) { display: none; }
 .fino.spielansicht:has(#fino-ton[aria-pressed="true"]) #fino-erzaehlung { display: none; }
+
+.spielansicht .main-button[hidden], .fino.spielansicht #von-vorn[hidden] { display: none; }
+.spielansicht #von-vorn { display: inline-flex; width: fit-content; padding: .55em .9em; border: 0; border-radius: 10px;
+  background: #f3c757; color: #322500; font: 800 clamp(1rem, 2.5vmin, 1.6rem)/1.2 system-ui, sans-serif; cursor: pointer; }
+.spielansicht #von-vorn[hidden] { display: none; }
