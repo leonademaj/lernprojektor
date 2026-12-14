@@ -71,7 +71,7 @@ def card_config():
     return {uid: pfad for uid, pfad in alle.items() if pfad}
 
 
-SPRECHZEIT = 120  # Sekunden Zuhören nach Druck auf Weiß
+SPRECHZEIT = 15  # Sekunden Zuhören nach Druck auf Weiß
 EINSTELLUNGEN = {
     "lautstaerke": (int, range(10, 101), 100),
     "eingabe": (str, ("tasten", "mikro"), "tasten"),    # Wie antwortet das Kind?
@@ -111,7 +111,7 @@ class State:
         return e["eingabe"] == "mikro" and e["sprechen"] == "taste"
 
     def taste_runter(self, nummer):
-        """Taste gedrückt. Im Mikrofon-Modus startet Weiß bei offener Aufgabe das Zuhören für 2 Minuten."""
+        """Taste gedrückt. Im Mikrofon-Modus startet Weiß bei offener Aufgabe das Zuhören für 15 Sekunden."""
         offen = self.offen
         aufgabe_offen = bool(offen and not offen[2] and time.monotonic() - offen[1] < 8)
         if nummer == 5 and self.mikro_mit_taste() and aufgabe_offen:
@@ -123,7 +123,7 @@ class State:
         self.push(f"button:{nummer}", button=nummer)
 
     def taste_hoch(self, nummer):
-        """Loslassen ändert nichts: das Zuhören läuft 2 Minuten oder bis zur Antwort."""
+        """Loslassen ändert nichts: das Zuhören läuft 15 Sekunden oder bis zur Antwort."""
 
     @property
     def ptt(self):

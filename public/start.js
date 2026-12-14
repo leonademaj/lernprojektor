@@ -67,7 +67,7 @@ let zeile = 0;
 const ZEILEN = [
   { name: "Antworten mit", text: () => werte.eingabe === "mikro" ? "🎤 Mikrofon" : "Tasten",
     aendern: () => speichere({ eingabe: werte.eingabe === "mikro" ? "tasten" : "mikro" }) },
-  { name: "Mikrofon hört zu", text: () => werte.sprechen === "taste" ? "nach Druck auf Weiß, 2 Minuten" : "immer bei offener Aufgabe",
+  { name: "Mikrofon hört zu", text: () => werte.sprechen === "taste" ? "nach Druck auf Weiß, 15 Sekunden" : "immer bei offener Aufgabe",
     aendern: () => speichere({ sprechen: werte.sprechen === "taste" ? "dauer" : "taste" }) },
   { name: "Lautstärke", text: () => werte.lautstaerke + " %",
     aendern: () => speichere({ lautstaerke: werte.lautstaerke >= 100 ? 20 : werte.lautstaerke + 20 }) },
@@ -86,7 +86,7 @@ function hinweis() {
   const mikro = werte.eingabe === "mikro";
   if (!mikro) return "Weiß öffnet im Spiel das Menü. Das Mikrofon bleibt aus.";
   return werte.sprechen === "taste"
-    ? "Bei einer Aufgabe: Weiß drücken, dann bis zu 2 Minuten sprechen. Nach einer erkannten Antwort schaltet das Mikrofon ab. Das Menü öffnet man mit dem Wort „Menü“."
+    ? "Bei einer Aufgabe: Weiß drücken, dann bis zu 15 Sekunden sprechen. Nach einer erkannten Antwort schaltet das Mikrofon ab. Das Menü öffnet man mit dem Wort „Menü“."
     : "Das Mikrofon hört bei jeder offenen Aufgabe zu. Weiß öffnet das Menü.";
 }
 
