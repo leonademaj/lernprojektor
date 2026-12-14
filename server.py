@@ -71,7 +71,7 @@ def card_config():
     return {uid: pfad for uid, pfad in alle.items() if pfad}
 
 
-SPRECHZEIT = 15  # Sekunden Zuhören nach Druck auf Weiß
+SPRECHZEIT = 120  # Sekunden Zuhören nach Druck auf Weiß
 EINSTELLUNGEN = {
     "lautstaerke": (int, range(10, 101), 100),
     "eingabe": (str, ("tasten", "mikro"), "tasten"),    # Wie antwortet das Kind?
@@ -111,18 +111,19 @@ class State:
         return e["eingabe"] == "mikro" and e["sprechen"] == "taste"
 
     def taste_runter(self, nummer):
-        """Taste gedrückt. Im Mikrofon-Modus startet Weiß das Zuhören für 15 Sekunden."""
-        if nummer == 5 and self.mikro_mit_taste():
+        """Taste gedrückt. Im Mikrofon-Modus startet Weiß bei offener Aufgabe das Zuhören für 2 Minuten."""
+        offen = self.offen
+        aufgabe_offen = bool(offen and not offen[2] and time.monotonic() - offen[1] < 8)
+        if nummer == 5 and self.mikro_mit_taste() and aufgabe_offen:
             self.ptt_start = time.monotonic()
             self.ptt_bis = self.ptt_start + SPRECHZEIT
-            offen = self.offen
-            if self.ohr is not None and offen and time.monotonic() - offen[1] < 8:
+            if self.ohr is not None:
                 self.ohr.hoere(offen[0], bis=self.ptt_bis)
             return
         self.push(f"button:{nummer}", button=nummer)
 
     def taste_hoch(self, nummer):
-        """Loslassen ändert nichts: das Zuhören läuft 15 Sekunden oder bis zur Antwort."""
+        """Loslassen ändert nichts: das Zuhören läuft 2 Minuten oder bis zur Antwort."""
 
     @property
     def ptt(self):
@@ -135,11 +136,13 @@ class State:
     def hoeren(self, befehle):
         """Die Spielseite meldet, was gerade gesagt werden dürfte (alle paar Sekunden)."""
         e = einstellungen()
-        self.offen = (befehle, time.monotonic()) if befehle else None
+        self.offen = (befehle, time.monotonic(), befehle is sprache.START) if befehle else None
         if self.ohr is None:
             return
         if e["eingabe"] != "mikro" or not befehle:
             self.ohr.stopp()
+        elif befehle is sprache.START and e["sprechen"] == "taste":
+            self.ohr.stopp()      # Auf dem Startbildschirm ist Weiß eine Taste, nicht die Sprechtaste
         elif e["sprechen"] == "dauer":
             self.ohr.hoere(befehle)
         elif self.ptt:
@@ -187,7 +190,7 @@ class State:
                 "eingabe": e["eingabe"],
                 "sprechen": e["sprechen"],
                 "ptt": self.ptt,
-                "sprechbereit": bool(self.offen and time.monotonic() - self.offen[1] < 8),
+                "sprechbereit": bool(self.offen and not self.offen[2] and time.monotonic() - self.offen[1] < 8),
                 "mikrofonFehler": self.ohr is not None and self.ohr.gestoert_bis > 0,
                 "verstanden": self.verstanden(),
                 "lautstaerke": e["lautstaerke"],

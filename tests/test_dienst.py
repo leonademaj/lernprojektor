@@ -271,8 +271,8 @@ class Sprache(unittest.TestCase):
         self.assertEqual(befehle, [])
         self.assertFalse(ohr.hoert)
 
-    def test_weiss_startet_zuhoeren_15_sekunden(self):
-        """Mikrofon-Modus mit Weiß: ohne Druck wird nicht gehört, nach Druck 15 s, nach Antwort Stopp."""
+    def test_weiss_startet_zuhoeren_2_minuten(self):
+        """Mikrofon-Modus mit Weiß: ohne Druck wird nicht gehört, nach Druck 2 Minuten, nach Antwort Stopp."""
         text = []
         ohr, befehle = self.ohr(text)
         state = server.State()
@@ -294,8 +294,8 @@ class Sprache(unittest.TestCase):
             state.taste_runter(5)                             # neuer Druck: wieder 15 Sekunden
             self.assertTrue(state.ptt)
             self.assertTrue(self.warte(lambda: ohr.hoert))
-            with mock.patch.object(server.time, "monotonic", return_value=time.monotonic() + 16):
-                self.assertFalse(state.ptt)                   # nach 15 s vorbei
+            with mock.patch.object(server.time, "monotonic", return_value=time.monotonic() + 121):
+                self.assertFalse(state.ptt)                   # nach 2 Minuten vorbei
             server.schreibe_json("einstellungen.json", {"eingabe": "tasten"})
             state.hoeren(sprache.aufgabe([14]))
             self.assertFalse(ohr.hoert)                       # Tasten-Modus: Mikrofon bleibt aus

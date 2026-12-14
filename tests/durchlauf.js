@@ -107,6 +107,33 @@ let fails=0; const ok=(c,t)=>{console.log((c?'OK   ':'FEHL ')+t); if(!c)fails++}
  await p.goto(P+'/');await sleep(1200);
  ok((await p.textContent('#version'))==='Stand testbau','Startbildschirm zeigt Stand');
  ok(await p.$('text=Testkarte')===null,'keine Testkarten auf dem Pi');
+
+ // Einstellungen nur mit den Tasten: Rot öffnet, Rot ändert, Blau runter, Weiß zurück
+ await press(2);ok(await p.$('#einstellungen:visible')!==null,'Rot öffnet die Einstellungen');
+ await press(2);ok((await api('/api/status')).eingabe==='mikro','Rot in der ersten Zeile schaltet auf Mikrofon');
+ await press(3);await press(2);ok((await api('/api/status')).sprechen==='dauer','Zweite Zeile: Mikrofon hört immer zu');
+ await press(2);ok((await api('/api/status')).sprechen==='taste','Zweite Zeile zurück auf Sprechtaste');
+ await press(3);await press(2);ok((await api('/api/status')).lautstaerke===20,'Dritte Zeile: Lautstärke');
+ await press(2);await press(2);await press(2);await press(2);ok((await api('/api/status')).lautstaerke===100,'Lautstärke 100 % wieder erreicht');
+ await press(5);ok(await p.$('#einstellungen:visible')===null,'Weiß schließt die Einstellungen');
+ await press(2);await press(1);await press(1);await press(2);ok((await api('/api/status')).eingabe==='tasten','Grün geht nach oben, Eingabe wieder Tasten');
+ await press(3);await press(3);await press(3);await press(4);await sleep(1200);
+ ok(new URL(p.url()).pathname==='/test/','Einstellungen: Schnelltest startet mit den Tasten');
+ await p.goto(P+'/');await sleep(800);
+
+ // Push-to-talk: Weiß startet bei offener Aufgabe das Zuhören, richtige Antwort beendet es
+ await ctl('einstellung/eingabe/mikro');await ctl('einstellung/sprechen/taste');
+ await p.goto(P+'/test/?start=1');await sleep(1500);await press(1);await sleep(800);
+ for(let i=0;i<20&&!(await p.$('#answer-choices:visible'));i++){await press(4);await sleep(600)}
+ await sleep(3500);
+ ok(!(await api('/api/status')).hoert,'Push-to-talk: ohne Druck hört der Dienst nicht zu');
+ await ctl('button/5');await sleep(1500);
+ const sp=await api('/api/status');
+ ok(sp.hoert&&sp.ptt&&!sp.commands.some(c=>String(c[1])==='button:5'),'Push-to-talk: Weiß startet das Zuhören ohne Menü');
+ await sage('zehn');await sleep(1500);
+ ok(!(await api('/api/status')).hoert,'Push-to-talk: nach erkannter Antwort stoppt das Mikrofon');
+ await ctl('einstellung/eingabe/tasten');
+ await p.goto(P+'/');await sleep(800);
  await ctl('card/BBBBBBBB');await sleep(900);
  ok(path()==='/'&&(await p.textContent('#status')).includes('noch keinem'),'unbekannte Karte: Hinweis, Menü bleibt');
  await ctl('card/');await sleep(1200);

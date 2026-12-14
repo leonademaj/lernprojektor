@@ -29,3 +29,13 @@ button:focus-visible, a:focus-visible { outline: 3px solid #6be4db; outline-offs
 #modus button { font-size: clamp(.95rem, 2.4vmin, 1.4rem); background: #1c3a41; color: #eef4f5; border: 1px solid #3b6a73; }
 #schnelltest { margin: .2rem 0 0; font-size: clamp(.8rem,2vmin,1.1rem); opacity: .7; }
 #schnelltest a { color: inherit; }
+
+#einstellungen { position: fixed; inset: 0; z-index: 40; background: #0b161aee; color: #eef4f5; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; gap: 1.2rem; padding: 4vmin; text-align: center; }
+#einstellungen h2 { font-size: clamp(2rem, 6vmin, 3.6rem); margin: 0; }
+#einstellungen ol { list-style: none; margin: 0; padding: 0; width: min(900px, 92vw); display: grid; gap: .6rem; }
+#einstellungen li { display: flex; justify-content: space-between; gap: 2rem; padding: .8rem 1.2rem; border-radius: 14px;
+  background: #1c3a41; font-size: clamp(1.2rem, 3.6vmin, 2.2rem); border: 3px solid transparent; cursor: pointer; }
+#einstellungen li.aktiv { border-color: #f4c54f; background: #25525b; }
+#einstellungen .hilfe { max-width: 900px; font-size: clamp(1rem, 2.6vmin, 1.5rem); opacity: .85; margin: 0; }
+#einstellungen .tasten { font-size: clamp(.95rem, 2.4vmin, 1.4rem); opacity: .75; margin: 0; }

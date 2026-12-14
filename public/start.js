@@ -53,24 +53,99 @@ function pruefeKarte(karte) {
   }
 }
 
-// Spielmodus: mit Tasten antworten oder mit dem Mikrofon (Weiß drücken und sprechen). Rot wechselt.
-let eingabe = "tasten";
+// Einstellungen am Gerät, nur mit den Tasten bedienbar: Grün hoch, Blau runter, Rot ändern, Gelb wählen, Weiß zurück.
+const werte = { eingabe: "tasten", sprechen: "taste", lautstaerke: 100 };
 const modusKnopf = document.querySelector("#modus-knopf");
-function zeigeModus() {
-  modusKnopf.textContent = eingabe === "mikro" ? "2 · Rot · Antworten mit: 🎤 Mikrofon (Weiß drücken und sprechen)"
-    : "2 · Rot · Antworten mit: Tasten";
-}
-async function wechsleModus() {
-  eingabe = eingabe === "mikro" ? "tasten" : "mikro";
-  zeigeModus();
+const panel = document.createElement("section");
+panel.id = "einstellungen";
+panel.hidden = true;
+panel.setAttribute("aria-label", "Einstellungen");
+document.body.append(panel);
+let einstellungenOffen = false;
+let zeile = 0;
+
+const ZEILEN = [
+  { name: "Antworten mit", text: () => werte.eingabe === "mikro" ? "🎤 Mikrofon" : "Tasten",
+    aendern: () => speichere({ eingabe: werte.eingabe === "mikro" ? "tasten" : "mikro" }) },
+  { name: "Mikrofon hört zu", text: () => werte.sprechen === "taste" ? "nach Druck auf Weiß, 2 Minuten" : "immer bei offener Aufgabe",
+    aendern: () => speichere({ sprechen: werte.sprechen === "taste" ? "dauer" : "taste" }) },
+  { name: "Lautstärke", text: () => werte.lautstaerke + " %",
+    aendern: () => speichere({ lautstaerke: werte.lautstaerke >= 100 ? 20 : werte.lautstaerke + 20 }) },
+  { name: "Schnelltest", text: () => "starten", aendern: () => oeffne("/test/?start=1") },
+  { name: "Zurück", text: () => "zum Startbildschirm", aendern: () => schliesseEinstellungen() },
+];
+
+async function speichere(aenderung) {
+  Object.assign(werte, aenderung);
+  zeigeEinstellungen();
   await fetch("/api/einstellungen", { method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ eingabe }) }).catch(() => {});
+    body: JSON.stringify(aenderung) }).catch(() => {});
 }
-modusKnopf.addEventListener("click", wechsleModus);
+
+function hinweis() {
+  const mikro = werte.eingabe === "mikro";
+  if (!mikro) return "Weiß öffnet im Spiel das Menü. Das Mikrofon bleibt aus.";
+  return werte.sprechen === "taste"
+    ? "Bei einer Aufgabe: Weiß drücken, dann bis zu 2 Minuten sprechen. Nach einer erkannten Antwort schaltet das Mikrofon ab. Das Menü öffnet man mit dem Wort „Menü“."
+    : "Das Mikrofon hört bei jeder offenen Aufgabe zu. Weiß öffnet das Menü.";
+}
+
+function zeigeEinstellungen() {
+  modusKnopf.textContent = "2 · Rot · Einstellungen (" + (werte.eingabe === "mikro" ? "🎤 Mikrofon" : "Tasten") + ")";
+  panel.replaceChildren();
+  const titel = document.createElement("h2");
+  titel.textContent = "Einstellungen";
+  const liste = document.createElement("ol");
+  ZEILEN.forEach((z, index) => {
+    const eintrag = document.createElement("li");
+    eintrag.className = index === zeile ? "aktiv" : "";
+    const name = document.createElement("span");
+    name.textContent = z.name;
+    const wert = document.createElement("strong");
+    wert.textContent = z.text();
+    eintrag.append(name, wert);
+    eintrag.addEventListener("click", () => { zeile = index; z.aendern(); zeigeEinstellungen(); });
+    liste.append(eintrag);
+  });
+  const hilfe = document.createElement("p");
+  hilfe.className = "hilfe";
+  hilfe.textContent = hinweis();
+  const tasten = document.createElement("p");
+  tasten.className = "tasten";
+  tasten.textContent = "1 Grün ▲  ·  3 Blau ▼  ·  2 Rot ändern  ·  4 Gelb wählen  ·  5 Weiß zurück";
+  panel.append(titel, liste, hilfe, tasten);
+}
+
+function oeffneEinstellungen() {
+  if (!window.projektorLokal || einstellungenOffen) return;
+  einstellungenOffen = true;
+  zeile = 0;
+  panel.hidden = false;
+  zeigeEinstellungen();
+}
+
+function schliesseEinstellungen() {
+  einstellungenOffen = false;
+  panel.hidden = true;
+}
+
+function bedieneEinstellungen(nummer) {
+  if (nummer === 1) zeile = (zeile + ZEILEN.length - 1) % ZEILEN.length;
+  else if (nummer === 3) zeile = (zeile + 1) % ZEILEN.length;
+  else if (nummer === 2 || nummer === 4) { ZEILEN[zeile].aendern(); }
+  else if (nummer === 5) { schliesseEinstellungen(); return; }
+  if (einstellungenOffen) zeigeEinstellungen();
+}
+
+modusKnopf.addEventListener("click", oeffneEinstellungen);
 if (window.projektorLokal) document.querySelector("#modus").hidden = false;
-zeigeModus();
+zeigeEinstellungen();
 
 function wählePfad(nummer) {
+  if (einstellungenOffen) {
+    bedieneEinstellungen(nummer);
+    return;
+  }
   if (zuordnung) {
     const modul = { 1: "mika", 2: null, 3: "fino", 4: "muster" }[nummer];
     if (nummer === 5) {
@@ -85,7 +160,7 @@ function wählePfad(nummer) {
     return;
   }
   if (nummer === 2) {
-    if (window.projektorLokal) wechsleModus();
+    oeffneEinstellungen();
     return;
   }
   const pfad = { 1: "mika", 3: "demo", 4: "muster" }[nummer];
@@ -98,7 +173,10 @@ function zeigeStatus(daten) {
     return;
   }
   const karte = daten.card;
-  if (daten.eingabe && daten.eingabe !== eingabe) { eingabe = daten.eingabe; zeigeModus(); }
+  if (!einstellungenOffen) {
+    for (const name of ["eingabe", "sprechen", "lautstaerke"]) if (daten[name] != null) werte[name] = daten[name];
+    zeigeEinstellungen();
+  }
   pruefeKarte(karte);
   if (karte?.url) {
     const url = neueLernkarte(daten);
@@ -127,7 +205,7 @@ if (window.projektorLokal) {
   const hoere = daten => fetch("/api/hoeren", { method: "POST", keepalive: true,
     headers: { "Content-Type": "application/json" }, body: JSON.stringify(daten) }).catch(() => {});
   // Während eine Karte zugeordnet wird, startet kein Wort ein Abenteuer.
-  const melde = () => { if (!wechsel) hoere(zuordnung ? { zahlen: [] } : { start: true }); };
+  const melde = () => { if (!wechsel) hoere(zuordnung || einstellungenOffen ? { zahlen: [] } : { start: true }); };
   melde();
   setInterval(melde, 3000);
   window.addEventListener("pagehide", () => { wechsel = true; hoere({ zahlen: [] }); });
