@@ -1,10 +1,10 @@
 {
   "titel": "Mika und der Sternenleuchtturm",
   "start": "Der Leuchtturm ist dunkel. Damit die Boote die Insel sehen, bringt Mika Lichtsteine zur Lampe. Hilfst du mit?",
-  "bild_intro": "./lichtsteine/mika-1.webp",
+  "bild_intro": "./lichtsteine/mika-start.webp",
   "ende_titel": "Das Licht ist zurück!",
   "ende": "Der Leuchtturm schickt sein Licht hinaus aufs Meer.",
-  "finale_bild": "./lichtsteine/mika-6.webp",
+  "finale_bild": "./lichtsteine/mika-nacht.webp",
   "illustrationen": true,
   "kapitel": [
     {

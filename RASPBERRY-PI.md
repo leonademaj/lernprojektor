@@ -185,3 +185,10 @@ journalctl -u lernprojektor.service -n 25 --no-pager
 `sudo python3 nfc_test.py` prüft nur das PN532-Modul. `bash neuinstallation.sh` räumt ältere Installationen und Autostarts in `~/lernprojektor-alt-…` (nichts wird gelöscht) und installiert frisch mit NFC und Spracherkennung (dafür braucht der Pi dabei einmal Internet). Die Tastenbelegung bleibt erhalten.
 
 **USB-Mikrofon.** Der Dienst nimmt automatisch das USB-Mikrofon, sobald eine Aufgabe offen ist (oben links steht „Ich höre zu“). Test: `/opt/lernprojektor/venv/bin/python mikrofon_test.py` im Paketordner zeigt die Geräte, den Pegel und erkennte Zahlen. Ein anderes Gerät erzwingt `LERNPROJEKTOR_MIKROFON=plughw:2,0` in der Dienstdatei.
+
+## Spielmodus, Mikrofon und Schnelltest
+
+- **Antwortmodus:** Auf dem Startbildschirm wechselt die rote Taste zwischen *Tasten* und *Mikrofon*. Dasselbe lässt sich auf der Erwachsenenseite einstellen (`/erwachsene.html`, Abschnitt Spielmodus). Die Wahl bleibt gespeichert.
+- **Mikrofon mit Sprechtaste:** Im Modus *Mikrofon* startet ein Druck auf die weiße Taste das Zuhören für 15 Sekunden. Sobald eine Antwort erkannt ist, schaltet das Mikrofon ab. Ein neuer Druck startet es wieder. Das Spielmenü öffnet man in diesem Modus mit dem Wort „Menü“. Alternativ „immer offen“ auf der Erwachsenenseite: dann hört das Mikrofon bei jeder offenen Aufgabe zu und Weiß bleibt das Menü.
+- **Schnelltest:** Auf dem Startbildschirm unten der Link „Schnelltest“ (`/test/`). Eine einzige Aufgabe zum Prüfen von Tasten, Mikrofon und Anzeige.
+- **Ton der neuen Nora-Texte:** Für die überarbeiteten Nora-Texte gibt es noch keine Sprachaufnahmen. Das Bild bleibt beim Auftakt stehen, damit man lesen kann.

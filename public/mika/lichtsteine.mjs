@@ -1,5 +1,7 @@
 const WIDTH = 1000;
 const HEIGHT = 562.5;
+const SX = 165; // Seile auf dem Steg-Tisch
+const ST = 30;
 
 function rounded(context, x, y, width, height, radius, fill, stroke) {
   context.beginPath();
@@ -115,50 +117,47 @@ export function paintMika(canvas, task, phase = "question") {
         singles(context, 680, 426, (material ? task.a : task.a - task.b) - 10, 28);
         if (!material) singles(context, 250, 411, task.b, 26);
         break;
+      // Steg-Szenen: Seile liegen auf dem Tisch (x 160-600, y 380-440)
       case "seil-weg":
-        rope(context, 288, 432, 10, brown);
-        rope(context, 288, 471, material ? 10 : task.a - task.b - 10, brown);
-        if (material) rope(context, 288, 508, task.a - 20, brown);
-        else rope(context, 779, 460, task.b, brown, 28);
+        rope(context, SX, 382, 10, brown, ST);
+        rope(context, SX, 404, material ? 10 : task.a - task.b - 10, brown, ST);
+        if (material) rope(context, SX, 426, task.a - 20, brown, ST);
+        else rope(context, 492, 382, task.b, brown, 22);
         break;
       case "seil-dazu": {
         const secondRow = task.a - 10;
         const toTwenty = 10 - secondRow;
-        rope(context, 288, 432, 10, blue);
-        rope(context, 288, 471, secondRow, blue);
+        rope(context, SX, 382, 10, blue, ST);
+        rope(context, SX, 404, secondRow, blue, ST);
         if (result) {
-          rope(context, 288 + 37 * secondRow, 471, toTwenty, brown);
-          rope(context, 288, 508, task.b - toTwenty, brown);
+          rope(context, SX + ST * secondRow, 404, toTwenty, brown, ST);
+          rope(context, SX, 426, task.b - toTwenty, brown, ST);
         } else if (!material) {
-          rope(context, 779, 460, task.b, brown, 28);
+          rope(context, 492, 382, task.b, brown, 22);
         }
         break;
       }
+      // Lampenraum: Steine liegen auf dem Tisch, zehn Steine kommen aus dem Korb rechts
       case "turm-dazu":
-        ten(context, 385, 392, 19);
-        singles(context, 425, 446, task.a - 10, 24);
-        if (result) ten(context, 511, 392, 19);
-        else if (!material) ten(context, 714, 352, 16);
+        ten(context, 480, 430, 19);
+        singles(context, 522, 484, task.a - 10, 24);
+        if (result) ten(context, 606, 430, 19);
+        else if (!material) ten(context, 890, 292, 14);
         break;
       case "turm-weg":
         if (material) {
-          ten(context, 385, 392, 19);
-          ten(context, 511, 392, 19);
+          ten(context, 480, 430, 19);
+          ten(context, 606, 430, 19);
         } else if (!result) {
-          ten(context, 657, 281, 19);
-          ten(context, 774, 280, 19);
-        } else {
-          beam(context);
+          ten(context, 712, 200, 11);
+          ten(context, 712, 242, 11);
         }
-        singles(context, 493, 431, task.a - task.b, 31);
+        singles(context, 560, 484, task.a - task.b, 31);
         break;
     }
   });
 }
 
 export function paintMikaFinal(canvas) {
-  withCanvas(canvas, (context) => {
-    beam(context);
-    singles(context, 493, 431, 2, 31);
-  });
+  withCanvas(canvas, () => {});
 }

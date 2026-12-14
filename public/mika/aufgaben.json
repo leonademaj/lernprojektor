@@ -50,7 +50,7 @@
       20,
       29
     ],
-    "bild": "./lichtsteine/mika-4.webp",
+    "bild": "./lichtsteine/mika-schere.webp",
     "einheit": "m",
     "ergebnis": "Vom braunen Seil bleiben 19 Meter.",
     "darstellung": "seil-weg"
@@ -68,10 +68,10 @@
       20,
       21
     ],
-    "bild": "./lichtsteine/mika-4.webp",
+    "bild": "./lichtsteine/mika-knoten.webp",
     "einheit": "m",
     "uebergang": {
-      "bild": "./lichtsteine/mika-5.webp",
+      "bild": "./lichtsteine/mika-truhe.webp",
       "text": "Jetzt kann Mika ziehen. Die Truhe fährt hinauf."
     },
     "ergebnis": "Das Seil ist jetzt 22 Meter lang.",
@@ -90,7 +90,7 @@
       13,
       20
     ],
-    "bild": "./lichtsteine/mika-6.webp",
+    "bild": "./lichtsteine/mika-lampe.webp",
     "ergebnis": "Mika hat 22 Lichtsteine für die Lampe.",
     "darstellung": "turm-dazu"
   },
@@ -107,11 +107,11 @@
       12,
       20
     ],
-    "bild": "./lichtsteine/mika-6.webp",
+    "bild": "./lichtsteine/mika-lampe.webp",
     "uebergang": {
-      "bild": "./lichtsteine/mika-6.webp",
+      "bild": "./lichtsteine/mika-nacht.webp",
       "text": "Jetzt strahlt das Leuchtfeuer über das Meer.",
-      "lichtstrahl": true
+      "lichtstrahl": false
     },
     "ergebnis": "2 Lichtsteine bleiben auf dem Tisch.",
     "darstellung": "turm-weg"

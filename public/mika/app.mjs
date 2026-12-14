@@ -490,8 +490,14 @@ function renderFeedback() {
 
 function spieleAuftakt() {
   clearTimeout(vorlaufTimer);
-  vorlaufTimer = setTimeout(starteAufgaben, 25000);
-  speak(story.start, starteAufgaben);
+  // Ohne Aufnahme (neuer Text, keine Sprachausgabe) bleibt das Bild so lange stehen, wie man zum Lesen braucht.
+  const hatTon = soundEnabled && Boolean(recordings[narrationText(story.start)]);
+  const lesezeit = Math.max(7000, story.start.length * 90);
+  vorlaufTimer = setTimeout(starteAufgaben, hatTon ? 25000 : lesezeit);
+  const beginn = Date.now();
+  speak(story.start, () => {
+    if (hatTon || Date.now() - beginn > 3000) starteAufgaben();
+  });
 }
 
 async function begin() {

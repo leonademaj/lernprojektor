@@ -66,6 +66,7 @@ let fails=0; const ok=(c,t)=>{console.log((c?'OK   ':'FEHL ')+t); if(!c)fails++}
   ok((await p.$$('#runden tr')).length===0&&(await api('/api/protokoll')).length===0,'Protokoll löschen');
 
   ok(zuHoch.size===0,'Aufgabenspalte passt bei 1024x768, 1280x720, 1920x1080 '+[...zuHoch].join(', '));
+  await ctl('einstellung/eingabe/mikro');await ctl('einstellung/sprechen/dauer');
   for(const [n,ziel,name,ruf] of [[1,'/mika/','mika','mika'],[3,'/fino/','fino','blau'],[4,'/muster/','nora','nora']]){
    await p.goto(P+'/');await sleep(1500);
    ok((await api('/api/status')).hoert,name+': Startbildschirm hört zu');
@@ -99,6 +100,7 @@ let fails=0; const ok=(c,t)=>{console.log((c?'OK   ':'FEHL ')+t); if(!c)fails++}
    ok(await p.evaluate(nummer)==='1'&&!(await api('/api/stand'))[name==='nora'?'muster':name],name+': Gelb beginnt von vorn');
    await menu();
   }
+  await ctl('einstellung/eingabe/tasten');
  }
  const path=()=>new URL(p.url()).pathname;
  const menu=async()=>{await press(5);await press(2);await press(2);await sleep(800)};
