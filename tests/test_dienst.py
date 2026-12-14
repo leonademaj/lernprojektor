@@ -210,6 +210,11 @@ class Kartenleser(unittest.TestCase):
 
 
 class Sprache(unittest.TestCase):
+    def test_usb_mikrofon_wird_gefunden(self):
+        self.assertEqual(sprache.usb_mikrofon("Karte 2: Device [USB PnP Sound Device], Gerät 0: USB Audio [USB Audio]\n"), "plughw:2,0")
+        self.assertEqual(sprache.usb_mikrofon("card 0: vc4 [vc4-hdmi], device 0\ncard 3: Mic [USB Microphone], device 0: USB Audio"), "plughw:3,0")
+        self.assertIsNone(sprache.usb_mikrofon(""))
+
     def ohr(self, text, **optionen):
         befehle = []
 

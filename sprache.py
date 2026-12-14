@@ -6,11 +6,39 @@ während eine Aufgabe auf die Antwort wartet (die sichtbaren Zahlen,
 gespeichert und nichts ins Netz übertragen.
 """
 import json
+import os
+import re
 import subprocess
 import threading
 import time
 
 AUFNAHME = ["arecord", "-q", "-t", "raw", "-f", "S16_LE", "-r", "16000", "-c", "1"]
+
+
+def usb_mikrofon(ausgabe=None):
+    """ALSA-Gerät des USB-Mikrofons (z. B. "plughw:2,0") oder None.
+
+    Das Mikrofon ist nicht immer die Standardkarte des Pi. Mit LERNPROJEKTOR_MIKROFON
+    lässt sich ein Gerät fest vorgeben. Karten, die nur ausgeben (HDMI), zählt arecord -l nicht.
+    """
+    fest = os.environ.get("LERNPROJEKTOR_MIKROFON")
+    if fest:
+        return fest
+    try:
+        if ausgabe is None:
+            ausgabe = subprocess.run(["arecord", "-l"], capture_output=True, text=True, timeout=5).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    karten = re.findall(r"^(?:Karte|card) (\d+): (.*)$", ausgabe, re.M)
+    for nummer, beschreibung in karten:
+        if "usb" in beschreibung.lower():
+            return f"plughw:{nummer},0"
+    return None
+
+
+def aufnahme_mit_mikrofon():
+    geraet = usb_mikrofon()
+    return [*AUFNAHME[:1], "-D", geraet, *AUFNAHME[1:]] if geraet else AUFNAHME
 # Wort -> Befehl an die Spielseite
 START = {"mika": "mika", "fino": "demo", "nora": "muster", "grün": "mika", "blau": "demo", "gelb": "muster"}
 SONSTIGE = {"wiederholen": "repeat", "noch mal": "repeat", "noch einmal": "repeat", "hauptmenü": "home"}
@@ -49,7 +77,7 @@ def vosk_erkenner(modell_pfad):
 
 
 class Ohr:
-    def __init__(self, melde, erkenner, aufnahme=AUFNAHME, dauer=8):
+    def __init__(self, melde, erkenner, aufnahme=aufnahme_mit_mikrofon, dauer=8):
         self.melde, self.erkenner, self.aufnahme, self.dauer = melde, erkenner, aufnahme, dauer
         self.lock = threading.Lock()
         self.durchgang = 0
@@ -83,7 +111,7 @@ class Ohr:
         prozess = None
         try:
             erkenner = self.erkenner(list(befehle))
-            prozess = subprocess.Popen(self.aufnahme, stdout=subprocess.PIPE)
+            prozess = subprocess.Popen(self.aufnahme() if callable(self.aufnahme) else self.aufnahme, stdout=subprocess.PIPE)
             while nummer == self.durchgang and time.monotonic() < self.ende:
                 block = prozess.stdout.read(4000)
                 if not block:

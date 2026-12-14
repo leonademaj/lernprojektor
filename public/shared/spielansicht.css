@@ -377,3 +377,93 @@ body.fino.spielansicht #untertitel:not(:empty) { display: none; }
 .spielansicht #von-vorn { display: inline-flex; width: fit-content; padding: .55em .9em; border: 0; border-radius: 10px;
   background: #f3c757; color: #322500; font: 800 clamp(1rem, 2.5vmin, 1.6rem)/1.2 system-ui, sans-serif; cursor: pointer; }
 .spielansicht #von-vorn[hidden] { display: none; }
+
+/* ===== Vollbild-Ansicht (Querformat) =====
+   Das Bild füllt immer den ganzen Schirm. Aufgabe und Antworten stehen als Karte im Bild,
+   nicht daneben. Fino zeigt die Zähltiere (z. B. die zwei Möwen) oben im Bild. */
+@media (orientation: landscape) {
+  body.spielansicht :is(#intro, #game, #finish) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "bild";
+  }
+  body.spielansicht :is(#intro, #game, #finish) .hero-art { grid-area: bild; }
+  body.spielansicht :is(#intro, #game, #finish) .hero-copy,
+  .fino.spielansicht #panel,
+  .fino.spielansicht :is(#start, #ende) {
+    grid-area: bild;
+    z-index: 3;
+    align-self: end;
+    justify-self: center;
+    width: min(1280px, calc(100% - 2 * var(--abstand)));
+    max-height: 46vh;
+    margin: 0 0 var(--abstand);
+    padding: clamp(10px, 1.8vmin, 22px) clamp(14px, 2.4vmin, 30px);
+    overflow: visible;
+    border: 0;
+    border-radius: 20px;
+    background: rgba(255, 249, 233, .95);
+    box-shadow: 0 12px 44px rgba(0, 0, 0, .42);
+  }
+
+  /* Aufgabenkarte: links Frage, rechts Rechnung und Material, unten die Antworten */
+  body.spielansicht #game .hero-copy,
+  .fino.spielansicht #panel {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: clamp(14px, 3vmin, 36px);
+    row-gap: clamp(4px, .9vmin, 10px);
+    align-content: start;
+  }
+  :where(body.spielansicht #game .hero-copy > *, .fino.spielansicht #panel > *, .fino.spielansicht #panel .status > *) { grid-column: 1 / -1; }
+  body.spielansicht #chapter,
+  .fino.spielansicht #fino-kapitel { display: none; }
+  body.spielansicht #game .hero-copy :is(.spiel-fortschritt),
+  .fino.spielansicht #ort { grid-column: 1; grid-row: 1; }
+  body.spielansicht #game .scene,
+  .fino.spielansicht #fino-szene { grid-column: 1; grid-row: 2; }
+  body.spielansicht #game .spiel-frage,
+  .fino.spielansicht #fino-frage { grid-column: 1; grid-row: 3; align-self: end; }
+  body.spielansicht #game .spiel-rechnung,
+  .fino.spielansicht #fino-rechnung { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  body.spielansicht #punktebild,
+  .fino.spielansicht #fino-material { grid-column: 2; grid-row: 3; align-self: end; min-height: 0; }
+  /* Zahlenreihe (Nora) braucht die volle Breite */
+  body.spielansicht #punktebild.musterbild { grid-column: 1 / -1; grid-row: 4; align-self: stretch; }
+  body.spielansicht #game .hero-copy:has(#punktebild.musterbild:not([hidden])) :is(.spiel-rechnung) { display: none; }
+  body.spielansicht #game .feedback,
+  .fino.spielansicht #fino-hinweis { grid-row: 5; }
+  body.spielansicht #game .spiel-antworten,
+  .fino.spielansicht #fino-auswahl { grid-row: 6; }
+  body.spielansicht #game .spiel-weiter,
+  .fino.spielansicht #fino-weiter { grid-row: 6; }
+  .fino.spielansicht #panel .status { display: contents; }
+  .spielansicht .spiel-antworten > .choice { min-height: clamp(50px, 8.4vmin, 84px); }
+
+  /* Fino: Bild über den ganzen Schirm, Karte darüber */
+  .fino.spielansicht main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "bild"; }
+  .fino.spielansicht:has(#start:not([hidden]), #ende:not([hidden])) #buehne { margin-right: 0; }
+  .fino.spielansicht :is(#start, #ende) {
+    position: fixed;
+    inset: auto auto 0 50%;
+    transform: translateX(-50%);
+    display: grid;
+    margin-bottom: var(--abstand);
+  }
+
+  /* Zähltiere im Bild: zwei Möwen, vier Seesterne ... erscheinen oben im Bild */
+  .fino.spielansicht #zaehlbild {
+    position: fixed;
+    left: 50%;
+    top: clamp(48px, 8vmin, 90px);
+    transform: translateX(-50%);
+    z-index: 4;
+    width: max-content;
+    max-width: calc(100% - 2 * var(--abstand));
+    padding: .5rem .9rem .8rem;
+    border-radius: 22px;
+    background: rgba(255, 249, 233, .8);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .3);
+  }
+  .fino.spielansicht #zaehlbild .tier { width: clamp(84px, 13vmin, 180px); }
+  .fino.spielansicht #zaehlbild .tier.breit { width: clamp(120px, 19vmin, 250px); }
+  .fino.spielansicht #zaehlbild .reihe5 { gap: .5rem; }
+}

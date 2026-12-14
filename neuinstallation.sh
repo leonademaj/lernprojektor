@@ -3,7 +3,7 @@
 # in einen Sicherungsordner (nichts wird gelöscht) und installiert danach frisch.
 # Tastenbelegung und im Terminal angelegte Karten (/etc/lernprojektor) bleiben.
 # Aufruf: bash neuinstallation.sh              (mit NFC)
-#         bash neuinstallation.sh --nfc --tasten (zusätzlich Tasten neu anlernen)
+#         bash neuinstallation.sh --nfc --sprache --tasten (zusätzlich Tasten neu anlernen)
 set -uo pipefail
 [[ $EUID -ne 0 ]] || { echo "Bitte ohne sudo starten: bash neuinstallation.sh" >&2; exit 1; }
 
@@ -11,7 +11,7 @@ quelle=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 W=${WURZEL:-}   # nur für Tests
 alt="$HOME/lernprojektor-alt-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$alt"
-optionen=("$@"); [[ $# -gt 0 ]] || optionen=(--nfc)
+optionen=("$@"); [[ $# -gt 0 ]] || optionen=(--nfc --sprache)
 
 muster='lernprojektor|lernspiel|lernbox|projektor|fino|mika|chromium[^#]*(--kiosk|--app=|localhost|127\.0\.0\.1|file://)'
 melde() { echo "$*" | tee -a "$alt/bericht.txt"; }

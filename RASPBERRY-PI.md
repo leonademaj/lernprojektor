@@ -182,4 +182,6 @@ journalctl -u lernprojektor.service -n 25 --no-pager
 
 ## Komplette Neuinstallation und NFC-Einzeltest
 
-`sudo python3 nfc_test.py` prüft nur das PN532-Modul. `bash neuinstallation.sh` räumt ältere Installationen und Autostarts in `~/lernprojektor-alt-…` (nichts wird gelöscht) und installiert frisch mit NFC. Die Tastenbelegung bleibt erhalten.
+`sudo python3 nfc_test.py` prüft nur das PN532-Modul. `bash neuinstallation.sh` räumt ältere Installationen und Autostarts in `~/lernprojektor-alt-…` (nichts wird gelöscht) und installiert frisch mit NFC und Spracherkennung (dafür braucht der Pi dabei einmal Internet). Die Tastenbelegung bleibt erhalten.
+
+**USB-Mikrofon.** Der Dienst nimmt automatisch das USB-Mikrofon, sobald eine Aufgabe offen ist (oben links steht „Ich höre zu“). Test: `/opt/lernprojektor/venv/bin/python mikrofon_test.py` im Paketordner zeigt die Geräte, den Pegel und erkennte Zahlen. Ein anderes Gerät erzwingt `LERNPROJEKTOR_MIKROFON=plughw:2,0` in der Dienstdatei.

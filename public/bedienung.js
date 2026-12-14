@@ -14,7 +14,7 @@ function zeigeZuhoeren(an, verstanden) {
   if (!zeichen && (an || verstanden)) {
     zeichen = document.createElement("div");
     zeichen.id = "hoert";
-    zeichen.style.cssText = "position:fixed;left:2vmin;bottom:2vmin;z-index:30;padding:.4em .8em;" +
+    zeichen.style.cssText = "position:fixed;left:2vmin;top:2vmin;z-index:30;padding:.4em .8em;" +
       "border-radius:2em;background:#10292c;color:#fff;font:700 clamp(1rem,3vmin,1.8rem) system-ui";
     document.body.append(zeichen);
   }
