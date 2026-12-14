@@ -192,3 +192,9 @@ journalctl -u lernprojektor.service -n 25 --no-pager
 - **Mikrofon mit Sprechtaste:** Im Modus *Mikrofon* startet ein Druck auf die weiße Taste das Zuhören für 15 Sekunden. Sobald eine Antwort erkannt ist, schaltet das Mikrofon ab. Ein neuer Druck startet es wieder. Das Spielmenü öffnet man in diesem Modus mit dem Wort „Menü“. Alternativ „immer offen“ auf der Erwachsenenseite: dann hört das Mikrofon bei jeder offenen Aufgabe zu und Weiß bleibt das Menü.
 - **Schnelltest:** Auf dem Startbildschirm unten der Link „Schnelltest“ (`/test/`). Eine einzige Aufgabe zum Prüfen von Tasten, Mikrofon und Anzeige.
 - **Ton der neuen Nora-Texte:** Für die überarbeiteten Nora-Texte gibt es noch keine Sprachaufnahmen. Das Bild bleibt beim Auftakt stehen, damit man lesen kann.
+
+## Ohne Internet
+
+Im Betrieb braucht der Lernprojektor kein Internet: alle Bilder, Texte, Töne und die Spracherkennung liegen auf dem Pi. Auch die Einrichtung geht offline, wenn
+1. die nötigen Systempakete schon installiert sind (das ist nach der ersten Einrichtung der Fall) und
+2. im Paket der Ordner `vorrat/` mit dem Spracherkennungsmodell liegt. Die Python-Pakete (`vorrat/wheels`) sind schon enthalten. Das Modell einmalig mit Internet laden: `bash vorrat/modell-laden.sh` (rund 45 MB). Ohne das Modell versucht `install.sh --sprache` den Download und überspringt die Spracherkennung, wenn er scheitert.

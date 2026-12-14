@@ -133,15 +133,16 @@ class State:
         v = self.ohr.verstanden if self.ohr is not None else None
         return not (v and v[2] >= self.ptt_start)
 
-    def hoeren(self, befehle):
+    def hoeren(self, befehle, ruhe=False):
         """Die Spielseite meldet, was gerade gesagt werden dürfte (alle paar Sekunden)."""
         e = einstellungen()
-        self.offen = (befehle, time.monotonic(), befehle is sprache.START) if befehle else None
+        ruhe = ruhe or befehle is sprache.START   # Start- und Einstellungsseite: Weiß bleibt eine Taste
+        self.offen = (befehle, time.monotonic(), ruhe) if befehle else None
         if self.ohr is None:
             return
         if e["eingabe"] != "mikro" or not befehle:
             self.ohr.stopp()
-        elif befehle is sprache.START and e["sprechen"] == "taste":
+        elif ruhe and e["sprechen"] == "taste":
             self.ohr.stopp()      # Auf dem Startbildschirm ist Weiß eine Taste, nicht die Sprechtaste
         elif e["sprechen"] == "dauer":
             self.ohr.hoere(befehle)
@@ -526,7 +527,7 @@ class Handler(SimpleHTTPRequestHandler):
                 befehle = sprache.aufgabe(zahlen)
             else:
                 return False
-            self.state.hoeren(befehle)
+            self.state.hoeren(befehle, ruhe=zahlen == [])
             return True
         if self.path == "/api/karte":
             # Nur die gerade aufliegende Karte lässt sich ändern.

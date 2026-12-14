@@ -38,25 +38,31 @@ for option in "$@"; do
     esac
 done
 
+# Pakete nur nachinstallieren, wenn sie fehlen. So klappt eine Neuinstallation auch ohne Internet.
+paket() {
+    local fehlt=()
+    for p in "$@"; do dpkg -s "$p" >/dev/null 2>&1 || fehlt+=("$p"); done
+    [[ ${#fehlt[@]} -eq 0 ]] || sudo apt-get install -y "${fehlt[@]}"
+}
 gpio=false
 if [[ -r /proc/device-tree/model ]] && grep -aq "Raspberry Pi 5" /proc/device-tree/model &&
         ! /usr/bin/python3 -c 'import lgpio' 2>/dev/null; then
     gpio=true
 fi
 if "$nfc" || "$mac_audio" || "$gpio" || "$sprache"; then
-    sudo apt-get update
+    sudo apt-get update || echo "Kein Internet: es werden nur bereits installierte Pakete genutzt."
 fi
 if "$gpio"; then
-    sudo apt-get install -y python3-lgpio
+    paket python3-lgpio
 fi
 if "$nfc"; then
     # PN532-Modul an den GPIO-Pins: I2C einschalten und dem Dienst-Benutzer erlauben.
-    sudo apt-get install -y i2c-tools
+    paket i2c-tools
     if command -v raspi-config >/dev/null; then sudo raspi-config nonint do_i2c 0; fi
     echo i2c-dev | sudo tee /etc/modules-load.d/lernprojektor-i2c.conf >/dev/null
     sudo usermod -aG i2c "$benutzer"
     # Alternativ ein USB-Leser (PC/SC).
-    sudo apt-get install -y pcscd libccid python3-pyscard
+    paket pcscd libccid python3-pyscard
     sudo systemctl enable --now pcscd.socket
     # Der Dienst läuft ohne Desktop-Sitzung. Ohne diese Regel verweigert pcscd den Zugriff.
     sudo install -d /etc/polkit-1/rules.d
@@ -73,7 +79,7 @@ RULE
         sudo tee /etc/modprobe.d/lernprojektor-nfc.conf >/dev/null
 fi
 if "$mac_audio"; then
-    sudo apt-get install -y ffmpeg pulseaudio-utils
+    paket ffmpeg pulseaudio-utils
 fi
 
 if ! command -v chromium >/dev/null && ! command -v chromium-browser >/dev/null; then
@@ -101,12 +107,20 @@ sudo chmod 755 "$ziel/kiosk.sh"
 # Offline-Spracherkennung: einmalig Internet bei der Einrichtung, danach nicht mehr.
 # Scheitert sie, wird der Rest trotzdem fertig installiert.
 sprache_einrichten() {
-    sudo apt-get install -y alsa-utils python3-venv unzip &&
+    paket alsa-utils python3-venv unzip &&
     { [[ -x $ziel/venv/bin/python ]] || sudo python3 -m venv --system-site-packages "$ziel/venv"; } &&
-    sudo "$ziel/venv/bin/pip" install vosk==0.3.45 &&
+    if [[ -d $quelle/vorrat/wheels ]]; then
+        sudo "$ziel/venv/bin/pip" install --no-index --find-links "$quelle/vorrat/wheels" vosk==0.3.45
+    else
+        sudo "$ziel/venv/bin/pip" install vosk==0.3.45
+    fi &&
     { [[ -d $ziel/modell-de ]] || {
         tmp=$(mktemp -d) &&
-        curl -fL -o "$tmp/modell.zip" https://alphacephei.com/vosk/models/vosk-model-small-de-0.15.zip &&
+        if [[ -f $quelle/vorrat/vosk-model-small-de-0.15.zip ]]; then
+            cp "$quelle/vorrat/vosk-model-small-de-0.15.zip" "$tmp/modell.zip"
+        else
+            curl -fL -o "$tmp/modell.zip" https://alphacephei.com/vosk/models/vosk-model-small-de-0.15.zip
+        fi &&
         unzip -q "$tmp/modell.zip" -d "$tmp" &&
         sudo chmod -R a+rX "$tmp/vosk-model-small-de-0.15" &&
         sudo cp -R "$tmp/vosk-model-small-de-0.15" "$ziel/modell-de" &&

@@ -109,6 +109,7 @@ let fails=0; const ok=(c,t)=>{console.log((c?'OK   ':'FEHL ')+t); if(!c)fails++}
  ok(await p.$('text=Testkarte')===null,'keine Testkarten auf dem Pi');
 
  // Einstellungen nur mit den Tasten: Rot öffnet, Rot ändert, Blau runter, Weiß zurück
+ await sleep(2500);
  await press(2);ok(await p.$('#einstellungen:visible')!==null,'Rot öffnet die Einstellungen');
  await press(2);ok((await api('/api/status')).eingabe==='mikro','Rot in der ersten Zeile schaltet auf Mikrofon');
  await press(3);await press(2);ok((await api('/api/status')).sprechen==='dauer','Zweite Zeile: Mikrofon hört immer zu');

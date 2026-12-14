@@ -39,3 +39,4 @@ button:focus-visible, a:focus-visible { outline: 3px solid #6be4db; outline-offs
 #einstellungen li.aktiv { border-color: #f4c54f; background: #25525b; }
 #einstellungen .hilfe { max-width: 900px; font-size: clamp(1rem, 2.6vmin, 1.5rem); opacity: .85; margin: 0; }
 #einstellungen .tasten { font-size: clamp(.95rem, 2.4vmin, 1.4rem); opacity: .75; margin: 0; }
+#einstellungen[hidden] { display: none; }
