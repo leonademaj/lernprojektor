@@ -190,7 +190,6 @@ journalctl -u lernprojektor.service -n 25 --no-pager
 
 - **Antwortmodus:** Auf dem Startbildschirm wechselt die rote Taste zwischen *Tasten* und *Mikrofon*. Dasselbe lässt sich auf der Erwachsenenseite einstellen (`/erwachsene.html`, Abschnitt Spielmodus). Die Wahl bleibt gespeichert.
 - **Mikrofon mit Sprechtaste:** Im Modus *Mikrofon* startet ein Druck auf die weiße Taste das Zuhören für 15 Sekunden. Sobald eine Antwort erkannt ist, schaltet das Mikrofon ab. Ein neuer Druck startet es wieder. Das Spielmenü öffnet man in diesem Modus mit dem Wort „Menü“. Alternativ „immer offen“ auf der Erwachsenenseite: dann hört das Mikrofon bei jeder offenen Aufgabe zu und Weiß bleibt das Menü.
-- **Schnelltest:** Auf dem Startbildschirm unten der Link „Schnelltest“ (`/test/`). Eine einzige Aufgabe zum Prüfen von Tasten, Mikrofon und Anzeige.
 - **Ton der neuen Nora-Texte:** Für die überarbeiteten Nora-Texte gibt es noch keine Sprachaufnahmen. Das Bild bleibt beim Auftakt stehen, damit man lesen kann.
 
 ## Ohne Internet

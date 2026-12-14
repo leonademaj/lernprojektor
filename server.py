@@ -26,7 +26,7 @@ CONFIG = Path("/etc/lernprojektor/cards.json")
 DATEN = Path(os.environ.get("STATE_DIRECTORY") or ROOT / "daten")
 MODELL = ROOT / "modell-de"
 FELDER = {"modul", "runde", "ereignis", "aufgabe", "versuch", "richtig", "sekunden", "eingabe"}
-MODULE_BASIS = {"mika", "muster", "fino", "einstieg", "test", "mathe2"}
+MODULE_BASIS = {"mika", "muster", "fino", "einstieg", "mathe2"}
 ALTE_KARTEN = {"mika": "mathe2", "fino": "mathe2", "muster": "mathe2", "einstieg": "mathe2", "demo": "mathe2"}
 
 

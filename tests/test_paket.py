@@ -296,3 +296,60 @@ class Modular(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("Ton: eigene Aufnahmen (Basis)", r.stdout)
         self.assertIn("Ton: Piper", r.stdout)
+
+
+class Pi(unittest.TestCase):
+    """Ablauf wie auf dem Pi: mehrere Pakete einzeln einspielen, auflisten, löschen, Update."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.public = self.tmp / "pi" / "public"
+        shutil.copytree(WURZEL / "public", self.public, ignore=shutil.ignore_patterns("inhalte"))
+        shutil.copytree(WURZEL / "public" / "inhalte", self.public / "inhalte")
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def paket(self, name, mit_audio):
+        ziel = self.tmp / name
+        shutil.copytree(BEISPIEL, ziel)
+        daten = json.loads((ziel / "paket.json").read_text())
+        daten["id"] = name
+        (ziel / "paket.json").write_text(json.dumps(daten))
+        if mit_audio:
+            (ziel / "audio").mkdir()
+            (ziel / "audio" / "start.mp3").write_bytes(b"ID3")
+        return ziel
+
+    def ids(self):
+        return {g["id"] for g in json.loads((self.public / "katalog.json").read_text())["geschichten"]}
+
+    def test_einzeln_einspielen_auflisten_loeschen_update(self):
+        mit, ohne = self.paket("mit-ton", True), self.paket("ohne-ton", False)
+        r1 = lauf(str(mit), "--ziel", str(self.public))
+        r2 = lauf(str(ohne), "--ziel", str(self.public))
+        self.assertEqual((r1.returncode, r2.returncode), (0, 0), r1.stderr + r2.stderr)
+        self.assertIn("VERTONEN: \n", r1.stdout + "\n")          # mit Ton: nichts zu vertonen
+        self.assertIn("VERTONEN: ohne-ton", r2.stdout)           # ohne Ton: genau diese Geschichte
+        liste = lauf("--liste", "--ziel", str(self.public)).stdout
+        self.assertIn("eigene Aufnahmen (Paket)", next(z for z in liste.splitlines() if z.startswith("mit-ton")))
+        self.assertIn("Piper", next(z for z in liste.splitlines() if z.startswith("ohne-ton")))
+        basis = self.ids() - {"mit-ton", "ohne-ton"}
+        # Update: neue Programmversion mit eigenem Katalog, Importe und Sprache bleiben
+        neu = self.tmp / "neu" / "public"
+        shutil.copytree(WURZEL / "public", neu)
+        (self.public / "inhalte" / "ohne-ton" / "audio-piper").mkdir()
+        (self.public / "inhalte" / "ohne-ton" / "audio-piper" / "s-1.mp3").write_bytes(b"x")
+        (self.public / "inhalte" / "ohne-ton" / "narration.json").write_text(json.dumps({"Hallo.": "./audio-piper/s-1.mp3"}))
+        shutil.copytree(self.public / "inhalte", neu / "inhalte", dirs_exist_ok=True)
+        r = lauf("--uebernehmen", str(self.public / "katalog.json"), "--ziel", str(neu))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        katalog = {g["id"] for g in json.loads((neu / "katalog.json").read_text())["geschichten"]}
+        self.assertEqual(katalog, basis | {"mit-ton", "ohne-ton"})
+        # Löschen: nur die gewählte Geschichte verschwindet
+        self.assertEqual(lauf("--entfernen", "ohne-ton", "--ziel", str(neu)).returncode, 0)
+        katalog = {g["id"] for g in json.loads((neu / "katalog.json").read_text())["geschichten"]}
+        self.assertEqual(katalog, basis | {"mit-ton"})
+        self.assertTrue((neu / "inhalte" / "mit-ton" / "index.html").is_file())
+        # Basisgeschichten lassen sich nicht löschen
+        self.assertEqual(lauf("--entfernen", "fino", "--ziel", str(neu)).returncode, 1)

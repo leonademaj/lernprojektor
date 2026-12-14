@@ -44,7 +44,7 @@ let mikaPhase;
 let mikaHintPlaying = false;
 let station = null;
 const heim = istEinstieg ? "/" : document.body.dataset.heim || "/";
-const modul = location.pathname.match(/^\/inhalte\/([a-z0-9-]+)\//)?.[1] ?? (location.pathname.includes("/test/") ? "test" : location.pathname.includes("muster") ? "muster" : istEinstieg ? "einstieg" : "mika");
+const modul = location.pathname.match(/^\/inhalte\/([a-z0-9-]+)\//)?.[1] ?? (location.pathname.includes("muster") ? "muster" : istEinstieg ? "einstieg" : "mika");
 const vonVorn = byId("von-vorn");
 let gespeichert = null;
 let fragezeit = 0;

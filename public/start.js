@@ -71,7 +71,6 @@ const ZEILEN = [
     aendern: () => speichere({ sprechen: werte.sprechen === "taste" ? "dauer" : "taste" }) },
   { name: "Lautstärke", text: () => werte.lautstaerke + " %",
     aendern: () => speichere({ lautstaerke: werte.lautstaerke >= 100 ? 20 : werte.lautstaerke + 20 }) },
-  { name: "Schnelltest", text: () => "starten", aendern: () => oeffne("/test/?start=1") },
   { name: "Zurück", text: () => "zum Startbildschirm", aendern: () => schliesseEinstellungen() },
 ];
 

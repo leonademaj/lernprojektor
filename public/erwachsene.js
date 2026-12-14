@@ -1,4 +1,4 @@
-const namen = { mika: "Mika", fino: "Fino", muster: "Nora", einstieg: "Mika Einstieg", test: "Schnelltest" };
+const namen = { mika: "Mika", fino: "Fino", muster: "Nora", einstieg: "Mika Einstieg" };
 fetch("/katalog.json", { cache: "no-store" }).then(r => r.json()).then(k => { for (const g of k.geschichten) namen[g.id] ??= g.titel; namen.mathe2 = "Mathe 2. Klasse"; }).catch(() => {});
 const zelle = (zeile, text) => zeile.insertCell().textContent = text;
 

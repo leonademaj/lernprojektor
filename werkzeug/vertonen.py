@@ -284,7 +284,7 @@ def vertone(ordner, stimmen, neu, nur_zeigen):
 
 
 def geschichten(public, auswahl):
-    ordner = [public / "mika", public / "mika" / "einstieg", public / "muster", public / "test"]
+    ordner = [public / "mika", public / "mika" / "einstieg", public / "muster"]
     inhalte = public / "inhalte"
     if inhalte.is_dir():
         ordner += sorted(p for p in inhalte.iterdir() if p.is_dir())
