@@ -124,7 +124,7 @@ Pi alles selbst. Falsche Dateinamen stoppen das Einspielen mit einer klaren Meld
 
 ## Einspielen auf dem Pi (Terminal)
 
-Voraussetzung: Der Pi läuft mit dem Lernprojektor-Paket Stand da090ec oder neuer (Ältere Stände kennen `audio/` nicht). Zip vom eigenen Rechner kopieren und einspielen:
+Voraussetzung: Der Pi läuft mit dem Lernprojektor-Paket Stand 21d834b oder neuer (Ältere Stände kennen `audio/` nicht). Zip vom eigenen Rechner kopieren und einspielen:
 
 ```
 scp hanna-nuesse.zip leon@lernprojektor.local:~
