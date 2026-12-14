@@ -219,3 +219,52 @@ class EigeneSprache(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertIn("quatsch.mp3", r.stderr)
         self.assertIn("Aufgabe 9", r.stderr)
+
+
+class FinoEpisode(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.public = self.tmp / "public"
+        self.public.mkdir()
+        shutil.copyfile(WURZEL / "public" / "katalog.json", self.public / "katalog.json")
+        self.paket = self.tmp / "fino"
+        (self.paket / "bilder").mkdir(parents=True)
+        (self.paket / "audio").mkdir()
+        shutil.copyfile(next((WURZEL / "public" / "fino" / "bilder").glob("B1.jpg")), self.paket / "bilder" / "ep09_b1.jpg")
+        (self.paket / "audio" / "ep09_intro_01.mp3").write_bytes(b"ID3")
+        aufgabe = {"faktor": 4, "anzahl": 2, "bonus": 0, "fragen": {"A": "{Anzahl} Körbe.", "B": "{anzahl} Körbe."}, "tipp": "Zähl.",
+                   "loesung": "{halb} und {halb} ist {ergebnis}.", "loesungSprecher": "fino", "lob": ["Gut!"], "lobSprecher": "pip", "tier": "fischkorb"}
+        self.episode = {"id": "ep09", "titel": "Testbucht", "abschnitte": [
+            {"id": "intro", "typ": "story", "name": "Intro", "bild": "ep09_b1", "zeilen": [{"id": "ep09_intro_01", "sprecher": "fino", "text": "Hallo."}]},
+            {"id": "h1", "typ": "hindernis", "name": "Hindernis 1 · Körbe", "bild": "ep09_b1", "zeilen": [], "aufgabe": aufgabe}]}
+        self.schreibe()
+
+    def schreibe(self):
+        (self.paket / "episode_09.json").write_text(json.dumps(self.episode), encoding="utf-8")
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def test_episode_wird_eingespielt(self):
+        r = lauf(str(self.tmp), "--ziel", str(self.public))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        katalog = json.loads((self.public / "katalog.json").read_text())
+        eintrag = next(g for g in katalog["geschichten"] if g["id"] == "fino-ep09")
+        self.assertEqual((eintrag["pfad"], eintrag["aufgaben"], eintrag["thema"]), ("/fino/?ep=fino-ep09&start=1", 2, "einmaleins"))
+        ziel = self.public / "inhalte" / "fino-ep09"
+        self.assertTrue((ziel / "bilder" / "ep09_b1.jpg").is_file())
+        self.assertTrue((ziel / "audio" / "ep09_intro_01.mp3").is_file())
+        # zweite Lieferung ohne Audio lässt vorhandene Aufnahmen liegen
+        shutil.rmtree(self.paket / "audio")
+        self.assertEqual(lauf(str(self.tmp), "--ziel", str(self.public)).returncode, 0)
+        self.assertTrue((ziel / "audio" / "ep09_intro_01.mp3").is_file())
+
+    def test_fehlendes_bild_und_unbekannter_platzhalter_stoppen(self):
+        self.episode["abschnitte"][1]["aufgabe"]["tipp"] = "Zähl {quatsch}."
+        self.episode["abschnitte"][0]["bild"] = "gibtsnicht"
+        self.schreibe()
+        r = lauf(str(self.tmp), "--ziel", str(self.public))
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("quatsch", r.stderr)
+        self.assertIn("gibtsnicht", r.stderr)
+        self.assertFalse((self.public / "inhalte" / "fino-ep09").exists())

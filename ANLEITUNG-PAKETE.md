@@ -122,6 +122,12 @@ spricht sie mit oder die Szene nennt sie), sonst wird sie nicht vorgelesen. Fehl
 Soll der Pi fehlende Sätze mit seiner eigenen Stimme ergänzen: `"piper_ergaenzen": true`. Ohne `audio/`-Ordner vertont der
 Pi alles selbst. Falsche Dateinamen stoppen das Einspielen mit einer klaren Meldung.
 
+## Fino-Episoden (Einmaleins)
+
+Fino-Episoden liefert ihr weiter in eurem Format (`fino/episode_NN.json`, `fino/bilder/`, `fino/audio/`), ohne `paket.json`. Dieselbe Zip lässt
+sich direkt mit `bash paket-einspielen.sh <zip>` einspielen (Details und Regeln: PAKET-FORMAT.md, Abschnitt Fino-Episoden). Wichtig: Clip-Namen
+exakt wie in Episode 2 (`epNN_h3_frage_rot_07` usw.), `episode_NN.json` immer mitschicken, auch bei Nachlieferungen von Zählbildern oder Clips.
+
 ## Einspielen auf dem Pi (Terminal)
 
 Voraussetzung: Der Pi läuft mit dem Lernprojektor-Paket Stand 21d834b oder neuer (Ältere Stände kennen `audio/` nicht). Zip vom eigenen Rechner kopieren und einspielen:

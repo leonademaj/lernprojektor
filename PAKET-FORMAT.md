@@ -138,3 +138,21 @@ dieser Stelle Stille. Soll Piper die fehlenden Sätze ergänzen, in `paket.json`
 Ohne `audio/`-Ordner vertont Piper automatisch alles (siehe oben, `vertonen.sh`).
 
 Ein falscher Dateiname stoppt das Einspielen mit einer Meldung, die den Namen und die erlaubten Namen nennt.
+
+## Fino-Episoden (Einmaleins mit Fino und Pip)
+
+Eine Episode kommt als Zip genau so, wie der Content-Chat sie liefert, ohne `paket.json`:
+
+```
+fino/episode_NN.json       Episodendaten (abschnitte, zeilen, aufgabe)
+fino/bilder/epNN_b1.jpg …  ein Szenenbild je Abschnitt (.jpg, .png oder .webp), optional zaehl_<tier>.png
+fino/audio/epNN_*.mp3      fertige Aufnahmen (nur .mp3)
+```
+
+Einspielen wie jedes Paket: `bash paket-einspielen.sh fino_epNN.zip`. Die Episode landet in `inhalte/fino-epNN/`, steht im Menü unter
+Einmaleins und überlebt Updates. Fehlende Clips sind kein Fehler (Text wird gezeigt), der Importer sagt, wie viele fehlen. Eine zweite Zip
+mit derselben Episode ergänzt Dateien (z. B. nachgelieferte Zählbilder oder Clips); vorhandene bleiben liegen. Mit `episode_NN.json`
+neben den neuen Dateien liefern, sonst wird die Zip nicht als Episode erkannt.
+
+Unterstützt: `gemischt` mit `varianten` (z. B. rot/grün, nie dreimal dieselbe), `bonus` von -2 bis +2, Platzhalter `{anzahl} {Anzahl} {reihe}
+{Reihe} {ergebnis} {halb} {Halb}`. Zählbilder ohne PNG werden als einfache Platzhalter-Zeichnung gezeigt.

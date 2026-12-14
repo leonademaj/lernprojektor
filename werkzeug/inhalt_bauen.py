@@ -21,6 +21,9 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fino_episode  # noqa: E402
+
 WURZEL = Path(__file__).resolve().parent.parent
 ID_MUSTER = re.compile(r"^[a-z0-9][a-z0-9-]{1,40}$")
 BILD_ENDUNGEN = {".webp", ".png", ".jpg", ".jpeg"}
@@ -83,9 +86,15 @@ def lies_pakete(quelle, arbeitsordner):
                     continue
                 z.extract(eintrag, ordner)
     treffer = sorted(p for p in ordner.rglob("paket.json") if "__MACOSX" not in p.parts)
-    if not treffer:
-        raise PaketFehler("Im Paket muss mindestens eine paket.json liegen (je Geschichte eine, jede in ihrem Ordner).")
+    episoden = fino_episode.finde(ordner)
+    if not treffer and not episoden:
+        raise PaketFehler("Im Paket muss mindestens eine paket.json (Geschichte) oder fino/episode_NN.json (Fino-Episode) liegen.")
     ergebnis = []
+    for datei in episoden:
+        try:
+            ergebnis.append((datei.parent, fino_episode.lies(datei)))
+        except ValueError as fehler:
+            raise PaketFehler(f"{datei.name} ist kein gültiges JSON: {fehler}")
     for datei in treffer:
         try:
             ergebnis.append((datei.parent, json.loads(datei.read_text(encoding="utf-8"))))
@@ -499,7 +508,7 @@ def main():
         # Erst alles prüfen: Ein Add-on wird ganz oder gar nicht eingespielt.
         probleme = 0
         for ordner, p in pakete:
-            fehler, warnung = pruefe(ordner, p, katalog)
+            fehler, warnung = (fino_episode.pruefe if p.get("typ") == "fino-episode" else pruefe)(ordner, p, katalog)
             for w in warnung:
                 print(f"Hinweis ({p.get('id')}):", w)
             if fehler:
@@ -511,10 +520,10 @@ def main():
             return 1
         for ordner, p in pakete:
             if a.pruefen:
-                print(f"OK: {p['titel']} ({len(p['aufgaben'])} Aufgaben) ist baubar.")
+                print(f"OK: {p['titel']} ist baubar.")
                 continue
             ersetzt = (public / "inhalte" / p["id"]).exists()
-            eintrag = baue(ordner, p, public, katalog)
+            eintrag = (fino_episode.baue if p.get("typ") == "fino-episode" else baue)(ordner, p, public, katalog)
             print(f"{'Ersetzt' if ersetzt else 'Neu'}: {eintrag['titel']} ({eintrag['aufgaben']} Aufgaben) in {eintrag['thema']} → {eintrag['pfad']}")
         if not a.pruefen:
             katalog_datei.write_text(json.dumps(katalog, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
