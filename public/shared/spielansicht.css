@@ -519,3 +519,14 @@ body.fino.spielansicht #untertitel:not(:empty) { display: none; }
     overflow: hidden;
   }
 }
+
+/* Mikrofon-Modus: Das Kind antwortet laut. Keine Farbkarten, keine Frage im Overlay, nur Rechenschritt und Hilfe (Steine, Seil, Zählbild ...). */
+html[data-eingabe="mikro"] body.spielansicht :is(#game .scene, #game .spiel-frage, #game .spiel-antworten, #fino-szene, #fino-frage, #fino-auswahl) { display: none !important; }
+html[data-eingabe="mikro"] body.spielansicht #game .hero-copy,
+html[data-eingabe="mikro"] .fino.spielansicht #panel { grid-template-columns: minmax(0, 1fr); }
+html[data-eingabe="mikro"] body.spielansicht #game .spiel-rechnung,
+html[data-eingabe="mikro"] .fino.spielansicht #fino-rechnung { grid-column: 1; grid-row: 2; }
+html[data-eingabe="mikro"] body.spielansicht #punktebild,
+html[data-eingabe="mikro"] .fino.spielansicht #fino-material { grid-column: 1; grid-row: 3; }
+/* Ohne Rechnung und Hilfe (Nora: Zahlen stehen im Bild) bliebe ohne Karten eine leere Leiste. */
+html[data-eingabe="mikro"] body.spielansicht #game .hero-copy:has(.spiel-rechnung[hidden], .spiel-rechnung:empty):has(#punktebild[hidden]):has(.feedback:empty) { display: none; }

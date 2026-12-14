@@ -209,6 +209,22 @@ def zu_mp3(wav, mp3, tonhoehe=0.0):
     return mp3 if ergebnis.returncode == 0 and mp3.is_file() else None
 
 
+def status(ordner):
+    """-> (gesamt, ohne_aufnahme, eigener_ton). eigener_ton: Die Geschichte kommt mit fertigen Aufnahmen, Piper ergänzt nichts."""
+    if lade(ordner / "vertonung.json", {}).get("piper") is False:
+        return 0, 0, True
+    narration = lade(ordner / "narration.json", {})
+    saetze = sammle(ordner)
+    saetze += [s for s in lese_skript(ordner) if s not in saetze]
+    bezug = ordner.parent if ordner.name == "einstieg" else ordner
+
+    def da(satz):
+        wert = narration.get(satz)
+        teile = wert if isinstance(wert, list) else [wert]
+        return bool(wert) and all((bezug / t).is_file() for t in teile)
+    return len(saetze), sum(1 for s in saetze if not da(s)), False
+
+
 def vertone(ordner, stimmen, neu, nur_zeigen):
     if lade(ordner / "vertonung.json", {}).get("piper") is False:
         print(f"{ordner.name}: eigene Sprache aus dem Paket, Piper wird nicht ergänzt")

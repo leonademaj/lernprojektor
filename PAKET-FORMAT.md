@@ -156,3 +156,16 @@ neben den neuen Dateien liefern, sonst wird die Zip nicht als Episode erkannt.
 
 Unterstützt: `gemischt` mit `varianten` (z. B. rot/grün, nie dreimal dieselbe), `bonus` von -2 bis +2, Platzhalter `{anzahl} {Anzahl} {reihe}
 {Reihe} {ergebnis} {halb} {Halb}`. Zählbilder ohne PNG werden als einfache Platzhalter-Zeichnung gezeigt.
+
+## Ton und Updates: nichts wird doppelt gemacht
+
+- **Mit Aufnahmen im Paket** (`audio/` bei Geschichten, `fino/audio/` bei Fino-Episoden): Der Pi spielt sie ab und vertont nichts (`vertonung.json` mit `piper: false`).
+- **Ohne Aufnahmen**: Piper vertont beim Einspielen genau diese eine Geschichte, offline.
+- **Bei einem Update** (`install.sh`) bleiben alle eingespielten Geschichten und die schon erzeugte Piper-Sprache erhalten. Vertont wird nur, was neu oder geändert ist.
+  Dasselbe gilt für `neuinstallation.sh`.
+- Überblick, woher der Ton jeder Geschichte kommt: `bash paket-einspielen.sh --liste` (Spalte „Ton“).
+
+## Mikrofon-Modus
+
+Ist am Gerät „Mikrofon“ als Antwort eingestellt, zeigen alle Spielseiten keine Farbkarten und keinen Fragetext. Zu sehen sind nur der Rechenschritt und
+die Hilfe der Geschichte (Zählfeld mit Steinen, Seil, Boote usw. oder das Zählbild). Das braucht kein besonderes Paketformat.

@@ -103,11 +103,16 @@ if [[ -f $ziel/server.py ]]; then
 fi
 sudo cp -R -- "$quelle/public" "$quelle/server.py" "$quelle/lernpfade.json" "$quelle/sprache.py" "$quelle/pn532.py" "$quelle/tasten.py" "$quelle/kiosk.sh" "$quelle/werkzeug" "$quelle/paket-einspielen.sh" "$quelle/vertonen.sh" "$quelle/stimmen-installieren.sh" "$quelle/diagnose.sh" "$ziel/"
 sudo chmod 755 "$ziel/kiosk.sh" "$ziel/paket-einspielen.sh" "$ziel/vertonen.sh" "$ziel/stimmen-installieren.sh" "$ziel/diagnose.sh"
-# Auf dem Pi eingespielte Geschichten (Inhaltspakete) überstehen jedes Update.
-if [[ -d $ziel.vorher/public/inhalte ]]; then
+# Auf dem Pi eingespielte Geschichten (Inhaltspakete) überstehen jedes Update, ebenso alle schon erzeugte Sprache.
+# (Bei der Neuinstallation liegt der alte Stand in ALT_PUBLIC.)
+alt_public=${ALT_PUBLIC:-$ziel.vorher/public}
+if [[ -d $alt_public/inhalte ]]; then
     sudo install -d -m 755 "$ziel/public/inhalte"
-    sudo cp -a -n -- "$ziel.vorher/public/inhalte/." "$ziel/public/inhalte/"
-    sudo python3 "$ziel/werkzeug/inhalt_bauen.py" --uebernehmen "$ziel.vorher/public/katalog.json" --ziel "$ziel/public" || true
+    sudo cp -a -n -- "$alt_public/inhalte/." "$ziel/public/inhalte/"
+    sudo python3 "$ziel/werkzeug/inhalt_bauen.py" --uebernehmen "$alt_public/katalog.json" --ziel "$ziel/public" || true
+fi
+if [[ -d $alt_public ]]; then
+    sudo python3 "$ziel/werkzeug/vertonung_uebernehmen.py" "$alt_public" "$ziel/public" || true
 fi
 
 # Offline-Spracherkennung: einmalig Internet bei der Einrichtung, danach nicht mehr.

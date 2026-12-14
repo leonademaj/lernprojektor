@@ -462,6 +462,30 @@ def baue(ordner, p, ziel_public, katalog):
     return eintrag
 
 
+def ton_status(public, g):
+    """Woher kommt der Ton einer Geschichte? Eigene Aufnahmen (mitgeliefert) oder Piper (wird hier erzeugt)."""
+    ordner = next((o for o in (public / "inhalte" / g["id"], public / g["id"]) if o.is_dir()), None)
+    if ordner is None:
+        return "?"
+    if (ordner / "episode.json").is_file():
+        d = json.loads((ordner / "episode.json").read_text(encoding="utf-8"))
+        clips = {p.stem for p in (ordner / "audio").glob("*.mp3")}
+        erwartet = fino_episode.erwartete_clips(d)
+        return f"eigene Aufnahmen, {sum(1 for c in erwartet if c in clips)} von {len(erwartet)} Clips"
+    if g["id"] == "fino":
+        return "eigene Aufnahmen (Basis)"
+    try:
+        import vertonen
+        gesamt, fehlt, eigen = vertonen.status(ordner)
+    except Exception as fehler:  # noqa: BLE001
+        return f"unbekannt ({fehler})"
+    if eigen:
+        return "eigene Aufnahmen (Paket), Piper ergänzt nichts"
+    if fehlt:
+        return f"Piper, {fehlt} von {gesamt} Sätzen noch ohne Ton -> vertonen.sh"
+    return f"Piper, alle {gesamt} Sätze vertont"
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("paket", nargs="?")
@@ -477,7 +501,7 @@ def main():
 
     if a.liste:
         for g in katalog["geschichten"]:
-            print(f"{g['id']:24} {g['thema']:12} {g['aufgaben']:3} Aufgaben  {g['titel']}" + ("  [Paket]" if g.get("quelle") == "paket" else ""))
+            print(f"{g['id']:24} {g['thema']:12} {g['aufgaben']:3} Aufgaben  {g['titel']:28} Ton: {ton_status(public, g)}" + ("  [Paket]" if g.get("quelle") == "paket" else ""))
         return 0
     if a.uebernehmen:
         alt = json.loads(Path(a.uebernehmen).read_text(encoding="utf-8"))
@@ -518,6 +542,7 @@ def main():
                     print("  -", f, file=sys.stderr)
         if probleme:
             return 1
+        zu_vertonen = []
         for ordner, p in pakete:
             if a.pruefen:
                 print(f"OK: {p['titel']} ist baubar.")
@@ -525,8 +550,14 @@ def main():
             ersetzt = (public / "inhalte" / p["id"]).exists()
             eintrag = (fino_episode.baue if p.get("typ") == "fino-episode" else baue)(ordner, p, public, katalog)
             print(f"{'Ersetzt' if ersetzt else 'Neu'}: {eintrag['titel']} ({eintrag['aufgaben']} Aufgaben) in {eintrag['thema']} → {eintrag['pfad']}")
+            if p.get("typ") != "fino-episode":
+                vj = public / "inhalte" / p["id"] / "vertonung.json"
+                if not vj.is_file() or json.loads(vj.read_text(encoding="utf-8")).get("piper", True):
+                    zu_vertonen.append(p["id"])
         if not a.pruefen:
             katalog_datei.write_text(json.dumps(katalog, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            # Nur diese Geschichten braucht vertonen.sh; alle anderen haben eigenen Ton oder sind schon vertont.
+            print("VERTONEN:", " ".join(zu_vertonen))
         return 0
 
 

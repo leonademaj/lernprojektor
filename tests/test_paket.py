@@ -268,3 +268,31 @@ class FinoEpisode(unittest.TestCase):
         self.assertIn("quatsch", r.stderr)
         self.assertIn("gibtsnicht", r.stderr)
         self.assertFalse((self.public / "inhalte" / "fino-ep09").exists())
+
+
+class Modular(unittest.TestCase):
+    def test_update_behaelt_vorhandene_sprache(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            alt, neu = tmp / "alt", tmp / "neu"
+            for wurzel in (alt, neu):
+                (wurzel / "inhalte" / "story").mkdir(parents=True)
+            (alt / "inhalte" / "story" / "audio-piper").mkdir()
+            (alt / "inhalte" / "story" / "audio-piper" / "s-1.mp3").write_bytes(b"x")
+            (alt / "inhalte" / "story" / "narration.json").write_text(json.dumps({"Hallo.": "./audio-piper/s-1.mp3", "Alt.": "./audio-piper/weg.mp3"}))
+            (neu / "inhalte" / "story" / "narration.json").write_text(json.dumps({"Neu.": "./audio/n.mp3"}))
+            subprocess.run([sys.executable, str(WURZEL / "werkzeug" / "vertonung_uebernehmen.py"), str(alt), str(neu)], check=True, capture_output=True)
+            ziel = neu / "inhalte" / "story"
+            self.assertTrue((ziel / "audio-piper" / "s-1.mp3").is_file())
+            narration = json.loads((ziel / "narration.json").read_text())
+            self.assertEqual(narration["Hallo."], "./audio-piper/s-1.mp3")
+            self.assertEqual(narration["Neu."], "./audio/n.mp3")
+            self.assertNotIn("Alt.", narration)  # Datei fehlt: kein toter Eintrag
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_liste_zeigt_woher_der_ton_kommt(self):
+        r = lauf("--liste", "--ziel", str(WURZEL / "public"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("Ton: eigene Aufnahmen (Basis)", r.stdout)
+        self.assertIn("Ton: Piper", r.stdout)

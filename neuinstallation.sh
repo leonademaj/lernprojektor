@@ -61,6 +61,8 @@ fi
 behalten=$(mktemp -d)
 [[ -d $W/opt/lernprojektor/stimmen ]] && sudo cp -a "$W/opt/lernprojektor/stimmen" "$behalten/"
 # Am Gerät zugeordnete Karten, Einstellungen und Spielstände bleiben ebenfalls (sonst ist die Figur plötzlich unbekannt).
+# Eingespielte Geschichten und schon erzeugte Sprache ebenfalls (nichts wird neu vertont oder neu importiert).
+[[ -d $W/opt/lernprojektor/public ]] && sudo cp -a "$W/opt/lernprojektor/public" "$behalten/public-alt"
 mkdir -p "$behalten/zustand"
 for datei in karten.json einstellungen.json stand.json; do
     [[ -f $W/var/lib/lernprojektor/$datei ]] && sudo cp -a "$W/var/lib/lernprojektor/$datei" "$behalten/zustand/"
@@ -86,10 +88,10 @@ if compgen -G "$behalten/zustand/*" >/dev/null; then
         sudo chown -R "$(id -un)" "$W/var/lib/lernprojektor"
     melde "Karten-Zuordnung, Einstellungen und Spielstände übernommen."
 fi
-sudo rm -rf "$behalten"
 
 melde "=== Frische Installation ==="
-bash "$quelle/install.sh" "${optionen[@]}" || { melde "Installation abgebrochen, siehe Meldungen oben."; exit 1; }
+ALT_PUBLIC="$behalten/public-alt" bash "$quelle/install.sh" "${optionen[@]}" || { melde "Installation abgebrochen, siehe Meldungen oben."; sudo rm -rf "$behalten"; exit 1; }
+sudo rm -rf "$behalten"
 
 melde "=== Prüfung ==="
 melde "Dienst liefert Stand: $(curl -s --retry 10 --retry-delay 1 --retry-connrefused http://127.0.0.1:8765/version.txt)"
