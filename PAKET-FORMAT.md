@@ -167,5 +167,7 @@ Unterstützt: `gemischt` mit `varianten` (z. B. rot/grün, nie dreimal dieselbe)
 
 ## Mikrofon-Modus
 
+Bei offener Aufgabe versteht der Pi jede Zahl von 0 bis 100, nicht nur die angebotenen Antworten. Eine Zahl, die keine der Antworten ist, zählt als falsche Antwort.
+
 Ist am Gerät „Mikrofon“ als Antwort eingestellt, zeigen alle Spielseiten keine Farbkarten und keinen Fragetext. Zu sehen sind nur der Rechenschritt und
 die Hilfe der Geschichte (Zählfeld mit Steinen, Seil, Boote usw. oder das Zählbild). Das braucht kein besonderes Paketformat.

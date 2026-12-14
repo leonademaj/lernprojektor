@@ -694,7 +694,8 @@ if (projektion) {
       else if (befehl === "ok" && warteAufWeiter) warteAufWeiter();
       else if (befehl.startsWith("sprache:") && wartet) {
         const wert = Number(befehl.slice(8));
-        if (antwortTasten.some(taste => Number(taste.value) === wert && !taste.disabled)) {
+        // Jede Zahl zählt, auch eine, die nicht als Antwort angeboten wird; schon abgehakte Zahlen nicht noch einmal.
+        if (!antwortTasten.some(taste => Number(taste.value) === wert && taste.disabled)) {
           wartet({ art: "zahl", wert, quelle: "sprache" });
         }
       } else if (befehl.startsWith("answer:") && wartet) {

@@ -59,11 +59,18 @@ def zahlwort(zahl):
     return ("ein" if eins == 1 else EINER[eins]) + "und" + ZEHNER[zehn - 2]
 
 
+ALLE_ZAHLEN = {**{zahlwort(zahl): f"sprache:{zahl}" for zahl in range(101)}, "einhundert": "sprache:100"}
+
+
 def aufgabe(zahlen):
-    """Befehle, solange eine Aufgabe mit diesen Antwortzahlen offen ist."""
+    """Befehle, solange eine Aufgabe offen ist: alle Zahlen von 0 bis 100, nicht nur die angebotenen.
+
+    Das Kind darf irgendeine Zahl sagen. Ob sie stimmt, entscheidet die Spielseite.
+    Die gemeldeten Antwortzahlen zeigen nur, dass gerade eine Aufgabe wartet.
+    """
     if not zahlen:
         return {}
-    return {**{zahlwort(zahl): f"sprache:{zahl}" for zahl in zahlen}, **SONSTIGE}
+    return {**ALLE_ZAHLEN, **SONSTIGE}
 
 
 def anzeige(wort, befehl):

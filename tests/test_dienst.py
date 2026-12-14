@@ -128,6 +128,13 @@ class Dienst(unittest.TestCase):
         self.assertEqual(sprache.START["fino"], "mathe")
         self.assertEqual(sprache.aufgabe([14])["hauptmenü"], "home")
         self.assertEqual(sprache.aufgabe([]), {})
+        # Alle Zahlen werden gehört, nicht nur die angebotenen Antworten.
+        offen = sprache.aufgabe([14, 20])
+        self.assertEqual(offen["siebenundachtzig"], "sprache:87")
+        self.assertEqual(offen["null"], "sprache:0")
+        self.assertEqual(offen["hundert"], "sprache:100")
+        self.assertEqual(offen["einhundert"], "sprache:100")
+        self.assertEqual(len([b for b in offen.values() if b.startswith("sprache:")]), 102)
 
 
 class Tasten(unittest.TestCase):
@@ -261,8 +268,15 @@ class Sprache(unittest.TestCase):
         self.assertEqual(ohr.verstanden[1], "14")
         self.assertFalse(ohr.hoert)
 
-    def test_andere_zahl_zaehlt_nicht(self):
+    def test_andere_zahl_wird_gemeldet(self):
+        # Auch eine Zahl, die nicht als Antwort angeboten wird, kommt an; die Spielseite wertet sie als falsch.
         ohr, befehle = self.ohr(["fünfzehn"])
+        ohr.hoere(sprache.aufgabe([10, 14]))
+        self.assertTrue(self.warte(lambda: befehle))
+        self.assertEqual(befehle, ["sprache:15"])
+
+    def test_unbekanntes_wort_zaehlt_nicht(self):
+        ohr, befehle = self.ohr(["banane"])
         ohr.hoere(sprache.aufgabe([10, 14]))
         time.sleep(0.4)
         self.assertEqual(befehle, [])
