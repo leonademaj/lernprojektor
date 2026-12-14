@@ -136,7 +136,7 @@ python=/usr/bin/python3
 
 # Stand sichtbar machen: aus dem GitHub-ZIP (VERSION) oder aus einem Git-Checkout.
 stand=$(cat "$quelle/VERSION" 2>/dev/null || true)
-if [[ ! $stand =~ ^[0-9a-f]{40}$ ]]; then
+if [[ ! $stand =~ ^[0-9a-f]{7,40}$ ]]; then
     stand=$(git -C "$quelle" rev-parse HEAD 2>/dev/null || echo unbekannt)
 fi
 echo "${stand:0:7}" | sudo tee "$ziel/public/version.txt" >/dev/null
