@@ -492,6 +492,8 @@ def main():
     ap.add_argument("--pruefen", action="store_true")
     ap.add_argument("--liste", action="store_true")
     ap.add_argument("--entfernen")
+    ap.add_argument("--fino-piper-entfernen", action="store_true",
+                    help="einmalig: importierte Fino-Geschichten im Geschichtenformat (von Piper vertont) entfernen; Fino-Episoden bleiben")
     ap.add_argument("--uebernehmen", metavar="ALTER_KATALOG", help="importierte Geschichten aus einem älteren Katalog übernehmen (bei Updates)")
     ap.add_argument("--ziel", default=str(WURZEL / "public"))
     a = ap.parse_args()
@@ -510,6 +512,17 @@ def main():
         katalog["geschichten"] += neu
         katalog_datei.write_text(json.dumps(katalog, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print("Übernommen:", ", ".join(g["id"] for g in neu) or "nichts")
+        return 0
+    if a.fino_piper_entfernen:
+        weg = [g for g in katalog["geschichten"] if g.get("quelle") == "paket" and g.get("figur") == "Fino"
+               and (public / "inhalte" / g["id"] / "aufgaben.json").is_file() and not (public / "inhalte" / g["id"] / "episode.json").is_file()]
+        for g in weg:
+            shutil.rmtree(public / "inhalte" / g["id"], ignore_errors=True)
+            print(f"Entfernt: {g['id']} ({g['titel']}), Fino-Geschichte im Piper-Format")
+        katalog["geschichten"] = [g for g in katalog["geschichten"] if g not in weg]
+        katalog_datei.write_text(json.dumps(katalog, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        if not weg:
+            print("Keine Fino-Geschichte im Piper-Format gefunden.")
         return 0
     if a.entfernen:
         g = next((g for g in katalog["geschichten"] if g["id"] == a.entfernen), None)

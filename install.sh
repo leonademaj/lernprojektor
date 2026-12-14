@@ -28,13 +28,15 @@ nfc=false
 mac_audio=false
 sprache=false
 tasten=false
+fino_piper_weg=false
 for option in "$@"; do
     case "$option" in
         --nfc) nfc=true ;;
         --mac-audio) mac_audio=true ;;
         --sprache) sprache=true ;;
         --tasten) tasten=true ;;
-        *) echo "Aufruf: bash install.sh [--nfc] [--mac-audio] [--sprache] [--tasten] | --zurueck" >&2; exit 1 ;;
+        --fino-piper-entfernen) fino_piper_weg=true ;;
+        *) echo "Aufruf: bash install.sh [--nfc] [--mac-audio] [--sprache] [--tasten] [--fino-piper-entfernen] | --zurueck" >&2; exit 1 ;;
     esac
 done
 
@@ -110,6 +112,9 @@ if [[ -d $alt_public/inhalte ]]; then
     sudo install -d -m 755 "$ziel/public/inhalte"
     sudo cp -a -n -- "$alt_public/inhalte/." "$ziel/public/inhalte/"
     sudo python3 "$ziel/werkzeug/inhalt_bauen.py" --uebernehmen "$alt_public/katalog.json" --ziel "$ziel/public" || true
+fi
+if "$fino_piper_weg"; then
+    sudo python3 "$ziel/werkzeug/inhalt_bauen.py" --fino-piper-entfernen --ziel "$ziel/public" || true
 fi
 if [[ -d $alt_public ]]; then
     sudo python3 "$ziel/werkzeug/vertonung_uebernehmen.py" "$alt_public" "$ziel/public" || true
