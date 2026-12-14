@@ -131,6 +131,18 @@ function stopSpeech() {
   narrator.stop();
 }
 
+// Sätze ohne Aufnahme merkt sich der Pi, vertonen.sh holt sie beim nächsten Lauf nach.
+const gemeldet = new Set();
+function meldeLuecken(parts, gefunden) {
+  if (!window.projektorLokal) return;
+  parts.forEach((text, i) => {
+    if (gefunden[i] || gemeldet.has(text) || text.length > 300) return;
+    gemeldet.add(text);
+    fetch("/api/fehlt", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, modul }) }).catch(() => {});
+  });
+}
+
 function speak(content, after = () => {
   voice.setReady(!game.hidden && !choices.hidden && !navigation.istOffen());
 }, delay = 0) {
@@ -146,6 +158,7 @@ function speak(content, after = () => {
   // Ein Eintrag in narration.json ist eine Datei oder eine Liste von Dateien, die nacheinander laufen.
   const gefunden = parts.map((text) => recordings[text]);
   if (!gefunden.length || gefunden.some((path) => !path || (Array.isArray(path) && !path.length))) {
+    meldeLuecken(parts, gefunden);
     narrator.play(parts, after, delay);
     return;
   }

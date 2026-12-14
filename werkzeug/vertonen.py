@@ -83,10 +83,19 @@ def sammle(ordner):
     aufgaben = lade(ordner / "aufgaben.json", [])
     geschichte = lade(ordner / "geschichte.json", {})
     saetze = list(FESTE_SAETZE)
-    for aufgabe in aufgaben if isinstance(aufgaben, list) else []:
+    kapitel = geschichte.get("kapitel") or [{"ab": 0, "auftakt": geschichte.get("start", "")}]
+    for position, aufgabe in enumerate(aufgaben if isinstance(aufgaben, list) else []):
         hinweise = [aufgabe.get("hinweis", "")] + [aufgabe.get("extra_hinweis", {}).get("text", "")]
         for hinweis in filter(None, hinweise):
             saetze.append(f"Probier’s mal so: {hinweis}")
+            saetze.append(f"Gib eine ganze Zahl von 0 bis 100 ein. {hinweis}")
+        # Am Kapitelanfang liest die Wiedergabe Auftakt und Szene als einen Satz (Nora, Pakete).
+        auftakt = next((k.get("auftakt", "") for k in kapitel if k.get("ab") == position), "")
+        if auftakt:
+            saetze.append(f"{auftakt} {aufgabe.get('szene', '')}".strip())
+        if aufgabe.get("folge") and position == 0 and kapitel[0].get("auftakt"):
+            zahlen = ", ".join(str(z) for z in aufgabe["folge"])
+            saetze.append(f"{kapitel[0]['auftakt']} {aufgabe.get('szene', '')} Die Zahlen sind: {zahlen}.")
         if aufgabe.get("weg"):
             saetze.append(f"Schauen wir uns den Rechenweg gemeinsam an. {aufgabe['weg']}")
         if aufgabe.get("folge"):
@@ -95,6 +104,7 @@ def sammle(ordner):
         saetze.extend(alle_texte({k: v for k, v in aufgabe.items() if k not in ("bild", "darstellung", "lehrplan")}))
     saetze.extend(alle_texte({k: v for k, v in geschichte.items() if not k.endswith(("bild", "bilder")) and k != "illustrationen"}))
     saetze.extend(alle_texte(lade(ordner / "narration.json", {}).keys()))
+    saetze.extend(gemerkte_luecken(ordner))
     gesehen, ergebnis = set(), []
     for satz in saetze:
         satz = sprechtext(satz.strip())
@@ -105,6 +115,20 @@ def sammle(ordner):
             continue  # Überschriften und Layoutwörter haben kein Satzzeichen am Ende
         gesehen.add(satz)
         ergebnis.append(satz)
+    return ergebnis
+
+
+def gemerkte_luecken(ordner):
+    """Sätze, die der Projektor beim Spielen ohne Aufnahme sprechen wollte (Pi: /var/lib/lernprojektor/fehlt.jsonl)."""
+    ergebnis = []
+    for pfad in (Path(os.environ.get("STATE_DIRECTORY") or "/var/lib/lernprojektor") / "fehlt.jsonl",):
+        try:
+            for zeile in pfad.read_text(encoding="utf-8").splitlines():
+                eintrag = json.loads(zeile)
+                if eintrag.get("modul") == ordner.name:
+                    ergebnis.append(eintrag["text"])
+        except (OSError, ValueError, KeyError):
+            continue
     return ergebnis
 
 
@@ -179,7 +203,14 @@ def vertone(ordner, stimmen, neu, nur_zeigen):
     for satz in skript:
         if satz not in saetze:
             saetze.append(satz)
-    benoetigt = [s for s in saetze if neu or not (s in narration and (ordner / narration[s]).is_file())]
+    # Pfade in narration.json gelten von der Seite aus: beim Einstieg ist das der Ordner mika/, sonst die Geschichte selbst.
+    bezug = ordner.parent if ordner.name == "einstieg" else ordner
+    vorsatz = "./" + (ordner.relative_to(bezug).as_posix() + "/" if bezug != ordner else "")
+    def vorhanden_in(satz):
+        wert = narration.get(satz)
+        teile = wert if isinstance(wert, list) else [wert]
+        return bool(wert) and all((bezug / t).is_file() for t in teile)
+    benoetigt = [s for s in saetze if neu or not vorhanden_in(s)]
     print(f"{ordner.name}: {len(saetze)} Sätze, {len(benoetigt)} ohne Aufnahme")
     if nur_zeigen or not benoetigt:
         for s in benoetigt if nur_zeigen else []:
@@ -206,12 +237,12 @@ def vertone(ordner, stimmen, neu, nur_zeigen):
                         shutil.copyfile(wav, datei)
                     erzeugt += 1
                     print(f"   {sprecher}: {satz[:60]}")
-                narration[satz] = "./audio-piper/" + datei.name
+                narration[satz] = vorsatz + "audio-piper/" + datei.name
     finally:
         # Auch bei Abbruch bleibt erhalten, was schon fertig ist.
         narration_pfad.write_text(json.dumps(narration, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     # Dateien in audio-piper, auf die nichts mehr zeigt (Satz wurde geändert), werden aufgeräumt.
-    benutzt = {Path(p).name for p in narration.values() if p.startswith("./audio-piper/")}
+    benutzt = {Path(p).name for w in narration.values() for p in (w if isinstance(w, list) else [w]) if "audio-piper/" in p}
     for datei in ziel.iterdir():
         if datei.name not in benutzt:
             datei.unlink()
@@ -219,7 +250,7 @@ def vertone(ordner, stimmen, neu, nur_zeigen):
 
 
 def geschichten(public, auswahl):
-    ordner = [public / "mika", public / "muster"]
+    ordner = [public / "mika", public / "mika" / "einstieg", public / "muster", public / "test"]
     inhalte = public / "inhalte"
     if inhalte.is_dir():
         ordner += sorted(p for p in inhalte.iterdir() if p.is_dir())

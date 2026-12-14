@@ -60,6 +60,11 @@ fi
 # Die geladenen Piper-Stimmen (rund 300 MB) bleiben erhalten, damit kein erneuter Download nötig ist.
 behalten=$(mktemp -d)
 [[ -d $W/opt/lernprojektor/stimmen ]] && sudo cp -a "$W/opt/lernprojektor/stimmen" "$behalten/"
+# Am Gerät zugeordnete Karten, Einstellungen und Spielstände bleiben ebenfalls (sonst ist die Figur plötzlich unbekannt).
+mkdir -p "$behalten/zustand"
+for datei in karten.json einstellungen.json stand.json; do
+    [[ -f $W/var/lib/lernprojektor/$datei ]] && sudo cp -a "$W/var/lib/lernprojektor/$datei" "$behalten/zustand/"
+done
 
 # 5. Laufende Anzeige beenden und alte Programmordner wegräumen
 pkill -x chromium 2>/dev/null; pkill -x chromium-browser 2>/dev/null
@@ -76,7 +81,12 @@ if [[ -d $behalten/stimmen ]]; then
     sudo install -d -m 755 "$W/opt/lernprojektor" && sudo cp -a "$behalten/stimmen" "$W/opt/lernprojektor/"
     melde "Piper-Stimmen übernommen."
 fi
-rm -rf "$behalten"
+if compgen -G "$behalten/zustand/*" >/dev/null; then
+    sudo install -d -m 755 -o "$(id -un)" "$W/var/lib/lernprojektor" && sudo cp -a "$behalten"/zustand/. "$W/var/lib/lernprojektor/" &&
+        sudo chown -R "$(id -un)" "$W/var/lib/lernprojektor"
+    melde "Karten-Zuordnung, Einstellungen und Spielstände übernommen."
+fi
+sudo rm -rf "$behalten"
 
 melde "=== Frische Installation ==="
 bash "$quelle/install.sh" "${optionen[@]}" || { melde "Installation abgebrochen, siehe Meldungen oben."; exit 1; }

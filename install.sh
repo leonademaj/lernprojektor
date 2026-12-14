@@ -101,8 +101,8 @@ if [[ -f $ziel/server.py ]]; then
         if [[ -e $ziel/$teil ]]; then sudo cp -a -- "$ziel/$teil" "$ziel.vorher/"; fi
     done
 fi
-sudo cp -R -- "$quelle/public" "$quelle/server.py" "$quelle/lernpfade.json" "$quelle/sprache.py" "$quelle/pn532.py" "$quelle/tasten.py" "$quelle/kiosk.sh" "$quelle/werkzeug" "$quelle/paket-einspielen.sh" "$quelle/vertonen.sh" "$quelle/stimmen-installieren.sh" "$ziel/"
-sudo chmod 755 "$ziel/kiosk.sh" "$ziel/paket-einspielen.sh" "$ziel/vertonen.sh" "$ziel/stimmen-installieren.sh"
+sudo cp -R -- "$quelle/public" "$quelle/server.py" "$quelle/lernpfade.json" "$quelle/sprache.py" "$quelle/pn532.py" "$quelle/tasten.py" "$quelle/kiosk.sh" "$quelle/werkzeug" "$quelle/paket-einspielen.sh" "$quelle/vertonen.sh" "$quelle/stimmen-installieren.sh" "$quelle/diagnose.sh" "$ziel/"
+sudo chmod 755 "$ziel/kiosk.sh" "$ziel/paket-einspielen.sh" "$ziel/vertonen.sh" "$ziel/stimmen-installieren.sh" "$ziel/diagnose.sh"
 # Auf dem Pi eingespielte Geschichten (Inhaltspakete) überstehen jedes Update.
 if [[ -d $ziel.vorher/public/inhalte ]]; then
     sudo install -d -m 755 "$ziel/public/inhalte"

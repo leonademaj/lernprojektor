@@ -267,6 +267,25 @@ def schreibe_protokoll(daten):
     return True
 
 
+def merke_luecke(daten):
+    """Ein gesprochener Satz hatte keine Aufnahme. vertonen.py holt sie beim nächsten Lauf nach."""
+    text, modul = daten.get("text"), daten.get("modul")
+    if (set(daten) != {"text", "modul"} or not isinstance(text, str) or not 3 <= len(text) <= 300
+            or modul not in module()):
+        return False
+    with DATEI_LOCK:
+        DATEN.mkdir(parents=True, exist_ok=True)
+        datei = DATEN / "fehlt.jsonl"
+        if datei.exists() and datei.stat().st_size > 400_000:
+            return True
+        zeile = json.dumps({"modul": modul, "text": text}, ensure_ascii=False)
+        if datei.exists() and zeile in datei.read_text(encoding="utf-8").splitlines():
+            return True
+        with datei.open("a", encoding="utf-8") as ziel:
+            ziel.write(zeile + "\n")
+    return True
+
+
 def open_rp1(lgpio):
     # The RP1 may have different gpiochip numbers depending on the Pi OS kernel.
     for path in sorted(Path("/dev").glob("gpiochip[0-9]*")):
@@ -502,7 +521,7 @@ class Handler(SimpleHTTPRequestHandler):
             AUDIO_SLOT.release()
 
     def do_POST(self):
-        if self.path not in tuple(f"/api/{name}" for name in ("input", "protokoll", "stand", "hoeren", "karte", "einstellungen")):
+        if self.path not in tuple(f"/api/{name}" for name in ("input", "protokoll", "stand", "hoeren", "karte", "einstellungen", "fehlt")):
             self.send_error(404)
             return
         origin = self.headers.get("Origin")
@@ -524,6 +543,8 @@ class Handler(SimpleHTTPRequestHandler):
         self.json_reply({"ok": True})
 
     def verarbeite(self, daten):
+        if self.path == "/api/fehlt":
+            return merke_luecke(daten)
         if self.path == "/api/protokoll":
             return schreibe_protokoll(daten)
         if self.path == "/api/stand":
