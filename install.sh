@@ -101,8 +101,8 @@ if [[ -f $ziel/server.py ]]; then
         if [[ -e $ziel/$teil ]]; then sudo cp -a -- "$ziel/$teil" "$ziel.vorher/"; fi
     done
 fi
-sudo cp -R -- "$quelle/public" "$quelle/server.py" "$quelle/lernpfade.json" "$quelle/sprache.py" "$quelle/pn532.py" "$quelle/tasten.py" "$quelle/kiosk.sh" "$quelle/werkzeug" "$quelle/paket-einspielen.sh" "$ziel/"
-sudo chmod 755 "$ziel/kiosk.sh" "$ziel/paket-einspielen.sh"
+sudo cp -R -- "$quelle/public" "$quelle/server.py" "$quelle/lernpfade.json" "$quelle/sprache.py" "$quelle/pn532.py" "$quelle/tasten.py" "$quelle/kiosk.sh" "$quelle/werkzeug" "$quelle/paket-einspielen.sh" "$quelle/vertonen.sh" "$ziel/"
+sudo chmod 755 "$ziel/kiosk.sh" "$ziel/paket-einspielen.sh" "$ziel/vertonen.sh"
 # Auf dem Pi eingespielte Geschichten (Inhaltspakete) überstehen jedes Update.
 if [[ -d $ziel.vorher/public/inhalte ]]; then
     sudo install -d -m 755 "$ziel/public/inhalte"
@@ -120,6 +120,15 @@ sprache_einrichten() {
     else
         sudo "$ziel/venv/bin/pip" install vosk==0.3.45
     fi &&
+    { # Piper (Sprachausgabe) kommt aus demselben Vorrat; die Stimmen liegen in vorrat/stimmen.
+      if [[ -d $quelle/vorrat/wheels ]]; then
+          sudo "$ziel/venv/bin/pip" install --no-index --find-links "$quelle/vorrat/wheels" piper-tts || echo "Hinweis: Piper nicht installiert, Geschichten bleiben ohne neue Vertonung."
+      fi
+      if [[ -d $quelle/vorrat/stimmen ]]; then
+          sudo install -d -m 755 "$ziel/stimmen" && sudo cp -a -n -- "$quelle/vorrat/stimmen/." "$ziel/stimmen/"
+      fi
+      true
+    } &&
     { [[ -d $ziel/modell-de ]] || {
         tmp=$(mktemp -d) &&
         if [[ -f $quelle/vorrat/vosk-model-small-de-0.15.zip ]]; then
@@ -193,6 +202,13 @@ if "$tasten"; then
         echo "ACHTUNG: Keine Taste erkannt, die Belegung bleibt unverändert." >&2
     fi
     rm -f "$gelernt"
+fi
+# Sprachausgabe: fehlende Sätze mit Piper vertonen (offline). Scheitert das, läuft alles weiter, nur ohne Ton.
+if [[ -x $ziel/venv/bin/python ]] && ls "$ziel"/stimmen/*.onnx >/dev/null 2>&1; then
+    echo "Vertone die Geschichten (einige Minuten, nur beim ersten Mal)..."
+    "$ziel/vertonen.sh" || echo "Hinweis: Vertonung unvollständig. Später erneut: bash /opt/lernprojektor/vertonen.sh" >&2
+else
+    echo "Hinweis: Keine Piper-Stimmen gefunden. Mit Internet: bash vorrat/stimmen-laden.sh, danach bash install.sh oder bash /opt/lernprojektor/vertonen.sh" >&2
 fi
 sudo systemctl restart lernprojektor.service
 if "$sprache_fehlt"; then

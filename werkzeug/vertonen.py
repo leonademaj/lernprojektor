@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""Vertont Geschichten offline mit Piper (lokale Sprachsynthese, kein Internet nötig).
+
+Der Projektor spielt nur fertige Audiodateien ab. Dieses Werkzeug sammelt alle Sätze, die eine Geschichte
+spricht (Szene, Frage, Hinweis, Lösungsweg, Ergebnis, Auftakt, Ende ...), erzeugt für jeden Satz eine Datei
+in <Geschichte>/audio-piper/ und trägt sie in <Geschichte>/narration.json ein. Was schon eine Aufnahme hat,
+bleibt unangetastet (Fino und die vorhandenen Mika-Dateien), neue oder geänderte Sätze werden ergänzt.
+
+Aufruf (auf dem Pi, nach der Installation):
+  bash /opt/lernprojektor/vertonen.sh                  alle Geschichten
+  bash /opt/lernprojektor/vertonen.sh mika             nur eine Geschichte (Ordnername oder Katalog-Id)
+  bash /opt/lernprojektor/vertonen.sh --neu            alles mit Piper neu erzeugen
+  bash /opt/lernprojektor/vertonen.sh --zeige          nur zeigen, was fehlt
+
+Stimmen je Sprecher stehen in stimmen.json (Modell, Tempo). Gibt es in der Geschichte eine sprechskript.csv
+(id;sprecher;text), spricht jeder Sprecher mit seiner Stimme, alle anderen Sätze mit "erzaehlerin".
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import wave
+from pathlib import Path
+
+WURZEL = Path(__file__).resolve().parent.parent
+EINER = ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf",
+         "dreizehn", "vierzehn", "fünfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn"]
+ZEHNER = {2: "zwanzig", 3: "dreißig", 4: "vierzig", 5: "fünfzig", 6: "sechzig", 7: "siebzig", 8: "achtzig", 9: "neunzig"}
+# Diese Sätze setzt die Spiellogik selbst zusammen (public/mika/spiel.mjs und app.mjs).
+FESTE_SAETZE = [
+    "Richtig!",
+    "Genau, das stimmt! Dafür bekommst du einen Stern.",
+    "Gib eine ganze Zahl von 0 bis 100 ein.",
+    "Probier’s mal so:",
+    "Schauen wir uns den Rechenweg gemeinsam an.",
+]
+STANDARD_SPRECHER = "erzaehlerin"
+
+
+def zahlwort(n):
+    if n < 20:
+        return EINER[n]
+    if n == 100:
+        return "hundert"
+    z, e = divmod(n, 10)
+    return ZEHNER[z] if not e else ("ein" if e == 1 else EINER[e]) + "und" + ZEHNER[z]
+
+
+def sprechtext(text):
+    """Gleiche Umwandlung wie narrationText() in public/mika/sprache.mjs; sie bildet den Schlüssel in narration.json."""
+    def zahl(m):
+        n = int(m.group(0))
+        return ("eins" if n == 1 else zahlwort(n)) if n <= 100 else m.group(0)
+    text = re.sub(r"\b\d+\b", zahl, text)
+    return (text.replace(" + ", " plus ").replace(" − ", " minus ").replace(" × ", " mal ").replace(" = ", " ergibt "))
+
+
+def lade(pfad, standard):
+    try:
+        return json.loads(Path(pfad).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return standard
+
+
+def alle_texte(wert):
+    if isinstance(wert, str):
+        yield wert
+    elif isinstance(wert, list):
+        for teil in wert:
+            yield from alle_texte(teil)
+    elif isinstance(wert, dict):
+        for teil in wert.values():
+            yield from alle_texte(teil)
+
+
+def sammle(ordner):
+    """Alle Sätze der Geschichte in der Reihenfolge, in der sie vorkommen."""
+    aufgaben = lade(ordner / "aufgaben.json", [])
+    geschichte = lade(ordner / "geschichte.json", {})
+    saetze = list(FESTE_SAETZE)
+    for aufgabe in aufgaben if isinstance(aufgaben, list) else []:
+        hinweise = [aufgabe.get("hinweis", "")] + [aufgabe.get("extra_hinweis", {}).get("text", "")]
+        for hinweis in filter(None, hinweise):
+            saetze.append(f"Probier’s mal so: {hinweis}")
+        if aufgabe.get("weg"):
+            saetze.append(f"Schauen wir uns den Rechenweg gemeinsam an. {aufgabe['weg']}")
+        if aufgabe.get("folge"):
+            zahlen = ", ".join(str(z) for z in aufgabe["folge"])
+            saetze.append(f"{aufgabe.get('szene', '')} Die Zahlen sind: {zahlen}.".replace("  ", " ").strip())
+        saetze.extend(alle_texte({k: v for k, v in aufgabe.items() if k not in ("bild", "darstellung", "lehrplan")}))
+    saetze.extend(alle_texte({k: v for k, v in geschichte.items() if not k.endswith(("bild", "bilder")) and k != "illustrationen"}))
+    saetze.extend(alle_texte(lade(ordner / "narration.json", {}).keys()))
+    gesehen, ergebnis = set(), []
+    for satz in saetze:
+        satz = sprechtext(satz.strip())
+        # Bild- und Dateipfade, Ids und Einzelwörter ohne Satzcharakter werden nicht gesprochen.
+        if len(satz) < 3 or satz in gesehen or re.match(r"^(\./|/|https?:)", satz) or re.search(r"\.(webp|png|jpe?g|mp3|wav)$", satz):
+            continue
+        if not satz.endswith(("!", ".", "?", ":")) or " " not in satz and len(satz) < 6:
+            continue  # Überschriften und Layoutwörter haben kein Satzzeichen am Ende
+        gesehen.add(satz)
+        ergebnis.append(satz)
+    return ergebnis
+
+
+def lese_skript(ordner):
+    """sprechskript.csv: id;sprecher;text -> {sprechtext: (id, sprecher)}"""
+    datei = ordner / "sprechskript.csv"
+    zuordnung = {}
+    if not datei.is_file():
+        return zuordnung
+    for zeile in datei.read_text(encoding="utf-8-sig").splitlines():
+        teile = [t.strip() for t in zeile.split(";", 2)]
+        if len(teile) == 3 and teile[0].lower() != "id" and teile[2]:
+            zuordnung[sprechtext(teile[2])] = (re.sub(r"[^a-zA-Z0-9_-]", "", teile[0]) or None, teile[1].lower() or STANDARD_SPRECHER)
+    return zuordnung
+
+
+class Stimmen:
+    def __init__(self, konfig, ordner_modelle):
+        self.konfig = konfig
+        self.ordner = ordner_modelle
+        self.geladen = {}
+        try:
+            import piper_tts as piper
+        except ImportError:
+            try:
+                import piper
+            except ImportError:
+                raise SystemExit("Piper ist nicht installiert. Auf dem Pi legt die Installation es in /opt/lernprojektor/venv ab "
+                                 "(bash install.sh --sprache). Dieses Werkzeug mit /opt/lernprojektor/venv/bin/python starten.")
+        self.piper = piper
+
+    def modell(self, name):
+        pfad = self.ordner / f"{name}.onnx"
+        if not pfad.is_file():
+            raise SystemExit(f"Stimme {name} fehlt in {self.ordner}. Einmalig mit Internet: bash vorrat/stimmen-laden.sh "
+                             "(Mac oder Pi), dann Installation oder bash vertonen.sh erneut.")
+        if name not in self.geladen:
+            self.geladen[name] = self.piper.PiperVoice.load(str(pfad))
+        return self.geladen[name]
+
+    def einstellung(self, sprecher):
+        k = self.konfig.get(sprecher) or self.konfig.get(STANDARD_SPRECHER) or {}
+        return k.get("stimme", "de_DE-thorsten-medium"), float(k.get("tempo", 1.0))
+
+    def spreche(self, text, sprecher, ziel_wav):
+        name, tempo = self.einstellung(sprecher)
+        if not (self.ordner / f"{name}.onnx").is_file():
+            name, tempo = self.einstellung(STANDARD_SPRECHER)
+        stimme = self.modell(name)
+        # length_scale > 1 = langsamer. Tempo 1.1 heißt: 10 % schneller.
+        config = self.piper.SynthesisConfig(length_scale=1.0 / tempo)
+        with wave.open(str(ziel_wav), "wb") as wav:
+            stimme.synthesize_wav(text, wav, syn_config=config)
+
+
+def zu_mp3(wav, mp3):
+    if not shutil.which("ffmpeg"):
+        return None
+    ergebnis = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-codec:a", "libmp3lame", "-q:a", "4", str(mp3)])
+    return mp3 if ergebnis.returncode == 0 and mp3.is_file() else None
+
+
+def vertone(ordner, stimmen, neu, nur_zeigen):
+    narration_pfad = ordner / "narration.json"
+    narration = lade(narration_pfad, {})
+    skript = lese_skript(ordner)
+    ziel = ordner / "audio-piper"
+    saetze = sammle(ordner)
+    for satz in skript:
+        if satz not in saetze:
+            saetze.append(satz)
+    benoetigt = [s for s in saetze if neu or not (s in narration and (ordner / narration[s]).is_file())]
+    print(f"{ordner.name}: {len(saetze)} Sätze, {len(benoetigt)} ohne Aufnahme")
+    if nur_zeigen or not benoetigt:
+        for s in benoetigt if nur_zeigen else []:
+            print("   fehlt:", s)
+        return 0
+    ziel.mkdir(exist_ok=True)
+    erzeugt = 0
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            for satz in benoetigt:
+                kennung, sprecher = skript.get(satz, (None, STANDARD_SPRECHER))
+                hash_name = "s-" + hashlib.sha1(f"{sprecher}|{satz}".encode()).hexdigest()[:10]
+                name = kennung or hash_name
+                # Dateien mit Hash-Namen gehören genau zu diesem Satz und dieser Stimme und werden wiederverwendet.
+                vorhanden = [] if neu or kennung else [d for d in (ziel / f"{name}.mp3", ziel / f"{name}.wav") if d.is_file()]
+                if vorhanden:
+                    datei = vorhanden[0]
+                else:
+                    wav = Path(tmp) / f"{name}.wav"
+                    stimmen.spreche(satz, sprecher, wav)
+                    datei = zu_mp3(wav, ziel / f"{name}.mp3")
+                    if not datei:
+                        datei = ziel / f"{name}.wav"
+                        shutil.copyfile(wav, datei)
+                    erzeugt += 1
+                    print(f"   {sprecher}: {satz[:60]}")
+                narration[satz] = "./audio-piper/" + datei.name
+    finally:
+        # Auch bei Abbruch bleibt erhalten, was schon fertig ist.
+        narration_pfad.write_text(json.dumps(narration, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # Dateien in audio-piper, auf die nichts mehr zeigt (Satz wurde geändert), werden aufgeräumt.
+    benutzt = {Path(p).name for p in narration.values() if p.startswith("./audio-piper/")}
+    for datei in ziel.iterdir():
+        if datei.name not in benutzt:
+            datei.unlink()
+    return erzeugt
+
+
+def geschichten(public, auswahl):
+    ordner = [public / "mika", public / "muster"]
+    inhalte = public / "inhalte"
+    if inhalte.is_dir():
+        ordner += sorted(p for p in inhalte.iterdir() if p.is_dir())
+    ordner = [o for o in ordner if (o / "aufgaben.json").is_file()]
+    if auswahl:
+        ordner = [o for o in ordner if o.name == auswahl]
+        if not ordner:
+            raise SystemExit(f"Geschichte {auswahl} nicht gefunden.")
+    return ordner
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("geschichte", nargs="?", help="Ordnername, sonst alle")
+    p.add_argument("--neu", action="store_true", help="auch vorhandene Piper-Aufnahmen neu erzeugen")
+    p.add_argument("--zeige", action="store_true", help="nur anzeigen, was fehlt")
+    p.add_argument("--ziel", default=str(WURZEL / "public"), help="public-Ordner")
+    p.add_argument("--stimmen", default=os.environ.get("STIMMEN") or "", help="Ordner mit den .onnx-Stimmen")
+    a = p.parse_args()
+    public = Path(a.ziel)
+    kandidaten = [Path(a.stimmen)] if a.stimmen else [public.parent / "stimmen", WURZEL / "vorrat" / "stimmen"]
+    modelle = next((k for k in kandidaten if k.is_dir()), kandidaten[0])
+    konfig = lade(WURZEL / "werkzeug" / "stimmen.json", {})
+    stimmen = None if a.zeige else Stimmen(konfig, modelle)
+    gesamt = sum(vertone(o, stimmen, a.neu, a.zeige) for o in geschichten(public, a.geschichte))
+    if not a.zeige:
+        print(f"Fertig: {gesamt} Sätze vertont.")
+
+
+if __name__ == "__main__":
+    main()

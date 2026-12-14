@@ -15,4 +15,9 @@ if [[ ${1:-} == --liste || ${2:-} == --pruefen ]]; then
 fi
 python3 "$bauer" "$@" --pruefen --ziel "$ziel/public" >/dev/null 2>&1 || [[ ${1:-} == --entfernen ]] || { python3 "$bauer" "$@" --pruefen --ziel "$ziel/public"; exit 1; }
 sudo python3 "$bauer" "$@" --ziel "$ziel/public"
-echo "Fertig. Die Geschichte erscheint beim nächsten Öffnen der Auswahl, ein Neustart ist nicht nötig."
+# Sprache für neue oder geänderte Sätze erzeugen (Piper, offline). Ohne Stimmen bleibt die Geschichte lesbar, aber stumm.
+if [[ ${1:-} != --entfernen && -x $ziel/vertonen.sh ]]; then
+    if ls "$ziel"/stimmen/*.onnx >/dev/null 2>&1; then "$ziel/vertonen.sh" || echo "Hinweis: Vertonung unvollständig, später: bash $ziel/vertonen.sh" >&2
+    else echo "Hinweis: Keine Piper-Stimmen installiert, die Geschichte läuft ohne Ton (siehe PAKET-FORMAT.md)." >&2; fi
+fi
+echo "Fertig. Die Geschichte erscheint beim nächsten Öffnen der Auswahl, ein Neustart ist nicht nötig. Tasten und Einstellungen bleiben unverändert."

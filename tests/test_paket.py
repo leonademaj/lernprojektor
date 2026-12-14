@@ -116,3 +116,61 @@ class Katalog(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AddOn(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.public = self.tmp / "public"
+        self.public.mkdir()
+        shutil.copy(WURZEL / "public" / "katalog.json", self.public / "katalog.json")
+        self.add = self.tmp / "addon"
+        for name, thema in (("eins-a", "plusminus"), ("zwei-b", "zahlen")):
+            ziel = self.add / name
+            shutil.copytree(BEISPIEL, ziel)
+            daten = json.loads((ziel / "paket.json").read_text())
+            daten["id"], daten["thema"] = name, thema
+            (ziel / "paket.json").write_text(json.dumps(daten))
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def test_mehrere_geschichten_in_einem_addon(self):
+        r = lauf(str(self.add), "--ziel", str(self.public))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        katalog = json.loads((self.public / "katalog.json").read_text())
+        themen = {g["id"]: g["thema"] for g in katalog["geschichten"]}
+        self.assertEqual((themen["eins-a"], themen["zwei-b"]), ("plusminus", "zahlen"))
+        self.assertIn("mika", themen)  # die Basis bleibt unberührt
+
+    def test_ein_fehler_stoppt_das_ganze_addon(self):
+        datei = self.add / "zwei-b" / "paket.json"
+        daten = json.loads(datei.read_text())
+        daten["thema"] = "gibtsnicht"
+        datei.write_text(json.dumps(daten))
+        r = lauf(str(self.add), "--ziel", str(self.public))
+        self.assertEqual(r.returncode, 1)
+        self.assertFalse((self.public / "inhalte" / "eins-a").exists())
+
+    def test_ersetzen_behaelt_erzeugte_sprache(self):
+        lauf(str(self.add), "--ziel", str(self.public))
+        audio = self.public / "inhalte" / "eins-a" / "audio-piper"
+        audio.mkdir()
+        (audio / "s-1.mp3").write_bytes(b"x")
+        r = lauf(str(self.add), "--ziel", str(self.public))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("Ersetzt", r.stdout)
+        self.assertTrue((audio / "s-1.mp3").is_file())
+
+
+class Vertonen(unittest.TestCase):
+    def test_schluessel_passen_zur_engine(self):
+        sys.path.insert(0, str(WURZEL / "werkzeug"))
+        import vertonen
+        narration = json.loads((WURZEL / "public" / "mika" / "narration.json").read_text())
+        for satz in narration:
+            self.assertEqual(vertonen.sprechtext(satz), satz, satz)
+        self.assertEqual(vertonen.sprechtext("Im Boot liegen 12 + 2 = 14."), "Im Boot liegen zwölf plus zwei ergibt vierzehn.")
+        self.assertEqual(vertonen.sprechtext("Es ist 1 Stein."), "Es ist eins Stein.")
+        gesammelt = vertonen.sammle(WURZEL / "public" / "mika")
+        self.assertTrue(set(narration) <= set(gesammelt))

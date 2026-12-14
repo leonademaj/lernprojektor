@@ -13,6 +13,31 @@ mein-paket.zip
     └── ende.webp
 ```
 
+## Add-on: mehrere Geschichten, Kategorien, Überschreiben
+
+Das Gerät (Basis, Tasten, Menü) bleibt, Geschichten kommen als Add-on dazu. Ein Zip darf **mehrere Geschichten**
+enthalten, jede in einem eigenen Ordner mit eigener `paket.json`:
+
+```
+addon-herbst.zip
+├── hanna-nuesse/   paket.json, bilder/, sprechskript.csv (optional)
+└── fino-mal-tiere/ paket.json, bilder/
+```
+
+- **Kategorie:** das Feld `thema` in der `paket.json` (`zahlen`, `plusminus`, `einmaleins`, `groessen`, `form`, `daten`).
+  So landet die Geschichte im richtigen Themengebiet des Mathe-Menüs.
+- **Überschreiben:** gleiche `id` ersetzt die Geschichte vollständig, andere Geschichten bleiben.
+- **Ganz oder gar nicht:** ein Fehler in einer Geschichte stoppt das ganze Add-on, es wird nichts halb eingespielt.
+- Tastenbelegung, NFC-Karten und Einstellungen werden nie angefasst. `neuinstallation.sh` ist nur für die erste Einrichtung nötig.
+
+## Sprache (Piper, offline)
+
+Der Projektor spielt nur fertige Audiodateien. `bash /opt/lernprojektor/vertonen.sh` (läuft beim Einspielen automatisch)
+sammelt alle gesprochenen Sätze, erzeugt sie mit Piper und trägt sie in `narration.json` ein. Nur neue oder geänderte
+Sätze werden gesprochen. Einmalig mit Internet: `bash vorrat/stimmen-laden.sh` (lädt die Stimmen), danach alles offline.
+Stimmen je Sprecher: `werkzeug/stimmen.json`. Optional `sprechskript.csv` im Geschichten-Ordner (`id;sprecher;text`,
+Sprecher `erzaehlerin`, `fino`, `mika`, `nora`): jeder Sprecher bekommt seine Stimme, die Datei heißt wie die `id`.
+
 ## Einspielen
 
 | Wo | Befehl |

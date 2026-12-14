@@ -1,0 +1,93 @@
+/* Heller, bunter Look für Start und Auswahl (Kinder, 2. Klasse). Wird nach start.css und taster.css geladen. */
+:root:has(.path-home, .mathe) { color-scheme: light; --tinte: #2b3a67; --tinte-weich: #55638f; }
+body:has(.path-home, .mathe) {
+  color: var(--tinte);
+  font-family: "Baloo 2", "Nunito", ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 88% 14%, #fff3a8 0 5.5vmin, #ffe066 5.6vmin 9vmin, #ffe06655 9.1vmin 14vmin, transparent 14.2vmin),
+    radial-gradient(ellipse 60% 22% at 18% 104%, #8fdc8a 0 99%, transparent 100%),
+    radial-gradient(ellipse 70% 20% at 82% 108%, #6ccf9c 0 99%, transparent 100%),
+    linear-gradient(#9fdcff 0%, #d7f1ff 55%, #fff4d6 100%) fixed;
+  position: relative;
+  overflow-x: hidden;
+}
+/* Wolken und Sterne schweben langsam, ohne zu stören. */
+body:has(.path-home, .mathe)::before, body:has(.path-home, .mathe)::after {
+  content: ""; position: fixed; pointer-events: none; z-index: 0;
+  background: #fff; border-radius: 99px; opacity: .85;
+  box-shadow: 4vmin -1.8vmin 0 0 #fff, 8vmin 0 0 0 #fff, 3vmin 1.2vmin 0 0 #fff, 6vmin 1.4vmin 0 0 #fff;
+}
+body:has(.path-home, .mathe)::before { width: 9vmin; height: 4.4vmin; left: 6vw; top: 9vh; animation: kinder-wolke 38s linear infinite alternate; }
+body:has(.path-home, .mathe)::after { width: 7vmin; height: 3.4vmin; left: 52vw; top: 5vh; animation: kinder-wolke 52s linear infinite alternate-reverse; }
+@keyframes kinder-wolke { to { transform: translateX(14vw); } }
+.path-home, .mathe { position: relative; z-index: 1; }
+
+.path-home h1, .mathe h1 {
+  color: #fff; -webkit-text-stroke: .08em var(--tinte); paint-order: stroke fill; letter-spacing: .01em;
+  text-shadow: 0 .06em 0 var(--tinte), 0 .14em 0 #0002; margin-bottom: .1em;
+}
+.path-home p, .mathe p { color: var(--tinte); }
+.mathe .pfad { color: var(--tinte-weich); font-weight: 800; }
+#status { font-weight: 800; color: var(--tinte-weich); }
+
+.figur-hinweis {
+  display: inline-flex; align-items: center; gap: .6em; margin: .6rem auto 1.4rem; padding: .35em 1.1em; color: var(--tinte);
+  background: #fff; border-radius: 99px; font-weight: 800; box-shadow: 0 .25em 0 #2b3a6722; animation: none;
+}
+.figur-hinweis span { font-size: 1.6em; display: inline-block; animation: kinder-wackeln 2.6s ease-in-out infinite; }
+@keyframes kinder-wackeln { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg) translateY(-.12em); } }
+
+.path-home .choice, .mathe .choice {
+  --c: #2fa66a; --c-dunkel: #1e7c4c;
+  background: #fff; color: var(--tinte); border: .25em solid var(--c); border-radius: 1.4rem;
+  box-shadow: 0 .45rem 0 var(--c-dunkel), 0 1rem 1.6rem #2b3a6733; transition: transform .15s ease;
+  position: relative; overflow: hidden; animation: kinder-hopp .5s cubic-bezier(.3,1.6,.5,1) backwards;
+}
+.path-home .choice.green, .mathe .choice.green { --c: #2fa66a; --c-dunkel: #1e7c4c; }
+.path-home .choice.orange, .mathe .choice.orange { --c: #ff8a2b; --c-dunkel: #c4630f; }
+.path-home .choice.red, .mathe .choice.red { --c: #f0494f; --c-dunkel: #b5262c; }
+.path-home .choice.yellow, .mathe .choice.yellow { --c: #ffc933; --c-dunkel: #c99700; color: var(--tinte); }
+.mathe .choice:nth-child(2) { animation-delay: .08s; } .mathe .choice:nth-child(3) { animation-delay: .16s; } .mathe .choice:nth-child(4) { animation-delay: .24s; }
+@keyframes kinder-hopp { from { transform: translateY(5vh) scale(.85); opacity: 0; } }
+.path-home .choice:hover, .mathe .choice:hover, .path-home .choice:focus-visible, .mathe .choice:focus-visible { transform: translateY(-.25rem) rotate(-.6deg); filter: none; }
+.path-home .choice > span:first-child, .mathe .choice > span:first-child {
+  justify-self: start; background: var(--c); color: #fff; padding: .15em .8em; border-radius: 99px; font-weight: 900;
+  text-shadow: 0 1px 0 #0003; margin: -.1rem 0 .2rem;
+}
+.mathe .choice.yellow > span:first-child, .path-home .choice.yellow > span:first-child { color: var(--tinte); text-shadow: none; }
+.path-home .choice > strong, .mathe .choice > strong { color: var(--tinte); }
+.path-home .choice > span:not(:first-child), .mathe .choice small, .mathe .choice > span:not(:first-child) { color: var(--tinte-weich); font-weight: 700; }
+.mathe .choice .symbol {
+  display: grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; background: color-mix(in srgb, var(--c) 22%, #fff);
+  font-size: clamp(2.6rem, 9vmin, 5rem); align-self: center; justify-self: center; animation: kinder-wackeln 4s ease-in-out infinite;
+}
+.mathe .choice img { border: .2em solid color-mix(in srgb, var(--c) 40%, #fff); box-sizing: border-box; border-radius: 1rem; }
+.mathe .choice.yellow strong { font-size: clamp(1.6rem, 5vmin, 3rem); justify-self: center; align-self: center; }
+
+.mathe .tastenhinweis, #schnelltest, #version { color: var(--tinte-weich); opacity: 1; }
+#schnelltest a { color: var(--tinte-weich); }
+.tastenhinweis {
+  display: inline-block; background: #ffffffcc; padding: .35em 1.1em; border-radius: 99px; font-weight: 800;
+}
+
+#modus button, .path-home button {
+  background: #fff; color: var(--tinte); border: .18em solid var(--tinte); border-radius: 99px; box-shadow: 0 .2em 0 var(--tinte);
+}
+
+/* Einstellungen und Kartenzuordnung im selben Look */
+#einstellungen { background: linear-gradient(#bfe8ffee, #fff4d6ee); color: var(--tinte); }
+#einstellungen h2 { color: #fff; -webkit-text-stroke: .07em var(--tinte); paint-order: stroke fill; text-shadow: 0 .06em 0 var(--tinte); }
+#einstellungen li { background: #fff; color: var(--tinte); border: .15em solid #cfe4f5; box-shadow: 0 .2em 0 #b5d3ea; font-weight: 800; }
+#einstellungen li.aktiv { border-color: #ff8a2b; background: #fff1de; box-shadow: 0 .2em 0 #c4630f; }
+#einstellungen .hilfe, #einstellungen .tasten { color: var(--tinte-weich); opacity: 1; font-weight: 700; }
+#zuordnung { background: #fff; color: var(--tinte); border: .2em solid #ffc933; box-shadow: 0 .4rem 0 #c99700, 0 1rem 2rem #2b3a6744; }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after, .figur-hinweis span, .mathe .choice .symbol, .path-home .choice, .mathe .choice { animation: none !important; }
+}
+
+.mathe .farbfelder.auswahl { grid-template-columns: repeat(auto-fit, minmax(14rem, 24rem)); justify-content: center; }
+.mathe p.pfad { color: var(--tinte-weich); opacity: 1; }
+.mathe p.tastenhinweis { color: var(--tinte); opacity: 1; margin-top: 1.6rem; }
+.mathe .choice img { height: clamp(100px, 24vh, 220px); }
+#schnelltest { margin-top: 1.4rem; }

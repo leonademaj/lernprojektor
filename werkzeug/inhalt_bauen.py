@@ -49,7 +49,7 @@ def kommt_vor(zahl, text):
     return re.search(rf"(?<!\d){zahl}(?!\d)", t) is not None or zahlwort(zahl) in t or (zahl == 1 and "ein" in t)
 
 
-def lies_paket(quelle, arbeitsordner):
+def lies_pakete(quelle, arbeitsordner):
     quelle = Path(quelle)
     if quelle.is_dir():
         ordner = quelle
@@ -66,14 +66,19 @@ def lies_paket(quelle, arbeitsordner):
                 if eintrag.filename.startswith("__MACOSX") or eintrag.filename.endswith(".DS_Store"):
                     continue
                 z.extract(eintrag, ordner)
-    treffer = [p for p in ordner.rglob("paket.json") if "__MACOSX" not in p.parts]
-    if len(treffer) != 1:
-        raise PaketFehler("Im Paket muss genau eine paket.json liegen.")
-    try:
-        daten = json.loads(treffer[0].read_text(encoding="utf-8"))
-    except ValueError as fehler:
-        raise PaketFehler(f"paket.json ist kein gültiges JSON: {fehler}")
-    return treffer[0].parent, daten
+    treffer = sorted(p for p in ordner.rglob("paket.json") if "__MACOSX" not in p.parts)
+    if not treffer:
+        raise PaketFehler("Im Paket muss mindestens eine paket.json liegen (je Geschichte eine, jede in ihrem Ordner).")
+    ergebnis = []
+    for datei in treffer:
+        try:
+            ergebnis.append((datei.parent, json.loads(datei.read_text(encoding="utf-8"))))
+        except ValueError as fehler:
+            raise PaketFehler(f"{datei.relative_to(ordner)} ist kein gültiges JSON: {fehler}")
+    ids = [d.get("id") for _, d in ergebnis]
+    if len(set(ids)) != len(ids):
+        raise PaketFehler("Zwei Geschichten im Paket haben dieselbe id.")
+    return ergebnis
 
 
 def text(feld, wo, fehler, pflicht=True):
@@ -312,9 +317,19 @@ def seite(p, bilder):
 
 def baue(ordner, p, ziel_public, katalog):
     ziel = ziel_public / "inhalte" / p["id"]
+    # Gleiche id = Geschichte wird ersetzt. Schon erzeugte Sprachdateien bleiben liegen und werden wiederverwendet.
+    behalten = None
+    if (ziel / "audio-piper").is_dir():
+        behalten = ziel.parent / f".{p['id']}-audio"
+        shutil.rmtree(behalten, ignore_errors=True)
+        shutil.move(str(ziel / "audio-piper"), str(behalten))
     if ziel.exists():
         shutil.rmtree(ziel)
     (ziel / "bilder").mkdir(parents=True)
+    if behalten:
+        shutil.move(str(behalten), str(ziel / "audio-piper"))
+    if (ordner / "sprechskript.csv").is_file():
+        shutil.copyfile(ordner / "sprechskript.csv", ziel / "sprechskript.csv")
     abgelegt = {}
 
     def ablegen(name, stamm):
@@ -399,24 +414,32 @@ def main():
         ap.error("Paket (Zip oder Ordner) angeben")
     with tempfile.TemporaryDirectory() as tmp:
         try:
-            ordner, p = lies_paket(a.paket, tmp)
+            pakete = lies_pakete(a.paket, tmp)
         except PaketFehler as fehler:
             print("FEHLER:", fehler, file=sys.stderr)
             return 1
-        fehler, warnung = pruefe(ordner, p, katalog)
-        for w in warnung:
-            print("Hinweis:", w)
-        if fehler:
-            print(f"{len(fehler)} Fehler, nichts gebaut:", file=sys.stderr)
-            for f in fehler:
-                print("  -", f, file=sys.stderr)
+        # Erst alles prüfen: Ein Add-on wird ganz oder gar nicht eingespielt.
+        probleme = 0
+        for ordner, p in pakete:
+            fehler, warnung = pruefe(ordner, p, katalog)
+            for w in warnung:
+                print(f"Hinweis ({p.get('id')}):", w)
+            if fehler:
+                probleme += len(fehler)
+                print(f"{p.get('id')}: {len(fehler)} Fehler, nichts gebaut:", file=sys.stderr)
+                for f in fehler:
+                    print("  -", f, file=sys.stderr)
+        if probleme:
             return 1
-        if a.pruefen:
-            print(f"OK: {p['titel']} ({len(p['aufgaben'])} Aufgaben) ist baubar.")
-            return 0
-        eintrag = baue(ordner, p, public, katalog)
-        katalog_datei.write_text(json.dumps(katalog, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        print(f"Gebaut: {eintrag['titel']} ({eintrag['aufgaben']} Aufgaben) → {eintrag['pfad']}")
+        for ordner, p in pakete:
+            if a.pruefen:
+                print(f"OK: {p['titel']} ({len(p['aufgaben'])} Aufgaben) ist baubar.")
+                continue
+            ersetzt = (public / "inhalte" / p["id"]).exists()
+            eintrag = baue(ordner, p, public, katalog)
+            print(f"{'Ersetzt' if ersetzt else 'Neu'}: {eintrag['titel']} ({eintrag['aufgaben']} Aufgaben) in {eintrag['thema']} → {eintrag['pfad']}")
+        if not a.pruefen:
+            katalog_datei.write_text(json.dumps(katalog, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         return 0
 
 
