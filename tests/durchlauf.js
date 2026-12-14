@@ -19,7 +19,7 @@ let fails=0; const ok=(c,t)=>{console.log((c?'OK   ':'FEHL ')+t); if(!c)fails++}
  const nummer=()=>document.querySelector('#question-number, #ort')?.textContent.match(/Aufgabe (\d+)/)?.[1];
  // Aufgabe offen: Antwortfelder sichtbar, alle frei, Dienst hört zu
  const offen=async()=>{for(let i=0;i<200;i++){if((await api('/api/status')).hoert)return true;if(await p.$('#continue:visible, #fino-weiter:visible'))await press(4);await sleep(300)}return false};
- const loesung=()=>p.evaluate(()=>{const k=[...document.querySelectorAll('.muster-karte')].map(e=>+e.textContent);if(k.length)return 2*k[2]-k[1];const m=(document.querySelector('#fino-rechnung:not([hidden])')||document.querySelector('#equation')).textContent.match(/(\d+)\D*?([+−×])\s*(\d+)/);return m[2]=='+'?+m[1]+ +m[3]:m[2]=='×'?m[1]*m[3]:m[1]-m[3]});
+ const loesung=()=>p.evaluate(()=>{const k=[...document.querySelectorAll('.muster-karte, .teller:not(.teller-frage)')].map(e=>+e.textContent);if(k.length)return 2*k[2]-k[1];const m=(document.querySelector('#fino-rechnung:not([hidden])')||document.querySelector('#equation')).textContent.match(/(\d+)\D*?([+−×])\s*(\d+)/);return m[2]=='+'?+m[1]+ +m[3]:m[2]=='×'?m[1]*m[3]:m[1]-m[3]});
  const wort=n=>{const e='null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn'.split(' '),z='zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig'.split(' ');return n===100?'hundert':n<20?e[n]:n%10===0?z[n/10-2]:(n%10===1?'ein':e[n%10])+'und'+z[Math.floor(n/10)-2]};
  const sage=async w=>{await ctl('sage/'+encodeURIComponent(w));await sleep(1200)};
 
@@ -146,7 +146,7 @@ let fails=0; const ok=(c,t)=>{console.log((c?'OK   ':'FEHL ')+t); if(!c)fails++}
      const c=document.querySelector('#answer-choices, #fino-auswahl');const w=document.querySelector('#continue, #fino-weiter');
      const weiter=!!(w&&w.getClientRects().length);if(!c||!c.getClientRects().length)return {weiter};
      return {weiter,q:(document.querySelector('#fino-rechnung:not([hidden])')||document.querySelector('#equation:not([hidden])'))?.textContent||'',
-      k:[...document.querySelectorAll('.muster-karte')].map(e=>+e.textContent),
+      k:[...document.querySelectorAll('.muster-karte, .teller:not(.teller-frage)')].map(e=>+e.textContent),
       v:[...c.querySelectorAll('button:has(strong)')].map(x=>[parseInt(x.querySelector('strong').textContent),x.disabled])}});
    if(s.fin)break;
    if(!gepr&&await p.$('body.erzaehlt #game:not([hidden])')){gepr=true;await p.screenshot({path:`${S}/${name}-uebergang.png`});await press(5);ok(await p.$('dialog[open]')!==null,name+': Menü im Übergang');await press(5);await sleep(300)}
