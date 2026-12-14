@@ -104,6 +104,18 @@
    "bild": "/inhalte/leuchtturm-s1-f3/bilder/s1f3-titel.webp",
    "aufgaben": 6,
    "quelle": "basis"
+  },
+  {
+   "id": "fino-ep02",
+   "programm": "mathe2",
+   "thema": "einmaleins",
+   "titel": "Die Nebelbucht",
+   "untertitel": "Fino und Pip · Einmaleins mit 3 und 4",
+   "figur": "Fino",
+   "pfad": "/fino/?ep=fino-ep02&start=1",
+   "bild": "/inhalte/fino-ep02/bilder/ep02_b1.jpg",
+   "aufgaben": 10,
+   "quelle": "paket"
   }
  ]
 }

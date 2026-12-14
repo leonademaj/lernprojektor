@@ -1,0 +1,307 @@
+{
+ "id": "ep02",
+ "titel": "Die Nebelbucht",
+ "reihen": [
+  4,
+  3
+ ],
+ "abschnitte": [
+  {
+   "id": "intro",
+   "typ": "story",
+   "name": "Intro",
+   "bild": "ep02_b1",
+   "zeilen": [
+    {
+     "id": "ep02_intro_01",
+     "sprecher": "erzaehlerin",
+     "text": "Es ist früh am Morgen. Über dem Hafen kreischen die Möwen, und die Wellenreiter schaukelt sanft am Steg."
+    },
+    {
+     "id": "ep02_intro_02",
+     "sprecher": "fino",
+     "text": "Guten Morgen! Weißt du noch? Gestern hast du uns über den Steg, über die Seestern-Brücke und durch das Hafentor geholfen. Schön, dass du wieder da bist!"
+    },
+    {
+     "id": "ep02_intro_03",
+     "sprecher": "pip",
+     "text": "Heute fahren wir in den Süden! Zur Eisinsel! Nach Hause!"
+    },
+    {
+     "id": "ep02_intro_04",
+     "sprecher": "ottilie",
+     "text": "Moin, ihr zwei! Bevor wir ablegen, muss der Proviant an Bord. Die Reise ist lang. Wir brauchen Fische. Viele Fische."
+    },
+    {
+     "id": "ep02_intro_05",
+     "sprecher": "pip",
+     "text": "Fische? Ich liebe Fische!"
+    },
+    {
+     "id": "ep02_intro_06",
+     "sprecher": "ottilie",
+     "text": "Pip! Die sind für die Reise. Nicht naschen!"
+    }
+   ]
+  },
+  {
+   "id": "h1",
+   "typ": "hindernis",
+   "name": "Hindernis 1 · Fischkörbe",
+   "bild": "ep02_b2",
+   "zeilen": [
+    {
+     "id": "ep02_h1_01",
+     "sprecher": "erzaehlerin",
+     "text": "Auf dem Steg stehen lauter Körbe. In jedem Korb liegen genau vier Fische."
+    },
+    {
+     "id": "ep02_h1_02",
+     "sprecher": "ottilie",
+     "text": "Ich muss wissen, wie viele Fische an Bord kommen. Sonst reicht es nicht bis zur Eisinsel. Hilfst du mir beim Zählen?"
+    },
+    {
+     "id": "ep02_h1_03",
+     "sprecher": "fino",
+     "text": "Vier Fische in jedem Korb. Weißt du was? Vier, das ist zwei und noch mal zwei. Die Zweier kennst du schon von den Möwen!"
+    },
+    {
+     "id": "ep02_h1_04",
+     "sprecher": "fino",
+     "text": "Also rechnen wir erst mit Zweiern. Und dann nehmen wir das Ergebnis doppelt. Probier's mal!"
+    }
+   ],
+   "aufgabe": {
+    "faktor": 4,
+    "anzahl": 3,
+    "bonus": 0,
+    "fragen": {
+     "A": "Kapitänin Ottilie trägt {anzahl} Körbe an Bord. In jedem Korb liegen vier Fische. Wie viele Fische sind das?",
+     "B": "Jetzt kommen noch {anzahl} Körbe. In jedem liegen vier Fische. Wie viele Fische sind das zusammen?"
+    },
+    "tipp": "Vier ist zwei und noch mal zwei. Rechne erst mit Zweiern, so wie bei den Möwen. Dann nimmst du das Ergebnis doppelt.",
+    "loesung": "{Anzahl} Körbe mit je vier Fischen. Erst mit Zweiern: {anzahl} mal zwei ist {halb}. Und jetzt das Doppelte: {halb} und {halb} ist {ergebnis}. {Anzahl} mal vier ist {ergebnis}.",
+    "loesungSprecher": "fino",
+    "lob": [
+     "Jawoll, das stimmt!",
+     "Richtig! Das reicht bis zur Eisinsel.",
+     "Prima gezählt, Matrose!"
+    ],
+    "lobSprecher": "ottilie",
+    "tier": "fischkorb"
+   }
+  },
+  {
+   "id": "s1",
+   "typ": "story",
+   "name": "Story 1",
+   "bild": "ep02_b3",
+   "zeilen": [
+    {
+     "id": "ep02_s1_01",
+     "sprecher": "ottilie",
+     "text": "Alles an Bord! Leinen los!"
+    },
+    {
+     "id": "ep02_s1_02",
+     "sprecher": "erzaehlerin",
+     "text": "Die Wellenreiter gleitet hinaus aufs Meer. Das rote Segel bläht sich im Wind. Pip steht ganz vorne und schaut nach Süden."
+    },
+    {
+     "id": "ep02_s1_03",
+     "sprecher": "erzaehlerin",
+     "text": "Doch dann wird es kühl. Weiße Schwaden ziehen über das Wasser. Erst ein bisschen. Dann immer mehr. Bald ist alles weiß, wie Milch."
+    },
+    {
+     "id": "ep02_s1_04",
+     "sprecher": "fino",
+     "text": "Ich sehe nicht mal meine eigene Pfote!"
+    },
+    {
+     "id": "ep02_s1_05",
+     "sprecher": "ottilie",
+     "text": "Das ist die Nebelbucht. Keine Sorge, ich kenne einen alten Seefahrertrick. Unter Wasser leben die Leuchtquallen. Wer sie findet, findet auch den Weg."
+    },
+    {
+     "id": "ep02_s1_06",
+     "sprecher": "pip",
+     "text": "Unter Wasser? Das ist meine Aufgabe! Bin gleich wieder da!"
+    },
+    {
+     "id": "ep02_s1_07",
+     "sprecher": "erzaehlerin",
+     "text": "Platsch! Pip springt über Bord und verschwindet im grauen Wasser."
+    }
+   ]
+  },
+  {
+   "id": "h2",
+   "typ": "hindernis",
+   "name": "Hindernis 2 · Leuchtquallen",
+   "bild": "ep02_b4",
+   "zeilen": [
+    {
+     "id": "ep02_h2_01",
+     "sprecher": "pip",
+     "text": "Ich hab sie gefunden! Die Leuchtquallen! Sie schwimmen immer zu dritt. Immer drei zusammen."
+    },
+    {
+     "id": "ep02_h2_02",
+     "sprecher": "pip",
+     "text": "Aber sie sind ganz schüchtern. Sie leuchten nur, wenn jemand sie richtig zählt."
+    },
+    {
+     "id": "ep02_h2_03",
+     "sprecher": "fino",
+     "text": "Dann zählen wir! Pip zählt unter Wasser, und du zählst hier oben mit. Bereit?"
+    }
+   ],
+   "aufgabe": {
+    "faktor": 3,
+    "anzahl": 4,
+    "bonus": 1,
+    "fragen": {
+     "A": "Unter dem Boot schweben {anzahl} Grüppchen. In jedem Grüppchen sind drei Quallen. Wie viele Quallen sind das?",
+     "B": "Da vorne schwimmen {anzahl} Grüppchen. Immer drei Quallen zusammen. Wie viele Quallen sind das?"
+    },
+    "tipp": "Ich zähl immer in Dreierschritten, für jedes Grüppchen einen Schritt. Drei, sechs, neun … und weiter!",
+    "loesung": "{Anzahl} Grüppchen mit je drei Quallen. Wir zählen in Dreierschritten: {reihe}. {Anzahl} mal drei ist {ergebnis}.",
+    "loesungSprecher": "pip",
+    "lob": [
+     "Juhu, sie leuchten!",
+     "Richtig! Schau mal, wie hell!",
+     "Genau so viele! Du bist ein Quallenprofi!"
+    ],
+    "lobSprecher": "pip",
+    "tier": "quallen"
+   }
+  },
+  {
+   "id": "s2",
+   "typ": "story",
+   "name": "Story 2",
+   "bild": "ep02_b5",
+   "zeilen": [
+    {
+     "id": "ep02_s2_01",
+     "sprecher": "erzaehlerin",
+     "text": "Eine Qualle nach der anderen beginnt zu leuchten. Blau, hell und warm. Unter dem Wasser entsteht eine leuchtende Straße."
+    },
+    {
+     "id": "ep02_s2_02",
+     "sprecher": "ottilie",
+     "text": "Da ist der Weg! Pip, komm an Bord! Wir folgen den Quallen."
+    },
+    {
+     "id": "ep02_s2_03",
+     "sprecher": "erzaehlerin",
+     "text": "Pip hüpft tropfnass an Deck. Langsam gleitet die Wellenreiter durch den Nebel, immer der Lichterstraße nach."
+    },
+    {
+     "id": "ep02_s2_04",
+     "sprecher": "erzaehlerin",
+     "text": "Plötzlich hört man ein Läuten. Bimm. Bamm. Bimm. Aus dem Nebel tauchen Bojen auf. Rote und grüne. Und alle haben Lichter."
+    },
+    {
+     "id": "ep02_s2_05",
+     "sprecher": "ottilie",
+     "text": "Jetzt wird es eng. Hier liegen Felsen unter Wasser. Die Bojen zeigen, wo ich steuern muss."
+    },
+    {
+     "id": "ep02_s2_06",
+     "sprecher": "ottilie",
+     "text": "Merk dir: Rote Bojen haben drei Lichter. Grüne Bojen haben vier Lichter. Sag mir, wie viele Lichter du siehst. Dann weiß ich, wie ich fahren muss."
+    },
+    {
+     "id": "ep02_s2_07",
+     "sprecher": "fino",
+     "text": "Schau genau auf die Farbe! Rot heißt drei, grün heißt vier."
+    }
+   ]
+  },
+  {
+   "id": "h3",
+   "typ": "hindernis",
+   "name": "Hindernis 3 · Bojen",
+   "bild": "ep02_b6",
+   "zeilen": [],
+   "aufgabe": {
+    "gemischt": true,
+    "anzahl": 3,
+    "bonus": -1,
+    "lob": [
+     "Richtig! Kurs halten!",
+     "Stimmt genau. Wir kommen durch!",
+     "Gut aufgepasst, Matrose!"
+    ],
+    "lobSprecher": "ottilie",
+    "varianten": {
+     "rot": {
+      "faktor": 3,
+      "tier": "boje_rot",
+      "frage": "Da leuchten {anzahl} rote Bojen. Jede rote Boje hat drei Lichter. Wie viele Lichter sind das?",
+      "tipp": "Rot heißt drei Lichter. Zähl in Dreierschritten: drei, sechs, neun … und weiter.",
+      "loesung": "{Anzahl} rote Bojen mit je drei Lichtern. Wir zählen in Dreierschritten: {reihe}. {Anzahl} mal drei ist {ergebnis}.",
+      "loesungSprecher": "ottilie"
+     },
+     "gruen": {
+      "faktor": 4,
+      "tier": "boje_gruen",
+      "frage": "Da leuchten {anzahl} grüne Bojen. Jede grüne Boje hat vier Lichter. Wie viele Lichter sind das?",
+      "tipp": "Grün heißt vier Lichter. Rechne erst mit Zweiern und nimm das Ergebnis dann doppelt.",
+      "loesung": "{Anzahl} grüne Bojen mit je vier Lichtern. Erst mit Zweiern: {anzahl} mal zwei ist {halb}. Das Doppelte ist {ergebnis}. {Anzahl} mal vier ist {ergebnis}.",
+      "loesungSprecher": "ottilie"
+     }
+    }
+   }
+  },
+  {
+   "id": "ab",
+   "typ": "story",
+   "name": "Abschluss",
+   "bild": "ep02_b7",
+   "zeilen": [
+    {
+     "id": "ep02_ab_01",
+     "sprecher": "ottilie",
+     "text": "Geschafft! Wir sind durch!"
+    },
+    {
+     "id": "ep02_ab_02",
+     "sprecher": "erzaehlerin",
+     "text": "Der Nebel reißt auf. Über ihnen funkeln die Sterne, und vor ihnen liegt das offene Meer."
+    },
+    {
+     "id": "ep02_ab_03",
+     "sprecher": "ottilie",
+     "text": "So gut hat noch keiner durch die Nebelbucht gezählt. Ihr seid eine prima Mannschaft."
+    },
+    {
+     "id": "ep02_ab_04",
+     "sprecher": "erzaehlerin",
+     "text": "Fino und Pip kuscheln sich in eine Hängematte an Deck. Da rumpelt es im Fischfass."
+    },
+    {
+     "id": "ep02_ab_05",
+     "sprecher": "kreischi",
+     "text": "Kraaah! Was guckt ihr denn so? Ich wollte auch schon immer mal Eis sehen!"
+    },
+    {
+     "id": "ep02_ab_06",
+     "sprecher": "pip",
+     "text": "Kreischi! Und wer hat da unsere Fische genascht?"
+    },
+    {
+     "id": "ep02_ab_07",
+     "sprecher": "fino",
+     "text": "Danke, dass du uns durch den Nebel geholfen hast. Ohne dich hätten die Quallen nie geleuchtet. Morgen fahren wir weiter nach Süden. Kommst du wieder mit? Gute Nacht!"
+    },
+    {
+     "id": "ep02_ab_08",
+     "sprecher": "erzaehlerin",
+     "text": "Und während die Wellenreiter leise durch die Nacht segelt, schlafen alle ein. Sogar Kreischi. Fortsetzung folgt."
+    }
+   ]
+  }
+ ]
+}
