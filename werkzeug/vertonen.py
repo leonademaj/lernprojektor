@@ -139,7 +139,10 @@ def lese_skript(ordner):
     if not datei.is_file():
         return zuordnung
     for zeile in datei.read_text(encoding="utf-8-sig").splitlines():
-        teile = [t.strip() for t in zeile.split(";", 2)]
+        # id;sprecher;text  oder  id;sprecher;rolle;text
+        teile = [t.strip() for t in zeile.split(";", 3)]
+        if len(teile) == 4:
+            teile = [teile[0], teile[1], teile[3]]
         if len(teile) == 3 and teile[0].lower() != "id" and teile[2]:
             zuordnung[sprechtext(teile[2])] = (re.sub(r"[^a-zA-Z0-9_-]", "", teile[0]) or None, teile[1].lower() or STANDARD_SPRECHER)
     return zuordnung
@@ -171,23 +174,38 @@ class Stimmen:
 
     def einstellung(self, sprecher):
         k = self.konfig.get(sprecher) or self.konfig.get(STANDARD_SPRECHER) or {}
-        return k.get("stimme", "de_DE-thorsten-medium"), float(k.get("tempo", 1.0))
+        return k.get("stimme") or k.get("modell") or "de_DE-thorsten-medium", float(k.get("tempo", 1.0))
 
     def spreche(self, text, sprecher, ziel_wav):
+        """Schreibt die Sprache als WAV und gibt die Tonhöhenverschiebung (Halbtöne) des Sprechers zurück."""
         name, tempo = self.einstellung(sprecher)
         if not (self.ordner / f"{name}.onnx").is_file():
-            name, tempo = self.einstellung(STANDARD_SPRECHER)
+            sprecher = STANDARD_SPRECHER
+            name, tempo = self.einstellung(sprecher)
         stimme = self.modell(name)
+        k = self.konfig.get(sprecher) or {}
+        sprecher_id = None
+        if k.get("sprecher") is not None:
+            karte = getattr(getattr(stimme, "config", None), "speaker_id_map", None) or {}
+            sprecher_id = karte.get(k["sprecher"], 0)
         # length_scale > 1 = langsamer. Tempo 1.1 heißt: 10 % schneller.
-        config = self.piper.SynthesisConfig(length_scale=1.0 / tempo)
+        config = self.piper.SynthesisConfig(length_scale=1.0 / tempo, speaker_id=sprecher_id)
         with wave.open(str(ziel_wav), "wb") as wav:
             stimme.synthesize_wav(text, wav, syn_config=config)
+        return float(k.get("tonhoehe", 0))
 
 
-def zu_mp3(wav, mp3):
+def zu_mp3(wav, mp3, tonhoehe=0.0):
     if not shutil.which("ffmpeg"):
         return None
-    ergebnis = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-codec:a", "libmp3lame", "-q:a", "4", str(mp3)])
+    filt = "loudnorm=I=-16:TP=-1.5"
+    if tonhoehe:
+        with wave.open(str(wav)) as w:
+            rate = w.getframerate()
+        f = 2 ** (tonhoehe / 12)
+        filt = f"asetrate={rate * f:.0f},aresample={rate},atempo={1 / f:.5f}," + filt
+    ergebnis = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", filt, "-ac", "1", "-ar", "44100",
+                               "-codec:a", "libmp3lame", "-q:a", "4", str(mp3)])
     return mp3 if ergebnis.returncode == 0 and mp3.is_file() else None
 
 
@@ -230,8 +248,8 @@ def vertone(ordner, stimmen, neu, nur_zeigen):
                     datei = vorhanden[0]
                 else:
                     wav = Path(tmp) / f"{name}.wav"
-                    stimmen.spreche(satz, sprecher, wav)
-                    datei = zu_mp3(wav, ziel / f"{name}.mp3")
+                    tonhoehe = stimmen.spreche(satz, sprecher, wav)
+                    datei = zu_mp3(wav, ziel / f"{name}.mp3", tonhoehe)
                     if not datei:
                         datei = ziel / f"{name}.wav"
                         shutil.copyfile(wav, datei)

@@ -1,0 +1,151 @@
+[
+  {
+    "a": 23,
+    "b": 10,
+    "op": "−",
+    "szene": "Fino legt die erste Reihe mit 10 Lichtsteinen in die Lampe.",
+    "frage": "Wie viele Lichtsteine sind noch in der Truhe?",
+    "hinweis": "Nimm einen ganzen Zehner weg. Die Einer bleiben gleich.",
+    "weg": "Dreiundzwanzig minus zehn sind dreizehn. Ein Zehner weniger, die drei Einer bleiben.",
+    "weitere_antworten": [
+      12,
+      14,
+      33
+    ],
+    "bild": "./bilder/s1f3-1-lampe.webp",
+    "ergebnis": "13 Lichtsteine sind noch in der Truhe.",
+    "darstellung": "reihen-weg",
+    "feld": [
+      0.62,
+      0.06,
+      0.35,
+      0.38
+    ],
+    "karte": "unten links"
+  },
+  {
+    "a": 13,
+    "b": 10,
+    "op": "−",
+    "szene": "Fino legt die zweite Reihe mit 10 Lichtsteinen in die Lampe.",
+    "frage": "Wie viele Lichtsteine sind noch in der Truhe?",
+    "hinweis": "Nimm wieder einen ganzen Zehner weg.",
+    "weg": "Dreizehn minus zehn sind drei.",
+    "weitere_antworten": [
+      2,
+      4,
+      23
+    ],
+    "bild": "./bilder/s1f3-1-lampe.webp",
+    "ergebnis": "Nur noch 3 in der Truhe. Für die dritte Reihe fehlen welche.",
+    "darstellung": "reihen-weg",
+    "feld": [
+      0.62,
+      0.06,
+      0.35,
+      0.38
+    ],
+    "karte": "unten links"
+  },
+  {
+    "a": 3,
+    "b": 7,
+    "op": "+",
+    "szene": "Mika findet 7 Lichtsteine im Schrank. Fino legt sie zu den 3 in die dritte Reihe.",
+    "frage": "Wie viele Lichtsteine sind in der dritten Reihe?",
+    "hinweis": "Zähl ab drei weiter, bis keiner mehr übrig ist.",
+    "weg": "Drei plus sieben sind zehn. Die Reihe ist voll.",
+    "weitere_antworten": [
+      9,
+      11,
+      4
+    ],
+    "bild": "./bilder/s1f3-3-schrank.webp",
+    "ergebnis": "Die dritte Reihe ist voll!",
+    "darstellung": "reihen-dazu",
+    "feld": [
+      0.33,
+      0.06,
+      0.28,
+      0.38
+    ],
+    "karte": "unten rechts"
+  },
+  {
+    "a": 20,
+    "b": 10,
+    "op": "+",
+    "szene": "Zwei Reihen sind voll, das sind 20. Die dritte Reihe hat 10.",
+    "frage": "Wie viele Lichtsteine sind in der Lampe?",
+    "hinweis": "Zähl die Zehner: zehn, zwanzig, und noch ein Zehner.",
+    "weg": "Zwanzig plus zehn sind dreißig.",
+    "weitere_antworten": [
+      29,
+      31,
+      40
+    ],
+    "bild": "./bilder/s1f3-4-voll.webp",
+    "ergebnis": "30 Lichtsteine! Die Lampe ist voll.",
+    "darstellung": "reihen-dazu",
+    "uebergang": {
+      "bild": "./bilder/s1f3-4b-leuchtfeuer.webp",
+      "text": "Fino drückt den Hebel. Die Lampe leuchtet hell über das Meer.",
+      "lichtstrahl": false
+    },
+    "feld": [
+      0.62,
+      0.06,
+      0.35,
+      0.38
+    ],
+    "karte": "unten links"
+  },
+  {
+    "a": 12,
+    "b": 9,
+    "op": "−",
+    "szene": "Heute Nacht sind 12 Fischerboote unterwegs. 9 sind schon im Hafen.",
+    "frage": "Wie viele Boote sind noch draußen?",
+    "hinweis": "Zähl von neun bis zwölf.",
+    "weg": "Zehn, elf, zwölf. Es sind noch drei Boote draußen.",
+    "weitere_antworten": [
+      2,
+      4,
+      21
+    ],
+    "bild": "./bilder/s1f3-5-boote.webp",
+    "ergebnis": "Noch 3 Boote. Das Licht zeigt ihnen den Weg.",
+    "darstellung": "boote-weg",
+    "feld": [
+      0.5,
+      0.04,
+      0.46,
+      0.22
+    ],
+    "karte": "unten rechts"
+  },
+  {
+    "a": 9,
+    "b": 3,
+    "op": "+",
+    "szene": "Die letzten 3 Boote fahren in den Hafen. Dort liegen schon 9.",
+    "frage": "Wie viele Boote liegen jetzt im Hafen?",
+    "hinweis": "Fang bei neun an. Zähl für jedes Boot eins weiter.",
+    "weg": "Neun plus drei sind zwölf. Das ist die Umkehraufgabe zu zwölf minus neun.",
+    "weitere_antworten": [
+      11,
+      13,
+      6
+    ],
+    "bild": "./bilder/s1f3-6-hafen.webp",
+    "ergebnis": "Alle 12 Boote sind im Hafen!",
+    "darstellung": "boote-dazu",
+    "feld": [
+      0.02,
+      0.03,
+      0.33,
+      0.24
+    ],
+    "karte": "unten rechts"
+  }
+]

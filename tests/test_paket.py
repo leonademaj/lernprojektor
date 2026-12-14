@@ -141,7 +141,7 @@ class AddOn(unittest.TestCase):
         katalog = json.loads((self.public / "katalog.json").read_text())
         themen = {g["id"]: g["thema"] for g in katalog["geschichten"]}
         self.assertEqual((themen["eins-a"], themen["zwei-b"]), ("plusminus", "zahlen"))
-        self.assertIn("mika", themen)  # die Basis bleibt unberührt
+        self.assertIn("fino", themen)  # die Basis bleibt unberührt
 
     def test_ein_fehler_stoppt_das_ganze_addon(self):
         datei = self.add / "zwei-b" / "paket.json"

@@ -1,0 +1,33 @@
+{
+  "kategorie": "plusminus",
+  "kategorie_titel": "Plus und Minus",
+  "staffel": 1,
+  "staffel_titel": "Fino und der Sternenleuchtturm",
+  "folge": 1,
+  "titel": "Folge 1 · Die Lichtsteine",
+  "hauptfigur": "fino",
+  "begleiter": "mika",
+  "illustrationen": true,
+  "start": "Fino besucht seinen Freund Mika auf der Leuchtturminsel. Doch heute ist der Leuchtturm dunkel. Der Sturm hat die Lichtsteine verstreut. Fino hat eine Idee: Wir sammeln sie wieder ein! Hilfst du Fino?",
+  "bild_intro": "./bilder/s1f1-titel.webp",
+  "kapitel": [
+    {
+      "ab": 0,
+      "titel": "Am Strand",
+      "auftakt": ""
+    },
+    {
+      "ab": 3,
+      "titel": "Am Steg",
+      "auftakt": "Fino und Mika gehen zum Steg. Dort glitzert etwas im Netz."
+    }
+  ],
+  "ende_titel": "Neunzehn Lichtsteine!",
+  "ende": "Doch Mika schüttelt den Kopf. Die große Lampe braucht dreißig. Fino schaut zum Turm. Dort unten glitzert etwas im Sand.",
+  "finale_bild": "./bilder/s1f1-ende.webp",
+  "lob": [
+    "Prima gerechnet!",
+    "Das stimmt genau!",
+    "Toll, Fino!"
+  ]
+}

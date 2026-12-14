@@ -1,0 +1,38 @@
+{
+  "kategorie": "plusminus",
+  "kategorie_titel": "Plus und Minus",
+  "staffel": 1,
+  "staffel_titel": "Fino und der Sternenleuchtturm",
+  "folge": 2,
+  "titel": "Folge 2 · Das Seil",
+  "hauptfigur": "fino",
+  "begleiter": "mika",
+  "illustrationen": true,
+  "start": "Fino und Mika laufen zum Leuchtturm. Die Lichtsteine müssen in der Truhe nach oben. Der Turm ist 20 Meter hoch.",
+  "bild_intro": "./bilder/s1f2-titel.webp",
+  "kapitel": [
+    {
+      "ab": 0,
+      "titel": "Am Turm",
+      "auftakt": ""
+    },
+    {
+      "ab": 1,
+      "titel": "Das Seil",
+      "auftakt": "Die Truhe ist voll. Jetzt braucht Fino ein langes Seil."
+    },
+    {
+      "ab": 3,
+      "titel": "Hinauf",
+      "auftakt": "Das Seil hält. Jetzt zieht Fino die Truhe hoch."
+    }
+  ],
+  "ende_titel": "Oben angekommen!",
+  "ende": "Fino und Mika stehen vor der großen Lampe. Sie ist noch leer und dunkel.",
+  "finale_bild": "./bilder/s1f2-ende.webp",
+  "lob": [
+    "Prima gerechnet!",
+    "Das stimmt genau!",
+    "Toll, Fino!"
+  ]
+}

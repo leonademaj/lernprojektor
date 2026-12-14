@@ -1,0 +1,154 @@
+[
+  {
+    "a": 19,
+    "b": 4,
+    "op": "+",
+    "szene": "Im Sand am Turm findet Fino 4 Lichtsteine. Im Korb sind 19.",
+    "frage": "Wie viele Lichtsteine sind es zusammen?",
+    "hinweis": "Mit einem Stein kommst du zur zwanzig. Wie viele bleiben dann noch?",
+    "weg": "Neunzehn plus eins sind zwanzig. Plus drei sind dreiundzwanzig.",
+    "weitere_antworten": [
+      22,
+      24,
+      15
+    ],
+    "bild": "./bilder/s1f2-1-sand.webp",
+    "ergebnis": "23 Lichtsteine! Fino legt sie in die Truhe.",
+    "darstellung": "steine-dazu",
+    "feld": [
+      0.03,
+      0.05,
+      0.48,
+      0.28
+    ],
+    "karte": "unten rechts"
+  },
+  {
+    "a": 24,
+    "b": 5,
+    "op": "−",
+    "szene": "Vom braunen Seil mit 24 Metern schneidet Fino 5 Meter ab.",
+    "frage": "Wie viele Meter bleiben vom braunen Seil übrig?",
+    "hinweis": "Zieh erst vier Meter ab. Dann bist du bei zwanzig.",
+    "weg": "Vierundzwanzig minus vier sind zwanzig. Noch einen Meter weniger macht neunzehn.",
+    "weitere_antworten": [
+      18,
+      20,
+      29
+    ],
+    "bild": "./bilder/s1f2-2-schere.webp",
+    "ergebnis": "Vom braunen Seil bleiben 19 Meter.",
+    "darstellung": "seil-weg",
+    "einheit": "m",
+    "feld": [
+      0.3,
+      0.04,
+      0.38,
+      0.24
+    ],
+    "karte": "unten rechts"
+  },
+  {
+    "a": 17,
+    "b": 5,
+    "op": "+",
+    "szene": "Das blaue Seil ist 17 Meter lang. Fino knotet die 5 Meter daran.",
+    "frage": "Wie lang ist das Seil jetzt?",
+    "hinweis": "Mit drei Metern kommst du zur zwanzig. Wie viele Meter fehlen dann noch?",
+    "weg": "Siebzehn plus drei sind zwanzig. Plus zwei sind zweiundzwanzig Meter.",
+    "weitere_antworten": [
+      21,
+      12,
+      20
+    ],
+    "bild": "./bilder/s1f2-3-knoten.webp",
+    "ergebnis": "22 Meter! Das reicht bis ganz nach oben.",
+    "darstellung": "seil-dazu",
+    "einheit": "m",
+    "feld": [
+      0.03,
+      0.04,
+      0.62,
+      0.22
+    ],
+    "karte": "unten rechts"
+  },
+  {
+    "a": 8,
+    "b": 7,
+    "op": "+",
+    "szene": "Fino zieht die Truhe 8 Meter hoch. Dann zieht er noch 7 Meter.",
+    "frage": "Wie hoch hängt die Truhe jetzt?",
+    "hinweis": "Mit zwei Metern kommst du zur zehn. Wie viele Meter fehlen dann noch?",
+    "weg": "Acht plus zwei sind zehn. Plus fünf sind fünfzehn Meter.",
+    "weitere_antworten": [
+      14,
+      16,
+      1
+    ],
+    "bild": "./bilder/s1f2-4-ziehen.webp",
+    "ergebnis": "Die Truhe hängt bei 15 Metern.",
+    "darstellung": "meter-dazu",
+    "einheit": "m",
+    "feld": [
+      0.4,
+      0.05,
+      0.08,
+      0.8
+    ],
+    "karte": "unten links"
+  },
+  {
+    "a": 20,
+    "b": 15,
+    "op": "−",
+    "szene": "Die Truhe hängt bei 15 Metern. Oben am Fenster sind 20 Meter.",
+    "frage": "Wie viele Meter muss Fino noch ziehen?",
+    "hinweis": "Zähl von fünfzehn bis zwanzig weiter.",
+    "weg": "Sechzehn, siebzehn, achtzehn, neunzehn, zwanzig. Es fehlen fünf Meter.",
+    "weitere_antworten": [
+      4,
+      6,
+      35
+    ],
+    "bild": "./bilder/s1f2-5-fenster.webp",
+    "ergebnis": "Noch 5 Meter. Hau ruck! Die Truhe ist oben am Fenster.",
+    "darstellung": "meter-ergaenzen",
+    "einheit": "m",
+    "uebergang": {
+      "bild": "./bilder/s1f2-5b-treppe.webp",
+      "text": "Die Truhe ist oben. Jetzt laufen Fino und Mika die Treppe hinauf."
+    },
+    "feld": [
+      0.4,
+      0.05,
+      0.07,
+      0.78
+    ],
+    "karte": "unten links"
+  },
+  {
+    "a": 26,
+    "b": 18,
+    "op": "−",
+    "szene": "Die Wendeltreppe hat 26 Stufen. Fino ist schon auf Stufe 18.",
+    "frage": "Wie viele Stufen fehlen noch bis oben?",
+    "hinweis": "Zähl von achtzehn bis zwanzig. Dann von zwanzig bis sechsundzwanzig.",
+    "weg": "Von achtzehn bis zwanzig sind es zwei. Von zwanzig bis sechsundzwanzig sind es sechs. Zusammen acht Stufen.",
+    "weitere_antworten": [
+      7,
+      9,
+      44
+    ],
+    "bild": "./bilder/s1f2-6-treppe.webp",
+    "ergebnis": "Noch 8 Stufen, dann ist Fino oben!",
+    "darstellung": "stufen-ergaenzen",
+    "feld": [
+      0.62,
+      0.06,
+      0.35,
+      0.18
+    ],
+    "karte": "unten rechts"
+  }
+]

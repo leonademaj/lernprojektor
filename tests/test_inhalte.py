@@ -20,7 +20,7 @@ def loesung(aufgabe):
 
 class Inhalte(unittest.TestCase):
     def test_eine_loesung_drei_falsche(self):
-        for modul in ("mika", "muster"):
+        for modul in ("mika", "muster", "inhalte/leuchtturm-s1-f1", "inhalte/leuchtturm-s1-f2", "inhalte/leuchtturm-s1-f3"):
             for nummer, aufgabe in enumerate(lies(f"{modul}/aufgaben.json"), 1):
                 with self.subTest(modul=modul, aufgabe=nummer):
                     richtig = loesung(aufgabe)
@@ -41,7 +41,7 @@ class Inhalte(unittest.TestCase):
             elif isinstance(wert, str) and wert.endswith((".mp3", ".webp", ".png", ".jpg", ".mp4", ".webm", ".svg")):
                 yield wert
 
-        for modul in ("mika", "muster"):
+        for modul in ("mika", "muster", "inhalte/leuchtturm-s1-f1", "inhalte/leuchtturm-s1-f2", "inhalte/leuchtturm-s1-f3"):
             for datei in ("aufgaben.json", "geschichte.json", "narration.json"):
                 for pfad in pfade(lies(f"{modul}/{datei}")):
                     with self.subTest(modul=modul, datei=datei, pfad=pfad):

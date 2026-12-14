@@ -1,0 +1,59 @@
+id;sprecher;rolle;text
+start;erzaehlerin;start;Fino und Mika stehen vor der großen Lampe. Sie braucht dreißig Lichtsteine, immer zehn in einer Reihe. In der Truhe sind dreiundzwanzig.
+kapitel2;erzaehlerin;auftakt;Jetzt schauen Fino und Mika aufs Meer hinaus.
+a1_szene;erzaehlerin;szene;Fino legt die erste Reihe mit zehn Lichtsteinen in die Lampe.
+a1_frage;fino;frage;Wie viele Lichtsteine sind noch in der Truhe?
+a1_tipp;fino;tipp;Nimm einen ganzen Zehner weg. Die Einer bleiben gleich.
+a1_tipp_lang;fino;tipp;Probier’s mal so: Nimm einen ganzen Zehner weg. Die Einer bleiben gleich.
+a1_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Nimm einen ganzen Zehner weg. Die Einer bleiben gleich.
+a1_weg;fino;weg;Dreiundzwanzig minus zehn sind dreizehn. Ein Zehner weniger, die drei Einer bleiben.
+a1_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Dreiundzwanzig minus zehn sind dreizehn. Ein Zehner weniger, die drei Einer bleiben.
+a1_ergebnis;erzaehlerin;ergebnis;dreizehn Lichtsteine sind noch in der Truhe.
+a2_szene;erzaehlerin;szene;Fino legt die zweite Reihe mit zehn Lichtsteinen in die Lampe.
+a2_tipp;fino;tipp;Nimm wieder einen ganzen Zehner weg.
+a2_tipp_lang;fino;tipp;Probier’s mal so: Nimm wieder einen ganzen Zehner weg.
+a2_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Nimm wieder einen ganzen Zehner weg.
+a2_weg;fino;weg;Dreizehn minus zehn sind drei.
+a2_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Dreizehn minus zehn sind drei.
+a2_ergebnis;erzaehlerin;ergebnis;Nur noch drei in der Truhe. Für die dritte Reihe fehlen welche.
+a3_szene;erzaehlerin;szene;Mika findet sieben Lichtsteine im Schrank. Fino legt sie zu den drei in die dritte Reihe.
+a3_frage;fino;frage;Wie viele Lichtsteine sind in der dritten Reihe?
+a3_tipp;fino;tipp;Zähl ab drei weiter, bis keiner mehr übrig ist.
+a3_tipp_lang;fino;tipp;Probier’s mal so: Zähl ab drei weiter, bis keiner mehr übrig ist.
+a3_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Zähl ab drei weiter, bis keiner mehr übrig ist.
+a3_weg;fino;weg;Drei plus sieben sind zehn. Die Reihe ist voll.
+a3_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Drei plus sieben sind zehn. Die Reihe ist voll.
+a3_ergebnis;erzaehlerin;ergebnis;Die dritte Reihe ist voll!
+a4_szene;erzaehlerin;szene;Zwei Reihen sind voll, das sind zwanzig. Die dritte Reihe hat zehn.
+a4_frage;fino;frage;Wie viele Lichtsteine sind in der Lampe?
+a4_tipp;fino;tipp;Zähl die Zehner: zehn, zwanzig, und noch ein Zehner.
+a4_tipp_lang;fino;tipp;Probier’s mal so: Zähl die Zehner: zehn, zwanzig, und noch ein Zehner.
+a4_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Zähl die Zehner: zehn, zwanzig, und noch ein Zehner.
+a4_weg;fino;weg;Zwanzig plus zehn sind dreißig.
+a4_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Zwanzig plus zehn sind dreißig.
+a4_ergebnis;erzaehlerin;ergebnis;dreißig Lichtsteine! Die Lampe ist voll.
+a4_uebergang;erzaehlerin;uebergang;Fino drückt den Hebel. Die Lampe leuchtet hell über das Meer.
+a5_szene;erzaehlerin;szene;Heute Nacht sind zwölf Fischerboote unterwegs. neun sind schon im Hafen.
+a5_frage;fino;frage;Wie viele Boote sind noch draußen?
+a5_tipp;fino;tipp;Zähl von neun bis zwölf.
+a5_tipp_lang;fino;tipp;Probier’s mal so: Zähl von neun bis zwölf.
+a5_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Zähl von neun bis zwölf.
+a5_weg;fino;weg;Zehn, elf, zwölf. Es sind noch drei Boote draußen.
+a5_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Zehn, elf, zwölf. Es sind noch drei Boote draußen.
+a5_ergebnis;erzaehlerin;ergebnis;Noch drei Boote. Das Licht zeigt ihnen den Weg.
+a6_szene;erzaehlerin;szene;Die letzten drei Boote fahren in den Hafen. Dort liegen schon neun.
+a6_frage;fino;frage;Wie viele Boote liegen jetzt im Hafen?
+a6_tipp;fino;tipp;Fang bei neun an. Zähl für jedes Boot eins weiter.
+a6_tipp_lang;fino;tipp;Probier’s mal so: Fang bei neun an. Zähl für jedes Boot eins weiter.
+a6_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei neun an. Zähl für jedes Boot eins weiter.
+a6_weg;fino;weg;Neun plus drei sind zwölf. Das ist die Umkehraufgabe zu zwölf minus neun.
+a6_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Neun plus drei sind zwölf. Das ist die Umkehraufgabe zu zwölf minus neun.
+a6_ergebnis;erzaehlerin;ergebnis;Alle zwölf Boote sind im Hafen!
+richtig;mika;lob;Richtig!
+lob_fest;mika;lob;Genau, das stimmt! Dafür bekommst du einen Stern.
+eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein.
+lob1;mika;lob;Prima gerechnet!
+lob2;mika;lob;Das stimmt genau!
+lob3;mika;lob;Toll, Fino!
+ende_titel;erzaehlerin;ende;Das Licht ist zurück!
+ende;erzaehlerin;ende;Alle Boote sind sicher im Hafen. Mika strahlt, und Fino schaut stolz auf das Leuchtfeuer.

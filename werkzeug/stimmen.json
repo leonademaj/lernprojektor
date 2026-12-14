@@ -1,6 +1,7 @@
 {
-  "erzaehlerin": {"stimme": "de_DE-kerstin-low", "tempo": 0.95},
-  "fino": {"stimme": "de_DE-thorsten_emotional-medium", "tempo": 1.08},
-  "mika": {"stimme": "de_DE-karlsson-low", "tempo": 0.92},
-  "nora": {"stimme": "de_DE-ramona-low", "tempo": 1.05}
+  "_hinweis": "Piper-Stimmen je Sprecher. tempo: >1 schneller, <1 langsamer. tonhoehe: Halbtöne (+ höher, - tiefer, braucht ffmpeg). sprecher: Name im Mehrsprecher-Modell, sonst null.",
+  "erzaehlerin": {"stimme": "de_DE-kerstin-low", "sprecher": null, "tempo": 0.95, "tonhoehe": 0},
+  "fino": {"stimme": "de_DE-thorsten_emotional-medium", "sprecher": "amused", "tempo": 1.05, "tonhoehe": 2},
+  "mika": {"stimme": "de_DE-karlsson-low", "sprecher": null, "tempo": 0.91, "tonhoehe": -1},
+  "nora": {"stimme": "de_DE-ramona-low", "sprecher": null, "tempo": 1.05, "tonhoehe": 0}
 }

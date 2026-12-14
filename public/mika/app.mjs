@@ -133,6 +133,10 @@ function stopSpeech() {
 
 // Sätze ohne Aufnahme merkt sich der Pi, vertonen.sh holt sie beim nächsten Lauf nach.
 const gemeldet = new Set();
+// Lob nach richtigen Antworten: reihum ein Satz aus geschichte.lob, sonst "Richtig!".
+function lobFuer(position) {
+  return story?.lob?.length ? story.lob[position % story.lob.length] : "Richtig!";
+}
 function meldeLuecken(parts, gefunden) {
   if (!window.projektorLokal) return;
   parts.forEach((text, i) => {
@@ -478,7 +482,7 @@ function renderFeedback() {
   const task = tasks[round.position];
   const transition = mikaPhase === "transition";
   feedback.textContent = transition ? task.uebergang.text : result?.kind === "correct"
-    ? ["Richtig!", visualMika() ? "" : task.ergebnis].filter(Boolean).join(" ")
+    ? [lobFuer(round.position), visualMika() ? "" : task.ergebnis].filter(Boolean).join(" ")
     : result?.kind === "solution" ? [task.weg, !visualMika() && task.ergebnis].filter(Boolean).join(" ")
     : result?.hint || result?.text || "";
   byId("question").textContent = transition ? "" : task.frage;
@@ -506,7 +510,7 @@ function renderFeedback() {
   else if (task.folge) zeigeMusterbild(task, geloest, round.failures > 0);
   else if (visualMika() || istEinstieg) {
     const bild = byId("punktebild");
-    if (transition) bild.hidden = true;
+    if (transition || task.feld) bild.hidden = true;
     else zeigePunktebild(task, geloest && mikaPhase !== "solution");
   }
 }
@@ -608,7 +612,8 @@ function mikaAbschnitt(phase) {
     else if (!transition && task.uebergang) mikaAbschnitt("transition");
     else goNext();
   };
-  const words = phase === "solution" ? task.weg : transition ? task.uebergang.text : task.ergebnis;
+  const words = phase === "solution" ? task.weg : transition ? task.uebergang.text
+    : round.feedback?.kind === "correct" && story.lob?.length ? [lobFuer(round.position), task.ergebnis] : task.ergebnis;
   const minimum = phase === "result" ? 3800 : 2800;
   const started = performance.now();
   if (words && soundEnabled) {
@@ -665,7 +670,7 @@ function submitAnswer(input, eingabe = "taste") {
     const proceed = () => { if (round === completed) goNext(); };
     advanceTimer = setTimeout(proceed, 12000);
     const outcome = tasks[round.position].ergebnis;
-    speak(outcome ? ["Richtig!", outcome] : completed.feedback.text, () => {
+    speak(outcome ? [lobFuer(round.position), outcome] : completed.feedback.text, () => {
       if (round !== completed) return;
       clearTimeout(advanceTimer);
       advanceTimer = setTimeout(proceed, 3000);

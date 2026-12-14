@@ -1,0 +1,33 @@
+{
+  "kategorie": "plusminus",
+  "kategorie_titel": "Plus und Minus",
+  "staffel": 1,
+  "staffel_titel": "Fino und der Sternenleuchtturm",
+  "folge": 3,
+  "titel": "Folge 3 · Das Leuchtfeuer",
+  "hauptfigur": "fino",
+  "begleiter": "mika",
+  "illustrationen": true,
+  "start": "Fino und Mika stehen vor der großen Lampe. Sie braucht 30 Lichtsteine, immer zehn in einer Reihe. In der Truhe sind 23.",
+  "bild_intro": "./bilder/s1f3-titel.webp",
+  "kapitel": [
+    {
+      "ab": 0,
+      "titel": "Die Lampe",
+      "auftakt": ""
+    },
+    {
+      "ab": 4,
+      "titel": "Das Leuchtfeuer",
+      "auftakt": "Jetzt schauen Fino und Mika aufs Meer hinaus."
+    }
+  ],
+  "ende_titel": "Das Licht ist zurück!",
+  "ende": "Alle Boote sind sicher im Hafen. Mika strahlt, und Fino schaut stolz auf das Leuchtfeuer.",
+  "finale_bild": "./bilder/s1f3-ende.webp",
+  "lob": [
+    "Prima gerechnet!",
+    "Das stimmt genau!",
+    "Toll, Fino!"
+  ]
+}

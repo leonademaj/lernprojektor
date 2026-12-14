@@ -48,17 +48,6 @@
  ],
  "geschichten": [
   {
-   "id": "mika",
-   "programm": "mathe2",
-   "thema": "plusminus",
-   "titel": "Mika und der Sternenleuchtturm",
-   "untertitel": "Plus und Minus bis 30",
-   "figur": "Mika",
-   "pfad": "/mika/?start=1",
-   "bild": "/mika/lichtsteine/mika-start.webp",
-   "aufgaben": 6
-  },
-  {
    "id": "fino",
    "programm": "mathe2",
    "thema": "einmaleins",
@@ -79,6 +68,42 @@
    "pfad": "/muster/?start=1",
    "bild": "/muster/bilder/nora-01-werksbank.webp",
    "aufgaben": 6
+  },
+  {
+   "id": "leuchtturm-s1-f1",
+   "programm": "mathe2",
+   "thema": "plusminus",
+   "titel": "Die Lichtsteine",
+   "untertitel": "Fino und der Sternenleuchtturm · Folge 1",
+   "figur": "Fino",
+   "pfad": "/inhalte/leuchtturm-s1-f1/?start=1",
+   "bild": "/inhalte/leuchtturm-s1-f1/bilder/s1f1-titel.webp",
+   "aufgaben": 6,
+   "quelle": "basis"
+  },
+  {
+   "id": "leuchtturm-s1-f2",
+   "programm": "mathe2",
+   "thema": "plusminus",
+   "titel": "Das Seil",
+   "untertitel": "Fino und der Sternenleuchtturm · Folge 2",
+   "figur": "Fino",
+   "pfad": "/inhalte/leuchtturm-s1-f2/?start=1",
+   "bild": "/inhalte/leuchtturm-s1-f2/bilder/s1f2-titel.webp",
+   "aufgaben": 6,
+   "quelle": "basis"
+  },
+  {
+   "id": "leuchtturm-s1-f3",
+   "programm": "mathe2",
+   "thema": "plusminus",
+   "titel": "Das Leuchtfeuer",
+   "untertitel": "Fino und der Sternenleuchtturm · Folge 3",
+   "figur": "Fino",
+   "pfad": "/inhalte/leuchtturm-s1-f3/?start=1",
+   "bild": "/inhalte/leuchtturm-s1-f3/bilder/s1f3-titel.webp",
+   "aufgaben": 6,
+   "quelle": "basis"
   }
  ]
 }

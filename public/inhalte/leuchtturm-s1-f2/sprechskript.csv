@@ -1,0 +1,61 @@
+id;sprecher;rolle;text
+start;erzaehlerin;start;Fino und Mika laufen zum Leuchtturm. Die Lichtsteine müssen in der Truhe nach oben. Der Turm ist zwanzig Meter hoch.
+kapitel2;erzaehlerin;auftakt;Die Truhe ist voll. Jetzt braucht Fino ein langes Seil.
+kapitel3;erzaehlerin;auftakt;Das Seil hält. Jetzt zieht Fino die Truhe hoch.
+a1_szene;erzaehlerin;szene;Im Sand am Turm findet Fino vier Lichtsteine. Im Korb sind neunzehn.
+a1_frage;fino;frage;Wie viele Lichtsteine sind es zusammen?
+a1_tipp;fino;tipp;Mit einem Stein kommst du zur zwanzig. Wie viele bleiben dann noch?
+a1_tipp_lang;fino;tipp;Probier’s mal so: Mit einem Stein kommst du zur zwanzig. Wie viele bleiben dann noch?
+a1_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Mit einem Stein kommst du zur zwanzig. Wie viele bleiben dann noch?
+a1_weg;fino;weg;Neunzehn plus eins sind zwanzig. Plus drei sind dreiundzwanzig.
+a1_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Neunzehn plus eins sind zwanzig. Plus drei sind dreiundzwanzig.
+a1_ergebnis;erzaehlerin;ergebnis;dreiundzwanzig Lichtsteine! Fino legt sie in die Truhe.
+a2_szene;erzaehlerin;szene;Vom braunen Seil mit vierundzwanzig Metern schneidet Fino fünf Meter ab.
+a2_frage;fino;frage;Wie viele Meter bleiben vom braunen Seil übrig?
+a2_tipp;fino;tipp;Zieh erst vier Meter ab. Dann bist du bei zwanzig.
+a2_tipp_lang;fino;tipp;Probier’s mal so: Zieh erst vier Meter ab. Dann bist du bei zwanzig.
+a2_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Zieh erst vier Meter ab. Dann bist du bei zwanzig.
+a2_weg;fino;weg;Vierundzwanzig minus vier sind zwanzig. Noch einen Meter weniger macht neunzehn.
+a2_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Vierundzwanzig minus vier sind zwanzig. Noch einen Meter weniger macht neunzehn.
+a2_ergebnis;erzaehlerin;ergebnis;Vom braunen Seil bleiben neunzehn Meter.
+a3_szene;erzaehlerin;szene;Das blaue Seil ist siebzehn Meter lang. Fino knotet die fünf Meter daran.
+a3_frage;fino;frage;Wie lang ist das Seil jetzt?
+a3_tipp;fino;tipp;Mit drei Metern kommst du zur zwanzig. Wie viele Meter fehlen dann noch?
+a3_tipp_lang;fino;tipp;Probier’s mal so: Mit drei Metern kommst du zur zwanzig. Wie viele Meter fehlen dann noch?
+a3_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Mit drei Metern kommst du zur zwanzig. Wie viele Meter fehlen dann noch?
+a3_weg;fino;weg;Siebzehn plus drei sind zwanzig. Plus zwei sind zweiundzwanzig Meter.
+a3_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Siebzehn plus drei sind zwanzig. Plus zwei sind zweiundzwanzig Meter.
+a3_ergebnis;erzaehlerin;ergebnis;zweiundzwanzig Meter! Das reicht bis ganz nach oben.
+a4_szene;erzaehlerin;szene;Fino zieht die Truhe acht Meter hoch. Dann zieht er noch sieben Meter.
+a4_frage;fino;frage;Wie hoch hängt die Truhe jetzt?
+a4_tipp;fino;tipp;Mit zwei Metern kommst du zur zehn. Wie viele Meter fehlen dann noch?
+a4_tipp_lang;fino;tipp;Probier’s mal so: Mit zwei Metern kommst du zur zehn. Wie viele Meter fehlen dann noch?
+a4_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Mit zwei Metern kommst du zur zehn. Wie viele Meter fehlen dann noch?
+a4_weg;fino;weg;Acht plus zwei sind zehn. Plus fünf sind fünfzehn Meter.
+a4_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Acht plus zwei sind zehn. Plus fünf sind fünfzehn Meter.
+a4_ergebnis;erzaehlerin;ergebnis;Die Truhe hängt bei fünfzehn Metern.
+a5_szene;erzaehlerin;szene;Die Truhe hängt bei fünfzehn Metern. Oben am Fenster sind zwanzig Meter.
+a5_frage;fino;frage;Wie viele Meter muss Fino noch ziehen?
+a5_tipp;fino;tipp;Zähl von fünfzehn bis zwanzig weiter.
+a5_tipp_lang;fino;tipp;Probier’s mal so: Zähl von fünfzehn bis zwanzig weiter.
+a5_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Zähl von fünfzehn bis zwanzig weiter.
+a5_weg;fino;weg;Sechzehn, siebzehn, achtzehn, neunzehn, zwanzig. Es fehlen fünf Meter.
+a5_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Sechzehn, siebzehn, achtzehn, neunzehn, zwanzig. Es fehlen fünf Meter.
+a5_ergebnis;erzaehlerin;ergebnis;Noch fünf Meter. Hau ruck! Die Truhe ist oben am Fenster.
+a5_uebergang;erzaehlerin;uebergang;Die Truhe ist oben. Jetzt laufen Fino und Mika die Treppe hinauf.
+a6_szene;erzaehlerin;szene;Die Wendeltreppe hat sechsundzwanzig Stufen. Fino ist schon auf Stufe achtzehn.
+a6_frage;fino;frage;Wie viele Stufen fehlen noch bis oben?
+a6_tipp;fino;tipp;Zähl von achtzehn bis zwanzig. Dann von zwanzig bis sechsundzwanzig.
+a6_tipp_lang;fino;tipp;Probier’s mal so: Zähl von achtzehn bis zwanzig. Dann von zwanzig bis sechsundzwanzig.
+a6_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Zähl von achtzehn bis zwanzig. Dann von zwanzig bis sechsundzwanzig.
+a6_weg;fino;weg;Von achtzehn bis zwanzig sind es zwei. Von zwanzig bis sechsundzwanzig sind es sechs. Zusammen acht Stufen.
+a6_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Von achtzehn bis zwanzig sind es zwei. Von zwanzig bis sechsundzwanzig sind es sechs. Zusammen acht Stufen.
+a6_ergebnis;erzaehlerin;ergebnis;Noch acht Stufen, dann ist Fino oben!
+richtig;mika;lob;Richtig!
+lob_fest;mika;lob;Genau, das stimmt! Dafür bekommst du einen Stern.
+eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein.
+lob1;mika;lob;Prima gerechnet!
+lob2;mika;lob;Das stimmt genau!
+lob3;mika;lob;Toll, Fino!
+ende_titel;erzaehlerin;ende;Oben angekommen!
+ende;erzaehlerin;ende;Fino und Mika stehen vor der großen Lampe. Sie ist noch leer und dunkel.
