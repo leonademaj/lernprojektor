@@ -1,5 +1,5 @@
-const tasterFarben = ["green", "red", "blue", "yellow"];
-const tasterNamen = ["Grün", "Rot", "Blau", "Gelb"];
+const tasterFarben = ["green", "orange", "red", "yellow"];
+const tasterNamen = ["▲ Grün", "■ Orange", "● Rot", "★ Gelb"];
 
 function farbfelder(container, auswahl) {
   return tasterFarben.map((farbe, index) => {
@@ -60,7 +60,7 @@ function erstelleSpielmenue({
   function zeichneMenue() {
     const szene = rueckblick === null ? null : verlauf[rueckblick];
     titel.textContent = bestaetigung ? "Zum Hauptmenü?" : szene ? szene.titel : "Spiel pausiert";
-    stand.textContent = bestaetigung ? "Rot bestätigt. Weiß bringt dich zurück ins Spiel."
+    stand.textContent = bestaetigung ? "Orange bestätigt. Weiß bringt dich zurück ins Spiel."
       : szene ? `Rückblick ${rueckblick + 1} von ${verlauf.length}` : weiterHinweis();
     ansicht.hidden = bestaetigung || !szene;
     if (szene) {

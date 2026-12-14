@@ -4,9 +4,9 @@ Drei vertonte Matheabenteuer für Klasse 2. Vercel und der Raspberry Pi 5 verwen
 
 | Abenteuer | Inhalt | Starttaste |
 | --- | --- | --- |
-| Mika und der Sternenleuchtturm | Plus und Minus bis 30 | 1 · Grün |
-| Fino und Pip | Zweier-, Fünfer- und Zehnerreihe | 3 · Blau |
-| Nora und das Rad fürs Werkstattfest | Steigende und fallende Zahlenfolgen | 4 · Gelb |
+| Mika und der Sternenleuchtturm | Plus und Minus bis 30 | 1 · ▲ Grün (Dreieck) |
+| Fino und Pip | Zweier-, Fünfer- und Zehnerreihe | 3 · ● Rot (Kreis) |
+| Nora und das Rad fürs Werkstattfest | Steigende und fallende Zahlenfolgen | 4 · ★ Gelb (Stern) |
 
 ## Zuerst auf Vercel testen
 

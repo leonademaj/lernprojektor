@@ -8,7 +8,7 @@
 
 | Teil | Anzahl |
 | --- | ---: |
-| Knöpfe 12 × 12 mm (Grün, Rot, Blau, Gelb und ein fünfter als „Weiß“, Farbe der Kappe egal) | 5 |
+| Knöpfe 12 × 12 mm (grünes Dreieck, oranges Viereck, roter Kreis, gelber Stern und ein fünfter als „Weiß“, Form der Kappe egal) | 5 |
 | Kabel Buchse–Stift (Pi zum Steckbrett: 5 Signale und 1 × GND; Modul-GND zur Schiene) | 7 |
 | Kabel Buchse–Buchse (Modul zum Pi: 5V, SDA, SCL) | 3 |
 | Kurze Brücken Stift–Stift (Knopf zur GND-Schiene) | 5 |
@@ -19,7 +19,7 @@ Zieh alle bisherigen Kabel vom Pi und vom Steckbrett ab. Dann stimmt am Ende sic
 
 ## 2. Knöpfe setzen
 
-- Reihenfolge von links nach rechts aus Sicht des Kindes: **Grün, Rot, Blau, Gelb, Weiß**. So steht es auch auf der Projektion.
+- Reihenfolge von links nach rechts aus Sicht des Kindes: **grünes Dreieck ▲, oranges Viereck ■, roter Kreis ●, gelber Stern ★, Weiß**. So steht es auch auf der Projektion.
 - Jeder Knopf sitzt **quer über der Mittelrille**: zwei Beine oberhalb, zwei unterhalb.
 - Zwischen zwei Knöpfen ein paar Spalten frei lassen.
 
@@ -36,16 +36,16 @@ Vom **unteren linken Bein** jedes Knopfs (ein Loch in derselben Spalte, auf der 
 
 | Knopf | Kabelfarbe | Pi Pin | Wo am Pi (von den USB-Buchsen aus gezählt) |
 | --- | --- | ---: | --- |
-| 1 Grün | grün | 29 | innere Reihe, 6. Pin |
-| 2 Rot | rot | 31 | innere Reihe, 5. Pin |
-| 3 Blau | blau | 33 | innere Reihe, 4. Pin |
-| 4 Gelb | gelb | 37 | innere Reihe, 2. Pin |
+| 1 Dreieck ▲ Grün | grün | 29 | innere Reihe, 6. Pin |
+| 2 Viereck ■ Orange | orange | 31 | innere Reihe, 5. Pin |
+| 3 Kreis ● Rot | rot | 33 | innere Reihe, 4. Pin |
+| 4 Stern ★ Gelb | gelb | 37 | innere Reihe, 2. Pin |
 | 5 Weiß | weiß | 36 | **äußere** Reihe (Platinenrand), 3. Pin |
 | GND-Schiene | schwarz | 39 | innere Reihe, 1. Pin |
 
 Schräg gegenüberliegende Beine zu verwenden hat einen Grund: So schaltet der Knopf immer erst beim Drücken, egal wie herum er steckt.
 
-**Sind die Tasten anders verkabelt?** Dann muss nichts umgesteckt werden: `bash install.sh --tasten` fragt nacheinander Grün, Rot, Blau, Gelb und Weiß ab und merkt sich die benutzten Pins (`/etc/lernprojektor/tasten.json`). Nötig sind nur die gemeinsame GND-Leitung und je Knopf ein Signalkabel an einem freien GPIO-Pin.
+**Sind die Tasten anders verkabelt?** Dann muss nichts umgesteckt werden: `bash install.sh --tasten` fragt nacheinander grünes Dreieck, oranges Viereck, roten Kreis, gelben Stern und Weiß ab und merkt sich die benutzten Pins (`/etc/lernprojektor/tasten.json`). Nötig sind nur die gemeinsame GND-Leitung und je Knopf ein Signalkabel an einem freien GPIO-Pin.
 
 ## 5. PN532-NFC-Modul
 
@@ -92,7 +92,7 @@ Auf die Karten wird **nichts programmiert**. Jede Karte hat ab Werk eine eigene 
 
 1. Startbildschirm zeigen.
 2. Neue Karte auflegen und liegen lassen. Es erscheint **Neue Lernkarte**.
-3. **Grün** = Mika, **Blau** = Fino, **Gelb** = Nora drücken.
+3. **grünes Dreieck** = Mika, **roter Kreis** = Fino, **gelber Stern** = Nora drücken.
 4. Karte abnehmen. Beim nächsten Auflegen startet das Abenteuer.
 
 **Ändern:** Liegt eine zugeordnete Karte auf dem Startbildschirm (zum Beispiel nach der Rückkehr aus dem Spiel), öffnet **Weiß** die Auswahl erneut, **Rot** entfernt die Zuordnung. Alternativ geht alles auf der [Erwachsenenseite](RASPBERRY-PI.md).

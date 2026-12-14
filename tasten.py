@@ -11,7 +11,7 @@ import time
 
 import server
 
-NAMEN = {1: "GRÜN", 2: "ROT", 3: "BLAU", 4: "GELB", 5: "WEISS"}
+NAMEN = {1: "das GRÜNE DREIECK ▲", 2: "das ORANGE VIERECK ■", 3: "den ROTEN KREIS ●", 4: "den GELBEN STERN ★", 5: "den WEISSEN KNOPF"}
 # BCM-Nummer → Pin an der Leiste. 2 und 3 bleiben für das NFC-Modul frei.
 PIN = {4: 7, 5: 29, 6: 31, 7: 26, 8: 24, 9: 21, 10: 19, 11: 23, 12: 32, 13: 33, 14: 8, 15: 10,
        16: 36, 17: 11, 18: 12, 19: 35, 20: 38, 21: 40, 22: 15, 23: 16, 24: 18, 25: 22, 26: 37, 27: 13}

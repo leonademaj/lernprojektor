@@ -29,7 +29,7 @@ function schliesseZuordnung() {
 function oeffneZuordnung() {
   zuordnung = aufliegend.uid;
   zeigeZuordnung((aufliegend.url ? "Karte neu zuordnen" : "Neue Lernkarte") +
-    "\n1 Grün = Mika  ·  3 Blau = Fino  ·  4 Gelb = Nora\n2 Rot = ohne Abenteuer  ·  5 Weiß = abbrechen");
+    "\n▲ 1 Grün = Mika  ·  ● 3 Rot = Fino  ·  ★ 4 Gelb = Nora\n■ 2 Orange = ohne Abenteuer  ·  5 Weiß = abbrechen");
 }
 
 async function speichereKarte(modul) {
@@ -53,7 +53,7 @@ function pruefeKarte(karte) {
   }
 }
 
-// Einstellungen am Gerät, nur mit den Tasten bedienbar: Grün hoch, Blau runter, Rot ändern, Gelb wählen, Weiß zurück.
+// Einstellungen am Gerät, nur mit den Tasten bedienbar: Dreieck hoch, Kreis runter, Viereck ändern, Stern wählen, Weiß zurück.
 const werte = { eingabe: "tasten", sprechen: "taste", lautstaerke: 100 };
 const modusKnopf = document.querySelector("#modus-knopf");
 const panel = document.createElement("section");
@@ -91,7 +91,7 @@ function hinweis() {
 }
 
 function zeigeEinstellungen() {
-  modusKnopf.textContent = "2 · Rot · Einstellungen (" + (werte.eingabe === "mikro" ? "🎤 Mikrofon" : "Tasten") + ")";
+  modusKnopf.textContent = "2 · ■ Orange · Einstellungen (" + (werte.eingabe === "mikro" ? "🎤 Mikrofon" : "Tasten") + ")";
   panel.replaceChildren();
   const titel = document.createElement("h2");
   titel.textContent = "Einstellungen";
@@ -112,7 +112,7 @@ function zeigeEinstellungen() {
   hilfe.textContent = hinweis();
   const tasten = document.createElement("p");
   tasten.className = "tasten";
-  tasten.textContent = "1 Grün ▲  ·  3 Blau ▼  ·  2 Rot ändern  ·  4 Gelb wählen  ·  5 Weiß zurück";
+  tasten.textContent = "▲ 1 Grün hoch  ·  ● 3 Rot runter  ·  ■ 2 Orange ändern  ·  ★ 4 Gelb wählen  ·  5 Weiß zurück";
   panel.append(titel, liste, hilfe, tasten);
 }
 

@@ -65,8 +65,8 @@ const navigation = erstelleSpielmenue({
   kannWeiter: () => finish.hidden && Boolean(tasks),
   weiterHinweis: () => !finish.hidden ? "Blättere zurück oder gehe zum Hauptmenü."
     : !game.hidden && !round.feedback?.advance
-      ? "Gelb überspringt die aktuelle Aufgabe. Grün blickt zurück."
-      : "Gelb geht weiter. Grün blickt zurück.",
+      ? "Der gelbe Stern überspringt die aktuelle Aufgabe. Das grüne Dreieck blickt zurück."
+      : "Der gelbe Stern geht weiter. Das grüne Dreieck blickt zurück.",
   pausieren() {
     voice.setReady(false);
     clearTimeout(advanceTimer);
@@ -471,7 +471,7 @@ function renderFeedback() {
   choices.hidden = Boolean(result?.advance);
   advance.hidden = !result?.advance;
   const weiter = round.position === tasks.length - 1 ? story.weiter_letzte ?? "Abschließen" : "Weiter";
-  advance.textContent = `4 · Gelb · ${weiter}`;
+  advance.textContent = `4 · ★ Gelb · ${weiter}`;
   const equation = byId("equation");
   equation.hidden = Boolean(task.folge) || transition;
   const geloest = Boolean(result?.advance);
@@ -518,7 +518,7 @@ async function begin() {
   startLaeuft = false;
   if (story.bild_intro && !gespeichert) {
     vorlauf = true;
-    start.textContent = "1 · Grün · Weiter zu den Aufgaben";
+    start.textContent = "1 · ▲ Grün · Weiter zu den Aufgaben";
     document.body.classList.add("erzaehlt");
     spieleAuftakt();
   } else starteAufgaben();
@@ -849,7 +849,7 @@ try {
   const stand = await window.lern.stand(modul);
   if (stand?.position > 0 && stand.position < tasks.length) {
     gespeichert = { position: stand.position, stars: stand.stars || 0 };
-    start.textContent = `1 · Grün · Weiter bei Aufgabe ${stand.position + 1}`;
+    start.textContent = `1 · ▲ Grün · Weiter bei Aufgabe ${stand.position + 1}`;
     vonVorn.hidden = false;
   }
   start.disabled = false;

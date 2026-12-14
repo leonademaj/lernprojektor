@@ -565,7 +565,7 @@ zeigeBild("B1a");
 Promise.all([pruefeBilder(), pruefeSprites(), projektion ? window.lern.stand("fino") : null]).then(([, , stand]) => {
   if (stand && EP.abschnitte.some(ab => ab.id === stand.abschnitt)) {
     gespeichert = stand;
-    startButton.textContent = "1 · Grün · Weiterspielen";
+    startButton.textContent = "1 · ▲ Grün · Weiterspielen";
     document.getElementById("von-vorn").hidden = false;
   }
   aktuellesBild = null;
@@ -601,10 +601,10 @@ if (projektion) {
     },
     kannWiederholen: () => Boolean(wartet || aktuellerTon),
     kannWeiter: () => Boolean(warteAufWeiter || wartet || stopp),
-    weiterHinweis: () => warteAufWeiter ? "Gelb geht zur nächsten Aufgabe. Grün blickt zurück."
-      : wartet ? "Gelb überspringt die aktuelle Aufgabe. Grün blickt zurück."
-      : stopp ? "Gelb springt zur nächsten Ansage. Grün blickt zurück."
-      : "Grün blickt zurück. Rot öffnet das Hauptmenü.",
+    weiterHinweis: () => warteAufWeiter ? "Der gelbe Stern geht zur nächsten Aufgabe. Das grüne Dreieck blickt zurück."
+      : wartet ? "Der gelbe Stern überspringt die aktuelle Aufgabe. Das grüne Dreieck blickt zurück."
+      : stopp ? "Der gelbe Stern springt zur nächsten Ansage. Das grüne Dreieck blickt zurück."
+      : "Das grüne Dreieck blickt zurück. Das orange Viereck öffnet das Hauptmenü.",
     pausieren() {
       voice.setReady(false);
       pausierterTon = aktuellerTon?.paused === false ? aktuellerTon : null;

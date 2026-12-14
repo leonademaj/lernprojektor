@@ -18,7 +18,8 @@
   cursor: pointer;
 }
 .choice.green { --choice-bg: #206344; }
-.choice.red { --choice-bg: #982f43; }
+.choice.orange { --choice-bg: #b85a10; }
+.choice.red { --choice-bg: #b3262e; }
 .choice.blue { --choice-bg: #245289; }
 .choice.yellow { --choice-bg: #f3c757; color: #322500; }
 .choice > span { font-size: .9rem; font-weight: 700; }

@@ -4,7 +4,7 @@ import json
 import time
 from urllib.request import urlopen
 
-NAMEN = {1: "Grün", 2: "Rot", 3: "Blau", 4: "Gelb", 5: "Weiß"}
+NAMEN = {1: "Grün ▲ Dreieck", 2: "Orange ■ Viereck", 3: "Rot ● Kreis", 4: "Gelb ★ Stern", 5: "Weiß"}
 URL = "http://127.0.0.1:8765/api/status"
 
 
