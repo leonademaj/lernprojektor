@@ -434,8 +434,15 @@ function showQuestion() {
 
 function spieleStation() {
   clearTimeout(advanceTimer);
-  advanceTimer = setTimeout(endeStation, 15000);
-  speak(station, endeStation);
+  // Ohne Aufnahme bleibt die Szene so lange stehen, wie man zum Lesen braucht.
+  const texte = (Array.isArray(station) ? station : [station]).filter(Boolean);
+  const hatTon = soundEnabled && texte.every((text) => recordings[narrationText(text)]);
+  const lesezeit = Math.max(6000, texte.join(" ").length * 90);
+  advanceTimer = setTimeout(endeStation, hatTon ? 15000 : lesezeit);
+  const beginn = Date.now();
+  speak(station, () => {
+    if (hatTon || Date.now() - beginn > 3000) endeStation();
+  });
 }
 
 function endeStation() {

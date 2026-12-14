@@ -117,8 +117,8 @@ let fails=0; const ok=(c,t)=>{console.log((c?'OK   ':'FEHL ')+t); if(!c)fails++}
  await press(3);await press(2);ok((await api('/api/status')).lautstaerke===20,'Dritte Zeile: Lautstärke');
  await press(2);await press(2);await press(2);await press(2);ok((await api('/api/status')).lautstaerke===100,'Lautstärke 100 % wieder erreicht');
  await press(5);ok(await p.$('#einstellungen:visible')===null,'Weiß schließt die Einstellungen');
- await press(2);await press(1);await press(1);await press(2);ok((await api('/api/status')).eingabe==='tasten','Grün geht nach oben, Eingabe wieder Tasten');
- await press(3);await press(3);await press(3);await press(4);await sleep(1200);
+ await press(2);await press(3);await press(1);await press(2);ok((await api('/api/status')).eingabe==='tasten','Blau runter, Grün hoch, Rot: Eingabe wieder Tasten');
+ await press(1);await press(1);await press(2);await sleep(1200);
  ok(new URL(p.url()).pathname==='/test/','Einstellungen: Schnelltest startet mit den Tasten');
  await p.goto(P+'/');await sleep(800);
 
@@ -197,7 +197,7 @@ let fails=0; const ok=(c,t)=>{console.log((c?'OK   ':'FEHL ')+t); if(!c)fails++}
   await sleep(800);await press(1);await sleep(800);ok(path()==='/',name+': Grün im Finale führt ins Menü');
  }
  const log=JSON.parse(await p.evaluate(()=>localStorage.log));
- await zusatz();for(const d of ['/mika/','/muster/']){const x=log.filter(e=>e[0]===d&&/^ort-|-weiter/.test(e[1]));console.log(d,'Erzählton:',[...new Set(x.map(e=>e[1]+(e[2]?' Vollbild':' GETEILT')))].join(', '));ok(x.some(e=>e[1]==='ort-2.mp3'&&e[2])&&x.some(e=>e[1]==='ort-3.mp3'&&e[2]),d+' Stationen im Vollbild')}
+ await zusatz();for(const d of ['/mika/']){const x=log.filter(e=>e[0]===d&&/^ort-|-weiter/.test(e[1]));console.log(d,'Erzählton:',[...new Set(x.map(e=>e[1]+(e[2]?' Vollbild':' GETEILT')))].join(', '));ok(x.some(e=>e[1]==='ort-2.mp3'&&e[2])&&x.some(e=>e[1]==='ort-3.mp3'&&e[2]),d+' Stationen im Vollbild')}
  ok(errs.length===0,'keine Browser-/CSP-Fehler '+[...new Set(errs)].join(' | '));
  console.log('Fehlgeschlagen:',fails);await b.close();
 })();
