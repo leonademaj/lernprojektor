@@ -31,6 +31,22 @@ EINER = ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "ac
 ZEHNER = {2: "zwanzig", 3: "dreißig", 4: "vierzig", 5: "fünfzig", 6: "sechzig", 7: "siebzig", 8: "achtzig", 9: "neunzig"}
 
 
+AUDIO_ENDUNGEN = {".mp3", ".wav", ".ogg"}
+AUDIO_FELDER = ("szene", "frage", "hinweis", "weg", "ergebnis")
+AUDIO_NAME = re.compile(r"^(start|ende-titel|ende|richtig|richtig-stern|kapitel-(\d+)|aufgabe-(\d+)-(" + "|".join(AUDIO_FELDER) + r"))$")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from vertonen import sprechtext  # noqa: E402  (gleiche Umwandlung wie die Wiedergabe im Browser)
+
+
+def audio_dateien(ordner):
+    """Fertig gesprochene Dateien des Pakets: {Name ohne Endung: Pfad}."""
+    ergebnis = {}
+    for datei in sorted((Path(ordner) / "audio").glob("*")) if (Path(ordner) / "audio").is_dir() else []:
+        if datei.is_file() and not datei.name.startswith("."):
+            ergebnis[datei.stem] = datei
+    return ergebnis
+
+
 class PaketFehler(Exception):
     pass
 
@@ -133,6 +149,21 @@ def pruefe(ordner, p, katalog):
             fehler.append(f"thema: {p.get('thema')!r} unbekannt. Möglich: {', '.join(themen)}")
     bild_pruefen(ordner, p.get("bild_start"), "bild_start", fehler)
     bild_pruefen(ordner, p.get("bild_ende"), "bild_ende", fehler)
+    anzahl = len(p["aufgaben"]) if isinstance(p.get("aufgaben"), list) else 0
+    anzahl_kapitel = len(p["kapitel"]) if isinstance(p.get("kapitel"), list) and p["kapitel"] else 1
+    for name, datei in audio_dateien(ordner).items():
+        treffer = AUDIO_NAME.match(name)
+        if datei.suffix.lower() not in AUDIO_ENDUNGEN:
+            fehler.append(f"audio/{datei.name}: nur mp3, wav oder ogg")
+        elif datei.stat().st_size > 25_000_000:
+            fehler.append(f"audio/{datei.name}: größer als 25 MB")
+        elif not treffer:
+            fehler.append(f"audio/{datei.name}: Name unbekannt. Erlaubt: start, ende-titel, ende, richtig, richtig-stern, "
+                          f"kapitel-N, aufgabe-N-(szene|frage|hinweis|weg|ergebnis)")
+        elif treffer.group(3) and not 1 <= int(treffer.group(3)) <= anzahl:
+            fehler.append(f"audio/{datei.name}: Aufgabe {treffer.group(3)} gibt es nicht ({anzahl} Aufgaben)")
+        elif treffer.group(2) and not 1 <= int(treffer.group(2)) <= anzahl_kapitel:
+            fehler.append(f"audio/{datei.name}: Kapitel {treffer.group(2)} gibt es nicht ({anzahl_kapitel} Kapitel)")
 
     aufgaben = p.get("aufgaben")
     if not isinstance(aufgaben, list) or not aufgaben:
@@ -315,6 +346,50 @@ def seite(p, bilder):
 """
 
 
+def audio_zuordnen(ordner, ziel, p, aufgaben, kapitel):
+    """Kopiert mitgelieferte Sprachdateien und baut narration.json: gesprochener Text -> Datei oder Liste von Dateien."""
+    dateien = audio_dateien(ordner)
+    if not dateien:
+        return {}, False
+    (ziel / "audio").mkdir()
+    pfad = {}
+    for name, datei in dateien.items():
+        shutil.copyfile(datei, ziel / "audio" / (name + datei.suffix.lower()))
+        pfad[name] = "./audio/" + name + datei.suffix.lower()
+    narration = {}
+
+    def setze(text, *namen):
+        quellen = [pfad[n] for n in namen if n in pfad]
+        if quellen and len(quellen) == len(namen) and text and text.strip():
+            narration[sprechtext(text.strip())] = quellen[0] if len(quellen) == 1 else quellen
+
+    setze(p["start"], "start")
+    setze(p["ende_titel"], "ende-titel")
+    setze(p["ende"], "ende")
+    setze("Richtig!", "richtig")
+    setze("Genau, das stimmt! Dafür bekommst du einen Stern.", "richtig-stern")
+    for k, kap in enumerate(kapitel, 1):
+        setze(kap["auftakt"], f"kapitel-{k}")
+    for i, a in enumerate(p["aufgaben"], 1):
+        for feld in AUDIO_FELDER:
+            setze(a[feld], f"aufgabe-{i}-{feld}")
+        setze("Probier’s mal so: " + a["hinweis"].strip(), f"aufgabe-{i}-hinweis")
+        setze("Schauen wir uns den Rechenweg gemeinsam an. " + a["weg"].strip(), f"aufgabe-{i}-weg")
+        # Szene am Kapitelanfang: Auftakt und Szene laufen nacheinander (wie in der Wiedergabe).
+        pos = i - 1
+        k = max((n for n, kap in enumerate(kapitel, 1) if kap["ab"] <= pos), default=1)
+        kap = kapitel[k - 1]
+        auftakt = kap["auftakt"] if pos == kap["ab"] else ""
+        if a["typ"] == "folge":
+            vorweg = kapitel[0]["auftakt"] if pos == 0 else ""
+            zahlen = ", ".join(str(z) for z in a["folge"])
+            text = f"{' '.join(t for t in (vorweg, a['szene'].strip()) if t)} Die Zahlen sind: {zahlen}."
+            setze(text, *([f"kapitel-{k}"] if vorweg else []), f"aufgabe-{i}-szene")
+        elif auftakt:
+            setze(f"{auftakt} {a['szene'].strip()}", f"kapitel-{k}", f"aufgabe-{i}-szene")
+    return narration, True
+
+
 def baue(ordner, p, ziel_public, katalog):
     ziel = ziel_public / "inhalte" / p["id"]
     # Gleiche id = Geschichte wird ersetzt. Schon erzeugte Sprachdateien bleiben liegen und werden wiederverwendet.
@@ -362,7 +437,10 @@ def baue(ordner, p, ziel_public, katalog):
     schreibe = lambda name, inhalt: (ziel / name).write_text(json.dumps(inhalt, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     schreibe("aufgaben.json", aufgaben)
     schreibe("geschichte.json", geschichte)
-    schreibe("narration.json", {})
+    narration, hat_audio = audio_zuordnen(ordner, ziel, p, aufgaben, geschichte["kapitel"])
+    schreibe("narration.json", narration)
+    # Mitgelieferte Sprache wird nicht mit Piper vermischt, außer das Paket verlangt es ("piper_ergaenzen": true).
+    schreibe("vertonung.json", {"piper": bool(p.get("piper_ergaenzen", not hat_audio))})
     (ziel / "index.html").write_text(seite(p, {"start": start[len("./bilder/"):], "ende": ende[len("./bilder/"):]}), encoding="utf-8")
     thema = next(t for pr in katalog["programme"] if pr["id"] == p.get("programm", "mathe2") for t in pr["themengebiete"] if t["id"] == p["thema"])
     (ziel / "LEHRPLAN.md").write_text(

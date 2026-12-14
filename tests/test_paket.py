@@ -174,3 +174,48 @@ class Vertonen(unittest.TestCase):
         self.assertEqual(vertonen.sprechtext("Es ist 1 Stein."), "Es ist eins Stein.")
         gesammelt = vertonen.sammle(WURZEL / "public" / "mika")
         self.assertTrue(set(narration) <= set(gesammelt))
+
+
+class EigeneSprache(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.public = self.tmp / "public"
+        self.public.mkdir()
+        shutil.copy(WURZEL / "public" / "katalog.json", self.public / "katalog.json")
+        self.paket = self.tmp / "paket"
+        shutil.copytree(BEISPIEL, self.paket)
+        (self.paket / "audio").mkdir()
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def audio(self, *namen):
+        for n in namen:
+            (self.paket / "audio" / n).write_bytes(b"ID3")
+
+    def test_fertige_sprache_wird_zugeordnet(self):
+        self.audio("start.mp3", "aufgabe-1-szene.mp3", "aufgabe-1-hinweis.wav", "kapitel-1.mp3", "aufgabe-2-szene.mp3")
+        r = lauf(str(self.paket), "--ziel", str(self.public))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        ziel = self.public / "inhalte" / "beispiel-hafen"
+        narration = json.loads((ziel / "narration.json").read_text())
+        self.assertEqual(narration["Das ist ein Beispielpaket. Es zeigt, wie eine neue Geschichte aufgebaut ist."], "./audio/start.mp3")
+        self.assertEqual(narration["In der Lampe liegen zwölf Lichtsteine. Mika legt fünf dazu."], "./audio/aufgabe-1-szene.mp3")
+        self.assertIn("Probier’s mal so: Zähl von zwölf aus fünf weiter: dreizehn, vierzehn, fünfzehn, sechzehn, siebzehn.", narration)
+        # Szene am Kapitelanfang: Auftakt und Szene laufen nacheinander
+        self.assertEqual(narration["Mika bringt Lichtsteine zur Lampe. In der Lampe liegen zwölf Lichtsteine. Mika legt fünf dazu."],
+                         ["./audio/kapitel-1.mp3", "./audio/aufgabe-1-szene.mp3"])
+        self.assertTrue((ziel / "audio" / "start.mp3").is_file())
+        self.assertFalse(json.loads((ziel / "vertonung.json").read_text())["piper"])
+
+    def test_ohne_audio_darf_piper_ergaenzen(self):
+        shutil.rmtree(self.paket / "audio")
+        lauf(str(self.paket), "--ziel", str(self.public))
+        self.assertTrue(json.loads((self.public / "inhalte" / "beispiel-hafen" / "vertonung.json").read_text())["piper"])
+
+    def test_falscher_audio_name(self):
+        self.audio("quatsch.mp3", "aufgabe-9-szene.mp3")
+        r = lauf(str(self.paket), "--ziel", str(self.public))
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("quatsch.mp3", r.stderr)
+        self.assertIn("Aufgabe 9", r.stderr)

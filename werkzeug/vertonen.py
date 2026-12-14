@@ -168,6 +168,9 @@ def zu_mp3(wav, mp3):
 
 
 def vertone(ordner, stimmen, neu, nur_zeigen):
+    if lade(ordner / "vertonung.json", {}).get("piper") is False:
+        print(f"{ordner.name}: eigene Sprache aus dem Paket, Piper wird nicht ergänzt")
+        return 0
     narration_pfad = ordner / "narration.json"
     narration = lade(narration_pfad, {})
     skript = lese_skript(ordner)

@@ -143,11 +143,13 @@ function speak(content, after = () => {
     return;
   }
   const parts = lastSpokenParts;
-  const paths = parts.map((text) => recordings[text]);
-  if (!paths.length || paths.some((path) => !path)) {
+  // Ein Eintrag in narration.json ist eine Datei oder eine Liste von Dateien, die nacheinander laufen.
+  const gefunden = parts.map((text) => recordings[text]);
+  if (!gefunden.length || gefunden.some((path) => !path || (Array.isArray(path) && !path.length))) {
     narrator.play(parts, after, delay);
     return;
   }
+  const paths = gefunden.flat();
 
   const session = { timer: null, player: null };
   recordedSession = session;
@@ -164,7 +166,7 @@ function speak(content, after = () => {
     const fallback = () => {
       if (recordedSession !== session) return;
       stopSpeech();
-      narrator.play(parts.slice(index), after);
+      narrator.play(parts.slice(Math.min(index, parts.length - 1)), after);
     };
     player.addEventListener("error", fallback, { once: true });
     replayAudio.classList.add("speaking");

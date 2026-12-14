@@ -117,7 +117,24 @@ Der Importer legt daraus `LEHRPLAN.md` in der Geschichte an.
 - Hinweis (keine Sperre): Kommen die Zahlen der Rechnung in `szene` oder `frage` vor? Bild, Text und Rechnung sollen
   dasselbe nennen.
 
-## Ton und Geschichten
+## Ton: fertig vertonte Geschichten
 
-Ohne Aufnahmen bleibt die Geschichte stumm und die Texte stehen mit Lesezeit im Bild. Vorlesen mit KI-Stimme kann
-später ergänzt werden. Ein Beispiel liegt in `beispiel/paket-beispiel/`.
+Liegt im Paket ein Ordner `audio/`, nimmt der Pi diese Sprache und vertont **nichts** mit Piper dazu. Der Dateiname
+(ohne Endung mp3, wav oder ogg, je Datei höchstens 25 MB) sagt, welcher Text gesprochen wird:
+
+| Datei | spricht |
+| --- | --- |
+| `start` | `start` (Einleitung vor der ersten Aufgabe) |
+| `kapitel-N` | `auftakt` des N-ten Kapitels (Zählung ab 1, ohne `kapitel` gibt es genau eines) |
+| `aufgabe-N-szene`, `-frage`, `-hinweis`, `-weg`, `-ergebnis` | das jeweilige Feld der N-ten Aufgabe (Zählung ab 1) |
+| `ende-titel`, `ende` | `ende_titel`, `ende` |
+| `richtig` (optional) | „Richtig!“ |
+| `richtig-stern` (optional) | „Genau, das stimmt! Dafür bekommst du einen Stern.“ |
+
+Jede Datei spricht **genau den Text** ihres Feldes, nicht mehr und nicht weniger. Szene am Kapitelanfang: der Pi spielt
+`kapitel-N` und danach `aufgabe-N-szene` nacheinander. Bei `folge`-Aufgaben muss `szene` die Zahlen der Folge selbst
+nennen oder die Datei muss sie mitsprechen, die Zahlenreihe wird sonst nicht vorgelesen. Fehlt eine Datei, ist an
+dieser Stelle Stille. Soll Piper die fehlenden Sätze ergänzen, in `paket.json` `"piper_ergaenzen": true` setzen.
+Ohne `audio/`-Ordner vertont Piper automatisch alles (siehe oben, `vertonen.sh`).
+
+Ein falscher Dateiname stoppt das Einspielen mit einer Meldung, die den Namen und die erlaubten Namen nennt.
