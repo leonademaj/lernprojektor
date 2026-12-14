@@ -57,6 +57,10 @@ if crontab -l 2>/dev/null | grep -qiE "$muster"; then
     grep -viE "$muster" "$alt/crontab" | crontab -
 fi
 
+# Die geladenen Piper-Stimmen (rund 300 MB) bleiben erhalten, damit kein erneuter Download nötig ist.
+behalten=$(mktemp -d)
+[[ -d $W/opt/lernprojektor/stimmen ]] && sudo cp -a "$W/opt/lernprojektor/stimmen" "$behalten/"
+
 # 5. Laufende Anzeige beenden und alte Programmordner wegräumen
 pkill -x chromium 2>/dev/null; pkill -x chromium-browser 2>/dev/null
 for ordner in "$W"/opt/*[Ll]ern* "$W"/opt/*[Pp]rojektor* "$W"/var/lib/lernprojektor \
@@ -67,6 +71,12 @@ for ordner in "$W"/opt/*[Ll]ern* "$W"/opt/*[Pp]rojektor* "$W"/var/lib/lernprojek
     sudo mv -- "$ordner" "$ablage"
 done
 sudo systemctl daemon-reload
+
+if [[ -d $behalten/stimmen ]]; then
+    sudo install -d -m 755 "$W/opt/lernprojektor" && sudo cp -a "$behalten/stimmen" "$W/opt/lernprojektor/"
+    melde "Piper-Stimmen übernommen."
+fi
+rm -rf "$behalten"
 
 melde "=== Frische Installation ==="
 bash "$quelle/install.sh" "${optionen[@]}" || { melde "Installation abgebrochen, siehe Meldungen oben."; exit 1; }
