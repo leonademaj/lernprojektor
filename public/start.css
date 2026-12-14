@@ -25,3 +25,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #6be4db; outline-offs
   color: #203334; white-space: pre-line; text-align: center; font: 800 clamp(1.1rem, 3.2vmin, 2.2rem)/1.5 system-ui, sans-serif;
   box-shadow: 0 6px 30px #0008; }
 #zuordnung[hidden] { display: none; }
+#modus { min-height: 0; margin: .4rem 0 0; }
+#modus button { font-size: clamp(.95rem, 2.4vmin, 1.4rem); background: #1c3a41; color: #eef4f5; border: 1px solid #3b6a73; }
+#schnelltest { margin: .2rem 0 0; font-size: clamp(.8rem,2vmin,1.1rem); opacity: .7; }
+#schnelltest a { color: inherit; }

@@ -8,16 +8,40 @@
     "schritte": [
       2
     ],
-    "szene": "Das Zahnrad fährt im Aufzug nach oben.",
-    "frage": "Welche Zahl kommt als Nächstes?",
-    "hinweis": "Von 4 bis 6 und von 6 bis 8 sind es je 2 Schritte nach oben.",
-    "weg": "Bei einem weiteren Zweiersprung von 8 erreichst du die 10.",
+    "szene": "Das Zahnrad liegt auf dem Dachboden. Nora steigt immer zwei Stufen auf einmal.",
+    "frage": "Auf welcher Stufe landet Nora als Nächstes?",
+    "hinweis": "Von Stufe vier zu Stufe sechs sind es zwei. Zähl von acht noch zwei weiter.",
+    "weg": "Acht, neun, zehn. Nora landet auf Stufe zehn.",
     "weitere_antworten": [
       6,
       9,
       12
     ],
-    "ergebnis": "Der Aufzug hält bei 10. Das Zahnrad ist oben."
+    "ergebnis": "Stufe zehn! Da steht die Kiste mit dem Zahnrad.",
+    "bild": "./bilder/nora-1-treppe.webp",
+    "teller": [
+      [
+        0.264,
+        0.898,
+        0.044
+      ],
+      [
+        0.414,
+        0.779,
+        0.044
+      ],
+      [
+        0.568,
+        0.647,
+        0.044
+      ],
+      [
+        0.714,
+        0.519,
+        0.044
+      ]
+    ],
+    "karte": "unten rechts"
   },
   {
     "folge": [
@@ -28,16 +52,40 @@
     "schritte": [
       -2
     ],
-    "szene": "Der leere Aufzug fährt wieder hinunter. Die Zahlen werden kleiner.",
-    "frage": "Welche Zahl kommt als Nächstes?",
-    "hinweis": "Schau auf die Richtung. Jede Zahl ist um 2 kleiner als die vorherige.",
-    "weg": "Von 14 gehst du 2 zurück. Die nächste Zahl ist 12.",
+    "szene": "Die Kiste ist schwer. Nora lässt sie mit dem Aufzug nach unten.",
+    "frage": "Bei welcher Marke ist die Kiste als Nächstes?",
+    "hinweis": "Die Kiste fährt nach unten, die Zahlen werden kleiner. Geh von vierzehn zwei zurück.",
+    "weg": "Vierzehn, dreizehn, zwölf. Die nächste Marke ist zwölf.",
     "weitere_antworten": [
       10,
       13,
       16
     ],
-    "ergebnis": "Bei 12 hält der leere Aufzug."
+    "ergebnis": "Marke zwölf. Gleich ist die Kiste unten.",
+    "bild": "./bilder/nora-2-aufzug.webp",
+    "teller": [
+      [
+        0.462,
+        0.193,
+        0.043
+      ],
+      [
+        0.462,
+        0.388,
+        0.043
+      ],
+      [
+        0.462,
+        0.584,
+        0.043
+      ],
+      [
+        0.462,
+        0.781,
+        0.043
+      ]
+    ],
+    "karte": "unten rechts"
   },
   {
     "folge": [
@@ -48,16 +96,44 @@
     "schritte": [
       5
     ],
-    "szene": "Nora schickt die Kiste mit dem Zahnrad auf dem oberen Band weiter.",
-    "frage": "Welche Zahl kommt als Nächstes?",
-    "hinweis": "Von 10 auf 15 ist es ein Fünfersprung. Mach noch einmal den gleichen Sprung.",
-    "weg": "15 plus 5 sind 20. Die nächste Zahl ist 20.",
+    "szene": "Nora braucht Schrauben. In jedem Kästchen liegen fünf.",
+    "frage": "Wie viele Schrauben sind es mit dem nächsten Kästchen?",
+    "hinweis": "Jedes Kästchen bringt fünf dazu. Zähl von fünfzehn noch fünf weiter.",
+    "weg": "Fünfzehn plus fünf sind zwanzig.",
     "weitere_antworten": [
       10,
       16,
       25
     ],
-    "ergebnis": "Bei 20 landet die Kiste am Ende des Bands."
+    "ergebnis": "Zwanzig Schrauben. Das reicht!",
+    "bild": "./bilder/nora-3-schrauben.webp",
+    "teller": [
+      [
+        0.636,
+        0.707,
+        0.024,
+        3.6
+      ],
+      [
+        0.695,
+        0.676,
+        0.02,
+        3.2
+      ],
+      [
+        0.752,
+        0.66,
+        0.018,
+        3.0
+      ],
+      [
+        0.52,
+        0.466,
+        0.022,
+        3.4
+      ]
+    ],
+    "karte": "unten links"
   },
   {
     "folge": [
@@ -68,16 +144,40 @@
     "schritte": [
       -5
     ],
-    "szene": "Auf dem unteren Band fährt eine leere Kiste zurück.",
-    "frage": "Welche Zahl kommt als Nächstes?",
-    "hinweis": "Die Zahlen werden kleiner. Geh von 20 wieder 5 zurück.",
-    "weg": "20 minus 5 sind 15. Als Nächstes kommt die 15.",
+    "szene": "Nora zieht den Wagen zum Windrad. Die Wegsteine zeigen, wie viele Schritte es noch sind.",
+    "frage": "Was steht auf dem nächsten Wegstein?",
+    "hinweis": "Der Weg wird kürzer. Bei jedem Stein sind es fünf Schritte weniger.",
+    "weg": "Zwanzig minus fünf sind fünfzehn.",
     "weitere_antworten": [
       10,
       19,
       25
     ],
-    "ergebnis": "Die leere Kiste fährt bis zur 15 zurück."
+    "ergebnis": "Nur noch fünfzehn Schritte. Das Windrad ist ganz nah.",
+    "bild": "./bilder/nora-4-wegsteine.webp",
+    "teller": [
+      [
+        0.092,
+        0.731,
+        0.03
+      ],
+      [
+        0.385,
+        0.713,
+        0.037
+      ],
+      [
+        0.557,
+        0.743,
+        0.037
+      ],
+      [
+        0.761,
+        0.785,
+        0.04
+      ]
+    ],
+    "karte": "oben links"
   },
   {
     "folge": [
@@ -88,16 +188,40 @@
     "schritte": [
       10
     ],
-    "szene": "Nora schiebt das Zahnrad zum Windrad. Am Weg stehen Schilder mit Zahlen.",
-    "frage": "Welche Wegmarke kommt als Nächstes?",
-    "hinweis": "Bei jeder Wegmarke kommt ein Zehner dazu.",
-    "weg": "30 plus 10 sind 40. Die nächste Wegmarke zeigt 40.",
+    "szene": "Die Radachse sitzt weit oben. Nora klettert die Leiter hinauf.",
+    "frage": "Welche Zahl hängt am nächsten Schild?",
+    "hinweis": "Von Schild zu Schild kommen zehn dazu.",
+    "weg": "Dreißig plus zehn sind vierzig.",
     "weitere_antworten": [
       20,
       31,
       50
     ],
-    "ergebnis": "Bei 40 ist das Windrad schon in Sicht."
+    "ergebnis": "Höhe vierzig. Nora setzt das Zahnrad ein.",
+    "bild": "./bilder/nora-5-leiter.webp",
+    "teller": [
+      [
+        0.58,
+        0.894,
+        0.043
+      ],
+      [
+        0.58,
+        0.726,
+        0.043
+      ],
+      [
+        0.58,
+        0.554,
+        0.043
+      ],
+      [
+        0.58,
+        0.385,
+        0.043
+      ]
+    ],
+    "karte": "unten rechts schmal"
   },
   {
     "folge": [
@@ -108,15 +232,39 @@
     "schritte": [
       -10
     ],
-    "szene": "Das Zahnrad ist beim Windrad. Der leere Wagen fährt auf demselben Weg zurück.",
-    "frage": "Welche Wegmarke kommt als Nächstes?",
-    "hinweis": "Die Zahlen werden kleiner. Geh einen ganzen Zehner zurück.",
-    "weg": "30 minus 10 sind 20. Die nächste Wegmarke zeigt 20.",
+    "szene": "Alles sitzt. Die Kinder zählen in Zehnerschritten rückwärts bis zum Start.",
+    "frage": "Welche Zahl kommt als Nächstes?",
+    "hinweis": "Beim Rückwärtszählen wird jede Zahl um zehn kleiner.",
+    "weg": "Dreißig minus zehn sind zwanzig.",
     "weitere_antworten": [
       10,
       29,
       40
     ],
-    "ergebnis": "Bei 20 hält der leere Wagen. Nora setzt das Zahnrad ein."
+    "ergebnis": "Zwanzig! Gleich noch zehn, dann geht es los.",
+    "bild": "./bilder/nora-6-countdown.webp",
+    "teller": [
+      [
+        0.202,
+        0.541,
+        0.04
+      ],
+      [
+        0.291,
+        0.543,
+        0.04
+      ],
+      [
+        0.378,
+        0.546,
+        0.04
+      ],
+      [
+        0.488,
+        0.723,
+        0.037
+      ]
+    ],
+    "karte": "unten rechts"
   }
 ]

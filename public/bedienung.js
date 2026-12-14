@@ -9,18 +9,33 @@ function neueLernkarte(daten) {
 }
 
 // Sichtbares Zeichen, wann der Pi zuhört und was er verstanden hat.
-function zeigeZuhoeren(an, verstanden) {
+function zeigeZuhoeren(daten) {
+  const mikro = daten.eingabe === "mikro";
+  let text = "";
+  if (daten.verstanden) text = `✓ Verstanden: ${daten.verstanden.text}`;
+  else if (mikro && daten.sprechbereit && !daten.sprache) text = "🎤 Mikrofon nicht eingerichtet";
+  else if (mikro && daten.mikrofonFehler) text = "🎤 Mikrofon liefert keinen Ton";
+  else if (daten.hoert) text = "🎤 Ich höre zu";
+  else if (mikro && daten.sprechen === "taste" && daten.sprechbereit) text = "🎤 Weiß drücken, dann sprechen";
   let zeichen = document.getElementById("hoert");
-  if (!zeichen && (an || verstanden)) {
+  if (!zeichen && text) {
     zeichen = document.createElement("div");
     zeichen.id = "hoert";
     zeichen.style.cssText = "position:fixed;left:2vmin;top:2vmin;z-index:30;padding:.4em .8em;" +
       "border-radius:2em;background:#10292c;color:#fff;font:700 clamp(1rem,3vmin,1.8rem) system-ui";
     document.body.append(zeichen);
   }
-  if (!zeichen) return;
-  zeichen.textContent = verstanden ? `✓ Verstanden: ${verstanden.text}` : "🎤 Ich höre zu";
-  zeichen.hidden = !an && !verstanden;
+  if (zeichen) {
+    zeichen.textContent = text;
+    zeichen.hidden = !text;
+  }
+  // Mit Sprechtaste gehört Weiß dem Sprechen: das Menü öffnet man dann mit dem Wort "Menü".
+  const sprechtaste = mikro && daten.sprechen === "taste";
+  document.body.dataset.sprechtaste = sprechtaste ? "an" : "aus";
+  for (const knopf of document.querySelectorAll("#spielmenue")) {
+    knopf.dataset.original ??= knopf.textContent;
+    knopf.textContent = sprechtaste ? "Menü (sag „Menü“)" : knopf.dataset.original;
+  }
 }
 
 // Eingaben aus dem Mac-Bedienfeld nur nach Öffnen der aktuellen Seite übernehmen.
@@ -33,7 +48,7 @@ function beobachteProjektor({ status, eingabe }) {
       const antwort = await fetch("/api/status", { cache: "no-store", signal: AbortSignal.timeout(1800) });
       if (!antwort.ok) throw new Error("Lokaler Dienst nicht verfügbar");
       const daten = await antwort.json();
-      zeigeZuhoeren(daten.hoert, daten.verstanden);
+      zeigeZuhoeren(daten);
       window.lern?.lautstaerke(daten.lautstaerke);
       status?.(daten);
       if (boot === daten.boot) {

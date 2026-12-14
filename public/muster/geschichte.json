@@ -1,29 +1,57 @@
 {
   "titel": "Nora und das Rad fürs Werkstattfest",
-  "start": "Das Werkstattfest beginnt bald. Doch das große Windrad steht still. Nora hat das fehlende Zahnrad. Hilfst du ihr, es zum Windrad zu bringen?",
-  "bild_intro": "./bilder/nora-01-werksbank.webp",
+  "start": "Heute ist Werkstattfest. Aber das große Windrad steht still: Ihm fehlt ein Zahnrad. Hilfst du Nora, es zu holen und einzubauen?",
+  "bild_intro": "./bilder/nora-start.webp",
   "ende_titel": "Das Windrad dreht sich!",
-  "ende": "Das Zahnrad sitzt. Ein Flügel bewegt sich, dann dreht sich das ganze Windrad. Nora lächelt. Die Kinder auf dem Hof freuen sich. Das Werkstattfest kann beginnen.",
-  "finale_bild": "./bilder/nora-05-fest.webp",
+  "ende": "Zehn, null, los! Das Zahnrad greift, das Windrad dreht sich, und das Werkstattfest beginnt.",
+  "finale_bild": "./bilder/nora-ende.webp",
   "weiter_letzte": "Windrad starten",
   "kapitel": [
     {
       "ab": 0,
-      "titel": "Am Lastenaufzug",
-      "auftakt": "Zuerst muss das Zahnrad ein Stockwerk höher.",
-      "bild": "./bilder/nora-02-aufzug.webp"
+      "titel": "Auf dem Dachboden",
+      "auftakt": "Zuerst muss Nora das Zahnrad vom Dachboden holen.",
+      "bild": "./bilder/nora-1-treppe.webp"
     },
     {
       "ab": 2,
-      "titel": "Am Sortierband",
-      "auftakt": "Oben bringt ein Förderband die Kiste bis zum Hof.",
-      "bild": "./bilder/nora-03-sortierband.webp"
+      "titel": "Im Hof",
+      "auftakt": "Unten braucht Nora Schrauben und einen Wagen für den Weg zum Windrad.",
+      "bild": "./bilder/nora-3-schrauben.webp"
     },
     {
       "ab": 4,
-      "titel": "Am Transportwagen",
-      "auftakt": "Am Tor wartet der kleine Wagen für das Zahnrad.",
-      "bild": "./bilder/nora-04-transportwagen.webp"
+      "titel": "Am Windrad",
+      "auftakt": "Jetzt muss das Zahnrad ganz nach oben auf die Achse.",
+      "bild": "./bilder/nora-5-leiter.webp"
     }
+  ],
+  "finale_teller": [
+    [
+      0.204,
+      0.54,
+      0.039
+    ],
+    [
+      0.29,
+      0.541,
+      0.041
+    ],
+    [
+      0.377,
+      0.545,
+      0.04
+    ],
+    [
+      0.487,
+      0.725,
+      0.036
+    ]
+  ],
+  "finale_zahlen": [
+    30,
+    20,
+    10,
+    0
   ]
 }

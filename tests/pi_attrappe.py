@@ -52,7 +52,14 @@ class Steuerung(BaseHTTPRequestHandler):
     def do_GET(self):
         _, art, *wert = self.path.split("/")
         if art == "button":
-            state.push(f"button:{wert[0]}", button=int(wert[0]))
+            state.taste_runter(int(wert[0]))
+            state.taste_hoch(int(wert[0]))
+        elif art == "halten":
+            state.taste_runter(int(wert[0]))
+        elif art == "loslassen":
+            state.taste_hoch(int(wert[0]))
+        elif art == "einstellung":
+            server.schreibe_json("einstellungen.json", {**server.lese_json(server.DATEN / "einstellungen.json"), wert[0]: wert[1]})
         elif art == "card":
             state.scan("ready", wert[0] if wert and wert[0] else None)
         elif art == "sage":

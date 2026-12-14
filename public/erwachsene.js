@@ -1,4 +1,4 @@
-const namen = { mika: "Mika", fino: "Fino", muster: "Nora", einstieg: "Mika Einstieg" };
+const namen = { mika: "Mika", fino: "Fino", muster: "Nora", einstieg: "Mika Einstieg", test: "Schnelltest" };
 const zelle = (zeile, text) => zeile.insertCell().textContent = text;
 
 function runden(eintraege) {
@@ -79,6 +79,31 @@ const startwert = window.projektorLokal
   : Promise.resolve(lern.leseLautstaerke());
 startwert.then(wert => { laut.value = wert; zeigeLaut(); });
 
+// Spielmodus (nur auf dem Pi): Tasten oder Mikrofon, Push-to-talk
+async function ladeModus() {
+  if (!window.projektorLokal) return;
+  const s = await fetch("/api/status", { cache: "no-store" }).then(a => a.json()).catch(() => null);
+  if (!s) return;
+  document.querySelector("#spielmodus").hidden = false;
+  for (const name of ["eingabe", "sprechen"]) {
+    const feld = document.querySelector("#" + name);
+    feld.value = s[name];
+    feld.addEventListener("change", async () => {
+      await fetch("/api/einstellungen", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ [name]: feld.value }) }).catch(() => {});
+      zeigeModusHinweis();
+    });
+  }
+  const zeigeModusHinweis = () => {
+    const mikro = document.querySelector("#eingabe").value === "mikro";
+    const taste = document.querySelector("#sprechen").value === "taste";
+    document.querySelector("#modus-hinweis").textContent = !mikro ? "Weiß öffnet das Menü. Das Mikrofon bleibt aus."
+      : (taste ? "Weiß drücken, dann 15 Sekunden sprechen; nach einer erkannten Antwort schaltet das Mikrofon ab. Das Menü öffnet man mit dem Wort „Menü“. " : "Weiß öffnet das Menü. ")
+        + (s.sprache ? "" : "Achtung: Die Spracherkennung ist nicht installiert (install.sh --sprache).");
+  };
+  zeigeModusHinweis();
+}
+
 async function zeigeGeraet() {
   const werte = {};
   const stand = await fetch("/version.txt", { cache: "no-store" }).then(a => a.ok ? a.text() : "").catch(() => "");
@@ -111,5 +136,6 @@ document.querySelector("#loeschen").addEventListener("click", async () => {
   zeigeProtokoll();
 });
 zeigeProtokoll();
+ladeModus();
 zeigeGeraet();
 if (window.projektorLokal) setInterval(zeigeGeraet, 2000);

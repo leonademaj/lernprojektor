@@ -6,6 +6,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest import mock
 from functools import partial
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -269,6 +270,43 @@ class Sprache(unittest.TestCase):
         time.sleep(0.4)
         self.assertEqual(befehle, [])
         self.assertFalse(ohr.hoert)
+
+    def test_weiss_startet_zuhoeren_15_sekunden(self):
+        """Mikrofon-Modus mit Weiß: ohne Druck wird nicht gehört, nach Druck 15 s, nach Antwort Stopp."""
+        text = []
+        ohr, befehle = self.ohr(text)
+        state = server.State()
+        state.ohr = ohr
+        with tempfile.TemporaryDirectory() as ordner, mock.patch.object(server, "DATEN", Path(ordner)):
+            server.schreibe_json("einstellungen.json", {"eingabe": "mikro", "sprechen": "taste"})
+            state.hoeren(sprache.aufgabe([14]))
+            self.assertFalse(ohr.hoert)                       # nicht gedrückt: kein Zuhören
+            state.taste_runter(5)
+            self.assertTrue(self.warte(lambda: ohr.hoert))    # gedrückt: hört zu
+            self.assertEqual(len(state.commands), 0)  # Weiß öffnet kein Menü
+            text.append("vierzehn")
+            self.assertTrue(self.warte(lambda: befehle == ["sprache:14"]))
+            state.taste_hoch(5)                               # Loslassen ändert nichts
+            self.assertTrue(self.warte(lambda: not ohr.hoert))  # Antwort erkannt: Mikrofon aus
+            self.assertFalse(state.ptt)
+            state.hoeren(sprache.aufgabe([14]))               # Meldung der Seite startet nichts neu
+            self.assertFalse(ohr.hoert)
+            state.taste_runter(5)                             # neuer Druck: wieder 15 Sekunden
+            self.assertTrue(state.ptt)
+            self.assertTrue(self.warte(lambda: ohr.hoert))
+            with mock.patch.object(server.time, "monotonic", return_value=time.monotonic() + 16):
+                self.assertFalse(state.ptt)                   # nach 15 s vorbei
+            server.schreibe_json("einstellungen.json", {"eingabe": "tasten"})
+            state.hoeren(sprache.aufgabe([14]))
+            self.assertFalse(ohr.hoert)                       # Tasten-Modus: Mikrofon bleibt aus
+            state.taste_runter(5)
+            self.assertEqual(state.commands[-1][2], "button:5")   # Weiß ist wieder das Menü
+
+    def test_einstellungen_nur_gueltige_werte(self):
+        with tempfile.TemporaryDirectory() as ordner, mock.patch.object(server, "DATEN", Path(ordner)):
+            self.assertEqual(server.einstellungen(), {"lautstaerke": 100, "eingabe": "tasten", "sprechen": "taste"})
+            server.schreibe_json("einstellungen.json", {"lautstaerke": 7, "eingabe": "mikro", "sprechen": "x"})
+            self.assertEqual(server.einstellungen(), {"lautstaerke": 100, "eingabe": "mikro", "sprechen": "taste"})
 
     def test_ohne_meldung_endet_es(self):
         ohr, _ = self.ohr([], dauer=0.3)

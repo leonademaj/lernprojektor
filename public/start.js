@@ -53,6 +53,23 @@ function pruefeKarte(karte) {
   }
 }
 
+// Spielmodus: mit Tasten antworten oder mit dem Mikrofon (Weiß drücken und sprechen). Rot wechselt.
+let eingabe = "tasten";
+const modusKnopf = document.querySelector("#modus-knopf");
+function zeigeModus() {
+  modusKnopf.textContent = eingabe === "mikro" ? "2 · Rot · Antworten mit: 🎤 Mikrofon (Weiß drücken und sprechen)"
+    : "2 · Rot · Antworten mit: Tasten";
+}
+async function wechsleModus() {
+  eingabe = eingabe === "mikro" ? "tasten" : "mikro";
+  zeigeModus();
+  await fetch("/api/einstellungen", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ eingabe }) }).catch(() => {});
+}
+modusKnopf.addEventListener("click", wechsleModus);
+if (window.projektorLokal) document.querySelector("#modus").hidden = false;
+zeigeModus();
+
 function wählePfad(nummer) {
   if (zuordnung) {
     const modul = { 1: "mika", 2: null, 3: "fino", 4: "muster" }[nummer];
@@ -67,6 +84,10 @@ function wählePfad(nummer) {
     oeffneZuordnung();
     return;
   }
+  if (nummer === 2) {
+    if (window.projektorLokal) wechsleModus();
+    return;
+  }
   const pfad = { 1: "mika", 3: "demo", 4: "muster" }[nummer];
   if (pfad) oeffne(document.getElementById(pfad).href);
 }
@@ -77,6 +98,7 @@ function zeigeStatus(daten) {
     return;
   }
   const karte = daten.card;
+  if (daten.eingabe && daten.eingabe !== eingabe) { eingabe = daten.eingabe; zeigeModus(); }
   pruefeKarte(karte);
   if (karte?.url) {
     const url = neueLernkarte(daten);

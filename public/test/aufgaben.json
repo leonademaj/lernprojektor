@@ -1,0 +1,46 @@
+[
+ {
+  "folge": [
+   4,
+   6,
+   8
+  ],
+  "schritte": [
+   2
+  ],
+  "szene": "Schnelltest: Nora steigt immer zwei Stufen auf einmal.",
+  "frage": "Auf welcher Stufe landet Nora als Nächstes?",
+  "hinweis": "Von Stufe vier zu Stufe sechs sind es zwei. Zähl von acht noch zwei weiter.",
+  "weg": "Acht, neun, zehn. Nora landet auf Stufe zehn.",
+  "weitere_antworten": [
+   6,
+   9,
+   12
+  ],
+  "ergebnis": "Stufe zehn! Da steht die Kiste mit dem Zahnrad.",
+  "bild": "/muster/bilder/nora-1-treppe.webp",
+  "teller": [
+   [
+    0.264,
+    0.898,
+    0.044
+   ],
+   [
+    0.414,
+    0.779,
+    0.044
+   ],
+   [
+    0.568,
+    0.647,
+    0.044
+   ],
+   [
+    0.714,
+    0.519,
+    0.044
+   ]
+  ],
+  "karte": "unten rechts"
+ }
+]

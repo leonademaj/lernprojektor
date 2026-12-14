@@ -9,6 +9,15 @@
   <h1>Für Erwachsene</h1>
   <h2>Gerät</h2>
   <dl id="geraet"></dl>
+  <section id="spielmodus" hidden>
+    <h2>Spielmodus</h2>
+    <p class="hint">Gilt sofort für alle Abenteuer. Am Startbildschirm wechselt die rote Taste zwischen Tasten und Mikrofon.</p>
+    <p class="regler"><label>Antworten mit
+      <select id="eingabe"><option value="tasten">Tasten</option><option value="mikro">Mikrofon</option></select></label></p>
+    <p class="regler"><label>Mikrofon hört zu
+      <select id="sprechen"><option value="taste">nach Druck auf Weiß, 15 Sekunden (Push-to-talk)</option><option value="dauer">immer, solange eine Aufgabe offen ist</option></select></label></p>
+    <p class="hint" id="modus-hinweis"></p>
+  </section>
   <h2>Lautstärke</h2>
   <p class="regler"><input id="laut" type="range" min="10" max="100" step="10" aria-label="Lautstärke der Ansagen"> <output id="laut-wert"></output></p>
   <section id="karten" hidden>

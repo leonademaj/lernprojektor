@@ -1,0 +1,17 @@
+{
+ "titel": "Schnelltest",
+ "start": "Das ist der Schnelltest. Eine Aufgabe, dann bist du fertig. Drück eine Farbtaste oder sprich die Zahl.",
+ "bild_intro": "/muster/bilder/nora-start.webp",
+ "ende_titel": "Test geschafft!",
+ "ende": "Tasten, Mikrofon und Anzeige funktionieren.",
+ "finale_bild": "/muster/bilder/nora-ende.webp",
+ "weiter_letzte": "Fertig",
+ "kapitel": [
+  {
+   "ab": 0,
+   "titel": "Schnelltest",
+   "auftakt": "Eine Aufgabe zum Ausprobieren.",
+   "bild": "/muster/bilder/nora-1-treppe.webp"
+  }
+ ]
+}

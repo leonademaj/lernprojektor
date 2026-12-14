@@ -43,7 +43,7 @@ let vorlaufTimer;
 let mikaPhase;
 let mikaHintPlaying = false;
 let station = null;
-const modul = location.pathname.includes("muster") ? "muster" : istEinstieg ? "einstieg" : "mika";
+const modul = location.pathname.includes("/test/") ? "test" : location.pathname.includes("muster") ? "muster" : istEinstieg ? "einstieg" : "mika";
 const vonVorn = byId("von-vorn");
 let gespeichert = null;
 let fragezeit = 0;
@@ -333,6 +333,53 @@ function zeigeMusterbild(task, geloest, hilfe) {
   bild.hidden = false;
 }
 
+// Zahlen auf Schildern im Bild (Nora): Lage der Schilder in Anteilen der Bildbreite.
+function tellerEbene(bild) {
+  const art = bild.parentElement;
+  let ebene = art.querySelector(":scope > .teller-ebene");
+  if (!ebene) {
+    ebene = document.createElement("div");
+    ebene.className = "teller-ebene";
+    ebene.setAttribute("aria-hidden", "true");
+    art.append(ebene);
+    const lege = () => {
+      const breite = Math.min(art.clientWidth, art.clientHeight * 16 / 9);
+      Object.assign(ebene.style, {
+        left: `${(art.clientWidth - breite) / 2}px`, top: `${(art.clientHeight - breite * 9 / 16) / 2}px`,
+        width: `${breite}px`, height: `${breite * 9 / 16}px`,
+      });
+    };
+    new ResizeObserver(lege).observe(art);
+    lege();
+  }
+  return ebene;
+}
+
+function zeigeTeller(bild, teller, werte, { ergebnis = false, schritt = "" } = {}) {
+  const ebene = tellerEbene(bild);
+  ebene.replaceChildren();
+  ebene.hidden = !teller;
+  if (!teller) return;
+  teller.forEach(([x, y, r, groesse], index) => {
+    const feld = document.createElement("span");
+    feld.className = "teller";
+    if (werte[index] == null) feld.classList.add("teller-frage");
+    else if (ergebnis && index === teller.length - 1) feld.classList.add("teller-ergebnis");
+    feld.style.cssText = `left:${x * 100}%;top:${y * 100}%;width:${r * 200}%;font-size:${groesse ?? r * 2 * 52}cqw`;
+    feld.textContent = werte[index] ?? "?";
+    ebene.append(feld);
+  });
+  if (schritt) {
+    for (let i = 0; i < teller.length - 1; i += 1) {
+      const chip = document.createElement("span");
+      chip.className = "teller-schritt";
+      chip.style.cssText = `left:${(teller[i][0] + teller[i + 1][0]) * 50}%;top:${(teller[i][1] + teller[i + 1][1]) * 50}%`;
+      chip.textContent = schritt;
+      ebene.append(chip);
+    }
+  }
+}
+
 function showQuestion() {
   const task = tasks[round.position];
   const chapter = chapterIndex(story.kapitel, round.position);
@@ -360,6 +407,7 @@ function showQuestion() {
   });
   byId("stars").textContent = starCount(round.stars);
   game.dataset.chapter = chapter;
+  game.dataset.karte = task.karte ?? "";
   setRoute(chapter);
   renderFeedback();
 
@@ -423,7 +471,16 @@ function renderFeedback() {
   if (!task.folge) {
     equation.textContent = equationFor(task, geloest) + (geloest && task.einheit ? ` ${task.einheit}` : "");
   }
-  if (task.folge) zeigeMusterbild(task, geloest, round.failures > 0);
+  if (task.teller) {
+    byId("punktebild").hidden = true;
+    const schritt = task.schritte[0];
+    zeigeTeller(gameFallbackImg, task.teller, [...task.folge, geloest ? solutionFor(task) : null],
+      { ergebnis: geloest, schritt: round.failures > 0 ? `${schritt < 0 ? "−" : "+"}${Math.abs(schritt)}` : "" });
+  } else {
+    zeigeTeller(gameFallbackImg, null, []);
+  }
+  if (task.teller) { /* Zahlen stehen im Bild */ }
+  else if (task.folge) zeigeMusterbild(task, geloest, round.failures > 0);
   else if (visualMika() || istEinstieg) {
     const bild = byId("punktebild");
     if (transition) bild.hidden = true;
@@ -630,6 +687,7 @@ function goNext(ueberspringen = false) {
     byId("ending").textContent = story.ende;
     setRoute(-1, true);
     if (story.finale_bild) finishFallbackImg.src = story.finale_bild;
+    zeigeTeller(finishFallbackImg, story.finale_teller, story.finale_zahlen ?? []);
     setStageMedia(finishVideo, finishFallbackImg, story.finale_video);
     if (visualMika()) {
       const finale = byId("mika-finale");

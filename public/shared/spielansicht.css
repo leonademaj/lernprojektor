@@ -467,3 +467,38 @@ body.fino.spielansicht #untertitel:not(:empty) { display: none; }
   .fino.spielansicht #zaehlbild .tier.breit { width: clamp(120px, 19vmin, 250px); }
   .fino.spielansicht #zaehlbild .reihe5 { gap: .5rem; }
 }
+
+/* Zahlen auf den Holztellern im Bild (Nora) */
+.spielansicht .teller-ebene { position: absolute; container-type: size; pointer-events: none; z-index: 2; }
+.spielansicht .teller-ebene[hidden] { display: none; }
+.spielansicht .teller {
+  position: absolute; transform: translate(-50%, -50%); aspect-ratio: 1;
+  display: grid; place-items: center; border-radius: 50%;
+  font: 800 1em/1 Georgia, "Trebuchet MS", serif; color: #4a2713;
+  text-shadow: 0 1px 0 #fff8, 0 0 .18em #fff6; font-variant-numeric: tabular-nums;
+}
+.spielansicht .teller-frage { color: #b3541e; animation: teller-puls 1.6s ease-in-out infinite; }
+.spielansicht .teller-ergebnis { color: #1f6b3a; }
+.spielansicht .teller-schritt {
+  position: absolute; transform: translate(-50%, -50%); padding: .1em .45em; border-radius: 999px;
+  background: #fff9e9ee; color: #3c655b; font: 800 2.3cqw/1.2 system-ui, sans-serif;
+  box-shadow: 0 2px 8px #0004;
+}
+@keyframes teller-puls { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .spielansicht .teller-frage { animation: none; } }
+
+/* Aufgabenkarte in einer Ecke, wenn Schilder im Bild bedient werden müssen (Nora) */
+@media (orientation: landscape) {
+  body.spielansicht #game[data-karte]:not([data-karte=""]) .hero-copy {
+    width: min(41vw, 800px);
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: var(--abstand);
+  }
+  body.spielansicht #game[data-karte~="schmal"]:not([data-karte=""]) .hero-copy { width: min(32vw, 620px); }
+  body.spielansicht #game[data-karte] .hero-copy > * { grid-column: 1; }
+  body.spielansicht #game[data-karte~="rechts"] .hero-copy { justify-self: end; }
+  body.spielansicht #game[data-karte~="links"] .hero-copy { justify-self: start; }
+  body.spielansicht #game[data-karte~="oben"] .hero-copy { align-self: start; margin-top: clamp(46px, 7vmin, 70px); margin-bottom: 0; }
+  body.spielansicht #game[data-karte] .spiel-fortschritt { display: none; }
+  body.spielansicht #game[data-karte] .spiel-antworten { gap: .35rem; }
+}

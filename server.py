@@ -26,7 +26,7 @@ CONFIG = Path("/etc/lernprojektor/cards.json")
 DATEN = Path(os.environ.get("STATE_DIRECTORY") or ROOT / "daten")
 MODELL = ROOT / "modell-de"
 FELDER = {"modul", "runde", "ereignis", "aufgabe", "versuch", "richtig", "sekunden", "eingabe"}
-MODULE = {"mika", "muster", "fino", "einstieg"}
+MODULE = {"mika", "muster", "fino", "einstieg", "test"}
 DATEI_LOCK = threading.Lock()
 COMMANDS = {*"0123456789", "ok", "delete", "repeat", "demo", "mika", "muster", "einstieg", "home"}
 ANSWER = re.compile(r"answer:(?:[0-9]|[1-9][0-9]|100)")
@@ -71,9 +71,22 @@ def card_config():
     return {uid: pfad for uid, pfad in alle.items() if pfad}
 
 
+SPRECHZEIT = 15  # Sekunden Zuhören nach Druck auf Weiß
+EINSTELLUNGEN = {
+    "lautstaerke": (int, range(10, 101), 100),
+    "eingabe": (str, ("tasten", "mikro"), "tasten"),    # Wie antwortet das Kind?
+    "sprechen": (str, ("taste", "dauer"), "taste"),     # Mikrofon: Weiß halten oder immer offen
+}
+
+
+def einstellungen():
+    gespeichert = lese_json(DATEN / "einstellungen.json")
+    return {name: gespeichert[name] if type(gespeichert.get(name)) is art and gespeichert[name] in erlaubt else standard
+            for name, (art, erlaubt, standard) in EINSTELLUNGEN.items()}
+
+
 def lautstaerke():
-    wert = lese_json(DATEN / "einstellungen.json").get("lautstaerke")
-    return wert if type(wert) is int else 100
+    return einstellungen()["lautstaerke"]
 
 
 class State:
@@ -90,6 +103,49 @@ class State:
         self.commands = deque(maxlen=32)
         self.command_id = 0
         self.ohr = None
+        self.ptt_start, self.ptt_bis = 0.0, 0.0   # Zuhörfenster nach Druck auf Weiß
+        self.offen = None        # (Befehle, Zeitpunkt): was gerade gesagt werden dürfte
+
+    def mikro_mit_taste(self):
+        e = einstellungen()
+        return e["eingabe"] == "mikro" and e["sprechen"] == "taste"
+
+    def taste_runter(self, nummer):
+        """Taste gedrückt. Im Mikrofon-Modus startet Weiß das Zuhören für 15 Sekunden."""
+        if nummer == 5 and self.mikro_mit_taste():
+            self.ptt_start = time.monotonic()
+            self.ptt_bis = self.ptt_start + SPRECHZEIT
+            offen = self.offen
+            if self.ohr is not None and offen and time.monotonic() - offen[1] < 8:
+                self.ohr.hoere(offen[0], bis=self.ptt_bis)
+            return
+        self.push(f"button:{nummer}", button=nummer)
+
+    def taste_hoch(self, nummer):
+        """Loslassen ändert nichts: das Zuhören läuft 15 Sekunden oder bis zur Antwort."""
+
+    @property
+    def ptt(self):
+        """Das Zuhören nach Weiß läuft noch (nicht abgelaufen, noch keine Antwort)."""
+        if time.monotonic() >= self.ptt_bis:
+            return False
+        v = self.ohr.verstanden if self.ohr is not None else None
+        return not (v and v[2] >= self.ptt_start)
+
+    def hoeren(self, befehle):
+        """Die Spielseite meldet, was gerade gesagt werden dürfte (alle paar Sekunden)."""
+        e = einstellungen()
+        self.offen = (befehle, time.monotonic()) if befehle else None
+        if self.ohr is None:
+            return
+        if e["eingabe"] != "mikro" or not befehle:
+            self.ohr.stopp()
+        elif e["sprechen"] == "dauer":
+            self.ohr.hoere(befehle)
+        elif self.ptt:
+            self.ohr.hoere(befehle, bis=self.ptt_bis)
+        else:
+            self.ohr.stopp()
 
     def scan(self, reader, uid=None):
         with self.lock:
@@ -117,6 +173,7 @@ class State:
             self.commands.append((now, self.command_id, command))
 
     def status(self):
+        e = einstellungen()
         with self.lock:
             return {
                 "boot": self.boot,
@@ -127,9 +184,13 @@ class State:
                 "lastButton": self.last_button,
                 "sprache": self.ohr is not None,
                 "hoert": self.ohr is not None and self.ohr.hoert,
+                "eingabe": e["eingabe"],
+                "sprechen": e["sprechen"],
+                "ptt": self.ptt,
+                "sprechbereit": bool(self.offen and time.monotonic() - self.offen[1] < 8),
                 "mikrofonFehler": self.ohr is not None and self.ohr.gestoert_bis > 0,
                 "verstanden": self.verstanden(),
-                "lautstaerke": lautstaerke(),
+                "lautstaerke": e["lautstaerke"],
                 "commandId": self.command_id,
                 "commands": [[seq, cmd] for at, seq, cmd in self.commands
                              if time.monotonic() - at < 4],
@@ -224,16 +285,18 @@ def setup_buttons(state):
         pins = tasten_pins()
 
         def pressed(_chip, gpio, level, _timestamp):
+            number = pins[gpio]
             if level == 0:
-                number = pins[gpio]
-                state.push(f"button:{number}", button=number)
+                state.taste_runter(number)
+            elif level == 1:
+                state.taste_hoch(number)
 
         handle = open_rp1(lgpio)
         for pin in pins:
-            lgpio.gpio_claim_alert(handle, pin, lgpio.FALLING_EDGE, lgpio.SET_PULL_UP)
+            lgpio.gpio_claim_alert(handle, pin, lgpio.BOTH_EDGES, lgpio.SET_PULL_UP)
             lgpio.gpio_set_debounce_micros(handle, pin, 50_000)
         for pin in pins:
-            callbacks.append(lgpio.callback(handle, pin, lgpio.FALLING_EDGE, pressed))
+            callbacks.append(lgpio.callback(handle, pin, lgpio.BOTH_EDGES, pressed))
         state.gpio = "ready"
         belegung = ", ".join(f"{taste}={gpio}" for gpio, taste in sorted(pins.items(), key=lambda p: p[1]))
         print(f"GPIO-Tasten bereit: {belegung} (BCM)", flush=True)
@@ -460,8 +523,7 @@ class Handler(SimpleHTTPRequestHandler):
                 befehle = sprache.aufgabe(zahlen)
             else:
                 return False
-            if self.state.ohr is not None:
-                self.state.ohr.hoere(befehle)
+            self.state.hoeren(befehle)
             return True
         if self.path == "/api/karte":
             # Nur die gerade aufliegende Karte lässt sich ändern.
@@ -473,11 +535,11 @@ class Handler(SimpleHTTPRequestHandler):
             ordne_karte(karte["uid"], modul)
             return True
         if self.path == "/api/einstellungen":
-            wert = daten.get("lautstaerke")
-            if set(daten) != {"lautstaerke"} or type(wert) is not int or not 10 <= wert <= 100:
+            if not daten or any(name not in EINSTELLUNGEN or type(wert) is not EINSTELLUNGEN[name][0]
+                                or wert not in EINSTELLUNGEN[name][1] for name, wert in daten.items()):
                 return False
             with DATEI_LOCK:
-                schreibe_json("einstellungen.json", daten)
+                schreibe_json("einstellungen.json", {**lese_json(DATEN / "einstellungen.json"), **daten})
             return True
         command = daten.get("command")
         if not isinstance(command, str) or (command not in COMMANDS and not ANSWER.fullmatch(command)):

@@ -41,7 +41,7 @@ def aufnahme_mit_mikrofon():
     return [*AUFNAHME[:1], "-D", geraet, *AUFNAHME[1:]] if geraet else AUFNAHME
 # Wort -> Befehl an die Spielseite
 START = {"mika": "mika", "fino": "demo", "nora": "muster", "grün": "mika", "blau": "demo", "gelb": "muster"}
-SONSTIGE = {"wiederholen": "repeat", "noch mal": "repeat", "noch einmal": "repeat", "hauptmenü": "home"}
+SONSTIGE = {"wiederholen": "repeat", "noch mal": "repeat", "noch einmal": "repeat", "hauptmenü": "home", "menü": "button:5"}
 EINER = ("null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn "
          "vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn").split()
 ZEHNER = "zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig".split()
@@ -85,8 +85,9 @@ class Ohr:
         self.befehle, self.ende = {}, 0
         self.gestoert_bis = 0  # nach einem Mikrofonfehler kurz Ruhe geben
         self.verstanden = None  # (Nummer, Anzeigetext, Zeitpunkt)
+        self.final = False      # Sprechtaste losgelassen: Rest der Aufnahme noch auswerten
 
-    def hoere(self, befehle):
+    def hoere(self, befehle, bis=None):
         """Zuhören beginnen oder verlängern; ohne Befehle endet es.
 
         Die Spielseite meldet sich alle paar Sekunden. Bleibt sie stumm (Seite weg,
@@ -95,7 +96,9 @@ class Ohr:
         with self.lock:
             if befehle and time.monotonic() < self.gestoert_bis:
                 return
-            self.ende = time.monotonic() + self.dauer
+            if befehle:
+                self.final = False
+            self.ende = bis if bis else time.monotonic() + self.dauer
             if befehle and self.hoert and befehle == self.befehle:
                 return
             self.befehle = befehle
@@ -107,28 +110,44 @@ class Ohr:
     def stopp(self):
         self.hoere({})
 
+    def loslassen(self):
+        """Sprechtaste losgelassen: noch kurz zuhören, dann das Gesagte auswerten."""
+        with self.lock:
+            if self.hoert:
+                self.ende = time.monotonic() + 1.2
+                self.final = True
+
     def _lauf(self, nummer, befehle):
         prozess = None
         try:
             erkenner = self.erkenner(list(befehle))
             prozess = subprocess.Popen(self.aufnahme() if callable(self.aufnahme) else self.aufnahme, stdout=subprocess.PIPE)
+            def pruefe(wort):
+                befehl = befehle.get(wort)
+                if not befehl:
+                    return False
+                with self.lock:
+                    # Eine Taste oder ein neuer Durchgang war schneller: verwerfen.
+                    if nummer == self.durchgang:
+                        self.durchgang += 1
+                        self.hoert = False
+                        self.verstanden = (self.durchgang, anzeige(wort, befehl), time.monotonic())
+                        self.melde(befehl)
+                return True
+
+            erledigt = False
             while nummer == self.durchgang and time.monotonic() < self.ende:
                 block = prozess.stdout.read(4000)
                 if not block:
                     raise OSError("Das Mikrofon liefert keinen Ton")
                 self.gestoert_bis = 0
                 if erkenner.AcceptWaveform(block):
-                    wort = json.loads(erkenner.Result()).get("text", "")
-                    befehl = befehle.get(wort)
-                    if befehl:
-                        with self.lock:
-                            # Eine Taste oder ein neuer Durchgang war schneller: verwerfen.
-                            if nummer == self.durchgang:
-                                self.durchgang += 1
-                                self.hoert = False
-                                self.verstanden = (self.durchgang, anzeige(wort, befehl), time.monotonic())
-                                self.melde(befehl)
+                    erledigt = pruefe(json.loads(erkenner.Result()).get("text", ""))
+                    if erledigt:
                         break
+            abschluss = getattr(erkenner, "FinalResult", None)
+            if not erledigt and nummer == self.durchgang and self.final and abschluss:
+                pruefe(json.loads(abschluss()).get("text", ""))
         except Exception as fehler:
             if nummer == self.durchgang:
                 self.gestoert_bis = time.monotonic() + 30
