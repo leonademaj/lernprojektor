@@ -107,15 +107,9 @@ export function paintMika(canvas, task, phase = "question") {
     const brown = "#d4a165";
 
     switch (task.darstellung) {
+      // Hafen-Aufgaben: Bild zeigt nur die Szene, das Material steht auf der Aufgabenkarte
       case "hafen-dazu":
-        ten(context, 500, 399, 27);
-        singles(context, 680, 426, result ? task.a + task.b - 10 : task.a - 10, 28);
-        if (!result && !material) singles(context, 222, 429, task.b, 28);
-        break;
       case "hafen-weg":
-        ten(context, 500, 399, 27);
-        singles(context, 680, 426, (material ? task.a : task.a - task.b) - 10, 28);
-        if (!material) singles(context, 250, 411, task.b, 26);
         break;
       // Steg-Szenen: Seile liegen auf dem Tisch (x 160-600, y 380-440)
       case "seil-weg":

@@ -401,7 +401,7 @@ body.fino.spielansicht #untertitel:not(:empty) { display: none; }
     overflow: visible;
     border: 0;
     border-radius: 20px;
-    background: rgba(255, 249, 233, .95);
+    background: rgba(255, 249, 233, .985);
     box-shadow: 0 12px 44px rgba(0, 0, 0, .42);
   }
 
@@ -495,10 +495,27 @@ body.fino.spielansicht #untertitel:not(:empty) { display: none; }
     margin-inline: var(--abstand);
   }
   body.spielansicht #game[data-karte~="schmal"]:not([data-karte=""]) .hero-copy { width: min(32vw, 620px); }
-  body.spielansicht #game[data-karte] .hero-copy > * { grid-column: 1; }
+  body.spielansicht #game[data-karte]:not([data-karte=""]) .hero-copy > * { grid-column: 1; }
   body.spielansicht #game[data-karte~="rechts"] .hero-copy { justify-self: end; }
   body.spielansicht #game[data-karte~="links"] .hero-copy { justify-self: start; }
   body.spielansicht #game[data-karte~="oben"] .hero-copy { align-self: start; margin-top: clamp(46px, 7vmin, 70px); margin-bottom: 0; }
-  body.spielansicht #game[data-karte] .spiel-fortschritt { display: none; }
-  body.spielansicht #game[data-karte] .spiel-antworten { gap: .35rem; }
+  body.spielansicht #game[data-karte]:not([data-karte=""]) .spiel-fortschritt { display: none; }
+  body.spielansicht #game[data-karte]:not([data-karte=""]) .spiel-antworten { gap: .35rem; }
+}
+
+/* Bühne im festen Format 16:9: Bild, Einblendungen und Aufgabenkarte bleiben auf jedem Beamer
+   (16:9, 16:10, 4:3) zueinander am selben Platz. Übrige Fläche bleibt dunkel. */
+@media (orientation: landscape) {
+  body.spielansicht .hero,
+  .fino.spielansicht main {
+    position: fixed;
+    inset: auto;
+    left: 50%;
+    top: 50%;
+    width: min(100vw, 177.78dvh);
+    height: min(100dvh, 56.25vw);
+    min-height: 0;
+    transform: translate(-50%, -50%);
+    overflow: hidden;
+  }
 }

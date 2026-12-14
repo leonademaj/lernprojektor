@@ -12,7 +12,7 @@
       12,
       13
     ],
-    "bild": "./lichtsteine/mika-1.webp",
+    "bild": "./lichtsteine/mika-start.webp",
     "ergebnis": "Jetzt sind 14 Lichtsteine im Boot.",
     "darstellung": "hafen-dazu"
   },
@@ -29,9 +29,9 @@
       14,
       16
     ],
-    "bild": "./lichtsteine/mika-2.webp",
+    "bild": "./lichtsteine/mika-start.webp",
     "uebergang": {
-      "bild": "./lichtsteine/mika-3.webp",
+      "bild": "./lichtsteine/mika-start.webp",
       "text": "Mika winkt. Das Boot legt ab."
     },
     "ergebnis": "Mit 12 Lichtsteinen fährt Mika los.",
