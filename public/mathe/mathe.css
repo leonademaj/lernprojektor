@@ -11,3 +11,6 @@
 .mathe .choice small { font-size: clamp(.8rem, 1.8vmin, 1.05rem); opacity: .85; }
 .mathe .leer { margin-top: 2rem; font-size: clamp(1.2rem, 3vmin, 2rem); }
 .mathe .tastenhinweis { margin-top: 1.2rem; font-size: clamp(.85rem, 2vmin, 1.2rem); opacity: .75; }
+
+.himmel { color: #f4c54f; font-weight: 800; min-height: 0; margin: .2rem 0 .6rem; }
+.sternzeile { color: #f4c54f; letter-spacing: .15em; font-size: clamp(1.2rem, 3vmin, 1.8rem) !important; }

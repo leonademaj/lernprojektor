@@ -73,8 +73,33 @@ window.lern = (() => {
       else delete alle[name];
       schreiben("lern:stand", alle);
     },
+    // Sternenbuch: bleibt dauerhaft, zählt den besten Durchlauf je Geschichte.
+    sterneMerken(name, sterne, von) {
+      if (!(von >= 1 && sterne >= 0)) return Promise.resolve();
+      sterne = Math.min(sterne, von);
+      if (window.projektorLokal) return sende("/api/sterne", { modul: name, sterne, von });
+      const alle = lesen("lern:sterne", {});
+      const alt = alle[name] || {};
+      alle[name] = { beste: alt.von === von ? Math.max(sterne, alt.beste || 0) : sterne, von, mal: (alt.mal || 0) + 1 };
+      schreiben("lern:sterne", alle);
+      return Promise.resolve();
+    },
+    sterneLesen: () => window.projektorLokal ? hole("/api/sterne", {}) : Promise.resolve(lesen("lern:sterne", {})),
     eintraege: () => window.projektorLokal ? hole("/api/protokoll", []) : Promise.resolve(lesen("lern:protokoll", [])),
     loeschen: () => window.projektorLokal ? sende("/api/protokoll", { loeschen: true })
       : Promise.resolve(schreiben("lern:protokoll", [])),
   };
+})();
+
+// Sternenbuch: je Geschichte bis zu drei Sterne nach dem besten Durchlauf, dazu ein Sternenhimmel als Summe.
+// 1 Stern = geschafft, 2 Sterne = fast alles gleich richtig, 3 Sterne = (fast) alles gleich richtig.
+window.sterneBuch = (() => {
+  const stufe = (e) => {
+    if (!e || !(e.von >= 1)) return 0;
+    const anteil = e.beste / e.von;
+    return anteil >= 0.9 ? 3 : anteil >= 0.6 ? 2 : 1;
+  };
+  const zeile = (e) => { const n = stufe(e); return "★".repeat(n) + "☆".repeat(3 - n); };
+  const himmel = (alle) => Object.values(alle || {}).reduce((s, e) => s + stufe(e), 0);
+  return { stufe, zeile, himmel };
 })();

@@ -221,6 +221,26 @@ def lese_stand():
     return lese_json(DATEN / "stand.json")
 
 
+def lese_sterne():
+    return lese_json(DATEN / "sterne.json")
+
+
+def speichere_sterne(daten):
+    """Sternenbuch: pro Geschichte bester Stand und Anzahl Durchläufe. Keine Namen, nur Zahlen."""
+    modul, sterne, von = daten.get("modul"), daten.get("sterne"), daten.get("von")
+    if modul not in module() or set(daten) - {"modul", "sterne", "von"}:
+        return False
+    if not all(type(x) is int for x in (sterne, von)) or not 1 <= von <= 200 or not 0 <= sterne <= von:
+        return False
+    with DATEI_LOCK:
+        alle = lese_sterne()
+        alt = alle.get(modul) if isinstance(alle.get(modul), dict) else {}
+        alle[modul] = {"beste": max(sterne, alt.get("beste", 0)) if alt.get("von") == von else sterne,
+                       "von": von, "mal": alt.get("mal", 0) + 1, "zeit": int(time.time())}
+        schreibe_json("sterne.json", alle)
+    return True
+
+
 def lese_protokoll():
     eintraege = []
     try:
@@ -467,8 +487,8 @@ class Handler(SimpleHTTPRequestHandler):
             self.wfile.write(data)
         elif path == "/api/status":
             self.json_reply(self.state.status())
-        elif path in ("/api/protokoll", "/api/stand"):
-            self.json_reply(lese_protokoll() if path == "/api/protokoll" else lese_stand())
+        elif path in ("/api/protokoll", "/api/stand", "/api/sterne"):
+            self.json_reply(lese_protokoll() if path == "/api/protokoll" else lese_stand() if path == "/api/stand" else lese_sterne())
         elif path == "/api/karten":
             self.json_reply(card_config())
         elif path == "/api/audio":
@@ -521,7 +541,7 @@ class Handler(SimpleHTTPRequestHandler):
             AUDIO_SLOT.release()
 
     def do_POST(self):
-        if self.path not in tuple(f"/api/{name}" for name in ("input", "protokoll", "stand", "hoeren", "karte", "einstellungen", "fehlt")):
+        if self.path not in tuple(f"/api/{name}" for name in ("input", "protokoll", "stand", "sterne", "hoeren", "karte", "einstellungen", "fehlt")):
             self.send_error(404)
             return
         origin = self.headers.get("Origin")
@@ -549,6 +569,8 @@ class Handler(SimpleHTTPRequestHandler):
             return schreibe_protokoll(daten)
         if self.path == "/api/stand":
             return speichere_stand(daten)
+        if self.path == "/api/sterne":
+            return speichere_sterne(daten)
         if self.path == "/api/hoeren":
             zahlen = daten.get("zahlen")
             if daten == {"start": True}:
@@ -583,7 +605,7 @@ class Handler(SimpleHTTPRequestHandler):
         return True
 
     def log_message(self, fmt, *args):
-        if self.path not in ("/api/status", "/api/hoeren", "/api/protokoll", "/api/stand"):
+        if self.path not in ("/api/status", "/api/hoeren", "/api/protokoll", "/api/stand", "/api/sterne"):
             super().log_message(fmt, *args)
 
 

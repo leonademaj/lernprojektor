@@ -236,3 +236,10 @@ if (!window.projektorLokal && new URLSearchParams(location.search).has("nfc-test
   }
   document.querySelector("main").append(leiste);
 }
+
+window.lern.sterneLesen().then(alle => {
+  const summe = window.sterneBuch.himmel(alle), h = document.querySelector("#himmel");
+  if (!h || !summe) return;
+  h.textContent = `✦ Dein Sternenhimmel: ${summe} ${summe === 1 ? "Stern" : "Sterne"}`;
+  h.hidden = false;
+});

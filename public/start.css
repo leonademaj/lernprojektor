@@ -46,3 +46,4 @@ button:focus-visible, a:focus-visible { outline: 3px solid #6be4db; outline-offs
 .path-home .pfade { grid-template-columns: minmax(0, 28rem); justify-content: center; }
 .path-home #mathe { padding: 1.1rem 1.2rem 1.4rem; text-align: left; }
 .path-home #mathe strong { font-size: clamp(1.6rem, 5vmin, 3rem); }
+.himmel { color: #f4c54f; font-weight: 800; min-height: 0; margin: .2rem 0; font-size: clamp(1.2rem, 3.4vmin, 2rem); }

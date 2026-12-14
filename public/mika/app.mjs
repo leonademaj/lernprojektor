@@ -718,6 +718,9 @@ function goNext(ueberspringen = false) {
     chapterVideo.pause();
     finish.hidden = false;
     byId("final-stars").textContent = `✦ ${starCount(round.stars)} gesammelt`;
+    const buchEintrag = { beste: round.stars, von: tasks.length };
+    byId("final-stars").textContent += ` · ${window.sterneBuch?.zeile(buchEintrag) ?? ""}`;
+    window.lern.sterneMerken(modul, round.stars, tasks.length);
     byId("ending").textContent = story.ende;
     setRoute(-1, true);
     if (story.finale_bild) finishFallbackImg.src = story.finale_bild;

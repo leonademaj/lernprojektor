@@ -71,6 +71,15 @@ class Dienst(unittest.TestCase):
         self.assertEqual(self.sende("/api/protokoll", {"loeschen": True}), 200)
         self.assertEqual(self.hole("/api/protokoll"), [])
 
+    def test_sternenbuch(self):
+        self.assertEqual(self.sende("/api/sterne", {"modul": "fino", "sterne": 5, "von": 10}), 200)
+        self.assertEqual(self.sende("/api/sterne", {"modul": "fino", "sterne": 3, "von": 10}), 200)  # schlechter: bleibt bei 5
+        e = self.hole("/api/sterne")["fino"]
+        self.assertEqual((e["beste"], e["von"], e["mal"]), (5, 10, 2))
+        self.assertEqual(self.sende("/api/sterne", {"modul": "fino", "sterne": 11, "von": 10}), 400)
+        self.assertEqual(self.sende("/api/sterne", {"modul": "../x", "sterne": 1, "von": 2}), 400)
+        self.assertEqual(self.sende("/api/sterne", {"modul": "fino", "sterne": 1, "von": 2, "name": "x"}), 400)
+
     def test_spielstand(self):
         self.assertEqual(self.sende("/api/stand", {"modul": "fino", "stand": {"nr": 2}}), 200)
         self.assertEqual(self.hole("/api/stand"), {"fino": {"nr": 2}})

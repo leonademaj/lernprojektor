@@ -521,6 +521,11 @@ function zeigeEnde() {
   const abgebrochen = S.log.some(e => e.grund === "abgebrochen");
   document.getElementById("endeTitel").textContent = projektion && !abgebrochen
     ? (EP.endeTitel || "Geschafft! " + EP.titel) : (abgebrochen ? "Abgebrochen" : "Episode beendet") + " · " + S.kind;
+  if (projektion && !abgebrochen && erste.length) {
+    window.lern.sterneMerken(MODUL, sofort.length, erste.length);
+    const buch = { beste: sofort.length, von: erste.length };
+    document.getElementById("endeTitel").textContent += "  " + window.sterneBuch.zeile(buch);
+  }
   document.getElementById("endeZahlen").innerHTML =
     `<div class="zahl"><b>${(dauer / 60).toFixed(1).replace(".", ",")}</b><span>Minuten</span></div>` +
     `<div class="zahl"><b>${sofort.length}/${erste.length}</b><span>sofort richtig</span></div>` +

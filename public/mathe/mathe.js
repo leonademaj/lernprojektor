@@ -3,7 +3,7 @@ const SEITE = 4;                     // so viele Felder (Dreieck, Viereck, Kreis
 const FARBEN = ["green", "orange", "red", "yellow"];
 const NAMEN = ["▲ Grün", "■ Orange", "● Rot", "★ Gelb"];
 const el = id => document.getElementById(id);
-let katalog, programm, thema = null, seite = 0, wechsel = false;
+let sterne = {}, katalog, programm, thema = null, seite = 0, wechsel = false;
 
 function oeffne(url) {
   if (wechsel) return;
@@ -35,6 +35,9 @@ function zeige() {
   el("pfad").textContent = thema ? `${programm.titel} · ${thema.titel}` : programm.titel;
   el("titel").textContent = thema ? "Welche Geschichte?" : "Was möchtest du üben?";
   el("unter").textContent = thema ? thema.lehrplan : "Wähle ein Themengebiet";
+  const summe = window.sterneBuch.himmel(sterne);
+  el("himmel").hidden = !summe;
+  el("himmel").textContent = `✦ Dein Sternenhimmel: ${summe} ${summe === 1 ? "Stern" : "Sterne"}`;
   const box = el("auswahl");
   box.replaceChildren();
   if (!sichtbar.length) {
@@ -69,7 +72,11 @@ function zeige() {
       sub.textContent = e.g.untertitel;
       const klein = document.createElement("small");
       klein.textContent = `${e.g.figur} · ${e.g.aufgaben} Aufgaben`;
-      a.append(nummer, bild, titel, sub, klein);
+      const buch = document.createElement("span");
+      buch.className = "sternzeile";
+      buch.textContent = window.sterneBuch.zeile(sterne[e.g.id]);
+      buch.setAttribute("aria-label", `${window.sterneBuch.stufe(sterne[e.g.id])} von 3 Sternen`);
+      a.append(nummer, bild, titel, sub, buch, klein);
     }
     box.append(a);
   });
@@ -113,6 +120,7 @@ async function lade() {
   try { gemerkt = sessionStorage.getItem("mathe-thema"); } catch {}
   thema = programm.themengebiete.find(t => t.id === gemerkt) || null;
   zeige();
+  window.lern.sterneLesen().then(alle => { sterne = alle || {}; zeige(); });
 }
 
 beobachteProjektor({
