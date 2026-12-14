@@ -45,11 +45,11 @@ let fails=0; const ok=(c,t)=>{console.log((c?'OK   ':'FEHL ')+t); if(!c)fails++}
   // Lernkarte auf der Erwachsenenseite zuordnen
   await ctl('card/CCCCCCCC');await sleep(2600);
   ok((await p.textContent('#karte')).includes('noch nicht zugeordnet'),'Karte: neue Karte wird angezeigt');
-  await p.click('#zuordnen [data-modul="muster"]');await sleep(800);
-  ok((await p.textContent('#karte')).includes('startet Nora'),'Karte: auf der Erwachsenenseite zugeordnet');
+  await p.click('#zuordnen [data-modul="mathe2"]');await sleep(800);
+  ok((await p.textContent('#karte')).includes('startet Mathe 2. Klasse'),'Karte: auf der Erwachsenenseite zugeordnet');
   await p.screenshot({path:`${S}/erwachsene-karte.png`,fullPage:true});
   await ctl('card/');await sleep(500);await p.goto(P+'/');await sleep(900);await ctl('card/CCCCCCCC');await sleep(1800);
-  ok(path()==='/muster/','Karte: neu zugeordnete Karte startet Nora');
+  ok(path()==='/mathe/','Karte: neu zugeordnete Karte öffnet das Mathe-Menü');
   await ctl('card/');await sleep(500);
   await p.goto(P+'/erwachsene.html');await sleep(1000);await ctl('card/CCCCCCCC');await sleep(2600);
   await p.click('#zuordnen [data-modul=""]');await sleep(800);
@@ -67,14 +67,16 @@ let fails=0; const ok=(c,t)=>{console.log((c?'OK   ':'FEHL ')+t); if(!c)fails++}
 
   ok(zuHoch.size===0,'Aufgabenspalte passt bei 1024x768, 1280x720, 1920x1080 '+[...zuHoch].join(', '));
   await ctl('einstellung/eingabe/mikro');await ctl('einstellung/sprechen/dauer');
-  for(const [n,ziel,name,ruf] of [[1,'/mika/','mika','mika'],[3,'/fino/','fino','blau'],[4,'/muster/','nora','nora']]){
+  for(const [n,ziel,name,ruf,id] of [[1,'/mika/','mika','mathe','mika'],[3,'/fino/','fino','fino','fino'],[4,'/muster/','nora','nora','muster']]){
    await p.goto(P+'/');await sleep(1500);
    ok((await api('/api/status')).hoert,name+': Startbildschirm hört zu');
    await sage('banane');ok(path()==='/',name+': Unklares startet nichts');
-   await sage(ruf);await sleep(800);
-   ok(path()===ziel,name+`: "${ruf}" startet das Abenteuer`);
+   await sage(ruf);await sleep(1200);
+   ok(path()==='/mathe/',name+`: "${ruf}" führt ins Mathe-Menü`);
+   await startGeschichte(id);
+   ok(path()===ziel,name+': Menü startet die Geschichte');
    ok(await offen(),name+': Dienst hört bei offener Aufgabe zu');
-   ok(await p.$('#hoert:visible')!==null,name+': Zeichen "Ich höre zu"');
+   ok(await bis(()=>{const e=document.querySelector('#hoert');return e&&e.getClientRects().length>0},3000)!==null,name+': Zeichen "Ich höre zu"');
    const vor=await p.evaluate(nummer);
    await sage('banane');await sage('wiederholen');
    ok(await p.evaluate(nummer)===vor&&await offen(),name+': Unklares lässt die Aufgabe offen, "wiederholen" liest neu vor');
@@ -89,20 +91,30 @@ let fails=0; const ok=(c,t)=>{console.log((c?'OK   ':'FEHL ')+t); if(!c)fails++}
    await press(5);await offen();
    await ctl('sage/'+encodeURIComponent('hauptmenü'));await sleep(1500);
    ok(path()==='/',name+': "hauptmenü" führt zum Start');
-   await press(n);await sleep(2500);
+   await startGeschichte(id);await sleep(1000);
    const knopf=await p.evaluate(()=>document.querySelector('#start, #los')&&[...document.querySelectorAll('#start, #los, #von-vorn')].filter(e=>e.tagName==='BUTTON'&&e.getClientRects().length).map(e=>e.textContent.trim()).join(' | '));
    ok(/Weiter/.test(knopf)&&/Von vorn/.test(knopf),name+': Angebot nach Neustart: '+knopf);
    await p.screenshot({path:`${S}/${name}-fortsetzen.png`});
    await press(1);await offen();
    ok(await p.evaluate(nummer)==='2',name+': Grün spielt bei Aufgabe 2 weiter');
    await p.screenshot({path:`${S}/${name}-weitergespielt.png`});
-   await menu();await press(n);await sleep(2500);await press(4);await offen();
+   await menu();await startGeschichte(id);await sleep(1500);await press(4);await offen();
    ok(await p.evaluate(nummer)==='1'&&!(await api('/api/stand'))[name==='nora'?'muster':name],name+': Gelb beginnt von vorn');
    await menu();
   }
   await ctl('einstellung/eingabe/tasten');
  }
  const path=()=>new URL(p.url()).pathname;
+ const THEMA={mika:[2,'Plus und Minus'],fino:[3,'Einmaleins'],muster:[1,'Zählen']};
+ // Vom Start oder aus dem Mathe-Menü zur Geschichte, nur mit den Farbtasten
+ const startGeschichte=async id=>{
+  if(path()==='/'){await press(1);await sleep(1200)}
+  if(path()==='/mathe/'){
+   const titel=await p.textContent('#titel'),pfad=await p.textContent('#pfad');
+   if(titel.startsWith('Welche')&&!pfad.includes(THEMA[id][1])){await press(5);await sleep(600)}
+   if((await p.textContent('#titel')).startsWith('Was')){await press(THEMA[id][0]);await sleep(800)}
+   await press(1);await sleep(1500)}
+ };
  const menu=async()=>{await press(5);await press(2);await press(2);await sleep(800)};
  await p.goto(P+'/');await sleep(1200);
  ok((await p.textContent('#version'))==='Stand testbau','Startbildschirm zeigt Stand');
@@ -143,18 +155,20 @@ let fails=0; const ok=(c,t)=>{console.log((c?'OK   ':'FEHL ')+t); if(!c)fails++}
  await ctl('card/DDDDDDDD');await sleep(900);
  ok(await p.$('#zuordnung:visible')!==null,'neue Karte: Auswahl am Gerät');
  await p.screenshot({path:`${S}/start-neue-karte.png`});
- await press(3);ok(path()==='/'&&(await p.textContent('#zuordnung')).includes('Gespeichert'),'neue Karte: Blau speichert Fino, startet noch nichts');
+ await press(1);ok(path()==='/'&&(await p.textContent('#zuordnung')).includes('Gespeichert'),'neue Karte: Grün speichert Mathe 2. Klasse, startet noch nichts');
  await ctl('card/');await sleep(1000);await ctl('card/DDDDDDDD');await sleep(1800);
- ok(path()==='/fino/','zugeordnete Karte startet Fino');
+ ok(path()==='/mathe/','zugeordnete Karte öffnet das Mathe-Menü');
  await p.goto(P+'/');await sleep(1500);ok(path()==='/','liegende Karte startet nach Rückkehr nicht erneut');
  await press(5);ok((await p.textContent('#zuordnung')).includes('neu zuordnen'),'Weiß: liegende Karte neu zuordnen');
  await press(2);await ctl('card/');await sleep(1000);await ctl('card/DDDDDDDD');await sleep(1200);
  ok(path()==='/'&&(await p.textContent('#zuordnung')).includes('Neue Lernkarte'),'Rot: Zuordnung entfernt');
  await press(5);await sleep(900);ok(await p.$('#zuordnung:visible')===null,'Weiß: Auswahl abgebrochen');
  await ctl('card/');await sleep(1000);
- if(process.argv[2]!=='runden') for(const [uid,ziel,name] of [['AAAAAAA1','/mika/','mika'],['AAAAAAA2','/fino/','fino'],['AAAAAAA3','/muster/','nora']]){
+ if(process.argv[2]!=='runden') for(const [uid,ziel,name,id] of [['AAAAAAA1','/mika/','mika','mika'],['AAAAAAA2','/fino/','fino','fino'],['AAAAAAA3','/muster/','nora','muster']]){
   await ctl('card/'+uid);await sleep(2500);
-  ok(path()===ziel,name+': Karte startet das Abenteuer');
+  ok(path()==='/mathe/',name+': Figur öffnet das Mathe-Menü');
+  await startGeschichte(id);
+  ok(path()===ziel,name+': Menü startet das Abenteuer');
   await p.screenshot({path:`${S}/${name}-erzaehlen.png`});
   const sicht=await p.evaluate(()=>{const v=e=>e&&e.getClientRects().length>0;return {text:v(document.querySelector('#intro .hero-copy'))||v(document.querySelector('#fino-erzaehlung'))||v(document.querySelector('#untertitel')),
     laeuft:!document.querySelector('#start:not([hidden]) #los')&&(document.body.classList.contains('erzaehlt')||!!document.querySelector('#fino-ton'))}});
@@ -162,13 +176,13 @@ let fails=0; const ok=(c,t)=>{console.log((c?'OK   ':'FEHL ')+t); if(!c)fails++}
   await ctl('card/');await sleep(500);await ctl('card/AAAAAAA2');await sleep(900);
   ok(path()===ziel,name+': Karte während des Spiels unterbricht nicht');
   await menu(); await sleep(900);
-  ok(path()==='/',name+': Weiß, Rot, Rot führt ins Menü; liegende Karte startet nicht erneut');
+  ok(path()==='/mathe/',name+': Weiß, Orange, Orange führt zurück zur Auswahl; liegende Karte startet nicht erneut');
   await ctl('card/');await sleep(600);
  }
  // komplette Runden nur mit den Tastern
  await p.evaluate(()=>localStorage.schnell=1);
- for(const [n,ziel,name] of [[1,'/mika/','mika'],[3,'/fino/','fino'],[4,'/muster/','nora']]){
-  await press(n);await sleep(1200);ok(path()===ziel,name+': Taste startet');
+ for(const [n,ziel,name,id] of [[1,'/mika/','mika','mika'],[3,'/fino/','fino','fino'],[4,'/muster/','nora','muster']]){
+  await startGeschichte(id);ok(path()===ziel,name+': Tasten starten die Geschichte');
   if(name==='fino'&&await p.$('#los:visible'))await press(1);
   let count=0,last='',review=false,gepr=false;const t0=Date.now();
   while(Date.now()-t0<300000){
@@ -194,7 +208,35 @@ let fails=0; const ok=(c,t)=>{console.log((c?'OK   ':'FEHL ')+t); if(!c)fails++}
    await sleep(400);
   }
   ok(count===(name==='fino'?10:6),`${name}: ${count} Aufgaben bis zum Finale`);
-  await sleep(800);await press(1);await sleep(800);ok(path()==='/',name+': Grün im Finale führt ins Menü');
+  await sleep(800);await press(1);await sleep(800);ok(path()==='/mathe/',name+': Grün im Finale führt zurück zur Auswahl');
+ }
+ // Auswahlstruktur und importierte Geschichte
+ await p.goto(P+'/');await sleep(1200);await p.evaluate(()=>sessionStorage.removeItem('mathe-thema'));
+ ok((await p.textContent('#figur')).includes('Figur'),'Start: Aufforderung, eine Figur aufzustellen');
+ await press(1);await sleep(1500);
+ const kacheln=async()=>p.$$eval('#auswahl .choice',e=>e.map(x=>x.textContent));
+ let k=await kacheln();
+ ok(path()==='/mathe/'&&k.length===3&&/Zählen/.test(k[0])&&/Plus und Minus/.test(k[1])&&/Einmaleins/.test(k[2]),'Mathe-Menü: drei belegte Themengebiete nach Lehrplan');
+ await p.screenshot({path:`${S}/mathe-themen.png`});
+ const import_=(await api('/katalog.json')).geschichten.some(g=>g.id==='beispiel-hafen');
+ await press(2);await sleep(800);k=await kacheln();
+ ok(/Welche Geschichte/.test(await p.textContent('#titel'))&&/Mika/.test(k[0])&&k.length===(import_?2:1),'Themengebiet Plus und Minus zeigt seine Geschichten '+k.length);
+ await p.screenshot({path:`${S}/mathe-geschichten.png`});
+ await press(5);await sleep(600);ok(/Was möchtest/.test(await p.textContent('#titel')),'Weiß: zurück zu den Themengebieten');
+ await press(5);await sleep(1200);ok(path()==='/','Weiß: zurück zum Start');
+ if(import_){
+  await p.goto(P+'/mathe/');await sleep(1000);await p.evaluate(()=>sessionStorage.setItem('mathe-thema','plusminus'));await p.goto(P+'/mathe/');await sleep(1000);
+  await press(2);await sleep(1500);ok(path()==='/inhalte/beispiel-hafen/','importierte Geschichte startet aus dem Menü');
+  await sleep(500);await press(1);
+  let n=0;for(let i=0;i<120;i++){
+   const z=await p.evaluate(()=>{const f=document.querySelector('#finish');if(f&&!f.hidden)return 'fin';const c=document.querySelector('#answer-choices');if(c&&c.getClientRects().length&&![...c.querySelectorAll('button')].every(b=>b.disabled))return 'frage';if(document.querySelector('#continue')?.getClientRects().length)return 'weiter';return ''});
+   if(z==='fin')break;
+   if(z==='frage'){const sol=await loesung();const v=await p.$$eval('#answer-choices button:has(strong)',b=>b.map(x=>+x.querySelector('strong').textContent));await press(v.indexOf(sol)+1);n++}
+   else if(z==='weiter')await press(4);
+   await sleep(500)}
+  ok(n===2&&await p.$('#finish:not([hidden])')!==null,'importierte Geschichte: beide Aufgaben lösbar bis zum Finale ('+n+')');
+  await p.screenshot({path:`${S}/import-ende.png`});
+  await press(1);await sleep(1000);ok(path()==='/mathe/','importierte Geschichte: Finale führt zurück zur Auswahl');
  }
  const log=JSON.parse(await p.evaluate(()=>localStorage.log));
  await zusatz();for(const d of ['/mika/']){const x=log.filter(e=>e[0]===d&&/^ort-|-weiter/.test(e[1]));console.log(d,'Erzählton:',[...new Set(x.map(e=>e[1]+(e[2]?' Vollbild':' GETEILT')))].join(', '));ok(x.some(e=>e[1]==='ort-2.mp3'&&e[2])&&x.some(e=>e[1]==='ort-3.mp3'&&e[2]),d+' Stationen im Vollbild')}

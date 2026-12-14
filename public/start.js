@@ -29,7 +29,7 @@ function schliesseZuordnung() {
 function oeffneZuordnung() {
   zuordnung = aufliegend.uid;
   zeigeZuordnung((aufliegend.url ? "Karte neu zuordnen" : "Neue Lernkarte") +
-    "\n▲ 1 Grün = Mika  ·  ● 3 Rot = Fino  ·  ★ 4 Gelb = Nora\n■ 2 Orange = ohne Abenteuer  ·  5 Weiß = abbrechen");
+    "\n▲ 1 Grün = Mathe · 2. Klasse\n■ 2 Orange = ohne Zuordnung  ·  5 Weiß = abbrechen");
 }
 
 async function speichereKarte(modul) {
@@ -147,7 +147,7 @@ function wählePfad(nummer) {
     return;
   }
   if (zuordnung) {
-    const modul = { 1: "mika", 2: null, 3: "fino", 4: "muster" }[nummer];
+    const modul = { 1: "mathe2", 2: null }[nummer];
     if (nummer === 5) {
       gespeichert = zuordnung;
       schliesseZuordnung();
@@ -163,8 +163,7 @@ function wählePfad(nummer) {
     oeffneEinstellungen();
     return;
   }
-  const pfad = { 1: "mika", 3: "demo", 4: "muster" }[nummer];
-  if (pfad) oeffne(document.getElementById(pfad).href);
+  if (nummer === 1) oeffne(document.getElementById("mathe").href);
 }
 
 function zeigeStatus(daten) {
@@ -192,10 +191,8 @@ beobachteProjektor({
   eingabe(befehl) {
     if (befehl === "einstieg") {
       oeffne("/mika/?runde=einstieg&start=1");
-    } else if (befehl === "demo") {
-      oeffne(document.getElementById("demo").href);
-    } else if (befehl === "mika" || befehl === "muster") {
-      oeffne(document.getElementById(befehl).href);
+    } else if (befehl === "mathe") {
+      oeffne(document.getElementById("mathe").href);
     } else if (/^button:[1-5]$/.test(befehl)) wählePfad(Number(befehl.slice(-1)));
   }
 });
@@ -227,7 +224,7 @@ fetch("/version.txt", { cache: "no-store" })
 if (!window.projektorLokal && new URLSearchParams(location.search).has("nfc-test")) {
   const leiste = document.createElement("p");
   leiste.textContent = "Testkarte auflegen: ";
-  const karten = { Mika: "mika", Fino: "demo", Nora: "muster", Unbekannt: null };
+  const karten = { "Figur (Mathe 2)": "mathe", Unbekannt: null };
   for (const [name, id] of Object.entries(karten)) {
     const taste = document.createElement("button");
     taste.type = "button";

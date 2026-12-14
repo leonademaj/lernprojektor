@@ -1,0 +1,84 @@
+{
+ "programme": [
+  {
+   "id": "mathe2",
+   "titel": "Mathe · 2. Klasse",
+   "kurz": "Mathe 2. Klasse",
+   "fach": "Mathe",
+   "klasse": 2,
+   "themengebiete": [
+    {
+     "id": "zahlen",
+     "titel": "Zählen und Zahlenfolgen",
+     "lehrplan": "1 Zahlen und Operationen · Zählen, Muster, Zahlenraum bis 100",
+     "symbol": "🔢"
+    },
+    {
+     "id": "plusminus",
+     "titel": "Plus und Minus",
+     "lehrplan": "1 Zahlen und Operationen · Addition und Subtraktion, Zehnerübergang",
+     "symbol": "➕"
+    },
+    {
+     "id": "einmaleins",
+     "titel": "Einmaleins",
+     "lehrplan": "1 Zahlen und Operationen · Multiplikation und Division",
+     "symbol": "✖️"
+    },
+    {
+     "id": "groessen",
+     "titel": "Größen und Messen",
+     "lehrplan": "3 Größen und Messen · Länge, Geld, Zeit, Gewicht",
+     "symbol": "📏"
+    },
+    {
+     "id": "form",
+     "titel": "Raum und Form",
+     "lehrplan": "2 Raum und Form · Figuren, Körper, Symmetrie",
+     "symbol": "🔷"
+    },
+    {
+     "id": "daten",
+     "titel": "Daten und Zufall",
+     "lehrplan": "4 Daten und Zufall · Strichliste, Tabelle, Diagramm",
+     "symbol": "📊"
+    }
+   ]
+  }
+ ],
+ "geschichten": [
+  {
+   "id": "mika",
+   "programm": "mathe2",
+   "thema": "plusminus",
+   "titel": "Mika und der Sternenleuchtturm",
+   "untertitel": "Plus und Minus bis 30",
+   "figur": "Mika",
+   "pfad": "/mika/?start=1",
+   "bild": "/mika/lichtsteine/mika-start.webp",
+   "aufgaben": 6
+  },
+  {
+   "id": "fino",
+   "programm": "mathe2",
+   "thema": "einmaleins",
+   "titel": "Fino und Pip",
+   "untertitel": "Pip will nach Hause · Einmaleins mit 2, 5 und 10",
+   "figur": "Fino",
+   "pfad": "/fino/?start=1",
+   "bild": "/fino/bilder/B1a.jpg",
+   "aufgaben": 10
+  },
+  {
+   "id": "muster",
+   "programm": "mathe2",
+   "thema": "zahlen",
+   "titel": "Nora und das Rad fürs Werkstattfest",
+   "untertitel": "Zahlenfolgen mit 2, 5 und 10",
+   "figur": "Nora",
+   "pfad": "/muster/?start=1",
+   "bild": "/muster/bilder/nora-01-werksbank.webp",
+   "aufgaben": 6
+  }
+ ]
+}

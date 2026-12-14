@@ -15,10 +15,10 @@
   <script defer src="/shared/speicher.js"></script>
   <script type="module" src="/mika/app.mjs"></script>
 </head>
-<body class="spielansicht">
+<body class="spielansicht" data-heim="/mathe/">
   <div class="site spiel-breite">
     <header class="top spiel-kopf">
-      <a class="brand back-link spiel-zurueck" href="/"><span class="brand-icon spiel-zurueck-icon" aria-hidden="true">←</span><span>Zum Startbildschirm</span></a>
+      <a class="brand back-link spiel-zurueck" href="/mathe/"><span class="brand-icon spiel-zurueck-icon" aria-hidden="true">←</span><span>Zurück zur Auswahl</span></a>
       <div class="audio-controls spiel-aktionen">
         <button class="weisse-taste" id="spielmenue" type="button">5 · Weiß · Zurück &amp; Menü</button>
         <button class="sound spiel-ton" id="replay-audio" type="button" hidden>🔊 Nochmal vorlesen</button>
@@ -69,7 +69,7 @@
           <p class="eyebrow" id="final-stars"></p>
           <h1 id="finish-title" tabindex="-1">Das Windrad dreht sich!</h1>
           <p class="intro-text" id="ending"></p>
-          <button type="button" class="main-button" id="restart">1 · ▲ Grün · Zum Startbildschirm <span aria-hidden="true">↗</span></button>
+          <button type="button" class="main-button" id="restart">1 · ▲ Grün · Zurück zur Auswahl <span aria-hidden="true">↗</span></button>
         </div>
         <div class="hero-art">
           <img id="finish-fallback-img" src="./bilder/nora-01-werksbank.webp" alt="Das Windrad dreht sich auf dem Festplatz" width="1200" height="900">

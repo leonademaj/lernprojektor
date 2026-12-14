@@ -1,12 +1,21 @@
 # Digitaler Lernprojektor
 
-Drei vertonte Matheabenteuer für Klasse 2. Vercel und der Raspberry Pi 5 verwenden dieselben Dateien aus `public/`.
+Matheabenteuer für Klasse 2, aufgebaut nach dem LehrplanPLUS. Der Raspberry Pi 5 läuft ohne Internet; Vercel ist
+vorerst außen vor.
 
-| Abenteuer | Inhalt | Starttaste |
-| --- | --- | --- |
-| Mika und der Sternenleuchtturm | Plus und Minus bis 30 | 1 · ▲ Grün (Dreieck) |
-| Fino und Pip | Zweier-, Fünfer- und Zehnerreihe | 3 · ● Rot (Kreis) |
-| Nora und das Rad fürs Werkstattfest | Steigende und fallende Zahlenfolgen | 4 · ★ Gelb (Stern) |
+**Ablauf am Gerät:** Projektor starten → Figur auf das Lesegerät stellen (oder 1 · ▲ Grün) → *Mathe · 2. Klasse* →
+Themengebiet wählen (Tasten 1 bis 4, Weiß = zurück) → Geschichte mit ihren Aufgaben. Mehr als vier Einträge
+blättert die vierte Taste weiter.
+
+| Themengebiet (Lehrplan) | Geschichte |
+| --- | --- |
+| Zählen und Zahlenfolgen | Nora und das Rad fürs Werkstattfest |
+| Plus und Minus | Mika und der Sternenleuchtturm |
+| Einmaleins | Fino und Pip |
+| Größen und Messen · Raum und Form · Daten und Zufall | werden angezeigt, sobald es eine Geschichte dafür gibt |
+
+**Neue Geschichten:** Zip mit `paket.json` und Bildern, der Importer prüft und baut alles Weitere. Siehe
+[PAKET-FORMAT.md](PAKET-FORMAT.md). Auf dem Pi: `bash /opt/lernprojektor/paket-einspielen.sh paket.zip`.
 
 ## Zuerst auf Vercel testen
 

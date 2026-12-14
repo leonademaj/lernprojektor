@@ -1,0 +1,40 @@
+{
+  "id": "beispiel-hafen",
+  "titel": "Beispiel: Mika zählt Lichtsteine",
+  "untertitel": "Beispielpaket · Plus bis 30",
+  "figur": "Mika",
+  "thema": "plusminus",
+  "start": "Das ist ein Beispielpaket. Es zeigt, wie eine neue Geschichte aufgebaut ist.",
+  "bild_start": "bilder/start.webp",
+  "ende_titel": "Beispiel geschafft!",
+  "ende": "So sieht das Ende einer Geschichte aus.",
+  "bild_ende": "bilder/ende.webp",
+  "weiter_letzte": "Fertig",
+  "kapitel": [
+    { "ab": 0, "titel": "In der Lampe", "auftakt": "Mika bringt Lichtsteine zur Lampe.", "bild": "bilder/aufgabe.webp" }
+  ],
+  "aufgaben": [
+    {
+      "typ": "plus", "a": 12, "b": 5,
+      "szene": "In der Lampe liegen 12 Lichtsteine. Mika legt 5 dazu.",
+      "frage": "Wie viele Lichtsteine sind jetzt in der Lampe?",
+      "hinweis": "Zähl von zwölf aus fünf weiter: dreizehn, vierzehn, fünfzehn, sechzehn, siebzehn.",
+      "weg": "Zwölf plus fünf sind siebzehn.",
+      "ergebnis": "Siebzehn Lichtsteine leuchten in der Lampe.",
+      "falsch": [16, 18, 7],
+      "bild": "bilder/aufgabe.webp",
+      "lehrplan": "1 Zahlen und Operationen · Addition im Zahlenraum bis 20, Zählen weiter"
+    },
+    {
+      "typ": "folge", "folge": [10, 20, 30], "schritt": 10,
+      "szene": "Die Lichtsteine liegen in Zehnerreihen. Mika zählt immer zehn weiter.",
+      "frage": "Welche Zahl kommt als Nächstes?",
+      "hinweis": "Von zehn zu zwanzig sind es zehn mehr. Zähl von dreißig noch zehn weiter.",
+      "weg": "Dreißig plus zehn sind vierzig.",
+      "ergebnis": "Vierzig! Das ist die nächste Zehnerzahl.",
+      "falsch": [31, 35, 50],
+      "bild": "bilder/aufgabe.webp",
+      "lehrplan": "1 Zahlen und Operationen · Zählen in Zehnerschritten"
+    }
+  ]
+}

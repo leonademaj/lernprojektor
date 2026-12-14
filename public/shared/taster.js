@@ -99,7 +99,7 @@ function erstelleSpielmenue({
     if (nummer === 2) {
       if (bestaetigung) {
         window.lern?.protokoll("abbruch");
-        location.assign("/");
+        location.assign(document.body.dataset.heim || "/");
         return;
       }
       bestaetigung = true;

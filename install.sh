@@ -11,7 +11,7 @@ ziel=/opt/lernprojektor
 benutzer=$(id -un)
 
 # Dateien der App, die ein Update ersetzt (Spielstände, Karten und Sprachmodell bleiben unberührt).
-teile=(public server.py sprache.py pn532.py tasten.py lernpfade.json kiosk.sh)
+teile=(public server.py sprache.py pn532.py tasten.py lernpfade.json kiosk.sh werkzeug paket-einspielen.sh)
 
 if [[ ${1:-} == --zurueck ]]; then
     [[ -d $ziel.vorher ]] || { echo "Es gibt keinen vorherigen Stand." >&2; exit 1; }
@@ -101,8 +101,14 @@ if [[ -f $ziel/server.py ]]; then
         if [[ -e $ziel/$teil ]]; then sudo cp -a -- "$ziel/$teil" "$ziel.vorher/"; fi
     done
 fi
-sudo cp -R -- "$quelle/public" "$quelle/server.py" "$quelle/lernpfade.json" "$quelle/sprache.py" "$quelle/pn532.py" "$quelle/tasten.py" "$quelle/kiosk.sh" "$ziel/"
-sudo chmod 755 "$ziel/kiosk.sh"
+sudo cp -R -- "$quelle/public" "$quelle/server.py" "$quelle/lernpfade.json" "$quelle/sprache.py" "$quelle/pn532.py" "$quelle/tasten.py" "$quelle/kiosk.sh" "$quelle/werkzeug" "$quelle/paket-einspielen.sh" "$ziel/"
+sudo chmod 755 "$ziel/kiosk.sh" "$ziel/paket-einspielen.sh"
+# Auf dem Pi eingespielte Geschichten (Inhaltspakete) überstehen jedes Update.
+if [[ -d $ziel.vorher/public/inhalte ]]; then
+    sudo install -d -m 755 "$ziel/public/inhalte"
+    sudo cp -a -n -- "$ziel.vorher/public/inhalte/." "$ziel/public/inhalte/"
+    sudo python3 "$ziel/werkzeug/inhalt_bauen.py" --uebernehmen "$ziel.vorher/public/katalog.json" --ziel "$ziel/public" || true
+fi
 
 # Offline-Spracherkennung: einmalig Internet bei der Einrichtung, danach nicht mehr.
 # Scheitert sie, wird der Rest trotzdem fertig installiert.

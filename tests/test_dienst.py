@@ -97,13 +97,13 @@ class Dienst(unittest.TestCase):
         self.assertEqual(self.sende("/api/karte", {"uid": "BBBBBBBB", "modul": "fino"}), 400)
         self.assertEqual(self.sende("/api/karte", {"uid": "AAAAAAA1", "modul": "x"}), 400)
         self.assertEqual(self.sende("/api/karte", {"uid": "AAAAAAA1", "modul": ["fino"]}), 400)
-        self.assertEqual(self.sende("/api/karte", {"uid": "AAAAAAA1", "modul": "fino"}), 200)
-        self.assertEqual(self.hole("/api/karten"), {"AAAAAAA1": "fino"})
+        self.assertEqual(self.sende("/api/karte", {"uid": "AAAAAAA1", "modul": "mathe2"}), 200)
+        self.assertEqual(self.hole("/api/karten"), {"AAAAAAA1": "mathe2"})  # alte Zuordnungen führen jetzt ins Mathe-Menü
         # Wirkt beim nächsten Auflegen, die liegende Karte startet nichts.
-        self.assertEqual(self.state.card["url"], "/mika/?start=1")
+        self.assertEqual(self.state.card["url"], "/mathe/")  # Mathe-Menü, auch für alte Zuordnungen
         self.state.scan("ready")
         self.state.scan("ready", "AAAAAAA1")
-        self.assertEqual(self.state.card["url"], "/fino/?start=1")
+        self.assertEqual(self.state.card["url"], "/mathe/")
         self.assertEqual(self.sende("/api/karte", {"uid": "AAAAAAA1", "modul": None}), 200)
         self.assertEqual(self.hole("/api/karten"), {})
 
@@ -116,7 +116,7 @@ class Dienst(unittest.TestCase):
 
     def test_zuhoeren_am_start(self):
         self.assertEqual(self.sende("/api/hoeren", {"start": True}), 200)
-        self.assertEqual(sprache.START["blau"], "demo")
+        self.assertEqual(sprache.START["fino"], "mathe")
         self.assertEqual(sprache.aufgabe([14])["hauptmenü"], "home")
         self.assertEqual(sprache.aufgabe([]), {})
 

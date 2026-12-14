@@ -202,3 +202,18 @@ Im Betrieb braucht der Lernprojektor kein Internet: alle Bilder, Texte, Töne un
 ## Tastenform und Anlernen
 
 Die vier Antworttasten tragen Formen: **grünes Dreieck (1), oranges Viereck (2), roter Kreis (3), gelber Stern (4)**, daneben der **weiße Knopf (5)** zum Sprechen und für das Menü. Die Anzeige im Spiel zeigt dieselben Formen und Farben. `bash neuinstallation.sh` lernt die Tasten am Ende der Installation neu an: Der Pi nennt nacheinander „das GRÜNE DREIECK“, „das ORANGE VIERECK“, „den ROTEN KREIS“, „den GELBEN STERN“ und „den WEISSEN KNOPF“, jeweils einmal drücken. Ohne neues Anlernen: `bash neuinstallation.sh --nfc --sprache`.
+
+## Struktur: Figur, Fach, Themengebiet, Geschichte
+
+Die Figur auf dem Lesegerät öffnet das Programm *Mathe · 2. Klasse* (`/mathe/`). Dort wählt das Kind mit den vier
+Formtasten das Themengebiet nach Lehrplan und danach die Geschichte. Weiß geht jeweils einen Schritt zurück.
+Alte Kartenzuordnungen (Mika, Fino, Nora) führen ebenfalls ins Menü. Der Katalog liegt in `public/katalog.json`.
+
+## Neue Inhalte einspielen (ohne Internet)
+
+1. Zip mit `paket.json` und Bildern auf den Pi kopieren (`scp paket.zip leon@lernprojektor.local:~`).
+2. `bash /opt/lernprojektor/paket-einspielen.sh paket.zip` (prüft zuerst, baut erst bei fehlerfreiem Paket).
+3. Die Geschichte erscheint sofort im passenden Themengebiet, ein Neustart ist nicht nötig.
+
+`bash /opt/lernprojektor/paket-einspielen.sh --liste` zeigt alle Geschichten, `--entfernen <id>` löscht eine
+importierte. Eingespielte Geschichten bleiben bei App-Updates erhalten. Format: `PAKET-FORMAT.md`.

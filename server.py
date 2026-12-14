@@ -26,7 +26,17 @@ CONFIG = Path("/etc/lernprojektor/cards.json")
 DATEN = Path(os.environ.get("STATE_DIRECTORY") or ROOT / "daten")
 MODELL = ROOT / "modell-de"
 FELDER = {"modul", "runde", "ereignis", "aufgabe", "versuch", "richtig", "sekunden", "eingabe"}
-MODULE = {"mika", "muster", "fino", "einstieg", "test"}
+MODULE_BASIS = {"mika", "muster", "fino", "einstieg", "test", "mathe2"}
+ALTE_KARTEN = {"mika": "mathe2", "fino": "mathe2", "muster": "mathe2", "einstieg": "mathe2", "demo": "mathe2"}
+
+
+def module():
+    """Feste Module plus alle Geschichten aus dem Katalog (auch importierte)."""
+    try:
+        katalog = json.loads((ROOT / "public" / "katalog.json").read_text(encoding="utf-8"))
+        return MODULE_BASIS | {g["id"] for g in katalog.get("geschichten", []) if isinstance(g.get("id"), str)}
+    except (OSError, ValueError):
+        return MODULE_BASIS
 DATEI_LOCK = threading.Lock()
 COMMANDS = {*"0123456789", "ok", "delete", "repeat", "demo", "mika", "muster", "einstieg", "home"}
 ANSWER = re.compile(r"answer:(?:[0-9]|[1-9][0-9]|100)")
@@ -68,7 +78,7 @@ def tasten_pins():
 def card_config():
     # Zuordnungen von der Erwachsenenseite gehen den per Befehl angelegten vor.
     alle = {**lese_json(CONFIG), **lese_json(DATEN / "karten.json")}
-    return {uid: pfad for uid, pfad in alle.items() if pfad}
+    return {uid: ALTE_KARTEN.get(pfad, pfad) for uid, pfad in alle.items() if pfad}
 
 
 SPRECHZEIT = 15  # Sekunden Zuhören nach Druck auf Weiß
@@ -226,7 +236,7 @@ def lese_protokoll():
 
 def speichere_stand(daten):
     modul, stand = daten.get("modul"), daten.get("stand")
-    if modul not in MODULE or not (stand is None or isinstance(stand, dict)):
+    if modul not in module() or not (stand is None or isinstance(stand, dict)):
         return False
     with DATEI_LOCK:
         alle = lese_stand()
@@ -249,7 +259,7 @@ def schreibe_protokoll(daten):
         if daten == {"loeschen": True}:
             (DATEN / "protokoll.jsonl").unlink(missing_ok=True)
             return True
-        if daten.get("modul") not in MODULE or not set(daten) <= FELDER:
+        if daten.get("modul") not in module() or not set(daten) <= FELDER:
             return False
         eintrag = {"zeit": datetime.now().astimezone().isoformat(timespec="seconds"), **daten}
         with (DATEN / "protokoll.jsonl").open("a") as datei:

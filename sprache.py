@@ -40,8 +40,8 @@ def aufnahme_mit_mikrofon():
     geraet = usb_mikrofon()
     return [*AUFNAHME[:1], "-D", geraet, *AUFNAHME[1:]] if geraet else AUFNAHME
 # Wort -> Befehl an die Spielseite
-START = {"mika": "mika", "fino": "demo", "nora": "muster", "grün": "mika", "blau": "demo", "rot": "demo", "gelb": "muster",
-         "dreieck": "mika", "kreis": "demo", "stern": "muster"}
+START = {"mathe": "mathe", "mika": "mathe", "fino": "mathe", "nora": "mathe", "los": "mathe", "start": "mathe",
+         "grün": "mathe", "dreieck": "mathe"}
 SONSTIGE = {"wiederholen": "repeat", "noch mal": "repeat", "noch einmal": "repeat", "hauptmenü": "home", "menü": "button:5"}
 EINER = ("null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn "
          "vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn").split()

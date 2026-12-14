@@ -1,0 +1,118 @@
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+WURZEL = Path(__file__).resolve().parent.parent
+BAUER = WURZEL / "werkzeug" / "inhalt_bauen.py"
+BEISPIEL = WURZEL / "beispiel" / "paket-beispiel"
+
+
+def lauf(*args):
+    return subprocess.run([sys.executable, str(BAUER), *args], capture_output=True, text=True)
+
+
+class Paket(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.public = self.tmp / "public"
+        self.public.mkdir()
+        shutil.copy(WURZEL / "public" / "katalog.json", self.public / "katalog.json")
+        self.paket = self.tmp / "paket"
+        shutil.copytree(BEISPIEL, self.paket)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def aendere(self, f):
+        datei = self.paket / "paket.json"
+        daten = json.loads(datei.read_text())
+        f(daten)
+        datei.write_text(json.dumps(daten))
+
+    def test_beispiel_wird_gebaut(self):
+        r = lauf(str(self.paket), "--ziel", str(self.public))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        ziel = self.public / "inhalte" / "beispiel-hafen"
+        for name in ("index.html", "aufgaben.json", "geschichte.json", "narration.json", "LEHRPLAN.md"):
+            self.assertTrue((ziel / name).is_file(), name)
+        aufgaben = json.loads((ziel / "aufgaben.json").read_text())
+        self.assertEqual(aufgaben[0]["op"], "+")
+        self.assertEqual(aufgaben[0]["weitere_antworten"], [16, 18, 7])
+        self.assertEqual(aufgaben[1]["folge"], [10, 20, 30])
+        for a in aufgaben:
+            self.assertTrue((ziel / a["bild"]).is_file(), a["bild"])
+        katalog = json.loads((self.public / "katalog.json").read_text())
+        eintrag = next(g for g in katalog["geschichten"] if g["id"] == "beispiel-hafen")
+        self.assertEqual((eintrag["thema"], eintrag["aufgaben"], eintrag["pfad"]), ("plusminus", 2, "/inhalte/beispiel-hafen/?start=1"))
+        # erneut bauen ersetzt, doppelt wird nichts
+        self.assertEqual(lauf(str(self.paket), "--ziel", str(self.public)).returncode, 0)
+        katalog = json.loads((self.public / "katalog.json").read_text())
+        self.assertEqual(len([g for g in katalog["geschichten"] if g["id"] == "beispiel-hafen"]), 1)
+        # entfernen
+        self.assertEqual(lauf("--entfernen", "beispiel-hafen", "--ziel", str(self.public)).returncode, 0)
+        self.assertFalse(ziel.exists())
+
+    def test_zip_wird_gebaut(self):
+        z = shutil.make_archive(str(self.tmp / "p"), "zip", self.paket)
+        self.assertEqual(lauf(z, "--ziel", str(self.public)).returncode, 0)
+
+    def test_fehler_werden_benannt_und_nichts_gebaut(self):
+        def kaputt(d):
+            d["aufgaben"][0]["falsch"] = [17, 18, 18]
+            d["aufgaben"][1]["folge"] = [10, 20, 35]
+            d["thema"] = "gibtsnicht"
+            del d["aufgaben"][0]["lehrplan"]
+            d["aufgaben"][0]["bild"] = "bilder/fehlt.png"
+        self.aendere(kaputt)
+        r = lauf(str(self.paket), "--ziel", str(self.public))
+        self.assertEqual(r.returncode, 1)
+        for teil in ("thema", "falsche Werte", "Folge", "lehrplan", "nicht gefunden"):
+            self.assertIn(teil, r.stderr)
+        self.assertFalse((self.public / "inhalte").exists())
+
+    def test_ergebnis_ausserhalb_und_reservierte_id(self):
+        def kaputt(d):
+            d["id"] = "mika"
+            d["aufgaben"][0].update({"a": 90, "b": 20})
+        self.aendere(kaputt)
+        r = lauf(str(self.paket), "--pruefen", "--ziel", str(self.public))
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("reserviert", r.stderr)
+        self.assertIn("0 und 100", r.stderr)
+
+    def test_zahl_fehlt_im_text_ist_ein_hinweis(self):
+        self.aendere(lambda d: d["aufgaben"][0].update({"szene": "Mika legt Lichtsteine in die Lampe."}))
+        r = lauf(str(self.paket), "--pruefen", "--ziel", str(self.public))
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("Hinweis", r.stdout)
+
+    def test_pfad_aus_dem_zip_wird_abgelehnt(self):
+        import zipfile
+        z = self.tmp / "boese.zip"
+        with zipfile.ZipFile(z, "w") as f:
+            f.writestr("../raus.txt", "x")
+            f.writestr("paket.json", "{}")
+        r = lauf(str(z), "--ziel", str(self.public))
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("Unerlaubter Pfad", r.stderr)
+
+
+class Katalog(unittest.TestCase):
+    def test_katalog_ist_stimmig(self):
+        k = json.loads((WURZEL / "public" / "katalog.json").read_text())
+        themen = {t["id"] for p in k["programme"] for t in p["themengebiete"]}
+        ids = [g["id"] for g in k["geschichten"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        for g in k["geschichten"]:
+            self.assertIn(g["thema"], themen)
+            self.assertTrue((WURZEL / "public" / g["bild"].lstrip("/")).is_file(), g["bild"])
+        pfade = json.loads((WURZEL / "lernpfade.json").read_text())
+        self.assertIn("mathe2", pfade)
+
+
+if __name__ == "__main__":
+    unittest.main()

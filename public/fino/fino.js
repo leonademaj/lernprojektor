@@ -623,8 +623,8 @@ if (projektion) {
     if (taste.disabled) return;
     wartet({ art: "zahl", wert: Number(taste.value) });
   });
-  document.getElementById("abbruch").addEventListener("click", () => location.assign("/"));
-  document.getElementById("neu").addEventListener("click", () => location.assign("/"));
+  document.getElementById("abbruch").addEventListener("click", () => location.assign("/mathe/"));
+  document.getElementById("neu").addEventListener("click", () => location.assign("/mathe/"));
   beobachteProjektor({
     status: neueLernkarte,
     eingabe(befehl) {
@@ -632,7 +632,7 @@ if (projektion) {
         controller(Number(befehl.slice(-1)));
       } else if (befehl === "home") {
         window.lern.protokoll("abbruch");
-        location.assign("/");
+        location.assign("/");   // "Hauptmenü" gesagt: ganz zum Start
       }
       else if (navigation.istOffen()) return;
       else if (befehl === "ok" && warteAufWeiter) warteAufWeiter();
@@ -661,7 +661,7 @@ function controller(nummer) {
     return;
   }
   if (nummer === 1 && !document.getElementById("ende").hidden) {
-    location.assign("/");
+    location.assign("/mathe/");
     return;
   }
   if (nummer === 4 && gespeichert && !document.getElementById("start").hidden) {

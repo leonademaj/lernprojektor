@@ -1,0 +1,98 @@
+# Inhaltspaket: neue Geschichte in drei Schritten
+
+Ein Paket ist ein Zip (oder Ordner) mit einer `paket.json` und den Bildern. Daraus baut der Importer die fertige
+Geschichte, trägt sie in die Auswahl ein und prüft vorher alles. Fehlt etwas, wird **nichts** gebaut und die Meldung
+nennt Aufgabe und Feld.
+
+```
+mein-paket.zip
+├── paket.json
+└── bilder/
+    ├── start.webp      (png, jpg, webp; ideal 16:9, mindestens 1920 × 1080)
+    ├── aufgabe-1.webp
+    └── ende.webp
+```
+
+## Einspielen
+
+| Wo | Befehl |
+| --- | --- |
+| Entwicklung (hier) | `python3 werkzeug/inhalt_bauen.py mein-paket.zip` |
+| Prüfen ohne zu bauen | `python3 werkzeug/inhalt_bauen.py mein-paket.zip --pruefen` |
+| Auf dem Pi, ohne Internet | `bash /opt/lernprojektor/paket-einspielen.sh mein-paket.zip` |
+| Alle Geschichten zeigen | `python3 werkzeug/inhalt_bauen.py --liste` |
+| Importierte Geschichte löschen | `python3 werkzeug/inhalt_bauen.py --entfernen <id>` |
+
+Gleiche `id` noch einmal einspielen ersetzt die Geschichte. Importierte Geschichten bleiben bei App-Updates auf dem Pi
+erhalten.
+
+## paket.json
+
+```json
+{
+  "id": "hanna-nuesse",
+  "titel": "Hanna und die Nusswette",
+  "untertitel": "Plus und Minus bis 100",
+  "figur": "Hanna",
+  "thema": "plusminus",
+  "start": "Hanna sammelt Nüsse für den Winter. Hilfst du ihr beim Zählen?",
+  "bild_start": "bilder/start.webp",
+  "ende_titel": "Der Vorrat reicht!",
+  "ende": "Hanna hat genug Nüsse für den Winter.",
+  "bild_ende": "bilder/ende.webp",
+  "weiter_letzte": "Abschließen",
+  "kapitel": [
+    { "ab": 0, "titel": "Im Wald", "auftakt": "Zuerst sammelt Hanna Nüsse im Wald.", "bild": "bilder/wald.webp" }
+  ],
+  "aufgaben": [ ... ]
+}
+```
+
+| Feld | Bedeutung |
+| --- | --- |
+| `id` | a–z, 0–9, Bindestrich; wird zum Ordnernamen. Nicht `mika`, `fino`, `muster`, `test` u. a. |
+| `thema` | Themengebiet im Menü: `zahlen`, `plusminus`, `einmaleins`, `groessen`, `form`, `daten` |
+| `programm` | optional, Standard `mathe2` (Mathe · 2. Klasse) |
+| `kapitel` | optional. `ab` ist die Nummer der ersten Aufgabe des Kapitels (0 beginnt). Ohne Kapitel gibt es eines |
+| `weiter_letzte` | optional, Text der Taste nach der letzten Aufgabe |
+
+## Aufgaben
+
+Es gibt vier Aufgabentypen. Alle Antworten sind ganze Zahlen von 0 bis 100.
+
+```json
+{ "typ": "plus",  "a": 12, "b": 5 }
+{ "typ": "minus", "a": 14, "b": 2 }
+{ "typ": "mal",   "a": 5,  "b": 3 }
+{ "typ": "folge", "folge": [10, 20, 30], "schritt": 10 }
+```
+
+Jede Aufgabe braucht außerdem:
+
+| Feld | Inhalt |
+| --- | --- |
+| `szene` | Ausgangslage, nennt die Zahlen („12 Lichtsteine, 5 kommen dazu“) |
+| `frage` | die Frage an das Kind |
+| `falsch` | genau drei plausible falsche Werte (typische Fehler, z. B. ±1, vergessene Zehner) |
+| `hinweis` | nach dem ersten Fehler: kurze Hilfe zum Rechenweg, nur gesprochen |
+| `weg` | nach dem zweiten Fehler: der Rechenweg |
+| `ergebnis` | Satz bei richtiger Lösung |
+| `bild` | Bild zur Aufgabe |
+| `lehrplan` | Bezug zum LehrplanPLUS, z. B. `1 Zahlen und Operationen · Addition im Zahlenraum bis 20` |
+| `einheit` | optional, z. B. `m` |
+
+Der Importer legt daraus `LEHRPLAN.md` in der Geschichte an.
+
+## Was geprüft wird
+
+- Pflichtfelder, `id`, `thema`, Bilder vorhanden
+- Lösung zwischen 0 und 100, bei `minus` ist `a` mindestens `b`, Folge passt zum Schritt
+- drei **verschiedene** falsche Werte, die nicht die Lösung sind
+- jede Aufgabe hat einen Lehrplanbezug
+- Hinweis (keine Sperre): Kommen die Zahlen der Rechnung in `szene` oder `frage` vor? Bild, Text und Rechnung sollen
+  dasselbe nennen.
+
+## Ton und Geschichten
+
+Ohne Aufnahmen bleibt die Geschichte stumm und die Texte stehen mit Lesezeit im Bild. Vorlesen mit KI-Stimme kann
+später ergänzt werden. Ein Beispiel liegt in `beispiel/paket-beispiel/`.

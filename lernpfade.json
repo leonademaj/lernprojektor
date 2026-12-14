@@ -3,5 +3,6 @@
   "mika": "/mika/?start=1",
   "muster": "/muster/?start=1",
   "einstieg": "/mika/?runde=einstieg&start=1",
-  "test": "/test/?start=1"
+  "test": "/test/?start=1",
+  "mathe2": "/mathe/"
 }

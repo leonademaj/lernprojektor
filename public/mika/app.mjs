@@ -43,7 +43,8 @@ let vorlaufTimer;
 let mikaPhase;
 let mikaHintPlaying = false;
 let station = null;
-const modul = location.pathname.includes("/test/") ? "test" : location.pathname.includes("muster") ? "muster" : istEinstieg ? "einstieg" : "mika";
+const heim = istEinstieg ? "/" : document.body.dataset.heim || "/";
+const modul = location.pathname.match(/^\/inhalte\/([a-z0-9-]+)\//)?.[1] ?? (location.pathname.includes("/test/") ? "test" : location.pathname.includes("muster") ? "muster" : istEinstieg ? "einstieg" : "mika");
 const vonVorn = byId("von-vorn");
 let gespeichert = null;
 let fragezeit = 0;
@@ -555,7 +556,7 @@ function verwirfStand() {
   begin();
 }
 vonVorn.addEventListener("click", verwirfStand);
-byId("restart").addEventListener("click", () => location.assign("/"));
+byId("restart").addEventListener("click", () => location.assign(heim));
 
 function spielHinweis() {
   const givenRound = round;
@@ -726,7 +727,7 @@ registerActionKey(() => {
   if (navigation.istOffen()) return;
   if (!intro.hidden) begin();
   else if (!advance.hidden && !game.hidden) weiterZurNaechstenSzene();
-  else if (!finish.hidden) location.assign("/");
+  else if (!finish.hidden) location.assign(heim);
 });
 
 sound.addEventListener("click", async () => {
@@ -780,11 +781,11 @@ function projektionEingabe(befehl) {
   }
   if (befehl === "home") {
     window.lern.protokoll("abbruch");
-    location.assign("/");
+    location.assign("/");   // "Hauptmenü" gesagt: ganz zum Start
   } else if (navigation.istOffen()) return;
   else if (befehl === "ok") {
     if (!intro.hidden) begin();
-    else if (!finish.hidden) location.assign("/");
+    else if (!finish.hidden) location.assign(heim);
     else if (round.feedback?.advance) weiterZurNaechstenSzene();
     else submitAnswer(typedAnswer);
   } else if (!game.hidden && !choices.hidden) {
@@ -809,7 +810,7 @@ function controller(number) {
     return;
   }
   if (number === 1 && !finish.hidden && story.bild_intro) {
-    location.assign("/");
+    location.assign(heim);
     return;
   }
   if (game.hidden || station) return;
