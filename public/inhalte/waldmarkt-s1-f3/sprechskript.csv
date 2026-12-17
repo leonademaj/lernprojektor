@@ -1,0 +1,74 @@
+id;sprecher;rolle;text
+szene1_1;erzaehler;erzaehlung;Was bisher geschah: Auf dem Waldmarkt hat Hanna Vorräte und eine Kerze für Oma gekauft. Jetzt fehlen noch Schleife, Karte und etwas Süßes.
+szene2_1;erzaehler;erzaehlung;Am Süßigkeitenstand duftet es nach Lebkuchen und Kakao.
+szene2_2;fino;erzaehlung;Mmh! Hanna, denk an deine achtzig Cent!
+szene2_3;hanna;erzaehlung;Ein Lebkuchenherz für Oma und einen Kakao für uns!
+szene3_1;erzaehler;erzaehlung;Am Bastelstand gibt es bunte Schleifen und Karten.
+szene3_2;hanna;erzaehlung;Für die Kerze brauche ich eine Schleife und eine Karte.
+szene3_3;fino;erzaehlung;Mit einer Euro-Münze klappt das bestimmt.
+szene4_1;erzaehler;erzaehlung;Zu Hause packen Fino und Hanna das Geschenk ein. Die Kerze, die Schleife und das Lebkuchenherz.
+szene4_2;hanna;erzaehlung;Jetzt noch die Karte. Was schreiben wir?
+szene4_3;fino;erzaehlung;Alles Gute, liebe Oma! Und wir malen ein Herz dazu.
+szene5_1;erzaehler;erzaehlung;Am Abend feiert Oma Eichhorn Geburtstag in der großen Eiche. Sie packt das Geschenk aus und strahlt.
+szene5_2;hanna;erzaehlung;Alles Gute zum Geburtstag, Oma!
+szene5_3;fino;erzaehlung;Das Lebkuchenherz haben wir selbst bezahlt!
+szene6_1;erzaehler;erzaehlung;Alle essen Nusskuchen und singen. Die rote Kerze leuchtet auf dem Tisch.
+szene6_2;hanna;erzaehlung;Danke, Fino! Ohne dich hätte ich mich bestimmt verzählt.
+szene6_3;fino;erzaehlung;Und jetzt hast du schon zwölf Euro für das nächste Mal!
+szene6_4;erzaehler;erzaehlung;Was Hanna mit ihrem Geld macht? Das ist eine neue Geschichte.
+a1_szene;erzaehler;szene;Ein Lebkuchenherz kostet vierzig Cent und ein Becher Kakao dreißig Cent.
+a1_frage;fino;frage;Wie viel Cent kostet beides zusammen?
+a1_tipp;fino;tipp;Vier Zehner und drei Zehner. Zähl die Zehner zusammen.
+a1_tipp_lang;fino;tipp;Probier’s mal so: Vier Zehner und drei Zehner. Zähl die Zehner zusammen.
+a1_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Vier Zehner und drei Zehner. Zähl die Zehner zusammen.
+a1_weg;fino;weg;Vierzig plus dreißig sind siebzig Cent.
+a1_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Vierzig plus dreißig sind siebzig Cent.
+a1_ergebnis;erzaehler;ergebnis;Beides kostet siebzig Cent.
+a2_szene;erzaehler;szene;Hanna hat achtzig Cent und bezahlt siebzig Cent.
+a2_frage;fino;frage;Wie viel Cent bleiben übrig?
+a2_tipp;fino;tipp;Acht Zehner weniger sieben Zehner.
+a2_tipp_lang;fino;tipp;Probier’s mal so: Acht Zehner weniger sieben Zehner.
+a2_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Acht Zehner weniger sieben Zehner.
+a2_weg;fino;weg;Achtzig minus siebzig sind zehn Cent.
+a2_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Achtzig minus siebzig sind zehn Cent.
+a2_ergebnis;erzaehler;ergebnis;Es bleiben zehn Cent.
+a3_szene;erzaehler;szene;Eine Schleife kostet fünfundzwanzig Cent und eine Karte fünfzig Cent.
+a3_frage;fino;frage;Wie viel Cent kosten Schleife und Karte zusammen?
+a3_tipp;fino;tipp;Rechne erst fünfzig plus zwanzig. Dann kommen noch fünf dazu.
+a3_tipp_lang;fino;tipp;Probier’s mal so: Rechne erst fünfzig plus zwanzig. Dann kommen noch fünf dazu.
+a3_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Rechne erst fünfzig plus zwanzig. Dann kommen noch fünf dazu.
+a3_weg;fino;weg;Fünfzig plus zwanzig sind siebzig. Plus fünf sind fünfundsiebzig Cent.
+a3_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Fünfzig plus zwanzig sind siebzig. Plus fünf sind fünfundsiebzig Cent.
+a3_ergebnis;erzaehler;ergebnis;Beides kostet fünfundsiebzig Cent.
+a4_szene;erzaehler;szene;Hanna bezahlt mit einer Euro-Münze. Ein Euro sind hundert Cent.
+a4_frage;fino;frage;Wie viel Cent bekommt Hanna zurück?
+a4_tipp;fino;tipp;Von fünfundsiebzig bis achtzig sind es fünf. Dann bis hundert noch zwanzig.
+a4_tipp_lang;fino;tipp;Probier’s mal so: Von fünfundsiebzig bis achtzig sind es fünf. Dann bis hundert noch zwanzig.
+a4_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Von fünfundsiebzig bis achtzig sind es fünf. Dann bis hundert noch zwanzig.
+a4_weg;fino;weg;Fünf plus zwanzig sind fünfundzwanzig Cent.
+a4_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Fünf plus zwanzig sind fünfundzwanzig Cent.
+a4_ergebnis;erzaehler;ergebnis;Sie bekommt fünfundzwanzig Cent zurück.
+a5_szene;erzaehler;szene;Oma fragt, was sie auf dem Markt gekauft haben. Äpfel und Honig für neun Euro und Nüsse für vierzehn Euro.
+a5_frage;fino;frage;Wie viel Euro waren das zusammen?
+a5_tipp;fino;tipp;Neun plus eins sind zehn. Dann kommen noch dreizehn dazu.
+a5_tipp_lang;fino;tipp;Probier’s mal so: Neun plus eins sind zehn. Dann kommen noch dreizehn dazu.
+a5_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Neun plus eins sind zehn. Dann kommen noch dreizehn dazu.
+a5_weg;fino;weg;Neun plus vierzehn sind dreiundzwanzig Euro.
+a5_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Neun plus vierzehn sind dreiundzwanzig Euro.
+a5_ergebnis;erzaehler;ergebnis;Das waren dreiundzwanzig Euro.
+a6_szene;erzaehler;szene;In Hannas Geldbeutel sind noch zwei Euro. Oma legt einen Zehn-Euro-Schein dazu.
+a6_frage;fino;frage;Wie viel Euro hat Hanna jetzt?
+a6_tipp;fino;tipp;Fang beim Schein an. Dann kommen zwei Euro dazu.
+a6_tipp_lang;fino;tipp;Probier’s mal so: Fang beim Schein an. Dann kommen zwei Euro dazu.
+a6_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang beim Schein an. Dann kommen zwei Euro dazu.
+a6_weg;fino;weg;Zehn plus zwei sind zwölf Euro.
+a6_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Zehn plus zwei sind zwölf Euro.
+a6_ergebnis;erzaehler;ergebnis;Hanna hat jetzt zwölf Euro.
+richtig;hanna;lob;Richtig!
+lob_fest;hanna;lob;Genau, das stimmt! Dafür bekommst du einen Stern.
+eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein.
+lob1;hanna;lob;Prima gerechnet!
+lob2;hanna;lob;Das stimmt genau!
+lob3;hanna;lob;Super, weiter so!
+lob4;hanna;lob;Richtig, gut gemacht!
+ende_titel;erzaehler;ende;Alles Gute, Oma!

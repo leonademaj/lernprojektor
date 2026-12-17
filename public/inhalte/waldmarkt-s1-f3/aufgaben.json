@@ -1,0 +1,110 @@
+[
+ {
+  "a": 40,
+  "b": 30,
+  "op": "+",
+  "weitere_antworten": [
+   60,
+   80,
+   7
+  ],
+  "bild": "./bilder/g1f3-titel.webp",
+  "szene": "Ein Lebkuchenherz kostet vierzig Cent und ein Becher Kakao dreißig Cent.",
+  "frage": "Wie viel Cent kostet beides zusammen?",
+  "hinweis": "Vier Zehner und drei Zehner. Zähl die Zehner zusammen.",
+  "weg": "Vierzig plus dreißig sind siebzig Cent.",
+  "ergebnis": "Beides kostet 70 Cent.",
+  "einheit": "Cent",
+  "lehrplan": "3 Größen und Messen: Geld, Rechnen mit Geldbeträgen; 1.2 Strategien"
+ },
+ {
+  "a": 80,
+  "b": 70,
+  "op": "−",
+  "weitere_antworten": [
+   20,
+   15,
+   9
+  ],
+  "bild": "./bilder/g1f3-titel.webp",
+  "szene": "Hanna hat achtzig Cent und bezahlt siebzig Cent.",
+  "frage": "Wie viel Cent bleiben übrig?",
+  "hinweis": "Acht Zehner weniger sieben Zehner.",
+  "weg": "Achtzig minus siebzig sind zehn Cent.",
+  "ergebnis": "Es bleiben 10 Cent.",
+  "einheit": "Cent",
+  "lehrplan": "3 Größen und Messen: Geld, Rechnen mit Geldbeträgen; 1.2 Strategien"
+ },
+ {
+  "a": 25,
+  "b": 50,
+  "op": "+",
+  "weitere_antworten": [
+   65,
+   85,
+   57
+  ],
+  "bild": "./bilder/g1f3-e1-bastelstand.webp",
+  "szene": "Eine Schleife kostet fünfundzwanzig Cent und eine Karte fünfzig Cent.",
+  "frage": "Wie viel Cent kosten Schleife und Karte zusammen?",
+  "hinweis": "Rechne erst fünfzig plus zwanzig. Dann kommen noch fünf dazu.",
+  "weg": "Fünfzig plus zwanzig sind siebzig. Plus fünf sind fünfundsiebzig Cent.",
+  "ergebnis": "Beides kostet 75 Cent.",
+  "einheit": "Cent",
+  "lehrplan": "3 Größen und Messen: Geld, Rechnen mit Geldbeträgen; 1.2 Strategien"
+ },
+ {
+  "a": 100,
+  "b": 75,
+  "op": "−",
+  "weitere_antworten": [
+   35,
+   15,
+   30
+  ],
+  "bild": "./bilder/g1f3-e1-bastelstand.webp",
+  "szene": "Hanna bezahlt mit einer Euro-Münze. Ein Euro sind hundert Cent.",
+  "frage": "Wie viel Cent bekommt Hanna zurück?",
+  "hinweis": "Von fünfundsiebzig bis achtzig sind es fünf. Dann bis hundert noch zwanzig.",
+  "weg": "Fünf plus zwanzig sind fünfundzwanzig Cent.",
+  "ergebnis": "Sie bekommt 25 Cent zurück.",
+  "einheit": "Cent",
+  "lehrplan": "3 Größen und Messen: Geld, Rechnen mit Geldbeträgen; 1.2 Strategien"
+ },
+ {
+  "a": 9,
+  "b": 14,
+  "op": "+",
+  "weitere_antworten": [
+   22,
+   24,
+   5
+  ],
+  "bild": "./bilder/g1f3-e3-fest.webp",
+  "szene": "Oma fragt, was sie auf dem Markt gekauft haben. Äpfel und Honig für neun Euro und Nüsse für vierzehn Euro.",
+  "frage": "Wie viel Euro waren das zusammen?",
+  "hinweis": "Neun plus eins sind zehn. Dann kommen noch dreizehn dazu.",
+  "weg": "Neun plus vierzehn sind dreiundzwanzig Euro.",
+  "ergebnis": "Das waren 23 Euro.",
+  "einheit": "Euro",
+  "lehrplan": "3 Größen und Messen: Geld, Rechnen mit Geldbeträgen; 1.2 Strategien; Rückblick Folge 2"
+ },
+ {
+  "a": 2,
+  "b": 10,
+  "op": "+",
+  "weitere_antworten": [
+   11,
+   13,
+   3
+  ],
+  "bild": "./bilder/g1f3-e3-fest.webp",
+  "szene": "In Hannas Geldbeutel sind noch zwei Euro. Oma legt einen Zehn-Euro-Schein dazu.",
+  "frage": "Wie viel Euro hat Hanna jetzt?",
+  "hinweis": "Fang beim Schein an. Dann kommen zwei Euro dazu.",
+  "weg": "Zehn plus zwei sind zwölf Euro.",
+  "ergebnis": "Hanna hat jetzt 12 Euro.",
+  "einheit": "Euro",
+  "lehrplan": "3 Größen und Messen: Geld (Euro und Cent), Beträge legen und bestimmen"
+ }
+]

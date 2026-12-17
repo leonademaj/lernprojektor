@@ -73,6 +73,30 @@ def aufgabe(zahlen):
     return {**ALLE_ZAHLEN, **SONSTIGE}
 
 
+TASTENNAMEN = (("dreieck", "grün"), ("viereck", "orange"), ("kreis", "rot"), ("stern", "gelb"))
+WORT_MUSTER = re.compile(r"^[a-zäöüß ]{1,40}$")
+
+
+def auswahl(karten):
+    """Befehle für Wort-Aufgaben (Deutsch): jede Aussprache einer Karte meldet deren Nummer 1 bis 4.
+
+    karten: [(nummer, [formen])]. Dazu zählen die Tastennamen (Dreieck, Viereck, Kreis, Stern) und die Farben.
+    Zwei Karten mit gleicher Aussprache gelten nicht (uneindeutig).
+    """
+    befehle, doppelt = {}, set()
+    for nummer, formen in karten:
+        for form in formen:
+            if form in befehle and befehle[form] != f"sprache:{nummer}":
+                doppelt.add(form)
+            befehle[form] = f"sprache:{nummer}"
+    for form in doppelt:
+        befehle.pop(form, None)
+    for nummer, namen in enumerate(TASTENNAMEN[:len(karten)], 1):
+        for name in namen:
+            befehle.setdefault(name, f"sprache:{nummer}")
+    return {**befehle, **SONSTIGE}
+
+
 def anzeige(wort, befehl):
     return befehl.removeprefix("sprache:") if befehl.startswith("sprache:") else wort.capitalize()
 

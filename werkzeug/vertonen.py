@@ -38,6 +38,7 @@ FESTE_SAETZE = [
     "Gib eine ganze Zahl von 0 bis 100 ein.",
     "Probier’s mal so:",
     "Schauen wir uns den Rechenweg gemeinsam an.",
+    "Schauen wir uns das gemeinsam an.",
 ]
 STANDARD_SPRECHER = "erzaehlerin"
 
@@ -97,7 +98,9 @@ def sammle(ordner):
             zahlen = ", ".join(str(z) for z in aufgabe["folge"])
             saetze.append(f"{kapitel[0]['auftakt']} {aufgabe.get('szene', '')} Die Zahlen sind: {zahlen}.")
         if aufgabe.get("weg"):
-            saetze.append(f"Schauen wir uns den Rechenweg gemeinsam an. {aufgabe['weg']}")
+            # Deutsch spricht „das“ statt „den Rechenweg“ (public/mika/spiel.mjs: deutschFeedback).
+            vorspann = "Schauen wir uns das gemeinsam an." if geschichte.get("programm", "mathe2") != "mathe2" else "Schauen wir uns den Rechenweg gemeinsam an."
+            saetze.append(f"{vorspann} {aufgabe['weg']}")
         if aufgabe.get("folge"):
             zahlen = ", ".join(str(z) for z in aufgabe["folge"])
             saetze.append(f"{aufgabe.get('szene', '')} Die Zahlen sind: {zahlen}.".replace("  ", " ").strip())

@@ -1,0 +1,69 @@
+id;sprecher;rolle;text
+szene1_1;erzaehler;erzaehlung;Weit im Süden liegt die Eisinsel. Hier wohnen die Pinguine.
+szene1_2;pip;erzaehlung;Ich bin Pip! Ich bin wieder zu Hause. Und heute ist alles so schön weiß!
+szene2_1;erzaehler;erzaehlung;Am Strand glitzert etwas zwischen den Eisbrocken. Es ist eine Flasche mit einem Zettel darin.
+szene2_2;pip;erzaehlung;Eine Flaschenpost! Für wen die wohl ist?
+szene2_3;lotti;erzaehlung;Hallo Pip! Ich bin Lotti. Komm, wir lesen sie zusammen!
+szene3_1;erzaehler;erzaehlung;Pip zieht den Zettel aus der Flasche. Das Meerwasser hat manche Buchstaben verwischt.
+szene3_2;lotti;erzaehlung;Wir lesen langsam. Silbe für Silbe!
+szene4_1;erzaehler;erzaehlung;Lotti rutscht zu einer glatten Eisfläche. Mit der Flosse kann sie darauf schreiben.
+szene4_2;lotti;erzaehlung;Hier üben wir! Erst klatschen, dann lesen.
+szene5_1;erzaehler;erzaehlung;Pip und Lotti schauen auf das Meer. Ganz hinten treibt eine riesige Eisscholle.
+szene5_2;pip;erzaehlung;Wer hat uns den Brief geschickt?
+szene5_3;lotti;erzaehlung;Das finden wir heraus! Morgen früh gehen wir los.
+szene5_4;erzaehler;erzaehlung;Was Pip und Lotti unterwegs erleben, erfahrt ihr in der nächsten Folge.
+a1_szene;erzaehler;szene;Auf dem Zettel steht ein langes Wort: Flaschenpost. Pip klatscht es in Silben.
+a1_frage;pip;frage;Wie viele Silben hat das Wort Flaschenpost?
+a1_tipp;pip;tipp;Sprich langsam und klatsch bei jeder Silbe einmal: Fla, schen …
+a1_tipp_lang;pip;tipp;Probier’s mal so: Sprich langsam und klatsch bei jeder Silbe einmal: Fla, schen …
+a1_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Sprich langsam und klatsch bei jeder Silbe einmal: Fla, schen …
+a1_weg;pip;weg;Fla, schen, post. Dreimal geklatscht, also drei Silben.
+a1_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Fla, schen, post. Dreimal geklatscht, also drei Silben.
+a1_ergebnis;erzaehler;ergebnis;Drei Silben! Pip hat richtig geklatscht.
+a2_szene;erzaehler;szene;Lotti schreibt ihren Lieblingsnamen ins Eis: Robbe.
+a2_frage;pip;frage;Wie viele Silben hat das Wort Robbe?
+a2_tipp;pip;tipp;Klatsch mit: Rob …
+a2_tipp_lang;pip;tipp;Probier’s mal so: Klatsch mit: Rob …
+a2_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Klatsch mit: Rob …
+a2_weg;pip;weg;Rob, be. Zweimal geklatscht, also zwei Silben.
+a2_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Rob, be. Zweimal geklatscht, also zwei Silben.
+a2_ergebnis;erzaehler;ergebnis;Zwei Silben. Lotti klatscht mit ihren Flossen.
+a3_szene;erzaehler;szene;Am Anfang eines Wortes fehlt ein Buchstabe. Dort steht: isscholle.
+a3_frage;pip;frage;Mit welchem Buchstaben beginnt das Wort Eisscholle: A, E, I oder O?
+a3_tipp;pip;tipp;Sprich das Wort langsam. Was hörst du ganz am Anfang?
+a3_tipp_lang;pip;tipp;Probier’s mal so: Sprich das Wort langsam. Was hörst du ganz am Anfang?
+a3_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Sprich das Wort langsam. Was hörst du ganz am Anfang?
+a3_weg;pip;weg;Eisscholle beginnt mit E und i, man spricht es Ei. Der erste Buchstabe ist E.
+a3_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Eisscholle beginnt mit E und i, man spricht es Ei. Der erste Buchstabe ist E.
+a3_ergebnis;erzaehler;ergebnis;Eisscholle! Jetzt kann Pip das Wort lesen.
+a4_szene;erzaehler;szene;Lotti malt ein Iglu ins Eis und schreibt das Wort darunter.
+a4_frage;pip;frage;Wie viele Selbstlaute hat das Wort Iglu?
+a4_tipp;pip;tipp;Selbstlaute sind a, e, i, o und u. Such sie im Wort.
+a4_tipp_lang;pip;tipp;Probier’s mal so: Selbstlaute sind a, e, i, o und u. Such sie im Wort.
+a4_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Selbstlaute sind a, e, i, o und u. Such sie im Wort.
+a4_weg;pip;weg;I und u sind Selbstlaute. Das sind zwei.
+a4_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. I und u sind Selbstlaute. Das sind zwei.
+a4_ergebnis;erzaehler;ergebnis;Zwei Selbstlaute: I und u.
+a5_szene;erzaehler;szene;Lotti spielt ein Hörspiel. Sie sagt vier Wörter: Hase, Ball, Kamm, Hand.
+a5_frage;pip;frage;In welchem Wort hörst du ein langes a: Ball, Hase, Kamm oder Hand?
+a5_tipp;pip;tipp;Sprich die Wörter laut. Bei welchem Wort ziehst du das a lang?
+a5_tipp_lang;pip;tipp;Probier’s mal so: Sprich die Wörter laut. Bei welchem Wort ziehst du das a lang?
+a5_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Sprich die Wörter laut. Bei welchem Wort ziehst du das a lang?
+a5_weg;pip;weg;Haaase. Bei Hase ist das a lang. Bei Ball, Kamm und Hand ist es kurz.
+a5_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Haaase. Bei Hase ist das a lang. Bei Ball, Kamm und Hand ist es kurz.
+a5_ergebnis;erzaehler;ergebnis;Hase hat ein langes a.
+a6_szene;erzaehler;szene;Jetzt kann Pip den ganzen Satz lesen: Komm zur großen Eisscholle!
+a6_frage;pip;frage;Wie viele Wörter hat der Satz?
+a6_tipp;pip;tipp;Zeig auf jedes Wort und zähl mit.
+a6_tipp_lang;pip;tipp;Probier’s mal so: Zeig auf jedes Wort und zähl mit.
+a6_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Zeig auf jedes Wort und zähl mit.
+a6_weg;pip;weg;Komm, zur, großen, Eisscholle. Das sind vier Wörter.
+a6_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Komm, zur, großen, Eisscholle. Das sind vier Wörter.
+a6_ergebnis;erzaehler;ergebnis;Vier Wörter. Jetzt weiß Pip, wohin er muss!
+richtig;lotti;lob;Richtig!
+lob_fest;lotti;lob;Genau, das stimmt! Dafür bekommst du einen Stern.
+eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein.
+lob1;lotti;lob;Richtig gelesen!
+lob2;lotti;lob;Ja, genau so!
+lob3;lotti;lob;Super, Pip!
+ende_titel;erzaehler;ende;Die Flaschenpost

@@ -1,0 +1,110 @@
+[
+ {
+  "a": 4,
+  "b": 5,
+  "op": "+",
+  "weitere_antworten": [
+   8,
+   10,
+   1
+  ],
+  "bild": "./bilder/g1f2-1-honig.webp",
+  "szene": "Am Stand von Herrn Igel kosten Äpfel vier Euro und ein Glas Honig fünf Euro.",
+  "frage": "Wie viel kosten Äpfel und Honig zusammen?",
+  "hinweis": "Fang bei fünf an und zähl vier weiter.",
+  "weg": "Fünf, sechs, sieben, acht, neun. Zusammen kosten sie neun Euro.",
+  "ergebnis": "Zusammen kosten sie 9 Euro.",
+  "einheit": "Euro",
+  "lehrplan": "3 Größen und Messen: Geld, Rechnen mit Geldbeträgen; 1.2 Strategien"
+ },
+ {
+  "a": 30,
+  "b": 9,
+  "op": "−",
+  "weitere_antworten": [
+   22,
+   20,
+   39
+  ],
+  "bild": "./bilder/g1f2-1-honig.webp",
+  "szene": "Hanna hatte dreißig Euro. Neun Euro hat sie bezahlt.",
+  "frage": "Wie viel Euro hat Hanna noch?",
+  "hinweis": "Nimm erst zehn Euro weg. Dann gib einen Euro zurück.",
+  "weg": "Dreißig minus zehn sind zwanzig. Plus eins sind einundzwanzig Euro.",
+  "ergebnis": "Hanna hat noch 21 Euro.",
+  "einheit": "Euro",
+  "lehrplan": "3 Größen und Messen: Geld, Rechnen mit Geldbeträgen; 1.2 Strategien"
+ },
+ {
+  "a": 8,
+  "b": 6,
+  "op": "+",
+  "weitere_antworten": [
+   13,
+   15,
+   2
+  ],
+  "bild": "./bilder/g1f2-3-nuesse.webp",
+  "szene": "Bei Frau Maus kosten Haselnüsse acht Euro und Walnüsse sechs Euro.",
+  "frage": "Wie viel kosten die Nüsse zusammen?",
+  "hinweis": "Mit zwei Euro kommst du zur zehn. Dann fehlen noch vier.",
+  "weg": "Acht plus zwei sind zehn. Plus vier sind vierzehn Euro.",
+  "ergebnis": "Die Nüsse kosten 14 Euro.",
+  "einheit": "Euro",
+  "lehrplan": "3 Größen und Messen: Geld, Rechnen mit Geldbeträgen; 1.2 Strategien"
+ },
+ {
+  "a": 20,
+  "b": 14,
+  "op": "−",
+  "weitere_antworten": [
+   5,
+   7,
+   34
+  ],
+  "bild": "./bilder/g1f2-3-nuesse.webp",
+  "szene": "Hanna bezahlt die vierzehn Euro mit einem Zwanzig-Euro-Schein.",
+  "frage": "Wie viel Euro bekommt sie zurück?",
+  "hinweis": "Zähl von vierzehn bis zwanzig weiter.",
+  "weg": "Fünfzehn, sechzehn, siebzehn, achtzehn, neunzehn, zwanzig. Sie bekommt sechs Euro zurück.",
+  "ergebnis": "Sie bekommt 6 Euro zurück.",
+  "einheit": "Euro",
+  "lehrplan": "3 Größen und Messen: Geld, Rechnen mit Geldbeträgen; 1.2 Strategien"
+ },
+ {
+  "a": 5,
+  "b": 2,
+  "op": "+",
+  "weitere_antworten": [
+   2,
+   6,
+   8
+  ],
+  "bild": "./bilder/g1f2-5-geschenkstand.webp",
+  "szene": "Hanna schaut in ihren Geldbeutel. Darin sind ein Fünf-Euro-Schein und eine Zwei-Euro-Münze.",
+  "frage": "Wie viel Euro hat Hanna noch?",
+  "hinweis": "Fang beim Schein an und zähl die Münze dazu.",
+  "weg": "Fünf Euro und zwei Euro sind sieben Euro.",
+  "ergebnis": "Hanna hat 7 Euro.",
+  "einheit": "Euro",
+  "lehrplan": "3 Größen und Messen: Geld (Euro und Cent), Beträge legen und bestimmen"
+ },
+ {
+  "a": 7,
+  "b": 4,
+  "op": "−",
+  "weitere_antworten": [
+   2,
+   4,
+   11
+  ],
+  "bild": "./bilder/g1f2-5-geschenkstand.webp",
+  "szene": "Eine rote Kerze kostet vier Euro. Die kauft Hanna für Oma.",
+  "frage": "Wie viel Euro bleiben Hanna dann noch?",
+  "hinweis": "Geh von sieben vier Schritte zurück.",
+  "weg": "Sieben minus vier sind drei Euro.",
+  "ergebnis": "Es bleiben 3 Euro.",
+  "einheit": "Euro",
+  "lehrplan": "3 Größen und Messen: Geld, Rechnen mit Geldbeträgen; 1.2 Strategien"
+ }
+]

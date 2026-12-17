@@ -12,14 +12,25 @@ let aufliegend = null;     // {platz, uid}: Leser 1 = Fach-Figur, Leser 2 = Stor
 let zuordnung = null;      // Kennung der Karte, für die die Auswahl offen ist
 let zuordnungPlatz = 1;
 let programme = [];
-const FAECHER = [["zahlen", "Zählen und Zahlenfolgen"], ["plusminus", "Plus und Minus"], ["einmaleins", "Einmaleins"]];
-fetch("/katalog.json", { cache: "no-store" }).then(a => a.json()).then(k => { programme = k.programme.slice(0, 4); }).catch(() => {});
+let FAECHER = [["zahlen", "Zählen und Zahlenfolgen"], ["plusminus", "Plus und Minus"], ["einmaleins", "Einmaleins"]];
+fetch("/katalog.json", { cache: "no-store" }).then(a => a.json()).then(k => {
+  programme = k.programme.slice(0, 4);
+  // Themen-Figur: jedes Themengebiet, in dem es Geschichten gibt (Mathe und Deutsch), höchstens vier Tasten.
+  const mitGeschichten = new Set(k.geschichten.map(g => g.thema));
+  const themen = k.programme.flatMap(p => p.themengebiete).filter(t => mitGeschichten.has(t.id)).map(t => [t.id, t.titel]);
+  if (themen.length) FAECHER = themen;
+}).catch(() => {});
 
 // Tasten 1 bis 4 bei der Zuordnung: Leser 1 (Themen-Figur) wählt ein Themengebiet, Leser 2 (Story-Figur) das Programm, zum Beispiel Mathe 2. Klasse.
 function auswahl() {
   if (zuordnungPlatz === 2) return programme.map(p => ["programm:" + p.id, (p.hauptfigur ? p.hauptfigur + " · " : "") + (p.kurz || p.titel)]);
-  return FAECHER.map(([id, titel]) => ["thema:" + id, titel]);
+  const alle = FAECHER.map(([id, titel]) => ["thema:" + id, titel]);
+  if (alle.length <= 4) return alle;
+  // Mehr als vier Themengebiete: Taste 4 blättert weiter, die Tasten 1 bis 3 wählen.
+  const seite = themenSeite % Math.ceil(alle.length / 3);
+  return [...alle.slice(seite * 3, seite * 3 + 3), ["weiter", "weitere Themengebiete ▸"]];
 }
+let themenSeite = 0;
 let gespeichert = null;    // Kennung, die gerade gespeichert wurde
 const tafel = document.createElement("div");
 tafel.id = "zuordnung";
@@ -37,6 +48,7 @@ function schliesseZuordnung() {
 }
 
 function oeffneZuordnung() {
+  if (zuordnung !== aufliegend.uid) themenSeite = 0;
   zuordnung = aufliegend.uid;
   zuordnungPlatz = aufliegend.platz;
   const symbole = ["▲ 1 Grün", "■ 2 Orange", "● 3 Rot", "★ 4 Gelb"];
@@ -49,7 +61,7 @@ async function speichereKarte(modul) {
   const uid = zuordnung;
   zuordnung = null;
   const antwort = await fetch("/api/karte", { method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ uid, modul }) }).catch(() => null);
+    body: JSON.stringify({ uid, modul, platz: zuordnungPlatz }) }).catch(() => null);
   gespeichert = uid;
   zeigeZuordnung(!antwort?.ok ? "Nicht gespeichert. Bitte die Karte neu auflegen."
     : "✓ Gespeichert. Karte abnehmen und wieder auflegen.");
@@ -164,6 +176,9 @@ function wählePfad(nummer) {
     if (nummer === 5) {
       gespeichert = zuordnung;
       schliesseZuordnung();
+    } else if (wahl?.[0] === "weiter") {
+      themenSeite++;
+      oeffneZuordnung();
     } else if (wahl) speichereKarte(wahl[0]);
     return;
   }

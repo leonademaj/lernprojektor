@@ -8,18 +8,32 @@ const mikaFeedback = {
   solution: "Schauen wir uns den Rechenweg gemeinsam an.",
 };
 
-export function solutionFor({ a, b, op, folge, schritte }) {
+// Deutsch: Antworten sind Wörter. Die Tasten stehen in fester Reihenfolge (Dreieck, Viereck, Kreis, Stern) und werden als 1 bis 4 gewertet.
+export const deutschFeedback = {
+  ...mikaFeedback,
+  solution: "Schauen wir uns das gemeinsam an.",
+};
+
+export function istAuswahl(task) {
+  return task.typ === "auswahl" && Array.isArray(task.optionen);
+}
+
+export function solutionFor({ a, b, op, folge, schritte, typ, loesung, optionen }) {
+  if (typ === "auswahl" && Array.isArray(optionen)) return optionen.indexOf(loesung) + 1;
+  if (typ === "zahl" && Number.isInteger(loesung)) return loesung;
   if (folge) return folge.at(-1) + schritte[(folge.length - 1) % schritte.length];
   const operations = { "+": () => a + b, "−": () => a - b, "×": () => a * b };
   return operations[op]();
 }
 
 export function equationFor(task, solved = false) {
+  if (task.typ) return "";
   const end = solved ? solutionFor(task) : "?";
   return task.folge ? [...task.folge, end].join(" → ") : `${task.a} ${task.op} ${task.b} = ${end}`;
 }
 
 export function answerChoices(task) {
+  if (istAuswahl(task)) return task.optionen.map((_, index) => index + 1);
   const solution = solutionFor(task);
   const candidates = [
     solution, task.extra_hinweis?.bei, ...(task.weitere_antworten ?? []),

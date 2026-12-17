@@ -554,3 +554,19 @@ html[data-eingabe="mikro"] body.spielansicht #game .hero-copy:has(.spiel-rechnun
 @keyframes stern-ein { to { opacity: 1; transform: scale(1) rotate(0); } }
 @keyframes schnuppe { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(70vmin, 22vmin); } }
 @media (prefers-reduced-motion: reduce) { .sternenbuehne .stern { animation: none; opacity: 1; transform: none; } .sternenbuehne .schnuppe { display: none; } }
+
+/* Deutsch: Wort oder Satz groß in der Textfläche des Bildes, Wort-Antworten auf den Karten */
+.spielansicht .anzeige-ebene { position: absolute; container-type: size; pointer-events: none; z-index: 2; }
+.spielansicht .anzeige-ebene[hidden] { display: none; }
+.spielansicht .anzeige-feld {
+  position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; box-sizing: border-box;
+  padding: 2cqw 3cqw; color: #26313a; line-height: 1.25; font-weight: 700;
+  font-family: "Andika", "Century Gothic", "Trebuchet MS", "Verdana", system-ui, sans-serif;
+  text-shadow: 0 0 .5em rgba(255, 251, 238, .9);
+}
+.spielansicht .anzeige-feld p { margin: 0; overflow-wrap: anywhere; }
+.spielansicht .anzeige-feld ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .25em; }
+.spielansicht .anzeige-luecke { display: inline-block; min-width: 1.1em; border-bottom: .09em solid #b3541e; margin: 0 .08em; color: #1f6b3a; animation: teller-puls 1.6s ease-in-out infinite; }
+.spielansicht .anzeige-luecke.gefuellt { border-bottom-color: #1f6b3a; animation: none; }
+.spielansicht .spiel-antworten > .choice.wortkarte > strong { font-size: clamp(1.05rem, 3.2vmin, 2rem); overflow-wrap: anywhere; line-height: 1.15; }
+.spielansicht .spiel-antworten > .choice[hidden] { display: none; }

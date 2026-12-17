@@ -176,6 +176,78 @@
    "bild": "/inhalte/werkstattfest-s1-f3/bilder/z1f3-titel.webp",
    "aufgaben": 6,
    "quelle": "basis"
+  },
+  {
+   "id": "flaschenpost-s1-f1",
+   "programm": "deutsch2",
+   "thema": "sprache",
+   "titel": "Die Flaschenpost",
+   "untertitel": "Pip und die Flaschenpost · Folge 1",
+   "figur": "Pip",
+   "pfad": "/inhalte/flaschenpost-s1-f1/?start=1",
+   "bild": "/inhalte/flaschenpost-s1-f1/bilder/d1f1-titel.webp",
+   "aufgaben": 6,
+   "quelle": "basis"
+  },
+  {
+   "id": "flaschenpost-s1-f2",
+   "programm": "deutsch2",
+   "thema": "sprache",
+   "titel": "Wörter im Schnee",
+   "untertitel": "Pip und die Flaschenpost · Folge 2",
+   "figur": "Pip",
+   "pfad": "/inhalte/flaschenpost-s1-f2/?start=1",
+   "bild": "/inhalte/flaschenpost-s1-f2/bilder/d1f2-titel.webp",
+   "aufgaben": 6,
+   "quelle": "basis"
+  },
+  {
+   "id": "flaschenpost-s1-f3",
+   "programm": "deutsch2",
+   "thema": "sprache",
+   "titel": "Die Überraschung",
+   "untertitel": "Pip und die Flaschenpost · Folge 3",
+   "figur": "Pip",
+   "pfad": "/inhalte/flaschenpost-s1-f3/?start=1",
+   "bild": "/inhalte/flaschenpost-s1-f3/bilder/d1f3-titel.webp",
+   "aufgaben": 6,
+   "quelle": "basis"
+  },
+  {
+   "id": "waldmarkt-s1-f1",
+   "programm": "mathe2",
+   "thema": "groessen",
+   "titel": "Die Nussdose",
+   "untertitel": "Fino und der Waldmarkt · Folge 1",
+   "figur": "Fino",
+   "pfad": "/inhalte/waldmarkt-s1-f1/?start=1",
+   "bild": "/inhalte/waldmarkt-s1-f1/bilder/g1f1-titel.webp",
+   "aufgaben": 6,
+   "quelle": "basis"
+  },
+  {
+   "id": "waldmarkt-s1-f2",
+   "programm": "mathe2",
+   "thema": "groessen",
+   "titel": "Auf dem Waldmarkt",
+   "untertitel": "Fino und der Waldmarkt · Folge 2",
+   "figur": "Fino",
+   "pfad": "/inhalte/waldmarkt-s1-f2/?start=1",
+   "bild": "/inhalte/waldmarkt-s1-f2/bilder/g1f2-titel.webp",
+   "aufgaben": 6,
+   "quelle": "basis"
+  },
+  {
+   "id": "waldmarkt-s1-f3",
+   "programm": "mathe2",
+   "thema": "groessen",
+   "titel": "Omas Geburtstag",
+   "untertitel": "Fino und der Waldmarkt · Folge 3",
+   "figur": "Fino",
+   "pfad": "/inhalte/waldmarkt-s1-f3/?start=1",
+   "bild": "/inhalte/waldmarkt-s1-f3/bilder/g1f3-titel.webp",
+   "aufgaben": 6,
+   "quelle": "basis"
   }
  ]
 }

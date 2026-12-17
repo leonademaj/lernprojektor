@@ -1,0 +1,78 @@
+id;sprecher;rolle;text
+szene1_1;erzaehler;erzaehlung;Es ist Herbst im Wald. Bunte Blätter fallen von den Bäumen.
+szene1_2;fino;erzaehlung;Heute besuche ich meine Freundin Hanna. Sie wohnt in der großen Eiche.
+szene2_1;erzaehler;erzaehlung;Hanna, das Eichhörnchen, sitzt vor ihrer Baumhöhle. Neben ihr steht eine große Dose.
+szene2_2;hanna;erzaehlung;Fino! Morgen ist der große Waldmarkt. Und übermorgen hat Oma Eichhorn Geburtstag!
+szene2_3;fino;erzaehlung;Und was ist in der Dose?
+szene2_4;hanna;erzaehlung;Mein ganzes gespartes Geld! Aber ich weiß nicht, wie viel es ist.
+szene3_1;erzaehler;erzaehlung;Hanna schüttet die Dose auf den Tisch. Münzen und Scheine purzeln heraus.
+szene3_2;fino;erzaehlung;Wir sortieren alles und zählen. Aufgepasst: Eine Münze ist nicht immer ein Euro!
+szene3_3;hanna;erzaehlung;Hilfst du uns beim Zählen?
+szene4_1;erzaehler;erzaehlung;Jetzt liegen nur noch kleine Münzen auf dem Tisch.
+szene4_2;hanna;erzaehlung;Die sehen ja ganz anders aus!
+szene4_3;fino;erzaehlung;Das sind Cent-Münzen. Hundert Cent sind ein Euro.
+szene5_1;erzaehler;erzaehlung;Auf dem Tisch liegen jetzt drei Haufen Euro.
+szene5_2;hanna;erzaehlung;Fünf Euro, neun Euro und sechzehn Euro. Wie viel ist das alles zusammen?
+szene5_3;fino;erzaehlung;Das rechnen wir jetzt zusammen aus.
+szene6_1;erzaehler;erzaehlung;Hanna steckt die dreißig Euro in ihren Geldbeutel.
+szene6_2;hanna;erzaehlung;Davon kaufe ich Vorräte für den Winter. Und ein Geschenk für Oma!
+szene6_3;fino;erzaehlung;Und die achtzig Cent?
+szene6_4;hanna;erzaehlung;Die sind für etwas Süßes auf dem Markt!
+szene7_1;erzaehler;erzaehlung;Am Abend schläft Hanna mit dem Geldbeutel unter dem Kopfkissen ein. Morgen ist Markttag.
+szene7_2;erzaehler;erzaehlung;Was Fino und Hanna auf dem Waldmarkt erleben, erfahrt ihr in der nächsten Folge.
+start;erzaehler;start;Es ist Herbst im Wald. Fino besucht seine Freundin Hanna, das Eichhörnchen. Sie hat ihr ganzes Erspartes in einer Dose.
+a1_szene;erzaehler;szene;Fino legt eine Zwei-Euro-Münze und drei Ein-Euro-Münzen auf einen Haufen.
+a1_frage;fino;frage;Wie viel Euro sind das zusammen?
+a1_tipp;fino;tipp;Die große Münze ist zwei Euro wert. Zähl von zwei weiter: drei, vier, fünf.
+a1_tipp_lang;fino;tipp;Probier’s mal so: Die große Münze ist zwei Euro wert. Zähl von zwei weiter: drei, vier, fünf.
+a1_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Die große Münze ist zwei Euro wert. Zähl von zwei weiter: drei, vier, fünf.
+a1_weg;fino;weg;Zwei Euro und drei Euro sind fünf Euro.
+a1_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Zwei Euro und drei Euro sind fünf Euro.
+a1_ergebnis;erzaehler;ergebnis;Das sind fünf Euro.
+a2_szene;erzaehler;szene;Hanna findet einen Fünf-Euro-Schein und zwei Zwei-Euro-Münzen.
+a2_frage;fino;frage;Wie viel Euro sind das?
+a2_tipp;fino;tipp;Fang beim Schein an. Dann kommen zweimal zwei Euro dazu.
+a2_tipp_lang;fino;tipp;Probier’s mal so: Fang beim Schein an. Dann kommen zweimal zwei Euro dazu.
+a2_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang beim Schein an. Dann kommen zweimal zwei Euro dazu.
+a2_weg;fino;weg;Fünf, sieben, neun. Das sind neun Euro.
+a2_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Fünf, sieben, neun. Das sind neun Euro.
+a2_ergebnis;erzaehler;ergebnis;Das sind neun Euro.
+a3_szene;erzaehler;szene;Unten in der Dose liegen ein Zehn-Euro-Schein, ein Fünf-Euro-Schein und eine Ein-Euro-Münze.
+a3_tipp;fino;tipp;Zehn und fünf sind fünfzehn. Dann kommt die Münze dazu.
+a3_tipp_lang;fino;tipp;Probier’s mal so: Zehn und fünf sind fünfzehn. Dann kommt die Münze dazu.
+a3_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Zehn und fünf sind fünfzehn. Dann kommt die Münze dazu.
+a3_weg;fino;weg;Zehn plus fünf sind fünfzehn. Plus eins sind sechzehn Euro.
+a3_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Zehn plus fünf sind fünfzehn. Plus eins sind sechzehn Euro.
+a3_ergebnis;erzaehler;ergebnis;Das sind sechzehn Euro.
+a4_szene;erzaehler;szene;Fino legt eine Fünfzig-Cent-Münze, eine Zwanzig-Cent-Münze und eine Zehn-Cent-Münze zusammen.
+a4_frage;fino;frage;Wie viel Cent sind das?
+a4_tipp;fino;tipp;Fünfzig und zwanzig sind siebzig. Dann kommen zehn Cent dazu.
+a4_tipp_lang;fino;tipp;Probier’s mal so: Fünfzig und zwanzig sind siebzig. Dann kommen zehn Cent dazu.
+a4_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fünfzig und zwanzig sind siebzig. Dann kommen zehn Cent dazu.
+a4_weg;fino;weg;Fünfzig plus zwanzig sind siebzig. Plus zehn sind achtzig Cent.
+a4_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Fünfzig plus zwanzig sind siebzig. Plus zehn sind achtzig Cent.
+a4_ergebnis;erzaehler;ergebnis;Das sind achtzig Cent.
+a5_szene;erzaehler;szene;Zwei Fünfzig-Cent-Münzen liegen noch auf dem Tisch.
+a5_frage;fino;frage;Wie viel Cent sind das zusammen?
+a5_tipp;fino;tipp;Fünfzig und noch einmal fünfzig. Zähl in Zehnerschritten weiter.
+a5_tipp_lang;fino;tipp;Probier’s mal so: Fünfzig und noch einmal fünfzig. Zähl in Zehnerschritten weiter.
+a5_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fünfzig und noch einmal fünfzig. Zähl in Zehnerschritten weiter.
+a5_weg;fino;weg;Fünfzig plus fünfzig sind hundert Cent. Das ist genau ein Euro!
+a5_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Fünfzig plus fünfzig sind hundert Cent. Das ist genau ein Euro!
+a5_ergebnis;erzaehler;ergebnis;Das sind hundert Cent, also ein Euro.
+a6_szene;erzaehler;szene;Fünf Euro und neun Euro sind zusammen vierzehn Euro. Dazu kommt der große Haufen mit sechzehn Euro.
+a6_frage;fino;frage;Wie viel Euro hat Hanna zusammen?
+a6_tipp;fino;tipp;Rechne erst die Einer: vier plus sechs. Dann die Zehner.
+a6_tipp_lang;fino;tipp;Probier’s mal so: Rechne erst die Einer: vier plus sechs. Dann die Zehner.
+a6_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Rechne erst die Einer: vier plus sechs. Dann die Zehner.
+a6_weg;fino;weg;Vier plus sechs sind zehn. Zehn plus zehn plus zehn sind dreißig Euro.
+a6_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Vier plus sechs sind zehn. Zehn plus zehn plus zehn sind dreißig Euro.
+a6_ergebnis;erzaehler;ergebnis;Hanna hat dreißig Euro.
+richtig;hanna;lob;Richtig!
+lob_fest;hanna;lob;Genau, das stimmt! Dafür bekommst du einen Stern.
+eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein.
+lob1;hanna;lob;Prima gerechnet!
+lob2;hanna;lob;Das stimmt genau!
+lob3;hanna;lob;Super, weiter so!
+lob4;hanna;lob;Richtig, gut gemacht!
+ende_titel;erzaehler;ende;Dreißig Euro und achtzig Cent!

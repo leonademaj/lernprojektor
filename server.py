@@ -104,6 +104,23 @@ def reihe_geschichte(prefix):
     return folgen[0]
 
 
+def karten_aus(roh):
+    """Wort-Antworten der Spielseite prüfen: bis 4 Karten mit Nummer 1 bis 4 und kurzen Aussprachen aus Buchstaben."""
+    if not isinstance(roh, list) or not 1 <= len(roh) <= 4:
+        return None
+    karten = []
+    for karte in roh:
+        if not isinstance(karte, dict) or set(karte) != {"nummer", "formen"}:
+            return None
+        nummer, formen = karte["nummer"], karte["formen"]
+        if type(nummer) is not int or not 1 <= nummer <= 4 or not isinstance(formen, list) or not 1 <= len(formen) <= 3:
+            return None
+        if not all(isinstance(f, str) and sprache.WORT_MUSTER.match(f) for f in formen):
+            return None
+        karten.append((nummer, formen))
+    return karten
+
+
 def zuordnung_gueltig(modul):
     if modul is None:
         return True
@@ -122,13 +139,22 @@ def zuordnung_gueltig(modul):
     return any(g.get("id") == modul for g in katalog.get("geschichten", []))
 
 
+def thema_programm(thema):
+    """Programm, zu dem ein Themengebiet gehört (Mathe 2. Klasse, Deutsch 2. Klasse …)."""
+    for p in lese_katalog().get("programme", []):
+        if any(t.get("id") == thema for t in p.get("themengebiete", [])):
+            return p.get("id")
+    return "mathe2"
+
+
 def ziel_von(modul):
     """(url, thema, art) für eine Zuordnung. Art: "fach", "story" oder "pfad"."""
     if modul in PATHS:
         return PATHS[modul], None, "pfad"
     art, _, wert = modul.partition(":")
     if art == "thema":
-        return f"/mathe/?thema={wert}", wert, "fach"
+        prog = thema_programm(wert)
+        return (f"/mathe/?thema={wert}" if prog == "mathe2" else f"/mathe/?programm={prog}&thema={wert}"), wert, "fach"
     if art == "programm":
         return f"/mathe/?programm={wert}&thema=", wert, "programm"
     g = reihe_geschichte(wert) if art == "reihe" else next((x for x in lese_katalog().get("geschichten", []) if x.get("id") == modul), None)
@@ -137,14 +163,24 @@ def ziel_von(modul):
     return None, None, "pfad"
 
 
+def karten_schluessel(uid, platz):
+    """Dieselbe Figur darf an jedem Leser etwas anderes starten: Leser 1 speichert unter der UID, Leser 2 unter „2:UID“."""
+    return f"2:{uid}" if platz == 2 else uid
+
+
 def karten_ziel(uid_fach, uid_story):
     """Was die aufgestellten Figuren starten: Fach-Figur (Leser 1) wählt das Themengebiet, mit Story-Figur (Leser 2) startet die Story."""
     alle = card_config()
     fach = ziel_von(alle[uid_fach]) if uid_fach in alle else None
-    story = ziel_von(alle[uid_story]) if uid_story in alle else None
+    modul2 = alle.get(karten_schluessel(uid_story, 2)) if uid_story else None
+    if modul2 is None and uid_story and not str(alle.get(uid_story, "")).startswith("thema:"):
+        modul2 = alle.get(uid_story)   # ältere Zuordnung ohne Leser-Angabe
+    story = ziel_von(modul2) if modul2 else None
     if story and story[2] == "programm":
         # Story-Figur (Leser 2) = Programm (Mathe 2. Klasse), Themen-Figur (Leser 1) = Themengebiet darin.
         if fach and fach[1]:
+            if thema_programm(fach[1]) != story[1]:
+                return story[0]   # Themengebiet gehört zu einem anderen Programm: Themengebiete des Programms zeigen
             return f"/mathe/?programm={story[1]}&thema={fach[1]}"
         return story[0] if not fach else fach[0]
     if fach and story and story[2] == "story":
@@ -263,7 +299,9 @@ class State:
             alle = card_config()
             self.card = {"id": self.card_id, "uid": schluessel[0] or schluessel[1], "uids": list(schluessel),
                          "url": karten_ziel(*schluessel),
-                         "offen": [{"platz": p, "uid": u} for p, u in ((1, schluessel[0]), (2, schluessel[1])) if u and u not in alle]}
+                         "offen": [{"platz": p, "uid": u} for p, u in ((1, schluessel[0]), (2, schluessel[1]))
+                                   if u and karten_schluessel(u, p) not in alle
+                                   and not (p == 2 and u in alle and not str(alle[u]).startswith("thema:"))]}
 
     def push(self, command, *, button=None):
         # Ein Tastendruck beendet das Zuhören, damit nur einmal gewertet wird.
@@ -364,9 +402,9 @@ def speichere_stand(daten):
     return True
 
 
-def ordne_karte(uid, modul):
+def ordne_karte(uid, modul, platz=1):
     with DATEI_LOCK:
-        schreibe_json("karten.json", {**lese_json(DATEN / "karten.json"), uid: modul})
+        schreibe_json("karten.json", {**lese_json(DATEN / "karten.json"), karten_schluessel(uid, platz): modul})
 
 
 def schreibe_protokoll(daten):
@@ -694,8 +732,11 @@ class Handler(SimpleHTTPRequestHandler):
             return speichere_sterne(daten)
         if self.path == "/api/hoeren":
             zahlen = daten.get("zahlen")
+            karten = karten_aus(daten.get("auswahl")) if set(daten) == {"auswahl"} else None
             if daten == {"start": True}:
                 befehle = sprache.START
+            elif karten:
+                befehle = sprache.auswahl(karten)
             elif (isinstance(zahlen, list) and len(zahlen) <= 4
                     and all(type(z) is int and 0 <= z <= 100 for z in zahlen)):
                 befehle = sprache.aufgabe(zahlen)
@@ -706,11 +747,13 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path == "/api/karte":
             # Nur eine gerade aufliegende Karte lässt sich ändern.
             karte, modul = self.state.status()["card"], daten.get("modul")
-            if set(daten) != {"modul", "uid"} or not karte or daten["uid"] not in karte["uids"]:
+            platz = daten.get("platz", 1)
+            if set(daten) - {"modul", "uid", "platz"} or not {"modul", "uid"} <= set(daten) or platz not in (1, 2) \
+                    or not karte or karte["uids"][platz - 1] != daten["uid"]:
                 return False
             if not zuordnung_gueltig(modul):
                 return False
-            ordne_karte(daten["uid"], modul)
+            ordne_karte(daten["uid"], modul, platz)
             return True
         if self.path == "/api/einstellungen":
             if not daten or any(name not in EINSTELLUNGEN or type(wert) is not EINSTELLUNGEN[name][0]

@@ -1,0 +1,70 @@
+id;sprecher;rolle;text
+szene1_1;erzaehler;erzaehlung;Was bisher geschah: Hanna hat ihr Geld gezählt. Sie hat dreißig Euro für den Waldmarkt.
+szene2_1;erzaehler;erzaehlung;Auf der Lichtung ist der Waldmarkt aufgebaut. Überall gibt es Stände mit Äpfeln, Honig und Nüssen.
+szene2_2;fino;erzaehlung;Hier riecht es nach Bratäpfeln!
+szene2_3;hanna;erzaehlung;Zuerst kaufe ich Vorräte für den Winter.
+szene3_1;erzaehler;erzaehlung;Am Nussstand von Frau Maus türmen sich Haselnüsse und Walnüsse.
+szene3_2;hanna;erzaehlung;Nüsse! Ohne Nüsse komme ich nicht durch den Winter.
+szene3_3;fino;erzaehlung;Schau, die Nüsse kosten unterschiedlich viel.
+szene4_1;erzaehler;erzaehlung;Ganz hinten steht ein Stand mit schönen Sachen. Tassen, Schals und Kerzen.
+szene4_2;hanna;erzaehlung;Hier finde ich ein Geschenk für Oma!
+szene4_3;fino;erzaehlung;Wie viel Geld hast du denn noch?
+szene5_1;erzaehler;erzaehlung;Hanna packt die Kerze in ihren gelben Rucksack.
+szene5_2;hanna;erzaehlung;Eine Kerze für Oma! Aber ein Geschenk braucht auch eine Schleife und eine Karte.
+szene5_3;fino;erzaehlung;Und du wolltest doch noch etwas Süßes!
+szene5_4;erzaehler;erzaehlung;Wie Hanna den Geburtstag vorbereitet, erfahrt ihr in der nächsten Folge.
+a1_szene;erzaehler;szene;Am Stand von Herrn Igel kosten Äpfel vier Euro und ein Glas Honig fünf Euro.
+a1_frage;fino;frage;Wie viel kosten Äpfel und Honig zusammen?
+a1_tipp;fino;tipp;Fang bei fünf an und zähl vier weiter.
+a1_tipp_lang;fino;tipp;Probier’s mal so: Fang bei fünf an und zähl vier weiter.
+a1_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei fünf an und zähl vier weiter.
+a1_weg;fino;weg;Fünf, sechs, sieben, acht, neun. Zusammen kosten sie neun Euro.
+a1_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Fünf, sechs, sieben, acht, neun. Zusammen kosten sie neun Euro.
+a1_ergebnis;erzaehler;ergebnis;Zusammen kosten sie neun Euro.
+a2_szene;erzaehler;szene;Hanna hatte dreißig Euro. Neun Euro hat sie bezahlt.
+a2_frage;fino;frage;Wie viel Euro hat Hanna noch?
+a2_tipp;fino;tipp;Nimm erst zehn Euro weg. Dann gib einen Euro zurück.
+a2_tipp_lang;fino;tipp;Probier’s mal so: Nimm erst zehn Euro weg. Dann gib einen Euro zurück.
+a2_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Nimm erst zehn Euro weg. Dann gib einen Euro zurück.
+a2_weg;fino;weg;Dreißig minus zehn sind zwanzig. Plus eins sind einundzwanzig Euro.
+a2_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Dreißig minus zehn sind zwanzig. Plus eins sind einundzwanzig Euro.
+a2_ergebnis;erzaehler;ergebnis;Hanna hat noch einundzwanzig Euro.
+a3_szene;erzaehler;szene;Bei Frau Maus kosten Haselnüsse acht Euro und Walnüsse sechs Euro.
+a3_frage;fino;frage;Wie viel kosten die Nüsse zusammen?
+a3_tipp;fino;tipp;Mit zwei Euro kommst du zur zehn. Dann fehlen noch vier.
+a3_tipp_lang;fino;tipp;Probier’s mal so: Mit zwei Euro kommst du zur zehn. Dann fehlen noch vier.
+a3_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Mit zwei Euro kommst du zur zehn. Dann fehlen noch vier.
+a3_weg;fino;weg;Acht plus zwei sind zehn. Plus vier sind vierzehn Euro.
+a3_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Acht plus zwei sind zehn. Plus vier sind vierzehn Euro.
+a3_ergebnis;erzaehler;ergebnis;Die Nüsse kosten vierzehn Euro.
+a4_szene;erzaehler;szene;Hanna bezahlt die vierzehn Euro mit einem Zwanzig-Euro-Schein.
+a4_frage;fino;frage;Wie viel Euro bekommt sie zurück?
+a4_tipp;fino;tipp;Zähl von vierzehn bis zwanzig weiter.
+a4_tipp_lang;fino;tipp;Probier’s mal so: Zähl von vierzehn bis zwanzig weiter.
+a4_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Zähl von vierzehn bis zwanzig weiter.
+a4_weg;fino;weg;Fünfzehn, sechzehn, siebzehn, achtzehn, neunzehn, zwanzig. Sie bekommt sechs Euro zurück.
+a4_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Fünfzehn, sechzehn, siebzehn, achtzehn, neunzehn, zwanzig. Sie bekommt sechs Euro zurück.
+a4_ergebnis;erzaehler;ergebnis;Sie bekommt sechs Euro zurück.
+a5_szene;erzaehler;szene;Hanna schaut in ihren Geldbeutel. Darin sind ein Fünf-Euro-Schein und eine Zwei-Euro-Münze.
+a5_tipp;fino;tipp;Fang beim Schein an und zähl die Münze dazu.
+a5_tipp_lang;fino;tipp;Probier’s mal so: Fang beim Schein an und zähl die Münze dazu.
+a5_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang beim Schein an und zähl die Münze dazu.
+a5_weg;fino;weg;Fünf Euro und zwei Euro sind sieben Euro.
+a5_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Fünf Euro und zwei Euro sind sieben Euro.
+a5_ergebnis;erzaehler;ergebnis;Hanna hat sieben Euro.
+a6_szene;erzaehler;szene;Eine rote Kerze kostet vier Euro. Die kauft Hanna für Oma.
+a6_frage;fino;frage;Wie viel Euro bleiben Hanna dann noch?
+a6_tipp;fino;tipp;Geh von sieben vier Schritte zurück.
+a6_tipp_lang;fino;tipp;Probier’s mal so: Geh von sieben vier Schritte zurück.
+a6_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Geh von sieben vier Schritte zurück.
+a6_weg;fino;weg;Sieben minus vier sind drei Euro.
+a6_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Sieben minus vier sind drei Euro.
+a6_ergebnis;erzaehler;ergebnis;Es bleiben drei Euro.
+richtig;hanna;lob;Richtig!
+lob_fest;hanna;lob;Genau, das stimmt! Dafür bekommst du einen Stern.
+eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein.
+lob1;hanna;lob;Prima gerechnet!
+lob2;hanna;lob;Das stimmt genau!
+lob3;hanna;lob;Super, weiter so!
+lob4;hanna;lob;Richtig, gut gemacht!
+ende_titel;erzaehler;ende;Eine Kerze für Oma!

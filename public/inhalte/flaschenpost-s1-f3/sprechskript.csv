@@ -1,0 +1,71 @@
+id;sprecher;rolle;text
+szene1_1;erzaehler;erzaehlung;Was bisher geschah: Pip und Lotti haben die große Eisscholle gefunden. Das Iglu darauf hat ein Buchstabenschloss.
+szene2_1;pip;erzaehlung;So ein Schloss habe ich noch nie gesehen. Da sind Buchstaben drauf!
+szene2_2;lotti;erzaehlung;Das ist ein ABC-Schloss. Wir drehen die Räder auf die richtigen Buchstaben.
+szene3_1;erzaehler;erzaehlung;Im Iglu ist es hell und still. An der Wand steht eine große Tafel aus Eis.
+szene3_2;lotti;erzaehlung;Hallo? Ist hier jemand?
+szene4_1;erzaehler;erzaehlung;Unten an der Rutsche hängt ein Brief an einer Schnur.
+szene4_2;pip;erzaehlung;Noch ein Brief! Jetzt erfahren wir, wer uns eingeladen hat.
+szene5_1;erzaehler;erzaehlung;Da springen alle hinter einer Schneewand hervor. Fino, Opa Walross und viele Pinguine.
+szene5_2;erzaehler;erzaehlung;Überraschung! Willkommen zu Hause, Pip!
+szene5_3;pip;erzaehlung;Fino! Du bist ja da!
+szene5_4;lotti;erzaehlung;Deshalb sollten wir so viel lesen. Damit wir den Weg zu deinem Fest finden!
+szene6_1;erzaehler;erzaehlung;Am Abend tanzen alle auf der Eisscholle. Am Himmel leuchten grüne und blaue Lichter.
+szene6_2;pip;erzaehlung;Danke, Lotti! Ohne dich hätte ich den Brief nie lesen können.
+szene6_3;lotti;erzaehlung;Und du hast alle Wörter gefunden!
+szene6_4;erzaehler;erzaehlung;Was Pip als Nächstes liest? Das ist eine neue Geschichte.
+a1_szene;erzaehler;szene;Das Schloss hat Buchstaben-Räder. Das erste Rad steht auf M.
+a1_frage;pip;frage;Welcher Buchstabe kommt im ABC nach M: L, O, N oder P?
+a1_tipp;pip;tipp;Sag das ABC ab K auf: K, L, M …
+a1_tipp_lang;pip;tipp;Probier’s mal so: Sag das ABC ab K auf: K, L, M …
+a1_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Sag das ABC ab K auf: K, L, M …
+a1_weg;pip;weg;K, L, M, N. Nach M kommt N.
+a1_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. K, L, M, N. Nach M kommt N.
+a1_ergebnis;erzaehler;ergebnis;Klick! Das erste Rad sitzt.
+a2_szene;erzaehler;szene;Auf dem zweiten Rad stehen vier Wörter: Robbe, Fisch, Eis, Schnee.
+a2_frage;pip;frage;Welches Wort steht im ABC ganz vorne: Robbe, Fisch, Eis oder Schnee?
+a2_tipp;pip;tipp;Schau nur auf den ersten Buchstaben: R, F, E, S. Welcher kommt im ABC zuerst?
+a2_tipp_lang;pip;tipp;Probier’s mal so: Schau nur auf den ersten Buchstaben: R, F, E, S. Welcher kommt im ABC zuerst?
+a2_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Schau nur auf den ersten Buchstaben: R, F, E, S. Welcher kommt im ABC zuerst?
+a2_weg;pip;weg;E kommt vor F, R und S. Also steht Eis ganz vorne.
+a2_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. E kommt vor F, R und S. Also steht Eis ganz vorne.
+a2_ergebnis;erzaehler;ergebnis;Klick! Die Tür springt auf.
+a3_szene;erzaehler;szene;Im Iglu steht eine Tafel aus Eis. Darauf steht ein Satz ohne Zeichen am Ende: Wo bist du.
+a3_frage;pip;frage;Welches Zeichen gehört ans Ende: ein Punkt, ein Ausrufezeichen oder ein Fragezeichen?
+a3_tipp;pip;tipp;Lies den Satz laut. Ist er eine Frage?
+a3_tipp_lang;pip;tipp;Probier’s mal so: Lies den Satz laut. Ist er eine Frage?
+a3_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Lies den Satz laut. Ist er eine Frage?
+a3_weg;pip;weg;Wo bist du? Das ist eine Frage. Am Ende steht ein Fragezeichen.
+a3_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Wo bist du? Das ist eine Frage. Am Ende steht ein Fragezeichen.
+a3_ergebnis;erzaehler;ergebnis;Wo bist du? Pip ruft es laut. Aber niemand antwortet.
+a4_szene;erzaehler;szene;Unter dem Satz stehen vier Wörter.
+a4_frage;pip;frage;Welches Wort ist ein Verb, ein Tuwort: glatt, rutschen, Eis oder der?
+a4_tipp;pip;tipp;Ein Verb sagt, was man tut. Was kann man tun?
+a4_tipp_lang;pip;tipp;Probier’s mal so: Ein Verb sagt, was man tut. Was kann man tun?
+a4_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Ein Verb sagt, was man tut. Was kann man tun?
+a4_weg;pip;weg;Rutschen kann man tun. Rutschen ist ein Verb.
+a4_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Rutschen kann man tun. Rutschen ist ein Verb.
+a4_ergebnis;erzaehler;ergebnis;Rutschen! Und auf der Tafel erscheint ein Pfeil zur Rutsche.
+a5_szene;erzaehler;szene;Pip findet eine lange Rutsche aus Eis. Auf der Tafel steht: Pip … über das Eis.
+a5_frage;pip;frage;Welches Wort passt: rutscht, rutschen, rutsche oder rutschst?
+a5_tipp;pip;tipp;Sag den ganzen Satz mit jedem Wort. Was klingt richtig?
+a5_tipp_lang;pip;tipp;Probier’s mal so: Sag den ganzen Satz mit jedem Wort. Was klingt richtig?
+a5_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Sag den ganzen Satz mit jedem Wort. Was klingt richtig?
+a5_weg;pip;weg;Pip rutscht über das Eis. Er rutscht.
+a5_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Pip rutscht über das Eis. Er rutscht.
+a5_ergebnis;erzaehler;ergebnis;Wuuusch! Pip rutscht über das Eis.
+a6_szene;erzaehler;szene;Unten an der Rutsche hängt noch ein Brief. Pip liest ihn vor.
+a6_frage;pip;frage;Wer hat den Brief geschrieben: Lotti, Pip, Opa Walross oder Fino?
+a6_tipp;pip;tipp;Der Name steht ganz am Ende des Briefes.
+a6_tipp_lang;pip;tipp;Probier’s mal so: Der Name steht ganz am Ende des Briefes.
+a6_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Der Name steht ganz am Ende des Briefes.
+a6_weg;pip;weg;Am Ende steht: Dein Fino. Also hat Fino den Brief geschrieben.
+a6_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Am Ende steht: Dein Fino. Also hat Fino den Brief geschrieben.
+a6_ergebnis;erzaehler;ergebnis;Fino! Pips bester Freund!
+richtig;lotti;lob;Richtig!
+lob_fest;lotti;lob;Genau, das stimmt! Dafür bekommst du einen Stern.
+eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein.
+lob1;lotti;lob;Richtig gelesen!
+lob2;lotti;lob;Ja, genau so!
+lob3;lotti;lob;Super, Pip!
+ende_titel;erzaehler;ende;Die Überraschung

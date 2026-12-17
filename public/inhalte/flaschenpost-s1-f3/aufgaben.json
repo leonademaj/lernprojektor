@@ -1,0 +1,157 @@
+[
+  {
+    "typ": "auswahl",
+    "loesung": "N",
+    "optionen": [
+      "L",
+      "O",
+      "N",
+      "P"
+    ],
+    "anzeige": "A B C … L M ?",
+    "szene": "Das Schloss hat Buchstaben-Räder. Das erste Rad steht auf M.",
+    "frage": "Welcher Buchstabe kommt im ABC nach M: L, O, N oder P?",
+    "hinweis": "Sag das ABC ab K auf: K, L, M …",
+    "weg": "K, L, M, N. Nach M kommt N.",
+    "ergebnis": "Klick! Das erste Rad sitzt.",
+    "bild": "./bilder/d1f3-titel.webp",
+    "feld": [
+      0.36,
+      0.05,
+      0.27,
+      0.28
+    ],
+    "karte": "unten links",
+    "lehrplan": "D1/2 4.4 Richtig schreiben: Alphabet",
+    "optionen_vorlesen": true
+  },
+  {
+    "typ": "auswahl",
+    "loesung": "Eis",
+    "optionen": [
+      "Robbe",
+      "Fisch",
+      "Eis",
+      "Schnee"
+    ],
+    "anzeige": "Robbe · Fisch · Eis · Schnee",
+    "szene": "Auf dem zweiten Rad stehen vier Wörter: Robbe, Fisch, Eis, Schnee.",
+    "frage": "Welches Wort steht im ABC ganz vorne: Robbe, Fisch, Eis oder Schnee?",
+    "hinweis": "Schau nur auf den ersten Buchstaben: R, F, E, S. Welcher kommt im ABC zuerst?",
+    "weg": "E kommt vor F, R und S. Also steht Eis ganz vorne.",
+    "ergebnis": "Klick! Die Tür springt auf.",
+    "bild": "./bilder/d1f3-titel.webp",
+    "feld": [
+      0.36,
+      0.05,
+      0.27,
+      0.28
+    ],
+    "karte": "unten links",
+    "lehrplan": "D1/2 4.4 Richtig schreiben: Alphabet beim Nachschlagen",
+    "optionen_vorlesen": true
+  },
+  {
+    "typ": "auswahl",
+    "loesung": "?",
+    "optionen": [
+      ".",
+      "!",
+      "?"
+    ],
+    "anzeige": "Wo bist du",
+    "szene": "Im Iglu steht eine Tafel aus Eis. Darauf steht ein Satz ohne Zeichen am Ende: Wo bist du.",
+    "frage": "Welches Zeichen gehört ans Ende: ein Punkt, ein Ausrufezeichen oder ein Fragezeichen?",
+    "hinweis": "Lies den Satz laut. Ist er eine Frage?",
+    "weg": "Wo bist du? Das ist eine Frage. Am Ende steht ein Fragezeichen.",
+    "ergebnis": "Wo bist du? Pip ruft es laut. Aber niemand antwortet.",
+    "bild": "./bilder/d1f3-3-tafel.webp",
+    "feld": [
+      0.28,
+      0.15,
+      0.36,
+      0.32
+    ],
+    "karte": "unten links",
+    "lehrplan": "D1/2 4.3 Sprachliche Strukturen untersuchen: Satzschlusszeichen",
+    "optionen_vorlesen": true
+  },
+  {
+    "typ": "auswahl",
+    "loesung": "rutschen",
+    "optionen": [
+      "glatt",
+      "rutschen",
+      "Eis",
+      "der"
+    ],
+    "anzeige": "rutschen · Eis · glatt · der",
+    "szene": "Unter dem Satz stehen vier Wörter.",
+    "frage": "Welches Wort ist ein Verb, ein Tuwort: glatt, rutschen, Eis oder der?",
+    "hinweis": "Ein Verb sagt, was man tut. Was kann man tun?",
+    "weg": "Rutschen kann man tun. Rutschen ist ein Verb.",
+    "ergebnis": "Rutschen! Und auf der Tafel erscheint ein Pfeil zur Rutsche.",
+    "bild": "./bilder/d1f3-3-tafel.webp",
+    "feld": [
+      0.28,
+      0.15,
+      0.36,
+      0.32
+    ],
+    "karte": "unten links",
+    "lehrplan": "D1/2 4.3 Sprachliche Strukturen untersuchen: Verben bestimmen",
+    "optionen_vorlesen": true
+  },
+  {
+    "typ": "auswahl",
+    "loesung": "rutscht",
+    "optionen": [
+      "rutscht",
+      "rutschen",
+      "rutsche",
+      "rutschst"
+    ],
+    "anzeige": "Pip ___ über das Eis.",
+    "szene": "Pip findet eine lange Rutsche aus Eis. Auf der Tafel steht: Pip … über das Eis.",
+    "frage": "Welches Wort passt: rutscht, rutschen, rutsche oder rutschst?",
+    "hinweis": "Sag den ganzen Satz mit jedem Wort. Was klingt richtig?",
+    "weg": "Pip rutscht über das Eis. Er rutscht.",
+    "ergebnis": "Wuuusch! Pip rutscht über das Eis.",
+    "bild": "./bilder/d1f3-3-tafel.webp",
+    "feld": [
+      0.28,
+      0.15,
+      0.36,
+      0.32
+    ],
+    "karte": "unten links",
+    "lehrplan": "D1/2 4.3 Sprachliche Strukturen untersuchen: Verben in der Personalform",
+    "optionen_vorlesen": true
+  },
+  {
+    "typ": "auswahl",
+    "loesung": "Fino",
+    "optionen": [
+      "Lotti",
+      "Pip",
+      "Opa Walross",
+      "Fino"
+    ],
+    "anzeige": "Lieber Pip, ich freue mich, dass du wieder zu Hause bist. Heute feiern wir! Dein Fino",
+    "szene": "Unten an der Rutsche hängt noch ein Brief. Pip liest ihn vor.",
+    "frage": "Wer hat den Brief geschrieben: Lotti, Pip, Opa Walross oder Fino?",
+    "hinweis": "Der Name steht ganz am Ende des Briefes.",
+    "weg": "Am Ende steht: Dein Fino. Also hat Fino den Brief geschrieben.",
+    "ergebnis": "Fino! Pips bester Freund!",
+    "bild": "./bilder/d1f3-6-brief.webp",
+    "feld": [
+      0.56,
+      0.04,
+      0.4,
+      0.24
+    ],
+    "karte": "unten links",
+    "lehrplan": "D1/2 2 Lesen: Texten Informationen entnehmen",
+    "optionen_vorlesen": true
+  }
+]

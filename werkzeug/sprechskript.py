@@ -15,10 +15,12 @@ LOB_FEST = "Genau, das stimmt! Dafür bekommst du einen Stern."
 TIPP_VOR = "Probier’s mal so:"
 WEG_VOR = "Schauen wir uns den Rechenweg gemeinsam an."
 EINGABE = "Gib eine ganze Zahl von 0 bis 100 ein."
+WEG_VOR_DEUTSCH = "Schauen wir uns das gemeinsam an."
 
 def saetze(g, aufgaben):
     """Liefert (id, sprecher, rolle, text) in Spielreihenfolge, ohne Doppelte."""
     begleiter = g.get("begleiter", "erzaehler")
+    haupt = g.get("hauptfigur", "fino")   # Frage, Tipp und Lösungsweg spricht die Hauptfigur (Mathe: Fino, Deutsch: Pip)
     visuell = bool(g.get("illustrationen"))
     kap = g.get("kapitel", [])
     out = []
@@ -41,20 +43,21 @@ def saetze(g, aufgaben):
             add(f"{p}_szene", "erzaehler", "szene", f"{' '.join(x for x in (vorweg, a['szene']) if x)} Die Zahlen sind: {zahlen}.")
         else:
             add(f"{p}_szene", "erzaehler", "szene", a.get("szene"))
-        add(f"{p}_frage", "fino", "frage", a.get("frage"))
-        add(f"{p}_tipp", "fino", "tipp", a.get("hinweis"))
-        add(f"{p}_tipp_lang", "fino", "tipp", f"{TIPP_VOR} {a.get('hinweis','')}")
-        add(f"{p}_eingabe", "fino", "tipp", f"{EINGABE} {a.get('hinweis','')}")
-        add(f"{p}_weg", "fino", "weg", a.get("weg"))
-        add(f"{p}_weg_lang", "fino", "weg", f"{WEG_VOR} {a.get('weg','')}")
+        weg_vor = WEG_VOR if g.get("programm", "mathe2") == "mathe2" else WEG_VOR_DEUTSCH
+        add(f"{p}_frage", haupt, "frage", a.get("frage"))
+        add(f"{p}_tipp", haupt, "tipp", a.get("hinweis"))
+        add(f"{p}_tipp_lang", haupt, "tipp", f"{TIPP_VOR} {a.get('hinweis','')}")
+        add(f"{p}_eingabe", haupt, "tipp", f"{EINGABE} {a.get('hinweis','')}")
+        add(f"{p}_weg", haupt, "weg", a.get("weg"))
+        add(f"{p}_weg_lang", haupt, "weg", f"{weg_vor} {a.get('weg','')}")
         add(f"{p}_ergebnis", "erzaehler", "ergebnis", a.get("ergebnis"))
         if a.get("extra_hinweis"):
-            add(f"{p}_extra", "fino", "tipp", a["extra_hinweis"].get("text"))
+            add(f"{p}_extra", haupt, "tipp", a["extra_hinweis"].get("text"))
         if a.get("uebergang"):
             add(f"{p}_uebergang", "erzaehler", "uebergang", a["uebergang"].get("text"))
     add("richtig", begleiter, "lob", "Richtig!")
     add("lob_fest", begleiter, "lob", LOB_FEST)
-    add("eingabe", "fino", "tipp", EINGABE)
+    add("eingabe", haupt, "tipp", EINGABE)
     for n, t in enumerate(g.get("lob", []), 1):
         add(f"lob{n}", begleiter, "lob", t)
     add("ende_titel", "erzaehler", "ende", g.get("ende_titel"))

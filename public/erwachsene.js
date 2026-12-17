@@ -45,9 +45,13 @@ async function zeigeProtokoll() {
 }
 
 let karte = null;
-const FAECHER = { "thema:zahlen": "Zählen und Zahlenfolgen", "thema:plusminus": "Plus und Minus", "thema:einmaleins": "Einmaleins", mathe2: "Alle Fächer" };
+let FAECHER = { "thema:zahlen": "Zählen und Zahlenfolgen", "thema:plusminus": "Plus und Minus", "thema:einmaleins": "Einmaleins", mathe2: "Alle Fächer" };
 let programme = [];
-fetch("/katalog.json", { cache: "no-store" }).then(a => a.json()).then(k => { programme = k.programme; for (const p of k.programme) namen["programm:" + p.id] = (p.hauptfigur ? p.hauptfigur + " · " : "") + (p.kurz || p.titel); }).catch(() => {});
+fetch("/katalog.json", { cache: "no-store" }).then(a => a.json()).then(k => { programme = k.programme;
+  const mitGeschichten = new Set(k.geschichten.map(g => g.thema));
+  FAECHER = { mathe2: "Alle Fächer" };
+  for (const p of k.programme) for (const t of p.themengebiete) if (mitGeschichten.has(t.id)) { FAECHER["thema:" + t.id] = t.titel; namen["thema:" + t.id] = t.titel; }
+  for (const p of k.programme) namen["programm:" + p.id] = (p.hauptfigur ? p.hauptfigur + " · " : "") + (p.kurz || p.titel); }).catch(() => {});
 Object.assign(namen, FAECHER);
 
 async function zeigeKarten(aufliegend) {
@@ -61,7 +65,7 @@ async function zeigeKarten(aufliegend) {
   const aufgelegt = plaetze.filter(([platz]) => karte?.uids?.[platz - 1]);
   kopf.textContent = aufgelegt.length ? "" : "Lege eine Figur auf einen Leser, um sie zuzuordnen.";
   for (const [platz, titel, optionen] of aufgelegt) {
-    const uid = karte.uids[platz - 1], name = zuordnungen[uid];
+    const uid = karte.uids[platz - 1], name = zuordnungen[platz === 2 ? "2:" + uid : uid] ?? (platz === 2 && !String(zuordnungen[uid]).startsWith("thema:") ? zuordnungen[uid] : undefined);
     const zeile = document.createElement("p");
     zeile.textContent = `${titel} · Karte ${uid} · ${name ? "startet " + (namen[name] ?? name) : "noch nicht zugeordnet"}`;
     const tasten = document.createElement("div");
@@ -73,7 +77,7 @@ async function zeigeKarten(aufliegend) {
       taste.setAttribute("aria-pressed", String(modul === name));
       taste.addEventListener("click", async () => {
         const antwort = await fetch("/api/karte", { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ uid, modul: modul || null }) }).catch(() => null);
+          body: JSON.stringify({ uid, modul: modul || null, platz }) }).catch(() => null);
         await zeigeKarten(karte);
         if (!antwort?.ok) kopf.textContent = "Nicht gespeichert. Liegt die Karte noch auf?";
       });
@@ -82,7 +86,7 @@ async function zeigeKarten(aufliegend) {
     feld.append(zeile, tasten);
   }
   document.querySelector("#kartenliste").textContent = Object.entries(zuordnungen)
-    .map(([uid, modul]) => `${uid}: ${namen[modul] ?? modul}`).join(" · ") || "Noch keine Karte zugeordnet.";
+    .map(([uid, modul]) => `${uid.startsWith("2:") ? "Leser 2 · " + uid.slice(2) : "Leser 1 · " + uid}: ${namen[modul] ?? modul}`).join(" · ") || "Noch keine Karte zugeordnet.";
 }
 
 const laut = document.querySelector("#laut");

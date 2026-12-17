@@ -202,4 +202,25 @@ Am Gerät wählt die **Story-Figur auf Leser 2** das Programm, die **Themen-Figu
 Eine Folge oder Geschichte gehört zu einem Programm über das Feld `programm` (in `paket.json` oder `geschichte.json`; fehlt es, gilt `mathe2`). `thema` (Paket) beziehungsweise
 `kategorie` (Staffel-Folge) muss ein Themengebiet dieses Programms sein, sonst bricht der Import ab. Der Zurück-Weg der Folge führt ins Menü des eigenen Programms.
 Ein Programm ohne Geschichten zeigt „Hier gibt es noch keine Geschichten“. Neue Programme oder Themengebiete kommen in `katalog.json` unter `programme`.
-Hinweis: Die Spielregeln (`spiel.mjs`) und die Antworttasten kennen bisher Zahlen als Antworten. Deutsch-Aufgaben mit Wörtern brauchen eine Erweiterung (Antwortart `wort`), bevor Deutsch-Folgen spielbar sind.
+### Wort-Aufgaben (Deutsch)
+
+Zusätzliche Felder in `aufgaben.json`:
+
+| Feld | Bedeutung |
+| --- | --- |
+| `typ` | `"zahl"` (Antwort ist eine Zahl, mit `loesung` und `weitere_antworten`) oder `"auswahl"` (Wörter auf den Tasten) |
+| `optionen` | bei `auswahl`: 2 bis 4 verschiedene Wörter, feste Reihenfolge auf Grün, Orange, Rot, Gelb (wird nicht gemischt) |
+| `loesung` | bei `auswahl` eines der Wörter, bei `zahl` eine ganze Zahl 0 bis 100 |
+| `anzeige`, `feld` | Text, der im Bild steht (`_` = Lücke, `·` trennt Listenpunkte), und seine Fläche `[x, y, Breite, Höhe]` in Bildanteilen |
+| `karte` | Lage der Antwortkarte (`oben links` …), wie bei Mathe |
+| `lehrplan` | Bezug zum LehrplanPLUS, ersetzt die abgeleitete Zeile |
+
+Per Mikrofon gilt das gesprochene Wort, der Buchstabenname, der Name des Satzzeichens oder der Tastenname. Umlaute zählen („Körbe“ ist nicht „Korbe“).
+
+### Geld und Größen
+
+Aufgaben mit `einheit: "Euro"` oder `"Cent"` zeigen die Einheit an Antwort und Ergebnis. Beispiel: Staffel „Fino und der Waldmarkt“ (Themengebiet `groessen`).
+
+### Figuren und Leser
+
+Dieselbe Figur kann an Leser 1 (Themengebiet) und Leser 2 (Programm) etwas Verschiedenes starten, zum Beispiel Pip: Leser 1 = Einmaleins, Leser 2 = Deutsch 2. Klasse. Gespeichert wird Leser 2 unter `2:<UID>`.

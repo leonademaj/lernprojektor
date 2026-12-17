@@ -22,6 +22,8 @@ def heim_url(programm):
 
 
 def lehrplan_zeile(aufgabe):
+    if aufgabe.get("lehrplan"):
+        return aufgabe["lehrplan"]
     if "folge" not in aufgabe and "op" not in aufgabe:
         return "Bezug zum LehrplanPLUS: vom Content-Chat zu ergänzen"
     if aufgabe.get("folge"):
@@ -52,6 +54,44 @@ def seite(vorlage, g, titelbild):
     s = re.sub(r'(<img id="game-fallback-img" src=")[^"]*(")', rf"\g<1>{titelbild}\g<2>", s)
     s = re.sub(r'(<img id="finish-fallback-img" src=")[^"]*(")', rf"\g<1>{ende}\g<2>", s)
     return s
+
+
+def kennung(g):
+    """Stabile Kennung einer Folge. Ohne `praefix` gilt der Titel der Staffel, bei Plus und Minus bleibt es bei „leuchtturm“."""
+    praefix = g.get("praefix")
+    if not praefix:
+        if g.get("programm", "mathe2") == "mathe2" and g.get("kategorie") == "plusminus":
+            praefix = "leuchtturm"
+        else:
+            praefix = re.sub(r"[^a-z0-9]+", "-", re.sub(r"^(pip|fino)\s+und\s+(?:(?:die|das|der)\s+)?", "", g.get("staffel_titel", "staffel").lower().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss"))).strip("-") or "staffel"
+    return f"{praefix}-s{g['staffel']}-f{g['folge']}"
+
+
+def pruefe_aufgabe(name, nr, t, fehler):
+    """Wort-Aufgaben (Deutsch): typ zahl oder auswahl, Anzeige und Textfläche."""
+    wo = f"{name}/aufgaben.json Aufgabe {nr}"
+    if t.get("typ") not in ("zahl", "auswahl"):
+        return
+    for feld in ("frage", "hinweis", "weg", "ergebnis", "szene"):
+        if not isinstance(t.get(feld), str) or not t[feld].strip():
+            fehler.append(f"{wo}: Feld \"{feld}\" fehlt")
+    if t["typ"] == "auswahl":
+        o = t.get("optionen")
+        if not (isinstance(o, list) and 2 <= len(o) <= 4 and all(isinstance(x, str) and x for x in o) and len(set(o)) == len(o)):
+            fehler.append(f"{wo}: optionen muss 2 bis 4 verschiedene Texte enthalten")
+        elif t.get("loesung") not in o:
+            fehler.append(f"{wo}: loesung steht nicht in optionen")
+    else:
+        if type(t.get("loesung")) is not int or not 0 <= t["loesung"] <= 100:
+            fehler.append(f"{wo}: loesung muss eine ganze Zahl von 0 bis 100 sein")
+        w = t.get("weitere_antworten")
+        if not (isinstance(w, list) and 2 <= len(w) <= 3 and all(type(x) is int and 0 <= x <= 100 for x in w) and t.get("loesung") not in w):
+            fehler.append(f"{wo}: weitere_antworten braucht 2 bis 3 falsche Zahlen von 0 bis 100")
+    if t.get("anzeige") is not None:
+        f = t.get("feld")
+        if not (isinstance(t["anzeige"], str) and isinstance(f, list) and len(f) == 4 and all(isinstance(x, (int, float)) for x in f)
+                and f[0] >= 0 and f[1] >= 0 and f[2] > 0 and f[3] > 0 and f[0] + f[2] <= 1.001 and f[1] + f[3] <= 1.001):
+            fehler.append(f"{wo}: feld muss [x, y, Breite, Höhe] in Bildanteilen sein und im Bild liegen")
 
 
 def finde(ordner):
@@ -86,6 +126,9 @@ def pruefe(ordner, public):
                 fehler.append(f"{name}/geschichte.json: Feld \"{feld}\" fehlt")
         if not isinstance(aufgaben, list) or not aufgaben:
             fehler.append(f"{name}/aufgaben.json: keine Aufgaben")
+        else:
+            for nr, t in enumerate(aufgaben, 1):
+                pruefe_aufgabe(name, nr, t, fehler)
         bilder = set(re.findall(r"\./bilder/[^\"]+", json.dumps(g) + json.dumps(aufgaben)))
         for b in sorted(bilder):
             if not (d / b[2:]).is_file():
@@ -105,8 +148,6 @@ def uebernimm(paket, public, quelle="basis"):
     neu = []
     ordner = finde(paket)
 
-    def kennung(g):
-        return f"{g.get('praefix', 'leuchtturm')}-s{g['staffel']}-f{g['folge']}"
     daten = [(d, json.loads((d / "geschichte.json").read_text(encoding="utf-8"))) for d in ordner]
     alle = {(g["kategorie"], g["staffel"], g["folge"]): kennung(g) for _, g in daten}
     for quelle_ordner, g in daten:
@@ -124,7 +165,7 @@ def uebernimm(paket, public, quelle="basis"):
         # Am Folgenende bietet Grün die nächste Folge an (auch wenn sie schon früher eingespielt wurde).
         weiter = alle.get((g["kategorie"], g["staffel"], g["folge"] + 1))
         if not weiter:
-            kandidat = f"{g.get('praefix', 'leuchtturm')}-s{g['staffel']}-f{g['folge'] + 1}"
+            kandidat = kennung({**g, "folge": g["folge"] + 1})
             weiter = kandidat if kandidat in vorhanden else None
         g.pop("naechste", None)
         if weiter:
@@ -146,6 +187,13 @@ def uebernimm(paket, public, quelle="basis"):
         neu.append({"id": gid, "programm": g.get("programm", "mathe2"), "thema": g["kategorie"], "titel": kurz,
                     "untertitel": f"{g['staffel_titel']} · Folge {g['folge']}", "figur": g["hauptfigur"].capitalize(),
                     "pfad": f"/inhalte/{gid}/?start=1", "bild": f"/inhalte/{gid}/{g['bild_intro'][2:]}", "aufgaben": len(aufgaben), "quelle": quelle})
+        # Die Folge davor (falls schon eingespielt) bietet jetzt diese als nächste an.
+        if g["folge"] > 1:
+            davor = public / "inhalte" / kennung({**g, "folge": g["folge"] - 1}) / "geschichte.json"
+            if davor.is_file() and kennung({**g, "folge": g["folge"] - 1}) not in {kennung(x) for _, x in daten}:
+                d = json.loads(davor.read_text(encoding="utf-8"))
+                d["naechste"] = f"/inhalte/{gid}/?start=1"
+                davor.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print("übernommen:", gid, len(aufgaben), "Aufgaben")
     ids = {n["id"] for n in neu}
     katalog["geschichten"] = [x for x in katalog["geschichten"] if x["id"] not in ids and x["id"] != "mika"] + neu

@@ -1,0 +1,69 @@
+id;sprecher;rolle;text
+szene1_1;erzaehler;erzaehlung;Was bisher geschah: Pip hat eine Flaschenpost gefunden. Darin steht: Komm zur großen Eisscholle!
+szene2_1;erzaehler;erzaehlung;Am Morgen stapfen Pip und Lotti durch den Schnee. Der Wind pfeift.
+szene2_2;pip;erzaehlung;Schau mal, Lotti! Da stehen große Eisblöcke im Weg.
+szene2_3;lotti;erzaehlung;In jedem Block steckt etwas. Und darauf stehen Wörter!
+szene3_1;lotti;erzaehlung;Ich glaube, die Blöcke gehen nur auf, wenn wir die richtigen Wörter finden.
+szene3_2;pip;erzaehlung;Dann los! Wir sind ein gutes Team.
+szene4_1;erzaehler;erzaehlung;Hinter den Eisblöcken sitzt Opa Walross an seinem Fischloch.
+szene4_2;pip;erzaehlung;Guten Morgen, Opa Walross! Weißt du, wo die große Eisscholle ist?
+szene4_3;lotti;erzaehlung;Er sagt, er hilft uns. Aber erst sollen wir ihm bei den Wörtern helfen.
+szene5_1;erzaehler;erzaehlung;Am Abend erreichen Pip und Lotti die große Eisscholle. Darauf steht ein Iglu mit einer verschlossenen Tür.
+szene5_2;pip;erzaehlung;Da drin ist bestimmt die Überraschung!
+szene5_3;lotti;erzaehlung;Aber an der Tür ist ein Buchstabenschloss.
+szene5_4;erzaehler;erzaehlung;Wie Pip die Tür öffnet, erfahrt ihr in der nächsten Folge.
+a1_szene;erzaehler;szene;Im ersten Eisblock steckt ein Fisch. Davor fehlt der Begleiter.
+a1_frage;pip;frage;Welcher Begleiter passt zu Fisch: der, die oder das?
+a1_tipp;pip;tipp;Sag es laut: der Fisch, die Fisch, das Fisch. Was klingt richtig?
+a1_tipp_lang;pip;tipp;Probier’s mal so: Sag es laut: der Fisch, die Fisch, das Fisch. Was klingt richtig?
+a1_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Sag es laut: der Fisch, die Fisch, das Fisch. Was klingt richtig?
+a1_weg;pip;weg;Der Fisch. Fisch hat den Begleiter der.
+a1_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Der Fisch. Fisch hat den Begleiter der.
+a1_ergebnis;erzaehler;ergebnis;Der Fisch. Der Eisblock knackt auf!
+a2_szene;erzaehler;szene;Im nächsten Eisblock steckt eine Muschel.
+a2_frage;pip;frage;Welcher Begleiter passt zu Muschel: der, die oder das?
+a2_tipp;pip;tipp;Probier alle drei aus und hör genau hin.
+a2_tipp_lang;pip;tipp;Probier’s mal so: Probier alle drei aus und hör genau hin.
+a2_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Probier alle drei aus und hör genau hin.
+a2_weg;pip;weg;Die Muschel. Muschel hat den Begleiter die.
+a2_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Die Muschel. Muschel hat den Begleiter die.
+a2_ergebnis;erzaehler;ergebnis;Die Muschel. Auch dieser Block knackt auf!
+a3_szene;erzaehler;szene;Auf dem letzten Eisblock stehen vier Wörter. Nur ein Nomen ist dabei.
+a3_frage;pip;frage;Welches Wort ist ein Nomen: schwimmen, Schnee, kalt oder und?
+a3_tipp;pip;tipp;Ein Nomen kann einen Begleiter haben. Sag der, die oder das davor.
+a3_tipp_lang;pip;tipp;Probier’s mal so: Ein Nomen kann einen Begleiter haben. Sag der, die oder das davor.
+a3_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Ein Nomen kann einen Begleiter haben. Sag der, die oder das davor.
+a3_weg;pip;weg;Der Schnee. Schnee hat einen Begleiter. Darum ist es ein Nomen und wird großgeschrieben.
+a3_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Der Schnee. Schnee hat einen Begleiter. Darum ist es ein Nomen und wird großgeschrieben.
+a3_ergebnis;erzaehler;ergebnis;Schnee ist ein Nomen. Der Weg ist frei!
+a4_szene;erzaehler;szene;Am Fischloch sitzt Opa Walross. Neben ihm stehen Körbe mit Fischen.
+a4_frage;pip;frage;Ein Fisch, zwei … Wie heißt das Wort in der Mehrzahl: Fisch, Fischs, Fische oder Fischen?
+a4_tipp;pip;tipp;Sag es laut: ein Fisch, zwei …
+a4_tipp_lang;pip;tipp;Probier’s mal so: Sag es laut: ein Fisch, zwei …
+a4_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Sag es laut: ein Fisch, zwei …
+a4_weg;pip;weg;Ein Fisch, zwei Fische.
+a4_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Ein Fisch, zwei Fische.
+a4_ergebnis;erzaehler;ergebnis;Zwei Fische. Opa Walross nickt.
+a5_szene;erzaehler;szene;Opa Walross hat einen Korb. Pip trägt noch einen dazu.
+a5_frage;pip;frage;Ein Korb, zwei … Wie heißt die Mehrzahl: Korbe, Körben, Korbs oder Körbe?
+a5_tipp;pip;tipp;In der Mehrzahl wird aus dem o oft ein ö.
+a5_tipp_lang;pip;tipp;Probier’s mal so: In der Mehrzahl wird aus dem o oft ein ö.
+a5_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. In der Mehrzahl wird aus dem o oft ein ö.
+a5_weg;pip;weg;Ein Korb, zwei Körbe. Aus o wird ö.
+a5_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Ein Korb, zwei Körbe. Aus o wird ö.
+a5_ergebnis;erzaehler;ergebnis;Zwei Körbe voller Fische.
+a6_szene;erzaehler;szene;Opa Walross sagt einen Satz: Der Pinguin sieht einen Fisch im Wasser.
+a6_frage;pip;frage;Wie viele Nomen hat der Satz?
+a6_tipp;pip;tipp;Such die Wörter, vor die du der, die oder das sagen kannst.
+a6_tipp_lang;pip;tipp;Probier’s mal so: Such die Wörter, vor die du der, die oder das sagen kannst.
+a6_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Such die Wörter, vor die du der, die oder das sagen kannst.
+a6_weg;pip;weg;Der Pinguin, der Fisch, das Wasser. Das sind drei Nomen.
+a6_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Der Pinguin, der Fisch, das Wasser. Das sind drei Nomen.
+a6_ergebnis;erzaehler;ergebnis;Drei Nomen. Opa Walross zeigt den Weg zur Eisscholle.
+richtig;lotti;lob;Richtig!
+lob_fest;lotti;lob;Genau, das stimmt! Dafür bekommst du einen Stern.
+eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein.
+lob1;lotti;lob;Richtig gelesen!
+lob2;lotti;lob;Ja, genau so!
+lob3;lotti;lob;Super, Pip!
+ende_titel;erzaehler;ende;Wörter im Schnee

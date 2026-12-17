@@ -1,0 +1,154 @@
+[
+  {
+    "typ": "auswahl",
+    "loesung": "der",
+    "optionen": [
+      "der",
+      "die",
+      "das"
+    ],
+    "anzeige": "Fisch",
+    "szene": "Im ersten Eisblock steckt ein Fisch. Davor fehlt der Begleiter.",
+    "frage": "Welcher Begleiter passt zu Fisch: der, die oder das?",
+    "hinweis": "Sag es laut: der Fisch, die Fisch, das Fisch. Was klingt richtig?",
+    "weg": "Der Fisch. Fisch hat den Begleiter der.",
+    "ergebnis": "Der Fisch. Der Eisblock knackt auf!",
+    "bild": "./bilder/d1f2-1-eisbloecke.webp",
+    "feld": [
+      0.22,
+      0.73,
+      0.55,
+      0.19
+    ],
+    "karte": "oben links",
+    "lehrplan": "D1/2 4.4 Richtig schreiben: Artikelprobe",
+    "optionen_vorlesen": true
+  },
+  {
+    "typ": "auswahl",
+    "loesung": "die",
+    "optionen": [
+      "der",
+      "die",
+      "das"
+    ],
+    "anzeige": "Muschel",
+    "szene": "Im nächsten Eisblock steckt eine Muschel.",
+    "frage": "Welcher Begleiter passt zu Muschel: der, die oder das?",
+    "hinweis": "Probier alle drei aus und hör genau hin.",
+    "weg": "Die Muschel. Muschel hat den Begleiter die.",
+    "ergebnis": "Die Muschel. Auch dieser Block knackt auf!",
+    "bild": "./bilder/d1f2-1-eisbloecke.webp",
+    "feld": [
+      0.22,
+      0.73,
+      0.55,
+      0.19
+    ],
+    "karte": "oben links",
+    "lehrplan": "D1/2 4.4 Richtig schreiben: Artikelprobe",
+    "optionen_vorlesen": true
+  },
+  {
+    "typ": "auswahl",
+    "loesung": "Schnee",
+    "optionen": [
+      "schwimmen",
+      "Schnee",
+      "kalt",
+      "und"
+    ],
+    "anzeige": "schwimmen · Schnee · kalt · und",
+    "szene": "Auf dem letzten Eisblock stehen vier Wörter. Nur ein Nomen ist dabei.",
+    "frage": "Welches Wort ist ein Nomen: schwimmen, Schnee, kalt oder und?",
+    "hinweis": "Ein Nomen kann einen Begleiter haben. Sag der, die oder das davor.",
+    "weg": "Der Schnee. Schnee hat einen Begleiter. Darum ist es ein Nomen und wird großgeschrieben.",
+    "ergebnis": "Schnee ist ein Nomen. Der Weg ist frei!",
+    "bild": "./bilder/d1f2-1-eisbloecke.webp",
+    "feld": [
+      0.22,
+      0.73,
+      0.55,
+      0.19
+    ],
+    "karte": "oben links",
+    "lehrplan": "D1/2 4.3 Sprachliche Strukturen untersuchen: Nomen bestimmen; D1/2 4.4 Richtig schreiben: Großschreibung",
+    "optionen_vorlesen": true
+  },
+  {
+    "typ": "auswahl",
+    "loesung": "Fische",
+    "optionen": [
+      "Fisch",
+      "Fischs",
+      "Fische",
+      "Fischen"
+    ],
+    "anzeige": "ein Fisch · zwei …",
+    "szene": "Am Fischloch sitzt Opa Walross. Neben ihm stehen Körbe mit Fischen.",
+    "frage": "Ein Fisch, zwei … Wie heißt das Wort in der Mehrzahl: Fisch, Fischs, Fische oder Fischen?",
+    "hinweis": "Sag es laut: ein Fisch, zwei …",
+    "weg": "Ein Fisch, zwei Fische.",
+    "ergebnis": "Zwei Fische. Opa Walross nickt.",
+    "bild": "./bilder/d1f2-4-koerbe.webp",
+    "feld": [
+      0.03,
+      0.04,
+      0.55,
+      0.22
+    ],
+    "karte": "unten links",
+    "lehrplan": "D1/2 4.4 Richtig schreiben: Nomen über die Mehrzahl erkennen",
+    "optionen_vorlesen": true
+  },
+  {
+    "typ": "auswahl",
+    "loesung": "Körbe",
+    "optionen": [
+      "Korbe",
+      "Körben",
+      "Korbs",
+      "Körbe"
+    ],
+    "anzeige": "ein Korb · zwei …",
+    "szene": "Opa Walross hat einen Korb. Pip trägt noch einen dazu.",
+    "frage": "Ein Korb, zwei … Wie heißt die Mehrzahl: Korbe, Körben, Korbs oder Körbe?",
+    "hinweis": "In der Mehrzahl wird aus dem o oft ein ö.",
+    "weg": "Ein Korb, zwei Körbe. Aus o wird ö.",
+    "ergebnis": "Zwei Körbe voller Fische.",
+    "bild": "./bilder/d1f2-4-koerbe.webp",
+    "feld": [
+      0.03,
+      0.04,
+      0.55,
+      0.22
+    ],
+    "karte": "unten links",
+    "lehrplan": "D1/2 4.4 Richtig schreiben: Umlaute, Mehrzahl",
+    "optionen_vorlesen": true
+  },
+  {
+    "typ": "zahl",
+    "loesung": 3,
+    "weitere_antworten": [
+      2,
+      4,
+      1
+    ],
+    "anzeige": "Der Pinguin sieht einen Fisch im Wasser.",
+    "szene": "Opa Walross sagt einen Satz: Der Pinguin sieht einen Fisch im Wasser.",
+    "frage": "Wie viele Nomen hat der Satz?",
+    "hinweis": "Such die Wörter, vor die du der, die oder das sagen kannst.",
+    "weg": "Der Pinguin, der Fisch, das Wasser. Das sind drei Nomen.",
+    "ergebnis": "Drei Nomen. Opa Walross zeigt den Weg zur Eisscholle.",
+    "bild": "./bilder/d1f2-4-koerbe.webp",
+    "feld": [
+      0.03,
+      0.04,
+      0.55,
+      0.22
+    ],
+    "karte": "unten links",
+    "lehrplan": "D1/2 4.3 Sprachliche Strukturen untersuchen: Nomen bestimmen"
+  }
+]

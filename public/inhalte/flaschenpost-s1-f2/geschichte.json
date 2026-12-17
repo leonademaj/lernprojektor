@@ -1,0 +1,149 @@
+{
+ "kategorie": "sprache",
+ "kategorie_titel": "Sprache untersuchen",
+ "staffel": 1,
+ "staffel_titel": "Pip und die Flaschenpost",
+ "folge": 2,
+ "titel": "Folge 2 · Wörter im Schnee",
+ "hauptfigur": "pip",
+ "begleiter": "lotti",
+ "illustrationen": true,
+ "start": "Was bisher geschah: Pip hat eine Flaschenpost gefunden. Darin steht: Komm zur großen Eisscholle!",
+ "bild_intro": "./bilder/d1f2-titel.webp",
+ "kapitel": [
+  {
+   "ab": 0,
+   "titel": "Wörter im Schnee",
+   "auftakt": ""
+  }
+ ],
+ "ende_titel": "Wörter im Schnee",
+ "ende": "",
+ "finale_bild": "./bilder/d1f2-ende.webp",
+ "lob": [
+  "Richtig gelesen!",
+  "Ja, genau so!",
+  "Super, Pip!"
+ ],
+ "stimmen": {
+  "erzaehler": "Erzähler",
+  "pip": "Pip (kindlich)",
+  "lotti": "Lotti"
+ },
+ "ablauf": [
+  {
+   "typ": "szene",
+   "bild": "./bilder/d1f1-ende.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Was bisher geschah: Pip hat eine Flaschenpost gefunden. Darin steht: Komm zur großen Eisscholle!"
+    }
+   ],
+   "id": "szene1"
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/d1f2-titel.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Am Morgen stapfen Pip und Lotti durch den Schnee. Der Wind pfeift."
+    },
+    {
+     "sprecher": "pip",
+     "text": "Schau mal, Lotti! Da stehen große Eisblöcke im Weg."
+    },
+    {
+     "sprecher": "lotti",
+     "text": "In jedem Block steckt etwas. Und darauf stehen Wörter!"
+    }
+   ],
+   "id": "szene2"
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/d1f2-1-eisbloecke.webp",
+   "zeilen": [
+    {
+     "sprecher": "lotti",
+     "text": "Ich glaube, die Blöcke gehen nur auf, wenn wir die richtigen Wörter finden."
+    },
+    {
+     "sprecher": "pip",
+     "text": "Dann los! Wir sind ein gutes Team."
+    }
+   ],
+   "id": "szene3"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 1
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 2
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 3
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/d1f2-4-koerbe.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Hinter den Eisblöcken sitzt Opa Walross an seinem Fischloch."
+    },
+    {
+     "sprecher": "pip",
+     "text": "Guten Morgen, Opa Walross! Weißt du, wo die große Eisscholle ist?"
+    },
+    {
+     "sprecher": "lotti",
+     "text": "Er sagt, er hilft uns. Aber erst sollen wir ihm bei den Wörtern helfen."
+    }
+   ],
+   "id": "szene4"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 4
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 5
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 6
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/d1f2-ende.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Am Abend erreichen Pip und Lotti die große Eisscholle. Darauf steht ein Iglu mit einer verschlossenen Tür."
+    },
+    {
+     "sprecher": "pip",
+     "text": "Da drin ist bestimmt die Überraschung!"
+    },
+    {
+     "sprecher": "lotti",
+     "text": "Aber an der Tür ist ein Buchstabenschloss."
+    },
+    {
+     "sprecher": "erzaehler",
+     "text": "Wie Pip die Tür öffnet, erfahrt ihr in der nächsten Folge."
+    }
+   ],
+   "id": "szene5"
+  }
+ ],
+ "programm": "deutsch2",
+ "programm_titel": "Deutsch 2. Klasse",
+ "naechste": "/inhalte/flaschenpost-s1-f3/?start=1"
+}

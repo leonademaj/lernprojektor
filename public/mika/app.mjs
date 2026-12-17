@@ -2,7 +2,8 @@ import { connectAnswerVoice } from "/shared/sprachantwort.mjs";
 import { paintMika, paintMikaFinal } from "./lichtsteine.mjs";
 import { narrationText, registerActionKey } from "./sprache.mjs";
 import { createNarrator } from "./vorlesen.mjs";
-import { answerChoices, chapterIndex, equationFor, evaluateAnswer, initialRound, nextRound, solutionFor } from "./spiel.mjs";
+import { answerChoices, chapterIndex, deutschFeedback, equationFor, evaluateAnswer, initialRound, istAuswahl, nextRound, solutionFor } from "./spiel.mjs";
+import { sprechformen } from "./wortantwort.mjs";
 
 const byId = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -56,9 +57,11 @@ let gespeichert = null;
 let fragezeit = 0;
 const mikaLayer = byId("mika-ebene");
 
+// Mika mit Lichtsteinen nur für Rechenaufgaben; Wort-Aufgaben (Deutsch) zeigen die Anzeige im Bild.
 function visualMika() {
-  return Boolean(story?.illustrationen);
+  return Boolean(story?.illustrationen) && !(typeof tasks !== "undefined" && tasks?.some((t) => t.typ));
 }
+const rueckmeldung = () => story?.programm === "deutsch2" ? deutschFeedback : undefined;
 const narrator = createNarrator(window.speechSynthesis, window.SpeechSynthesisUtterance, (speaking) => {
   replayAudio.classList.toggle("speaking", speaking);
 });
@@ -364,12 +367,12 @@ function zeigeMusterbild(task, geloest, hilfe) {
 }
 
 // Zahlen auf Schildern im Bild (Nora): Lage der Schilder in Anteilen der Bildbreite.
-function tellerEbene(bild) {
+function tellerEbene(bild, klasse = "teller-ebene") {
   const art = bild.parentElement;
-  let ebene = art.querySelector(":scope > .teller-ebene");
+  let ebene = art.querySelector(`:scope > .${klasse}`);
   if (!ebene) {
     ebene = document.createElement("div");
-    ebene.className = "teller-ebene";
+    ebene.className = klasse;
     ebene.setAttribute("aria-hidden", "true");
     art.append(ebene);
     const lege = () => {
@@ -383,6 +386,54 @@ function tellerEbene(bild) {
     lege();
   }
   return ebene;
+}
+
+// Deutsch: Wort oder Satz groß in der Textfläche des Bildes (`feld` = [x, y, Breite, Höhe] in Anteilen des Bildes).
+// "_" ist eine Lücke, "·" trennt die Wörter einer Liste. Die Lösung füllt die Lücke, sobald die Aufgabe gelöst ist.
+function zeigeAnzeige(task, geloest = false) {
+  const ebene = tellerEbene(gameFallbackImg, "anzeige-ebene");
+  ebene.replaceChildren();
+  if (!task.anzeige || !task.feld) {
+    ebene.hidden = true;
+    return;
+  }
+  ebene.hidden = false;
+  const [x, y, breite, hoehe] = task.feld;
+  const feld = document.createElement("div");
+  feld.className = "anzeige-feld";
+  feld.style.cssText = `left:${x * 100}%;top:${y * 100}%;width:${breite * 100}%;height:${hoehe * 100}%`;
+  const text = String(task.anzeige);
+  const woerter = text.includes("·") ? text.split("·").map((t) => t.trim()) : null;
+  const laenge = woerter ? Math.max(...woerter.map((w) => w.length)) * Math.max(1, Math.min(woerter.length, 4)) / 1.6 : text.length;
+  feld.style.fontSize = `${Math.max(2.4, Math.min(9, 150 / Math.max(laenge, 6) * (breite * 100) / 30 + 1.2))}cqw`;
+  const fuelle = (t) => {
+    const teile = t.split(/(_+)/);
+    return teile.map((teil) => {
+      if (!/^_+$/.test(teil)) return teil;
+      const luecke = document.createElement("span");
+      luecke.className = "anzeige-luecke";
+      const antwort = istAuswahl(task) ? task.loesung : "";
+      luecke.textContent = geloest && istAuswahl(task) && antwort.length <= 12 ? antwort : "";
+      if (geloest && luecke.textContent) luecke.classList.add("gefuellt");
+      return luecke;
+    });
+  };
+  if (woerter) {
+    const liste = document.createElement("ul");
+    for (const w of woerter) {
+      const li = document.createElement("li");
+      li.append(...fuelle(w));
+      liste.append(li);
+    }
+    feld.append(liste);
+  } else {
+    const p = document.createElement("p");
+    p.append(...fuelle(text));
+    feld.append(p);
+  }
+  feld.setAttribute("role", "img");
+  feld.setAttribute("aria-label", text.replaceAll("_", "Lücke"));
+  ebene.append(feld);
 }
 
 function zeigeTeller(bild, teller, werte, { ergebnis = false, schritt = "" } = {}) {
@@ -433,13 +484,25 @@ function showQuestion() {
   byId("question-number").textContent = `Aufgabe ${round.position + 1} von ${tasks.length}`;
   byId("scene").textContent = visualMika() || task.folge ? task.szene : sceneText;
   byId("question").textContent = task.frage;
-  answerChoices(task).forEach((value, index) => {
+  const werte = answerChoices(task);
+  choiceButtons.forEach((button, index) => {
+    button.hidden = index >= werte.length;
+    delete button.dataset.woerter;
+    button.classList.remove("wortkarte");
+  });
+  werte.forEach((value, index) => {
     const button = choiceButtons[index];
+    const text = istAuswahl(task) ? task.optionen[index] : `${value}${task.einheit ? ` ${task.einheit}` : ""}`;
     button.value = String(value);
-    button.querySelector("strong").textContent = `${value}${task.einheit ? ` ${task.einheit}` : ""}`;
-    button.setAttribute("aria-label", `${button.querySelector("span").textContent}: ${value}${task.einheit ? ` ${task.einheit}` : ""}`);
+    button.querySelector("strong").textContent = text;
+    button.setAttribute("aria-label", `${button.querySelector("span").textContent}: ${text}`);
+    if (istAuswahl(task)) {
+      button.dataset.woerter = JSON.stringify(sprechformen(task.optionen[index]));
+      button.classList.add("wortkarte");
+    }
     button.disabled = false;
   });
+  zeigeAnzeige(task);
   byId("stars").textContent = starCount(round.stars);
   game.dataset.chapter = chapter;
   game.dataset.karte = task.karte ?? "";
@@ -578,8 +641,9 @@ function renderFeedback() {
   const weiter = round.position === tasks.length - 1 ? story.weiter_letzte ?? "Abschließen" : "Weiter";
   advance.textContent = `4 · ★ Gelb · ${weiter}`;
   const equation = byId("equation");
-  equation.hidden = Boolean(task.folge) || transition;
+  equation.hidden = Boolean(task.folge) || Boolean(task.typ) || transition;
   const geloest = Boolean(result?.advance);
+  if (task.typ) zeigeAnzeige(task, geloest);
   if (!task.folge) {
     equation.textContent = equationFor(task, geloest) + (geloest && task.einheit ? ` ${task.einheit}` : "");
   }
@@ -719,7 +783,7 @@ function submitAnswer(input, eingabe = "taste") {
   if (navigation.istOffen() || game.hidden || choices.hidden || station || mikaHintPlaying || input === "") return false;
   const choice = choiceButtons.find((button) => Number(button.value) === Number(input));
   if (choice?.disabled) return false;
-  const next = evaluateAnswer(round, tasks[round.position], String(input));
+  const next = evaluateAnswer(round, tasks[round.position], String(input), rueckmeldung());
   if (next === round) return false;
   round = next;
   typedAnswer = "";
@@ -946,7 +1010,7 @@ function controller(number) {
     return;
   }
   if (game.hidden || station) return;
-  if (!choices.hidden) choiceButtons[number - 1].click();
+  if (!choices.hidden && !choiceButtons[number - 1].hidden) choiceButtons[number - 1].click();
   else if (number === 4 && !advance.hidden) weiterZurNaechstenSzene();
 }
 

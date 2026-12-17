@@ -135,8 +135,8 @@ class Dienst(unittest.TestCase):
         self.state.scan("ready", "STORY001", 2)
         self.assertEqual(self.state.card["uids"], ["THEMA001", "STORY001"])
         self.assertEqual([o["uid"] for o in self.state.card["offen"]], ["STORY001"])
-        self.assertEqual(self.sende("/api/karte", {"uid": "STORY001", "modul": "programm:mathe2"}), 200)
-        self.assertEqual(self.sende("/api/karte", {"uid": "STORY001", "modul": "programm:nix"}), 400)
+        self.assertEqual(self.sende("/api/karte", {"uid": "STORY001", "modul": "programm:mathe2", "platz": 2}), 200)
+        self.assertEqual(self.sende("/api/karte", {"uid": "STORY001", "modul": "programm:nix", "platz": 2}), 400)
         self.state.scan("ready", None, 2)
         self.state.scan("ready", "STORY001", 2)
         # Beide: Themengebiet im Programm
@@ -150,6 +150,39 @@ class Dienst(unittest.TestCase):
         self.state.scan("ready", None, 1)
         self.state.scan("ready", "THEMA001", 1)
         self.assertEqual(self.state.card["url"], "/mathe/?programm=mathe2&thema=einmaleins")
+        # Deutsch: Themen-Figur Sprache untersuchen allein, mit Pip und mit Fino
+        self.state.scan("ready", None, 1)
+        self.state.scan("ready", "LOTTI001", 1)
+        self.assertEqual(self.sende("/api/karte", {"uid": "LOTTI001", "modul": "thema:sprache"}), 200)
+        self.state.scan("ready", None, 1)
+        self.state.scan("ready", None, 2)
+        self.state.scan("ready", "LOTTI001", 1)
+        self.assertEqual(self.state.card["url"], "/mathe/?programm=deutsch2&thema=sprache")   # allein
+        self.state.scan("ready", "PIP00001", 2)
+        self.assertEqual(self.sende("/api/karte", {"uid": "PIP00001", "modul": "programm:deutsch2", "platz": 2}), 200)
+        self.state.scan("ready", None, 2)
+        self.state.scan("ready", "PIP00001", 2)
+        self.assertEqual(self.state.card["url"], "/mathe/?programm=deutsch2&thema=sprache")   # mit Pip
+        self.state.scan("ready", None, 2)
+        self.state.scan("ready", "STORY001", 2)
+        self.assertEqual(self.state.card["url"], "/mathe/?programm=mathe2&thema=")   # Fino + Sprache: Themengebiete von Mathe
+        # Dieselbe Figur (Pip) an beiden Lesern: Leser 1 = Einmaleins, Leser 2 = Deutsch
+        self.state.scan("ready", None, 1)
+        self.state.scan("ready", None, 2)
+        self.state.scan("ready", "PIPPIP01", 1)
+        self.assertEqual([o["platz"] for o in self.state.card["offen"]], [1])
+        self.assertEqual(self.sende("/api/karte", {"uid": "PIPPIP01", "modul": "thema:einmaleins", "platz": 1}), 200)
+        self.assertEqual(self.sende("/api/karte", {"uid": "PIPPIP01", "modul": "thema:einmaleins", "platz": 2}), 400)  # liegt dort nicht
+        self.state.scan("ready", None, 1)
+        self.state.scan("ready", "PIPPIP01", 2)
+        self.assertEqual([o["platz"] for o in self.state.card["offen"]], [2])   # an Leser 2 noch offen
+        self.assertEqual(self.sende("/api/karte", {"uid": "PIPPIP01", "modul": "programm:deutsch2", "platz": 2}), 200)
+        self.state.scan("ready", None, 2)
+        self.state.scan("ready", "PIPPIP01", 1)
+        self.assertEqual(self.state.card["url"], "/mathe/?thema=einmaleins")
+        self.state.scan("ready", None, 1)
+        self.state.scan("ready", "PIPPIP01", 2)
+        self.assertEqual(self.state.card["url"], "/mathe/?programm=deutsch2&thema=")
         # Beide abgenommen: keine Karte
         self.state.scan("ready", None, 1)
         self.state.scan("ready", None, 2)
@@ -400,3 +433,14 @@ class Sprache(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WortAntworten(unittest.TestCase):
+    def test_karten_aus_und_befehle(self):
+        karten = server.karten_aus([{"nummer": 1, "formen": ["der"]}, {"nummer": 2, "formen": ["die"]}, {"nummer": 3, "formen": ["das"]}])
+        befehle = server.sprache.auswahl(karten)
+        self.assertEqual((befehle["der"], befehle["die"], befehle["das"]), ("sprache:1", "sprache:2", "sprache:3"))
+        self.assertEqual(befehle["dreieck"], "sprache:1")
+        self.assertIsNone(server.karten_aus([{"nummer": 1, "formen": ["x;y"]}]))
+        self.assertIsNone(server.karten_aus([{"nummer": 9, "formen": ["der"]}]))
+        self.assertIsNone(server.karten_aus([]))

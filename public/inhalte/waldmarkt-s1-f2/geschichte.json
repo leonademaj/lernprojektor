@@ -1,0 +1,163 @@
+{
+ "kategorie": "groessen",
+ "kategorie_titel": "Größen und Messen",
+ "staffel": 1,
+ "staffel_titel": "Fino und der Waldmarkt",
+ "hauptfigur": "fino",
+ "begleiter": "hanna",
+ "stimmen": {
+  "erzaehler": "Erzähler",
+  "fino": "Fino (kindlich)",
+  "hanna": "Hanna"
+ },
+ "lob": [
+  "Prima gerechnet!",
+  "Das stimmt genau!",
+  "Super, weiter so!",
+  "Richtig, gut gemacht!"
+ ],
+ "folge": 2,
+ "titel": "Folge 2 · Auf dem Waldmarkt",
+ "illustrationen": false,
+ "start": "Was bisher geschah: Hanna hat ihr Geld gezählt. Sie hat dreißig Euro für den Waldmarkt.",
+ "bild_intro": "./bilder/g1f2-titel.webp",
+ "kapitel": [
+  {
+   "ab": 0,
+   "titel": "Am Honigstand",
+   "auftakt": ""
+  },
+  {
+   "ab": 2,
+   "titel": "Bei Frau Maus",
+   "auftakt": ""
+  },
+  {
+   "ab": 4,
+   "titel": "Der Geschenkstand",
+   "auftakt": ""
+  }
+ ],
+ "ende_titel": "Eine Kerze für Oma!",
+ "ende": "",
+ "finale_bild": "./bilder/g1f2-ende.webp",
+ "praefix": "waldmarkt",
+ "ablauf": [
+  {
+   "typ": "szene",
+   "bild": "./bilder/g1f1-ende.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Was bisher geschah: Hanna hat ihr Geld gezählt. Sie hat dreißig Euro für den Waldmarkt."
+    }
+   ],
+   "id": "szene1"
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/g1f2-titel.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Auf der Lichtung ist der Waldmarkt aufgebaut. Überall gibt es Stände mit Äpfeln, Honig und Nüssen."
+    },
+    {
+     "sprecher": "fino",
+     "text": "Hier riecht es nach Bratäpfeln!"
+    },
+    {
+     "sprecher": "hanna",
+     "text": "Zuerst kaufe ich Vorräte für den Winter."
+    }
+   ],
+   "id": "szene2"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 1
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 2
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/g1f2-3-nuesse.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Am Nussstand von Frau Maus türmen sich Haselnüsse und Walnüsse."
+    },
+    {
+     "sprecher": "hanna",
+     "text": "Nüsse! Ohne Nüsse komme ich nicht durch den Winter."
+    },
+    {
+     "sprecher": "fino",
+     "text": "Schau, die Nüsse kosten unterschiedlich viel."
+    }
+   ],
+   "id": "szene3"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 3
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 4
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/g1f2-5-geschenkstand.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Ganz hinten steht ein Stand mit schönen Sachen. Tassen, Schals und Kerzen."
+    },
+    {
+     "sprecher": "hanna",
+     "text": "Hier finde ich ein Geschenk für Oma!"
+    },
+    {
+     "sprecher": "fino",
+     "text": "Wie viel Geld hast du denn noch?"
+    }
+   ],
+   "id": "szene4"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 5
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 6
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/g1f2-ende.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Hanna packt die Kerze in ihren gelben Rucksack."
+    },
+    {
+     "sprecher": "hanna",
+     "text": "Eine Kerze für Oma! Aber ein Geschenk braucht auch eine Schleife und eine Karte."
+    },
+    {
+     "sprecher": "fino",
+     "text": "Und du wolltest doch noch etwas Süßes!"
+    },
+    {
+     "sprecher": "erzaehler",
+     "text": "Wie Hanna den Geburtstag vorbereitet, erfahrt ihr in der nächsten Folge."
+    }
+   ],
+   "id": "szene5"
+  }
+ ],
+ "naechste": "/inhalte/waldmarkt-s1-f3/?start=1"
+}

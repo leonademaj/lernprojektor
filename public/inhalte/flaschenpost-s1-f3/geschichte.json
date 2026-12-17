@@ -1,0 +1,163 @@
+{
+ "kategorie": "sprache",
+ "kategorie_titel": "Sprache untersuchen",
+ "staffel": 1,
+ "staffel_titel": "Pip und die Flaschenpost",
+ "folge": 3,
+ "titel": "Folge 3 · Die Überraschung",
+ "hauptfigur": "pip",
+ "begleiter": "lotti",
+ "illustrationen": true,
+ "start": "Was bisher geschah: Pip und Lotti haben die große Eisscholle gefunden. Das Iglu darauf hat ein Buchstabenschloss.",
+ "bild_intro": "./bilder/d1f3-titel.webp",
+ "kapitel": [
+  {
+   "ab": 0,
+   "titel": "Die Überraschung",
+   "auftakt": ""
+  }
+ ],
+ "ende_titel": "Die Überraschung",
+ "ende": "",
+ "finale_bild": "./bilder/d1f3-ende.webp",
+ "lob": [
+  "Richtig gelesen!",
+  "Ja, genau so!",
+  "Super, Pip!"
+ ],
+ "stimmen": {
+  "erzaehler": "Erzähler",
+  "pip": "Pip (kindlich)",
+  "lotti": "Lotti"
+ },
+ "ablauf": [
+  {
+   "typ": "szene",
+   "bild": "./bilder/d1f2-ende.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Was bisher geschah: Pip und Lotti haben die große Eisscholle gefunden. Das Iglu darauf hat ein Buchstabenschloss."
+    }
+   ],
+   "id": "szene1"
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/d1f3-titel.webp",
+   "zeilen": [
+    {
+     "sprecher": "pip",
+     "text": "So ein Schloss habe ich noch nie gesehen. Da sind Buchstaben drauf!"
+    },
+    {
+     "sprecher": "lotti",
+     "text": "Das ist ein ABC-Schloss. Wir drehen die Räder auf die richtigen Buchstaben."
+    }
+   ],
+   "id": "szene2"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 1
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 2
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/d1f3-3-tafel.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Im Iglu ist es hell und still. An der Wand steht eine große Tafel aus Eis."
+    },
+    {
+     "sprecher": "lotti",
+     "text": "Hallo? Ist hier jemand?"
+    }
+   ],
+   "id": "szene3"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 3
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 4
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 5
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/d1f3-6-brief.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Unten an der Rutsche hängt ein Brief an einer Schnur."
+    },
+    {
+     "sprecher": "pip",
+     "text": "Noch ein Brief! Jetzt erfahren wir, wer uns eingeladen hat."
+    }
+   ],
+   "id": "szene4"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 6
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/d1f3-e1-ueberraschung.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Da springen alle hinter einer Schneewand hervor. Fino, Opa Walross und viele Pinguine."
+    },
+    {
+     "sprecher": "erzaehler",
+     "text": "Überraschung! Willkommen zu Hause, Pip!"
+    },
+    {
+     "sprecher": "pip",
+     "text": "Fino! Du bist ja da!"
+    },
+    {
+     "sprecher": "lotti",
+     "text": "Deshalb sollten wir so viel lesen. Damit wir den Weg zu deinem Fest finden!"
+    }
+   ],
+   "id": "szene5"
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/d1f3-ende.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Am Abend tanzen alle auf der Eisscholle. Am Himmel leuchten grüne und blaue Lichter."
+    },
+    {
+     "sprecher": "pip",
+     "text": "Danke, Lotti! Ohne dich hätte ich den Brief nie lesen können."
+    },
+    {
+     "sprecher": "lotti",
+     "text": "Und du hast alle Wörter gefunden!"
+    },
+    {
+     "sprecher": "erzaehler",
+     "text": "Was Pip als Nächstes liest? Das ist eine neue Geschichte."
+    }
+   ],
+   "id": "szene6"
+  }
+ ],
+ "programm": "deutsch2",
+ "programm_titel": "Deutsch 2. Klasse"
+}

@@ -11,6 +11,8 @@ def lies(pfad):
 
 
 def loesung(aufgabe):
+    if aufgabe.get("typ") == "zahl":
+        return aufgabe["loesung"]
     if "folge" in aufgabe:
         folge, schritte = aufgabe["folge"], aufgabe["schritte"]
         return folge[-1] + schritte[(len(folge) - 1) % len(schritte)]
@@ -27,8 +29,19 @@ class Inhalte(unittest.TestCase):
         for modul in MODULE:
             for nummer, aufgabe in enumerate(lies(f"{modul}/aufgaben.json"), 1):
                 with self.subTest(modul=modul, aufgabe=nummer):
+                    if aufgabe.get("typ") == "auswahl":
+                        # Wort-Antworten: 2 bis 4 Optionen in fester Reihenfolge, die Lösung ist eine davon
+                        self.assertIn(aufgabe["loesung"], aufgabe["optionen"])
+                        self.assertTrue(2 <= len(aufgabe["optionen"]) <= 4)
+                        self.assertEqual(len(set(aufgabe["optionen"])), len(aufgabe["optionen"]))
+                        continue
                     richtig = loesung(aufgabe)
                     falsche = set(aufgabe["weitere_antworten"]) - {richtig}
+                    if aufgabe.get("typ") == "zahl":
+                        falsche = set(aufgabe["weitere_antworten"])
+                        self.assertGreaterEqual(len(falsche), 2)
+                        self.assertNotIn(richtig, falsche)
+                        continue
                     self.assertEqual(len(falsche), 3)
                     self.assertTrue(all(0 <= wert <= 100 for wert in falsche | {richtig}))
                     for feld in ("szene", "frage", "hinweis", "weg", "ergebnis"):
