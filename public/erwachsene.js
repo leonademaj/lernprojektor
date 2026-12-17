@@ -45,31 +45,45 @@ async function zeigeProtokoll() {
 }
 
 let karte = null;
+const FAECHER = { "thema:zahlen": "Zählen und Zahlenfolgen", "thema:plusminus": "Plus und Minus", "thema:einmaleins": "Einmaleins", mathe2: "Alle Fächer" };
+let reihen = [];
+fetch("/api/reihen", { cache: "no-store" }).then(a => a.json()).then(r => { reihen = r; for (const x of r) namen["reihe:" + x.id] = x.titel + " (nächste Folge)"; }).catch(() => {});
+Object.assign(namen, FAECHER);
 
 async function zeigeKarten(aufliegend) {
   karte = aufliegend;
   const zuordnungen = await fetch("/api/karten", { cache: "no-store" }).then(a => a.json()).catch(() => ({}));
   document.querySelector("#karten").hidden = false;
-  const name = zuordnungen[karte?.uid];
-  document.querySelector("#karte").textContent = !karte
-    ? "Lege eine Karte auf den Leser, um sie zuzuordnen."
-    : `Karte ${karte.uid} · ${name ? "startet " + namen[name] : "noch nicht zugeordnet"}`;
-  for (const taste of document.querySelectorAll("#zuordnen button")) {
-    taste.disabled = !karte;
-    taste.setAttribute("aria-pressed", String(Boolean(karte) && taste.dataset.modul === name));
+  const kopf = document.querySelector("#karte");
+  const feld = document.querySelector("#zuordnen");
+  feld.replaceChildren();
+  const plaetze = [[1, "Leser 1 · Fach-Figur", FAECHER], [2, "Leser 2 · Story-Figur", Object.fromEntries(reihen.map(r => ["reihe:" + r.id, r.titel + " (nächste Folge)"]))]];
+  const aufgelegt = plaetze.filter(([platz]) => karte?.uids?.[platz - 1]);
+  kopf.textContent = aufgelegt.length ? "" : "Lege eine Figur auf einen Leser, um sie zuzuordnen.";
+  for (const [platz, titel, optionen] of aufgelegt) {
+    const uid = karte.uids[platz - 1], name = zuordnungen[uid];
+    const zeile = document.createElement("p");
+    zeile.textContent = `${titel} · Karte ${uid} · ${name ? "startet " + (namen[name] ?? name) : "noch nicht zugeordnet"}`;
+    const tasten = document.createElement("div");
+    tasten.className = "controls";
+    for (const [modul, text] of [...Object.entries(optionen), ["", "Zuordnung entfernen"]]) {
+      const taste = document.createElement("button");
+      taste.type = "button";
+      taste.textContent = text;
+      taste.setAttribute("aria-pressed", String(modul === name));
+      taste.addEventListener("click", async () => {
+        const antwort = await fetch("/api/karte", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ uid, modul: modul || null }) }).catch(() => null);
+        await zeigeKarten(karte);
+        if (!antwort?.ok) kopf.textContent = "Nicht gespeichert. Liegt die Karte noch auf?";
+      });
+      tasten.append(taste);
+    }
+    feld.append(zeile, tasten);
   }
   document.querySelector("#kartenliste").textContent = Object.entries(zuordnungen)
     .map(([uid, modul]) => `${uid}: ${namen[modul] ?? modul}`).join(" · ") || "Noch keine Karte zugeordnet.";
 }
-
-document.querySelector("#zuordnen").addEventListener("click", async (ereignis) => {
-  const modul = ereignis.target.dataset.modul;
-  if (modul === undefined || !karte) return;
-  const antwort = await fetch("/api/karte", { method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ uid: karte.uid, modul: modul || null }) }).catch(() => null);
-  await zeigeKarten(karte);
-  if (!antwort?.ok) document.querySelector("#karte").textContent = "Nicht gespeichert. Liegt die Karte noch auf?";
-});
 
 const laut = document.querySelector("#laut");
 const zeigeLaut = () => document.querySelector("#laut-wert").textContent = laut.value + " %";
@@ -116,10 +130,11 @@ async function zeigeGeraet() {
       werte.Tasten = `${{ ready: "bereit", unavailable: "kein Pi 5", error: "Fehler (siehe diagnose.sh)" }[s.gpio] ?? s.gpio}${s.lastButton ? ` · zuletzt ${s.lastButton}` : ""}`;
       werte.Kartenleser = (s.leser ? s.leser + " · " : "") + ({ ready: "bereit", waiting: "nicht gefunden", disabled: "nicht eingerichtet (install.sh --nfc)",
         error: "Fehler (siehe diagnose.sh)", unsupported: "Karte wird nicht unterstützt" }[s.reader] ?? s.reader);
-      werte.Karte = s.card ? s.card.uid : "keine aufgelegt";
+      werte["Kartenleser 2"] = (s.leser2 ? s.leser2 + " · " : "") + ({ ready: "bereit", waiting: "nicht gefunden (Pin 15/16, siehe ANSCHLUSS.md)", error: "Fehler (siehe diagnose.sh)" }[s.reader2] ?? s.reader2);
+      werte.Karte = s.card ? s.card.uids.filter(Boolean).join(" + ") : "keine aufgelegt";
       werte.Sprachantworten = !s.sprache ? "nicht installiert"
         : s.mikrofonFehler ? "Mikrofon liefert keinen Ton" : s.hoert ? "hört gerade zu" : "bereit";
-      await zeigeKarten(s.card);
+      if (JSON.stringify(s.card?.uids) !== JSON.stringify(karte?.uids) || !karte && !s.card) await zeigeKarten(s.card);
     }
   } else werte.Umgebung = "Vorschau im Browser (Gerätewerte nur auf dem Pi)";
   document.querySelector("#geraet").replaceChildren(...Object.entries(werte).flatMap(([name, wert]) => {

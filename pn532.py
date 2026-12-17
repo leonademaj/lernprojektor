@@ -4,6 +4,7 @@ Liest ausschließlich die Kennung (UID) einer aufgelegten Karte. Auf die Karte w
 nichts geschrieben. Braucht keine Zusatzpakete. Protokoll: NXP PN532 User Manual.
 """
 import fcntl
+import glob
 import os
 import time
 
@@ -108,3 +109,32 @@ def oeffne(geraet=GERAET):
     except OSError:
         bus.close()
         return None
+
+
+def weitere_geraete():
+    """I2C-Busse, an denen der zweite Leser hängen kann (Pi 5: dtoverlay=i2c3-pi5,pins_22_23).
+
+    Der erste Leser hängt am Standardbus (/dev/i2c-1). Beide Module haben die feste Adresse 0x24, deshalb
+    braucht der zweite einen eigenen Bus. Bildschirm-Busse (HDMI) werden übersprungen.
+    """
+    gefunden = []
+    for pfad in glob.glob("/sys/class/i2c-dev/i2c-*"):
+        nummer = int(pfad.rsplit("-", 1)[1])
+        try:
+            with open(pfad + "/name", encoding="utf-8") as datei:
+                name = datei.read().lower()
+        except OSError:
+            name = ""
+        if nummer != 1 and not any(wort in name for wort in ("hdmi", "ddc", "vc4", "drm", "dpi")):
+            gefunden.append(nummer)
+    gefunden.sort(key=lambda n: (n != 3, n))   # /dev/i2c-3 zuerst
+    return [f"/dev/i2c-{n}" for n in gefunden]
+
+
+def oeffne_zweiten():
+    """(Modul, Gerät) des zweiten Lesers oder None."""
+    for geraet in weitere_geraete():
+        leser = oeffne(geraet)
+        if leser is not None:
+            return leser, geraet
+    return None

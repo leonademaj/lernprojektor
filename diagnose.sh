@@ -18,7 +18,8 @@ abschnitt() { printf '\n=== %s ===\n' "$1"; }
     lsusb 2>&1
     abschnitt "I2C (PN532 erscheint als 24)"
     ls /dev/i2c-* 2>&1; id -nG
-    i2cdetect -y 1 2>&1
+    for bus in /dev/i2c-*; do echo "--- $bus ($(cat /sys/class/i2c-dev/${bus#/dev/}/name 2>/dev/null))"; i2cdetect -y "${bus##*-}" 2>&1 | head -12; done
+    grep -n "i2c" /boot/firmware/config.txt 2>/dev/null
     abschnitt "Kartenleser (USB, PC/SC)"
     systemctl is-active pcscd.socket
     /usr/bin/python3 -c 'from smartcard.System import readers; print(readers())' 2>&1

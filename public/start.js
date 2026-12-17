@@ -8,8 +8,18 @@ function oeffne(url) {
 }
 
 // Lernkarten direkt am Gerät zuordnen: Karte auflegen, Farbtaste drücken. Nur auf dem Pi.
-let aufliegend = null;
+let aufliegend = null;     // {platz, uid}: Leser 1 = Fach-Figur, Leser 2 = Story-Figur
 let zuordnung = null;      // Kennung der Karte, für die die Auswahl offen ist
+let zuordnungPlatz = 1;
+let reihen = [];
+const FAECHER = [["zahlen", "Zählen und Zahlenfolgen"], ["plusminus", "Plus und Minus"], ["einmaleins", "Einmaleins"]];
+fetch("/api/reihen", { cache: "no-store" }).then(a => a.json()).then(r => { reihen = r.slice(0, 4); }).catch(() => {});
+
+// Tasten 1 bis 4 bei der Zuordnung: Fach-Figur wählt ein Fach, Story-Figur eine Geschichtenreihe.
+function auswahl() {
+  if (zuordnungPlatz === 2) return reihen.map(r => ["reihe:" + r.id, r.titel]);
+  return [...FAECHER.map(([id, titel]) => ["thema:" + id, titel]), ["mathe2", "Alle Fächer"]];
+}
 let gespeichert = null;    // Kennung, die gerade gespeichert wurde
 const tafel = document.createElement("div");
 tafel.id = "zuordnung";
@@ -28,8 +38,11 @@ function schliesseZuordnung() {
 
 function oeffneZuordnung() {
   zuordnung = aufliegend.uid;
-  zeigeZuordnung((aufliegend.url ? "Karte neu zuordnen" : "Neue Lernkarte") +
-    "\n▲ 1 Grün = Mathe · 2. Klasse\n■ 2 Orange = ohne Zuordnung  ·  5 Weiß = abbrechen");
+  zuordnungPlatz = aufliegend.platz;
+  const symbole = ["▲ 1 Grün", "■ 2 Orange", "● 3 Rot", "★ 4 Gelb"];
+  const zeilen = auswahl().map(([, titel], i) => `${symbole[i]} = ${titel}`);
+  zeigeZuordnung((aufliegend.neu ? "Neue " : "") + (zuordnungPlatz === 2 ? "Story-Figur (Leser 2)" : "Fach-Figur (Leser 1)") +
+    "\n" + (zeilen.join("\n") || "Keine Geschichten vorhanden") + "\n5 Weiß = abbrechen");
 }
 
 async function speichereKarte(modul) {
@@ -44,11 +57,12 @@ async function speichereKarte(modul) {
 
 function pruefeKarte(karte) {
   if (!window.projektorLokal) return;
-  aufliegend = karte;
+  const offen = karte?.offen?.[0];
+  aufliegend = !karte ? null : offen ? { ...offen, neu: true } : { platz: karte.uids[0] ? 1 : 2, uid: karte.uids[0] ?? karte.uids[1] };
   if (!karte) {
     gespeichert = null;
     schliesseZuordnung();
-  } else if (!karte.url && zuordnung !== karte.uid && gespeichert !== karte.uid) {
+  } else if (offen && zuordnung !== offen.uid && gespeichert !== offen.uid) {
     oeffneZuordnung();
   }
 }
@@ -146,11 +160,11 @@ function wählePfad(nummer) {
     return;
   }
   if (zuordnung) {
-    const modul = { 1: "mathe2", 2: null }[nummer];
+    const wahl = auswahl()[nummer - 1];
     if (nummer === 5) {
       gespeichert = zuordnung;
       schliesseZuordnung();
-    } else if (modul !== undefined) speichereKarte(modul);
+    } else if (wahl) speichereKarte(wahl[0]);
     return;
   }
   if (nummer === 5 && aufliegend) {
@@ -181,7 +195,7 @@ function zeigeStatus(daten) {
     if (url) oeffne(url);
     statusText.textContent = "Matheabenteuer · 2. Klasse";
   } else if (karte) {
-    statusText.textContent = "Diese Lernkarte ist noch keinem Lernpfad zugeordnet.";
+    statusText.textContent = "Diese Figur ist noch nicht zugeordnet.";
   } else statusText.textContent = "Matheabenteuer · 2. Klasse";
 }
 

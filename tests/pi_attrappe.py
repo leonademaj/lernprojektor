@@ -62,6 +62,8 @@ class Steuerung(BaseHTTPRequestHandler):
             server.schreibe_json("einstellungen.json", {**server.lese_json(server.DATEN / "einstellungen.json"), wert[0]: wert[1]})
         elif art == "card":
             state.scan("ready", wert[0] if wert and wert[0] else None)
+        elif art == "card2":
+            state.scan("ready", wert[0] if wert and wert[0] else None, 2)
         elif art == "sage":
             gesagt.append(unquote(wert[0]))
         self.send_response(200)

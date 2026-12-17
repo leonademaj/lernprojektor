@@ -118,6 +118,8 @@ async function lade() {
   programm = katalog.programme.find(p => p.id === (new URLSearchParams(location.search).get("programm") || "mathe2")) || katalog.programme[0];
   let gemerkt = null;
   try { gemerkt = sessionStorage.getItem("mathe-thema"); } catch {}
+  // Eine Fach-Figur am Leser öffnet das Fach direkt (?thema=…).
+  gemerkt = new URLSearchParams(location.search).get("thema") || gemerkt;
   thema = programm.themengebiete.find(t => t.id === gemerkt) || null;
   zeige();
   window.lern.sterneLesen().then(alle => { sterne = alle || {}; zeige(); });

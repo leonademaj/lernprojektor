@@ -75,6 +75,79 @@ def tasten_pins():
     return gelernt
 
 
+def lese_katalog():
+    try:
+        return json.loads((ROOT / "public" / "katalog.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def reihen():
+    """Geschichten-Reihen aus dem Katalog: Fino, Leuchtturm, Werkstattfest … (Folgen und Episoden zählen zur Reihe)."""
+    alle = {}
+    for g in lese_katalog().get("geschichten", []):
+        if isinstance(g.get("id"), str):
+            alle.setdefault(re.sub(r"-(?:s\d+-f\d+|ep\d+)$", "", g["id"]), []).append(g)
+    return alle
+
+
+def reihe_geschichte(prefix):
+    """Nächste Folge einer Reihe: die erste, die noch keine drei Sterne hat, sonst die erste."""
+    folgen = sorted(reihen().get(prefix, []), key=lambda g: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", g["id"])])
+    if not folgen:
+        return None
+    sterne = lese_sterne()
+    for g in folgen:
+        e = sterne.get(g["id"])
+        if not (isinstance(e, dict) and e.get("von") and e.get("beste", 0) / e["von"] >= 0.9):
+            return g
+    return folgen[0]
+
+
+def zuordnung_gueltig(modul):
+    if modul is None:
+        return True
+    if not isinstance(modul, str):
+        return False
+    if modul in PATHS:
+        return True
+    art, _, wert = modul.partition(":")
+    katalog = lese_katalog()
+    if art == "thema":
+        return any(t.get("id") == wert for p in katalog.get("programme", []) for t in p.get("themengebiete", []))
+    if art == "reihe":
+        return wert in reihen()
+    return any(g.get("id") == modul for g in katalog.get("geschichten", []))
+
+
+def ziel_von(modul):
+    """(url, thema, art) für eine Zuordnung. Art: "fach", "story" oder "pfad"."""
+    if modul in PATHS:
+        return PATHS[modul], None, "pfad"
+    art, _, wert = modul.partition(":")
+    if art == "thema":
+        return f"/mathe/?thema={wert}", wert, "fach"
+    g = reihe_geschichte(wert) if art == "reihe" else next((x for x in lese_katalog().get("geschichten", []) if x.get("id") == modul), None)
+    if g:
+        return g.get("pfad") or f"/inhalte/{g['id']}/?start=1", g.get("thema"), "story"
+    return None, None, "pfad"
+
+
+def karten_ziel(uid_fach, uid_story):
+    """Was die aufgestellten Figuren starten: Fach-Figur (Leser 1) wählt das Themengebiet, mit Story-Figur (Leser 2) startet die Story."""
+    alle = card_config()
+    fach = ziel_von(alle[uid_fach]) if uid_fach in alle else None
+    story = ziel_von(alle[uid_story]) if uid_story in alle else None
+    if fach and story and story[2] == "story":
+        # Passt die Story nicht zum Fach, bleibt es beim Fach.
+        return story[0] if fach[1] in (None, story[1]) else fach[0]
+    if fach:
+        return fach[0]
+    if story and story[2] == "story" and story[1]:
+        return f"/mathe/?thema={story[1]}"   # Story-Figur allein: Geschichten des Fachs
+    return story[0] if story else None
+
+
 def card_config():
     # Zuordnungen von der Erwachsenenseite gehen den per Befehl angelegten vor.
     alle = {**lese_json(CONFIG), **lese_json(DATEN / "karten.json")}
@@ -107,6 +180,10 @@ class State:
         self.leser = None  # Art des gefundenen Lesers
         self.card = None
         self.card_id = 0
+        self.uids = {1: None, 2: None}   # Leser 1 (Fach-Figur), Leser 2 (Story-Figur)
+        self.reader2 = "waiting"
+        self.leser2 = None
+        self._schluessel = None
         self.gpio = "unavailable"
         self.last_button = None
         self.last_press = float("-inf")
@@ -161,15 +238,25 @@ class State:
         else:
             self.ohr.stopp()
 
-    def scan(self, reader, uid=None):
+    def scan(self, reader, uid=None, platz=1):
         with self.lock:
-            self.reader = reader
-            if uid is None:
-                self.card = None
-            elif self.card is None or uid != self.card["uid"]:
-                self.card_id += 1
-                path = PATHS.get(card_config().get(uid))
-                self.card = {"id": self.card_id, "uid": uid, "url": path}
+            if platz == 2:
+                self.reader2 = reader
+            else:
+                self.reader = reader
+            self.uids[platz] = uid
+            schluessel = (self.uids[1], self.uids[2])
+            if schluessel == self._schluessel:
+                return
+            if not any(schluessel):
+                self._schluessel, self.card = None, None
+                return
+            self._schluessel = schluessel
+            self.card_id += 1
+            alle = card_config()
+            self.card = {"id": self.card_id, "uid": schluessel[0] or schluessel[1], "uids": list(schluessel),
+                         "url": karten_ziel(*schluessel),
+                         "offen": [{"platz": p, "uid": u} for p, u in ((1, schluessel[0]), (2, schluessel[1])) if u and u not in alle]}
 
     def push(self, command, *, button=None):
         # Ein Tastendruck beendet das Zuhören, damit nur einmal gewertet wird.
@@ -193,6 +280,8 @@ class State:
                 "boot": self.boot,
                 "reader": self.reader,
                 "leser": self.leser,
+                "reader2": self.reader2,
+                "leser2": self.leser2,
                 "card": self.card,
                 "gpio": self.gpio,
                 "lastButton": self.last_button,
@@ -364,9 +453,12 @@ def setup_buttons(state):
         return None
 
 
-def lese_pn532(state, leser, pause=0.25):
+def lese_pn532(state, leser, pause=0.25, platz=1):
     """PN532 abfragen, bis er mehrmals hintereinander nicht mehr antwortet."""
-    state.leser = "PN532 (I2C)"
+    if platz == 2:
+        state.leser2 = "PN532 (I2C)"
+    else:
+        state.leser = "PN532 (I2C)"
     fehlt = fehler = 0
     while fehler < 5:
         try:
@@ -379,14 +471,33 @@ def lese_pn532(state, leser, pause=0.25):
             continue
         if uid and UID_PATTERN.fullmatch(uid):
             fehlt = 0
-            state.scan("ready", uid)
+            state.scan("ready", uid, platz)
         else:
             fehlt += 1
             # Ein einzelner Aussetzer zählt nicht als "Karte weg".
-            if fehlt >= 3 or state.card is None:
-                state.scan("ready")
+            if fehlt >= 3 or state.uids[platz] is None:
+                state.scan("ready", None, platz)
         time.sleep(pause)
-    state.scan("error")
+    state.scan("error", None, platz)
+
+
+def watch_zweiter_leser(state):
+    """Zweiter PN532 an einem eigenen I2C-Bus (Story-Figur). Fehlt er, läuft alles mit dem ersten Leser weiter."""
+    naechste_suche = 0
+    while True:
+        if time.monotonic() >= naechste_suche:
+            naechste_suche = time.monotonic() + 3
+            gefunden = pn532.oeffne_zweiten()
+            if gefunden is not None:
+                modul, geraet = gefunden
+                print(f"NFC: zweiter PN532 an {geraet} bereit", flush=True)
+                try:
+                    lese_pn532(state, modul, platz=2)
+                finally:
+                    modul.bus.close()
+            state.leser2 = None
+            state.scan("waiting", None, 2)
+        time.sleep(0.35)
 
 
 def lese_usb(state, reader_filter):
@@ -491,6 +602,9 @@ class Handler(SimpleHTTPRequestHandler):
             self.json_reply(lese_protokoll() if path == "/api/protokoll" else lese_stand() if path == "/api/stand" else lese_sterne())
         elif path == "/api/karten":
             self.json_reply(card_config())
+        elif path == "/api/reihen":
+            self.json_reply([{"id": k, "titel": (v[0].get("untertitel") or v[0]["titel"]).split(" · ")[0], "thema": v[0].get("thema")}
+                             for k, v in reihen().items()])
         elif path == "/api/audio":
             self.stream_audio()
         else:
@@ -583,13 +697,13 @@ class Handler(SimpleHTTPRequestHandler):
             self.state.hoeren(befehle, ruhe=zahlen == [])
             return True
         if self.path == "/api/karte":
-            # Nur die gerade aufliegende Karte lässt sich ändern.
+            # Nur eine gerade aufliegende Karte lässt sich ändern.
             karte, modul = self.state.status()["card"], daten.get("modul")
-            if set(daten) != {"modul", "uid"} or not karte or daten["uid"] != karte["uid"]:
+            if set(daten) != {"modul", "uid"} or not karte or daten["uid"] not in karte["uids"]:
                 return False
-            if not (modul is None or (isinstance(modul, str) and modul in PATHS)):
+            if not zuordnung_gueltig(modul):
                 return False
-            ordne_karte(karte["uid"], modul)
+            ordne_karte(daten["uid"], modul)
             return True
         if self.path == "/api/einstellungen":
             if not daten or any(name not in EINSTELLUNGEN or type(wert) is not EINSTELLUNGEN[name][0]
@@ -605,7 +719,7 @@ class Handler(SimpleHTTPRequestHandler):
         return True
 
     def log_message(self, fmt, *args):
-        if self.path not in ("/api/status", "/api/hoeren", "/api/protokoll", "/api/stand", "/api/sterne"):
+        if self.path not in ("/api/status", "/api/hoeren", "/api/protokoll", "/api/stand", "/api/sterne", "/api/reihen"):
             super().log_message(fmt, *args)
 
 
@@ -639,6 +753,7 @@ def main():
         state.scan("ready", uid)
     else:
         threading.Thread(target=watch_reader, args=(state, args.reader), daemon=True).start()
+        threading.Thread(target=watch_zweiter_leser, args=(state,), daemon=True).start()
     gpio_buttons = setup_buttons(state)
     if MODELL.is_dir():
         try:

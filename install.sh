@@ -63,6 +63,13 @@ if "$nfc"; then
     if command -v raspi-config >/dev/null; then sudo raspi-config nonint do_i2c 0; fi
     echo i2c-dev | sudo tee /etc/modules-load.d/lernprojektor-i2c.conf >/dev/null
     sudo usermod -aG i2c "$benutzer"
+    # Zweiter Leser (Story-Figur): eigener I2C-Bus auf GPIO 22/23 (Pin 15 SDA, Pin 16 SCL), denn beide Module haben die Adresse 0x24.
+    konfig=/boot/firmware/config.txt
+    [[ -f $konfig ]] || konfig=/boot/config.txt
+    if [[ -f $konfig ]] && ! grep -q '^dtoverlay=i2c3-pi5,pins_22_23' "$konfig"; then
+        echo 'dtoverlay=i2c3-pi5,pins_22_23' | sudo tee -a "$konfig" >/dev/null
+        echo "I2C für den zweiten Leser eingetragen ($konfig). Nach dem Neustart gilt er."
+    fi
     # Alternativ ein USB-Leser (PC/SC).
     paket pcscd libccid python3-pyscard
     sudo systemctl enable --now pcscd.socket

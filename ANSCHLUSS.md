@@ -47,6 +47,22 @@ Schräg gegenüberliegende Beine zu verwenden hat einen Grund: So schaltet der K
 
 **Sind die Tasten anders verkabelt?** Dann muss nichts umgesteckt werden: `bash install.sh --tasten` fragt nacheinander grünes Dreieck, oranges Viereck, roten Kreis, gelben Stern und Weiß ab und merkt sich die benutzten Pins (`/etc/lernprojektor/tasten.json`). Nötig sind nur die gemeinsame GND-Leitung und je Knopf ein Signalkabel an einem freien GPIO-Pin.
 
+## 5b. Zweites NFC-Modul (Story-Figur)
+
+Leser 1 (Fach-Figur) hängt wie unten an Pin 2, 3, 5. Leser 2 (Story-Figur) braucht einen eigenen I2C-Bus, weil beide Module die feste Adresse 0x24 haben:
+
+| Modul 2 | Pi |
+| --- | --- |
+| 5V | Pin 4 |
+| GND | Pin 14 |
+| SDA | Pin 15 (GPIO 22) |
+| SCL | Pin 16 (GPIO 23) |
+
+`install.sh --nfc` trägt `dtoverlay=i2c3-pi5,pins_22_23` in `/boot/firmware/config.txt` ein (nach dem Neustart gültig). Beide Module vorher auf I2C-Modus stellen (SET0 = H, SET1 = L) und prüfen, dass SDA und SCL auf 3,3 V liegen.
+Prüfen mit `sudo python3 nfc_test.py`: Es meldet beide Leser. Die Pins stammen aus dem Gehäuse-Chat (Gehäuse und Controller Konzept).
+
+Bedienung: Fach-Figur auf Leser 1 öffnet das Fach, zusammen mit der Story-Figur auf Leser 2 startet die nächste Folge der Reihe (die erste Folge ohne drei Sterne). Passt die Story nicht zum Fach, bleibt es beim Fach.
+
 ## 5. PN532-NFC-Modul
 
 **Schalter zuerst:** `SET0` auf **H**, `SET1` auf **L** (nach dem Aufdruck am Modul). Das wählt I2C.

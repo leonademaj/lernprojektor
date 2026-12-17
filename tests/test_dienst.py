@@ -116,6 +116,53 @@ class Dienst(unittest.TestCase):
         self.assertEqual(self.sende("/api/karte", {"uid": "AAAAAAA1", "modul": None}), 200)
         self.assertEqual(self.hole("/api/karten"), {})
 
+    def test_zwei_leser(self):
+        alt = server.CONFIG
+        server.CONFIG = server.DATEN / "vorgabe.json"
+        self.addCleanup(setattr, server, "CONFIG", alt)
+        server.CONFIG.write_text("{}")
+        # Fach-Figur allein (Leser 1)
+        self.state.scan("ready", "FACH0001", 1)
+        self.state.scan("ready", None, 2)
+        self.assertEqual([o["platz"] for o in self.state.card["offen"]], [1])
+        self.assertEqual(self.sende("/api/karte", {"uid": "FACH0001", "modul": "thema:plusminus"}), 200)
+        self.assertEqual(self.sende("/api/karte", {"uid": "FACH0001", "modul": "thema:gibtsnicht"}), 400)
+        self.state.scan("ready", None, 1)
+        self.state.scan("ready", "FACH0001", 1)
+        self.assertEqual(self.state.card["url"], "/mathe/?thema=plusminus")
+        # Story-Figur (Leser 2) zur passenden Fach-Figur: erste Folge der Reihe
+        self.assertEqual(self.state.card["offen"], [])
+        self.state.scan("ready", "STORY001", 2)
+        self.assertEqual(self.state.card["uids"], ["FACH0001", "STORY001"])
+        self.assertEqual([o["uid"] for o in self.state.card["offen"]], ["STORY001"])
+        self.assertEqual(self.sende("/api/karte", {"uid": "STORY001", "modul": "reihe:leuchtturm"}), 200)
+        self.assertEqual(self.sende("/api/karte", {"uid": "STORY001", "modul": "reihe:nix"}), 400)
+        self.state.scan("ready", None, 2)
+        self.state.scan("ready", "STORY001", 2)
+        self.assertEqual(self.state.card["url"], "/inhalte/leuchtturm-s1-f1/?start=1")
+        # Story passt nicht zum Fach: Fach-Menue
+        self.assertEqual(self.sende("/api/karte", {"uid": "FACH0001", "modul": "thema:einmaleins"}), 200)
+        self.state.scan("ready", None, 1)
+        self.state.scan("ready", "FACH0001", 1)
+        self.assertEqual(self.state.card["url"], "/mathe/?thema=einmaleins")
+        # Story allein oeffnet das Thema der Story
+        self.state.scan("ready", None, 1)
+        self.assertEqual(self.state.card["url"], "/mathe/?thema=plusminus")
+        # Nach Abnehmen beider: keine Karte
+        self.state.scan("ready", None, 2)
+        self.assertIsNone(self.state.card)
+        self.assertEqual(self.state.status()["reader2"], "ready")
+        self.assertTrue(self.hole("/api/reihen"))
+
+    def test_zweiter_bus(self):
+        namen = {"i2c-1": "bcm2835 (i2c@7e804000)", "i2c-13": "107d508200.i2c", "i2c-3": "i2c3",
+                 "i2c-14": "107d508280.i2c hdmi ddc"}
+        pfade = [f"/sys/class/i2c-dev/{n}" for n in namen]
+        def lesen(pfad, *a, **k):
+            return mock.mock_open(read_data=namen[pfad.split("/")[-2]])()
+        with mock.patch("glob.glob", return_value=pfade), mock.patch("builtins.open", side_effect=lesen):
+            self.assertEqual(pn532.weitere_geraete(), ["/dev/i2c-3", "/dev/i2c-13"])
+
     def test_lautstaerke(self):
         self.assertEqual(self.hole("/api/status")["lautstaerke"], 100)
         self.assertEqual(self.sende("/api/einstellungen", {"lautstaerke": 60}), 200)
