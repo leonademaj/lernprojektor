@@ -539,3 +539,18 @@ html[data-eingabe="mikro"] body.spielansicht #game .hero-copy:has(.spiel-rechnun
 .spielansicht .szenentext b { color: #ffd76a; }
 .spielansicht .szenentext[data-sprecher="erzaehler"] { font-style: italic; font-weight: 600; }
 .spielansicht.erzaehlt #game .spielbild { position: relative; }
+
+
+/* Sternenbühne am Folgenende (Sternenbuch): große Sterne, bei drei Sternen Sternschnuppen */
+.sternenbuehne { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: clamp(6px, 1.6vmin, 18px);
+  order: -1; margin: .2em 0; overflow: visible; }
+.sternenbuehne .stern { font: 900 clamp(3rem, 11vmin, 7rem)/1 system-ui, sans-serif; opacity: 0; transform: scale(.2) rotate(-40deg);
+  animation: stern-ein .7s cubic-bezier(.2, 1.6, .4, 1) calc(var(--i) * .55s + .3s) forwards; }
+.sternenbuehne .stern.an { color: #f3b81f; text-shadow: 0 0 .35em rgba(243, 184, 31, .7), 0 .04em 0 #a8760a; }
+.sternenbuehne .stern.aus { color: #9aa7b4; }
+.sternenbuehne .sternhinweis { flex-basis: 100%; margin: 0; font: 800 clamp(1rem, 2.6vmin, 1.7rem)/1.25 system-ui, sans-serif; color: #7a5600; }
+.sternenbuehne .schnuppe { position: absolute; left: -4%; top: calc(var(--i) * 18% - 10%); color: #ffe27a; font-size: clamp(1.2rem, 3.5vmin, 2.4rem);
+  opacity: 0; animation: schnuppe 1.8s ease-in calc(var(--i) * .35s + 1.9s) 2 forwards; pointer-events: none; }
+@keyframes stern-ein { to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes schnuppe { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(70vmin, 22vmin); } }
+@media (prefers-reduced-motion: reduce) { .sternenbuehne .stern { animation: none; opacity: 1; transform: none; } .sternenbuehne .schnuppe { display: none; } }

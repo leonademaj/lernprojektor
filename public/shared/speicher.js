@@ -101,5 +101,35 @@ window.sterneBuch = (() => {
   };
   const zeile = (e) => { const n = stufe(e); return "★".repeat(n) + "☆".repeat(3 - n); };
   const himmel = (alle) => Object.values(alle || {}).reduce((s, e) => s + stufe(e), 0);
-  return { stufe, zeile, himmel };
+  // Sichtbare Sternenbühne fürs Folgenende: drei große Sterne, die nacheinander aufleuchten; bei drei Sternen Sternschnuppen.
+  const buehne = (n, davor, nochmal) => {
+    document.querySelector(".sternenbuehne")?.remove();
+    const b = document.createElement("div");
+    b.className = "sternenbuehne" + (n >= 3 ? " alle" : "");
+    b.setAttribute("role", "img");
+    b.setAttribute("aria-label", `${n} von 3 Sternen`);
+    for (let i = 1; i <= 3; i++) {
+      const s = document.createElement("span");
+      s.className = "stern " + (i <= n ? "an" : "aus");
+      s.style.setProperty("--i", i);
+      s.textContent = i <= n ? "★" : "☆";
+      b.append(s);
+    }
+    if (n >= 3) for (let i = 0; i < 5; i++) {
+      const s = document.createElement("span");
+      s.className = "schnuppe";
+      s.style.setProperty("--i", i);
+      s.textContent = "✦";
+      b.append(s);
+    }
+    if (nochmal && n < 3) {
+      const t = document.createElement("p");
+      t.className = "sternhinweis";
+      t.textContent = n === 0 ? "" : "Mit 4 · ★ Gelb noch einmal spielen: Für den dritten Stern!";
+      b.append(t);
+    }
+    davor.before(b);
+    return b;
+  };
+  return { stufe, zeile, himmel, buehne };
 })();

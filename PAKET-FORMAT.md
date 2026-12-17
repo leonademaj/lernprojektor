@@ -184,6 +184,11 @@ Folgen einer Staffel liegen unter `public/inhalte/<kurzname>-s<N>-f<M>/` und wer
 - Die nächste Folge derselben Staffel trägt `staffel_uebernehmen.py` als `naechste` ein: Am Ende der Folge bietet Grün „Nächste Folge“ an, bei der letzten Folge geht es zur Auswahl.
 - Das Sternenbuch (bis zu drei Sterne je Folge) wird nach jedem Durchlauf gespeichert, auch bei Staffelfolgen.
 
+**Einzeln einspielen (auf dem Pi):** Eine Folge als Zip, darin `inhalte/<kategorie>/s<N>/folge<M>/` (so liefert es der Content-Chat), geht wie jedes Paket:
+`bash /opt/lernprojektor/paket-einspielen.sh folge.zip`. Geprüft wird vorher (Felder, alle Bilder), bei einem Fehler wird nichts gebaut. Die Folge erscheint im Themengebiet
+(`kategorie`), steht als `[Paket]` in der Liste und lässt sich mit `--entfernen <id>` löschen. Wird dieselbe Folge erneut eingespielt, bleiben Ton (`narration.json`, `audio-piper/`) und
+Sterne erhalten, nur neue oder geänderte Sätze werden vertont. Die nächste Folge wird automatisch verknüpft, auch wenn sie schon früher eingespielt wurde.
+
 Zahlenfolgen („Zählen und Muster“) haben je Aufgabe `folge` (die gezeigten Zahlen) und `schritte`. `werkzeug/drehbuch_bauen.py` erzeugt solche Folgen aus einem
 Drehbuch in Markdown (`docs/drehbuch-werkstattfest-s1.md`): Frage, Tipp und Lösungsweg entstehen aus der Folge, Bilder werden auf 1920 × 1080 webp gebracht.
 

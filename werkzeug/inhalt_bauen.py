@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fino_episode  # noqa: E402
+import staffel_uebernehmen  # noqa: E402
 
 WURZEL = Path(__file__).resolve().parent.parent
 ID_MUSTER = re.compile(r"^[a-z0-9][a-z0-9-]{1,40}$")
@@ -66,6 +67,26 @@ def zahlwort(n):
 def kommt_vor(zahl, text):
     t = text.lower()
     return re.search(rf"(?<!\d){zahl}(?!\d)", t) is not None or zahlwort(zahl) in t or (zahl == 1 and "ein" in t)
+
+
+def entpacke(quelle, arbeitsordner):
+    """Zip sicher entpacken (oder den Ordner direkt nehmen). Gibt den Ordner zurück."""
+    quelle = Path(quelle)
+    if quelle.is_dir():
+        return quelle
+    if not zipfile.is_zipfile(quelle):
+        raise PaketFehler(f"{quelle} ist keine Zip-Datei.")
+    ordner = Path(arbeitsordner) / "paket"
+    ordner.mkdir(exist_ok=True)
+    with zipfile.ZipFile(quelle) as z:
+        for eintrag in z.infolist():
+            ziel = (ordner / eintrag.filename).resolve()
+            if ordner.resolve() not in ziel.parents and ziel != ordner.resolve():
+                raise PaketFehler(f"Unerlaubter Pfad im Zip: {eintrag.filename}")
+            if eintrag.filename.startswith("__MACOSX") or eintrag.filename.endswith(".DS_Store"):
+                continue
+            z.extract(eintrag, ordner)
+    return ordner
 
 
 def lies_pakete(quelle, arbeitsordner):
@@ -537,8 +558,28 @@ def main():
     if not a.paket:
         ap.error("Paket (Zip oder Ordner) angeben")
     with tempfile.TemporaryDirectory() as tmp:
+        # Fertige Staffel-Folgen (geschichte.json + aufgaben.json + bilder) aus dem Content-Chat, einzeln oder mehrere.
         try:
-            pakete = lies_pakete(a.paket, tmp)
+            entpackt = entpacke(a.paket, tmp)
+        except PaketFehler as fehler:
+            print("FEHLER:", fehler, file=sys.stderr)
+            return 1
+        if staffel_uebernehmen.finde(entpackt) and not list(entpackt.rglob("paket.json")):
+            fehler = staffel_uebernehmen.pruefe(entpackt, public)
+            if fehler:
+                print(f"{len(fehler)} Fehler, nichts gebaut:", file=sys.stderr)
+                for f in fehler:
+                    print("  -", f, file=sys.stderr)
+                return 1
+            folgen = staffel_uebernehmen.finde(entpackt)
+            if a.pruefen:
+                print(f"OK: {len(folgen)} Folge(n) bereit zum Einspielen")
+                return 0
+            ids = staffel_uebernehmen.uebernimm(entpackt, public, quelle="paket")
+            print("VERTONEN: " + " ".join(ids))
+            return 0
+        try:
+            pakete = lies_pakete(entpackt, tmp)
         except PaketFehler as fehler:
             print("FEHLER:", fehler, file=sys.stderr)
             return 1

@@ -804,6 +804,7 @@ function goNext(ueberspringen = false) {
   } else zeigeEnde();
   window.scrollTo(0, 0);
 }
+let nochmalMoeglich = false;
 function zeigeEnde() {
     game.hidden = true;
     window.lern.protokoll("ende");
@@ -813,6 +814,8 @@ function zeigeEnde() {
     byId("final-stars").textContent = `✦ ${starCount(round.stars)} gesammelt`;
     const buchEintrag = { beste: round.stars, von: tasks.length };
     byId("final-stars").textContent += ` · ${window.sterneBuch?.zeile(buchEintrag) ?? ""}`;
+    nochmalMoeglich = (window.sterneBuch?.stufe(buchEintrag) ?? 3) < 3;
+    window.sterneBuch?.buehne(window.sterneBuch.stufe(buchEintrag), byId("restart"), nochmalMoeglich);
     window.lern.sterneMerken(modul, round.stars, tasks.length);
     byId("ending").textContent = story.ende;
     byId("restart").firstChild.textContent = story.naechste ? "1 · ▲ Grün · Nächste Folge " : "1 · ▲ Grün · Zurück zur Auswahl ";
@@ -927,6 +930,11 @@ function controller(number) {
   }
   if (number === 4 && !intro.hidden && !vonVorn.hidden) {
     verwirfStand();
+    return;
+  }
+  if (number === 4 && !finish.hidden && nochmalMoeglich) {
+    window.lern.merke(modul, null);
+    location.assign(location.pathname + "?start=1");
     return;
   }
   if (number === 1 && !finish.hidden && story.bild_intro) {

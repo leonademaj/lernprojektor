@@ -10,6 +10,7 @@ import html
 import json
 import re
 import shutil
+import tempfile
 from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parent.parent
@@ -47,37 +48,83 @@ def seite(vorlage, g, titelbild):
     return s
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("paket")
-    ap.add_argument("--ziel", default=str(WURZEL / "public"))
-    a = ap.parse_args()
-    public = Path(a.ziel)
+def finde(ordner):
+    """Alle Folgen-Ordner (mit geschichte.json und aufgaben.json) im Paket, ohne paket.json-Geschichten."""
+    return sorted(d.parent for d in Path(ordner).rglob("geschichte.json")
+                  if "__MACOSX" not in d.parts and (d.parent / "aufgaben.json").is_file() and not (d.parent / "paket.json").is_file())
+
+
+def pruefe(ordner, public):
+    """Fehlerliste, bevor irgendetwas geschrieben wird."""
+    fehler = []
+    ordner = Path(ordner)
+    vorlage = public / "mika" / "index.html"
+    if not vorlage.is_file():
+        fehler.append("Die Spielseite fehlt auf dem Gerät (public/mika/index.html).")
+    for d in finde(ordner):
+        name = d.name
+        try:
+            g = json.loads((d / "geschichte.json").read_text(encoding="utf-8"))
+            aufgaben = json.loads((d / "aufgaben.json").read_text(encoding="utf-8"))
+        except ValueError as e:
+            fehler.append(f"{name}: kein gültiges JSON ({e})")
+            continue
+        for feld in ("kategorie", "kategorie_titel", "staffel", "staffel_titel", "hauptfigur", "folge", "titel", "start", "bild_intro"):
+            if g.get(feld) in (None, ""):
+                fehler.append(f"{name}/geschichte.json: Feld \"{feld}\" fehlt")
+        if not isinstance(aufgaben, list) or not aufgaben:
+            fehler.append(f"{name}/aufgaben.json: keine Aufgaben")
+        bilder = set(re.findall(r"\./bilder/[^\"]+", json.dumps(g) + json.dumps(aufgaben)))
+        for b in sorted(bilder):
+            if not (d / b[2:]).is_file():
+                fehler.append(f"{name}: Bild fehlt: {b[2:]}")
+    if not finde(ordner):
+        fehler.append("Keine Folge gefunden (erwartet: Ordner mit geschichte.json und aufgaben.json).")
+    return fehler
+
+
+def uebernimm(paket, public, quelle="basis"):
+    """Übernimmt alle Folgen aus dem Paket nach public/. Vorhandener Ton (narration.json, audio-piper) bleibt erhalten."""
+    public = Path(public)
     vorlage = (public / "mika" / "index.html").read_text(encoding="utf-8")
     katalog_datei = public / "katalog.json"
     katalog = json.loads(katalog_datei.read_text(encoding="utf-8"))
+    vorhanden = {x["id"] for x in katalog["geschichten"]}
     neu = []
-    dateien = sorted(Path(a.paket).glob("inhalte/*/s*/folge*/geschichte.json"))
+    ordner = finde(paket)
 
     def kennung(g):
         return f"{g.get('praefix', 'leuchtturm')}-s{g['staffel']}-f{g['folge']}"
-    alle = {(g["kategorie"], g["staffel"], g["folge"]): kennung(g)
-            for g in (json.loads(d.read_text(encoding="utf-8")) for d in dateien)}
-    for geschichte_datei in dateien:
-        quelle = geschichte_datei.parent
-        g = json.loads(geschichte_datei.read_text(encoding="utf-8"))
-        aufgaben = json.loads((quelle / "aufgaben.json").read_text(encoding="utf-8"))
+    daten = [(d, json.loads((d / "geschichte.json").read_text(encoding="utf-8"))) for d in ordner]
+    alle = {(g["kategorie"], g["staffel"], g["folge"]): kennung(g) for _, g in daten}
+    for quelle_ordner, g in daten:
+        aufgaben = json.loads((quelle_ordner / "aufgaben.json").read_text(encoding="utf-8"))
         gid = kennung(g)
         ziel = public / "inhalte" / gid
+        ton = None
+        if ziel.is_dir():
+            ton = Path(tempfile.mkdtemp())
+            for n in ("narration.json", "audio-piper"):
+                if (ziel / n).exists():
+                    (shutil.copytree if (ziel / n).is_dir() else shutil.copy2)(ziel / n, ton / n)
         shutil.rmtree(ziel, ignore_errors=True)
-        shutil.copytree(quelle, ziel)
-        # Am Folgenende bietet Grün die nächste Folge derselben Staffel an.
-        folge_weiter = alle.get((g["kategorie"], g["staffel"], g["folge"] + 1))
+        shutil.copytree(quelle_ordner, ziel, ignore=shutil.ignore_patterns(".DS_Store"))
+        # Am Folgenende bietet Grün die nächste Folge an (auch wenn sie schon früher eingespielt wurde).
+        weiter = alle.get((g["kategorie"], g["staffel"], g["folge"] + 1))
+        if not weiter:
+            kandidat = f"{g.get('praefix', 'leuchtturm')}-s{g['staffel']}-f{g['folge'] + 1}"
+            weiter = kandidat if kandidat in vorhanden else None
         g.pop("naechste", None)
-        if folge_weiter:
-            g["naechste"] = f"/inhalte/{folge_weiter}/?start=1"
+        if weiter:
+            g["naechste"] = f"/inhalte/{weiter}/?start=1"
         (ziel / "geschichte.json").write_text(json.dumps(g, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        (ziel / "narration.json").write_text("{}\n", encoding="utf-8")
+        if ton is not None and (ton / "narration.json").is_file():
+            shutil.copy2(ton / "narration.json", ziel / "narration.json")
+            if (ton / "audio-piper").is_dir():
+                shutil.copytree(ton / "audio-piper", ziel / "audio-piper", dirs_exist_ok=True)
+            shutil.rmtree(ton, ignore_errors=True)
+        else:
+            (ziel / "narration.json").write_text("{}\n", encoding="utf-8")
         (ziel / "index.html").write_text(seite(vorlage, g, g["bild_intro"]), encoding="utf-8")
         zeilen = "".join(f"| {i} | {lehrplan_zeile(t)} |\n" for i, t in enumerate(aufgaben, 1))
         (ziel / "LEHRPLAN.md").write_text(
@@ -86,11 +133,20 @@ def main():
         kurz = g["titel"].split("·", 1)[-1].strip()
         neu.append({"id": gid, "programm": "mathe2", "thema": g["kategorie"], "titel": kurz,
                     "untertitel": f"{g['staffel_titel']} · Folge {g['folge']}", "figur": g["hauptfigur"].capitalize(),
-                    "pfad": f"/inhalte/{gid}/?start=1", "bild": f"/inhalte/{gid}/{g['bild_intro'][2:]}", "aufgaben": len(aufgaben), "quelle": "basis"})
+                    "pfad": f"/inhalte/{gid}/?start=1", "bild": f"/inhalte/{gid}/{g['bild_intro'][2:]}", "aufgaben": len(aufgaben), "quelle": quelle})
         print("übernommen:", gid, len(aufgaben), "Aufgaben")
     ids = {n["id"] for n in neu}
     katalog["geschichten"] = [x for x in katalog["geschichten"] if x["id"] not in ids and x["id"] != "mika"] + neu
     katalog_datei.write_text(json.dumps(katalog, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return [n["id"] for n in neu]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("paket")
+    ap.add_argument("--ziel", default=str(WURZEL / "public"))
+    a = ap.parse_args()
+    uebernimm(a.paket, a.ziel)
 
 
 if __name__ == "__main__":

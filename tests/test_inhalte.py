@@ -97,5 +97,39 @@ class Ablauf(unittest.TestCase):
                         self.assertIn(sprechtext(zeile["text"]), skript)
 
 
+class FolgeEinspielen(unittest.TestCase):
+    """Eine einzelne Staffel-Folge als Zip einspielen: Katalog, Ton bleibt, Fehler stoppen alles."""
+
+    def test_einzelne_folge(self):
+        import shutil, subprocess, sys, tempfile
+        quelle = PUBLIC / "inhalte" / "leuchtturm-s1-f2"
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            public = tmp / "public"
+            shutil.copytree(PUBLIC, public, ignore=shutil.ignore_patterns("*.mp3", "*.wav", "*.ogg", "audio*"))
+            paket = tmp / "z" / "inhalte" / "plusminus" / "s1" / "folge2"
+            shutil.copytree(quelle, paket, ignore=shutil.ignore_patterns("index.html", "narration.json", "LEHRPLAN.md", "audio*"))
+            alt = public / "inhalte" / "leuchtturm-s1-f2"
+            (alt / "audio-piper").mkdir(exist_ok=True)
+            (alt / "audio-piper" / "a.wav").write_bytes(b"x")
+            (alt / "narration.json").write_text('{"k": "audio-piper/a.wav"}', encoding="utf-8")
+            bauer = [sys.executable, str(PUBLIC.parent / "werkzeug" / "inhalt_bauen.py"), str(tmp / "z"), "--ziel", str(public)]
+            fehlt = next((paket / "bilder").iterdir())
+            fehlt.rename(tmp / "weg.webp")
+            schlecht = subprocess.run(bauer, capture_output=True, text=True)
+            self.assertEqual(schlecht.returncode, 1, schlecht.stdout)
+            self.assertIn("Bild fehlt", schlecht.stderr)
+            (tmp / "weg.webp").rename(fehlt)
+            gut = subprocess.run(bauer, capture_output=True, text=True)
+            self.assertEqual(gut.returncode, 0, gut.stderr)
+            self.assertIn("VERTONEN: leuchtturm-s1-f2", gut.stdout)
+            self.assertTrue((alt / "audio-piper" / "a.wav").is_file())
+            self.assertEqual(json.loads((alt / "narration.json").read_text(encoding="utf-8")), {"k": "audio-piper/a.wav"})
+            katalog = json.loads((public / "katalog.json").read_text(encoding="utf-8"))["geschichten"]
+            eintrag = next(g for g in katalog if g["id"] == "leuchtturm-s1-f2")
+            self.assertEqual(eintrag["quelle"], "paket")
+            self.assertEqual(json.loads((alt / "geschichte.json").read_text(encoding="utf-8"))["naechste"], "/inhalte/leuchtturm-s1-f3/?start=1")
+
+
 if __name__ == "__main__":
     unittest.main()

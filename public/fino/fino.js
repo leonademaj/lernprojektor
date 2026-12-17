@@ -525,6 +525,7 @@ function zeigeEnde() {
     window.lern.sterneMerken(MODUL, sofort.length, erste.length);
     const buch = { beste: sofort.length, von: erste.length };
     document.getElementById("endeTitel").textContent += "  " + window.sterneBuch.zeile(buch);
+    window.sterneBuch.buehne(window.sterneBuch.stufe(buch), document.getElementById("endeZahlen"), false);
   }
   document.getElementById("endeZahlen").innerHTML =
     `<div class="zahl"><b>${(dauer / 60).toFixed(1).replace(".", ",")}</b><span>Minuten</span></div>` +
