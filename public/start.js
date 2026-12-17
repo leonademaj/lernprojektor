@@ -11,14 +11,14 @@ function oeffne(url) {
 let aufliegend = null;     // {platz, uid}: Leser 1 = Fach-Figur, Leser 2 = Story-Figur
 let zuordnung = null;      // Kennung der Karte, für die die Auswahl offen ist
 let zuordnungPlatz = 1;
-let reihen = [];
+let programme = [];
 const FAECHER = [["zahlen", "Zählen und Zahlenfolgen"], ["plusminus", "Plus und Minus"], ["einmaleins", "Einmaleins"]];
-fetch("/api/reihen", { cache: "no-store" }).then(a => a.json()).then(r => { reihen = r.slice(0, 4); }).catch(() => {});
+fetch("/katalog.json", { cache: "no-store" }).then(a => a.json()).then(k => { programme = k.programme.slice(0, 4); }).catch(() => {});
 
-// Tasten 1 bis 4 bei der Zuordnung: Fach-Figur wählt ein Fach, Story-Figur eine Geschichtenreihe.
+// Tasten 1 bis 4 bei der Zuordnung: Leser 1 (Themen-Figur) wählt ein Themengebiet, Leser 2 (Story-Figur) das Programm, zum Beispiel Mathe 2. Klasse.
 function auswahl() {
-  if (zuordnungPlatz === 2) return reihen.map(r => ["reihe:" + r.id, r.titel]);
-  return [...FAECHER.map(([id, titel]) => ["thema:" + id, titel]), ["mathe2", "Alle Fächer"]];
+  if (zuordnungPlatz === 2) return programme.map(p => ["programm:" + p.id, p.kurz || p.titel]);
+  return FAECHER.map(([id, titel]) => ["thema:" + id, titel]);
 }
 let gespeichert = null;    // Kennung, die gerade gespeichert wurde
 const tafel = document.createElement("div");
@@ -41,7 +41,7 @@ function oeffneZuordnung() {
   zuordnungPlatz = aufliegend.platz;
   const symbole = ["▲ 1 Grün", "■ 2 Orange", "● 3 Rot", "★ 4 Gelb"];
   const zeilen = auswahl().map(([, titel], i) => `${symbole[i]} = ${titel}`);
-  zeigeZuordnung((aufliegend.neu ? "Neue " : "") + (zuordnungPlatz === 2 ? "Story-Figur (Leser 2)" : "Fach-Figur (Leser 1)") +
+  zeigeZuordnung((aufliegend.neu ? "Neue " : "") + (zuordnungPlatz === 2 ? "Story-Figur (Leser 2)" : "Themen-Figur (Leser 1)") +
     "\n" + (zeilen.join("\n") || "Keine Geschichten vorhanden") + "\n5 Weiß = abbrechen");
 }
 

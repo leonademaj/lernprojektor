@@ -46,8 +46,8 @@ async function zeigeProtokoll() {
 
 let karte = null;
 const FAECHER = { "thema:zahlen": "Zählen und Zahlenfolgen", "thema:plusminus": "Plus und Minus", "thema:einmaleins": "Einmaleins", mathe2: "Alle Fächer" };
-let reihen = [];
-fetch("/api/reihen", { cache: "no-store" }).then(a => a.json()).then(r => { reihen = r; for (const x of r) namen["reihe:" + x.id] = x.titel + " (nächste Folge)"; }).catch(() => {});
+let programme = [];
+fetch("/katalog.json", { cache: "no-store" }).then(a => a.json()).then(k => { programme = k.programme; for (const p of k.programme) namen["programm:" + p.id] = p.kurz || p.titel; }).catch(() => {});
 Object.assign(namen, FAECHER);
 
 async function zeigeKarten(aufliegend) {
@@ -57,7 +57,7 @@ async function zeigeKarten(aufliegend) {
   const kopf = document.querySelector("#karte");
   const feld = document.querySelector("#zuordnen");
   feld.replaceChildren();
-  const plaetze = [[1, "Leser 1 · Fach-Figur", FAECHER], [2, "Leser 2 · Story-Figur", Object.fromEntries(reihen.map(r => ["reihe:" + r.id, r.titel + " (nächste Folge)"]))]];
+  const plaetze = [[1, "Leser 1 · Themen-Figur", Object.fromEntries(Object.entries(FAECHER).filter(([k]) => k.startsWith("thema:")))], [2, "Leser 2 · Story-Figur", Object.fromEntries(programme.map(p => ["programm:" + p.id, p.kurz || p.titel]))]];
   const aufgelegt = plaetze.filter(([platz]) => karte?.uids?.[platz - 1]);
   kopf.textContent = aufgelegt.length ? "" : "Lege eine Figur auf einen Leser, um sie zuzuordnen.";
   for (const [platz, titel, optionen] of aufgelegt) {

@@ -119,7 +119,8 @@ async function lade() {
   let gemerkt = null;
   try { gemerkt = sessionStorage.getItem("mathe-thema"); } catch {}
   // Eine Fach-Figur am Leser öffnet das Fach direkt (?thema=…).
-  gemerkt = new URLSearchParams(location.search).get("thema") || gemerkt;
+  const abfrage = new URLSearchParams(location.search);
+  gemerkt = abfrage.has("thema") ? abfrage.get("thema") : gemerkt;   // ?thema= (leer) zeigt die Themengebiete
   thema = programm.themengebiete.find(t => t.id === gemerkt) || null;
   zeige();
   window.lern.sterneLesen().then(alle => { sterne = alle || {}; zeige(); });

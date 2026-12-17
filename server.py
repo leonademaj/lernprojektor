@@ -117,6 +117,8 @@ def zuordnung_gueltig(modul):
         return any(t.get("id") == wert for p in katalog.get("programme", []) for t in p.get("themengebiete", []))
     if art == "reihe":
         return wert in reihen()
+    if art == "programm":
+        return any(p.get("id") == wert for p in katalog.get("programme", []))
     return any(g.get("id") == modul for g in katalog.get("geschichten", []))
 
 
@@ -127,6 +129,8 @@ def ziel_von(modul):
     art, _, wert = modul.partition(":")
     if art == "thema":
         return f"/mathe/?thema={wert}", wert, "fach"
+    if art == "programm":
+        return f"/mathe/?programm={wert}&thema=", wert, "programm"
     g = reihe_geschichte(wert) if art == "reihe" else next((x for x in lese_katalog().get("geschichten", []) if x.get("id") == modul), None)
     if g:
         return g.get("pfad") or f"/inhalte/{g['id']}/?start=1", g.get("thema"), "story"
@@ -138,6 +142,11 @@ def karten_ziel(uid_fach, uid_story):
     alle = card_config()
     fach = ziel_von(alle[uid_fach]) if uid_fach in alle else None
     story = ziel_von(alle[uid_story]) if uid_story in alle else None
+    if story and story[2] == "programm":
+        # Story-Figur (Leser 2) = Programm (Mathe 2. Klasse), Themen-Figur (Leser 1) = Themengebiet darin.
+        if fach and fach[1]:
+            return f"/mathe/?programm={story[1]}&thema={fach[1]}"
+        return story[0] if not fach else fach[0]
     if fach and story and story[2] == "story":
         # Passt die Story nicht zum Fach, bleibt es beim Fach.
         return story[0] if fach[1] in (None, story[1]) else fach[0]
