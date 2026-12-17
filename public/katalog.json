@@ -43,6 +43,41 @@
      "lehrplan": "4 Daten und Zufall · Strichliste, Tabelle, Diagramm",
      "symbol": "📊"
     }
+   ],
+   "hauptfigur": "Fino"
+  },
+  {
+   "id": "deutsch2",
+   "titel": "Deutsch · 2. Klasse",
+   "kurz": "Deutsch 2. Klasse",
+   "fach": "Deutsch",
+   "klasse": 2,
+   "hauptfigur": "Pip",
+   "themengebiete": [
+    {
+     "id": "sprechen",
+     "titel": "Sprechen und Zuhören",
+     "lehrplan": "LehrplanPLUS Deutsch 2 · Sprechen und Zuhören (Themen vorläufig, mit dem Content-Chat abstimmen)",
+     "symbol": "👂"
+    },
+    {
+     "id": "lesen",
+     "titel": "Lesen",
+     "lehrplan": "LehrplanPLUS Deutsch 2 · Lesen, mit Texten und Medien umgehen",
+     "symbol": "📖"
+    },
+    {
+     "id": "schreiben",
+     "titel": "Schreiben und Rechtschreiben",
+     "lehrplan": "LehrplanPLUS Deutsch 2 · Schreiben, richtig schreiben",
+     "symbol": "✏️"
+    },
+    {
+     "id": "sprache",
+     "titel": "Sprache untersuchen",
+     "lehrplan": "LehrplanPLUS Deutsch 2 · Sprache und Sprachgebrauch untersuchen",
+     "symbol": "🔤"
+    }
    ]
   }
  ],

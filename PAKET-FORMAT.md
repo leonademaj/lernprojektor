@@ -192,3 +192,14 @@ Sterne erhalten, nur neue oder geänderte Sätze werden vertont. Die nächste Fo
 Zahlenfolgen („Zählen und Muster“) haben je Aufgabe `folge` (die gezeigten Zahlen) und `schritte`. `werkzeug/drehbuch_bauen.py` erzeugt solche Folgen aus einem
 Drehbuch in Markdown (`docs/drehbuch-werkstattfest-s1.md`): Frage, Tipp und Lösungsweg entstehen aus der Folge, Bilder werden auf 1920 × 1080 webp gebracht.
 
+
+## Programme (Mathe, Deutsch) und Hauptfiguren
+
+`public/katalog.json` kennt je Programm eine Hauptfigur und die Themengebiete: `mathe2` (Hauptfigur Fino: `zahlen`, `plusminus`, `einmaleins`, `groessen`, `form`, `daten`) und
+`deutsch2` (Hauptfigur Pip: `sprechen`, `lesen`, `schreiben`, `sprache`; die Themen sind vorläufig, sie werden mit dem Content-Chat abgestimmt).
+Am Gerät wählt die **Story-Figur auf Leser 2** das Programm, die **Themen-Figur auf Leser 1** das Themengebiet darin.
+
+Eine Folge oder Geschichte gehört zu einem Programm über das Feld `programm` (in `paket.json` oder `geschichte.json`; fehlt es, gilt `mathe2`). `thema` (Paket) beziehungsweise
+`kategorie` (Staffel-Folge) muss ein Themengebiet dieses Programms sein, sonst bricht der Import ab. Der Zurück-Weg der Folge führt ins Menü des eigenen Programms.
+Ein Programm ohne Geschichten zeigt „Hier gibt es noch keine Geschichten“. Neue Programme oder Themengebiete kommen in `katalog.json` unter `programme`.
+Hinweis: Die Spielregeln (`spiel.mjs`) und die Antworttasten kennen bisher Zahlen als Antworten. Deutsch-Aufgaben mit Wörtern brauchen eine Erweiterung (Antwortart `wort`), bevor Deutsch-Folgen spielbar sind.

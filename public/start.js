@@ -17,7 +17,7 @@ fetch("/katalog.json", { cache: "no-store" }).then(a => a.json()).then(k => { pr
 
 // Tasten 1 bis 4 bei der Zuordnung: Leser 1 (Themen-Figur) wählt ein Themengebiet, Leser 2 (Story-Figur) das Programm, zum Beispiel Mathe 2. Klasse.
 function auswahl() {
-  if (zuordnungPlatz === 2) return programme.map(p => ["programm:" + p.id, p.kurz || p.titel]);
+  if (zuordnungPlatz === 2) return programme.map(p => ["programm:" + p.id, (p.hauptfigur ? p.hauptfigur + " · " : "") + (p.kurz || p.titel)]);
   return FAECHER.map(([id, titel]) => ["thema:" + id, titel]);
 }
 let gespeichert = null;    // Kennung, die gerade gespeichert wurde

@@ -130,6 +130,31 @@ class FolgeEinspielen(unittest.TestCase):
             self.assertEqual(eintrag["quelle"], "paket")
             self.assertEqual(json.loads((alt / "geschichte.json").read_text(encoding="utf-8"))["naechste"], "/inhalte/leuchtturm-s1-f3/?start=1")
 
+    def test_folge_fuer_deutsch(self):
+        import shutil, subprocess, sys, tempfile
+        quelle = PUBLIC / "inhalte" / "leuchtturm-s1-f2"
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            public = tmp / "public"
+            shutil.copytree(PUBLIC, public, ignore=shutil.ignore_patterns("*.mp3", "*.wav", "*.ogg", "audio*"))
+            paket = tmp / "z" / "inhalte" / "lesen" / "s1" / "folge1"
+            shutil.copytree(quelle, paket, ignore=shutil.ignore_patterns("index.html", "narration.json", "LEHRPLAN.md", "audio*"))
+            g = json.loads((paket / "geschichte.json").read_text(encoding="utf-8"))
+            g.update({"programm": "deutsch2", "kategorie": "lesen", "praefix": "pip", "folge": 1})
+            g.pop("naechste", None)
+            (paket / "geschichte.json").write_text(json.dumps(g), encoding="utf-8")
+            bauer = [sys.executable, str(PUBLIC.parent / "werkzeug" / "inhalt_bauen.py"), str(tmp / "z"), "--ziel", str(public)]
+            erg = subprocess.run(bauer, capture_output=True, text=True)
+            self.assertEqual(erg.returncode, 0, erg.stderr)
+            eintrag = next(x for x in json.loads((public / "katalog.json").read_text(encoding="utf-8"))["geschichten"] if x["id"] == "pip-s1-f1")
+            self.assertEqual((eintrag["programm"], eintrag["thema"]), ("deutsch2", "lesen"))
+            self.assertIn('data-heim="/mathe/?programm=deutsch2"', (public / "inhalte" / "pip-s1-f1" / "index.html").read_text(encoding="utf-8"))
+            g["kategorie"] = "plusminus"
+            (paket / "geschichte.json").write_text(json.dumps(g), encoding="utf-8")
+            erg = subprocess.run(bauer, capture_output=True, text=True)
+            self.assertEqual(erg.returncode, 1)
+            self.assertIn("gibt es in deutsch2 nicht", erg.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -284,6 +284,10 @@ def bild_ablegen(datei, ziel):
     return ziel.name
 
 
+def heim_url(programm):
+    return "/mathe/" if programm == "mathe2" else f"/mathe/?programm={programm}"
+
+
 def seite(p, bilder):
     e = html.escape
     return f"""<!doctype html>
@@ -302,7 +306,7 @@ def seite(p, bilder):
   <script defer src="/shared/speicher.js"></script>
   <script type="module" src="/mika/app.mjs"></script>
 </head>
-<body class="spielansicht" data-heim="/mathe/">
+<body class="spielansicht" data-heim="{heim_url(p.get('programm', 'mathe2'))}">
   <div class="site spiel-breite">
     <header class="top spiel-kopf">
       <a class="brand back-link spiel-zurueck" href="/mathe/"><span class="brand-icon spiel-zurueck-icon" aria-hidden="true">←</span><span>Zurück</span></a>

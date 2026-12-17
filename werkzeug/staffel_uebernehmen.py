@@ -17,7 +17,13 @@ WURZEL = Path(__file__).resolve().parent.parent
 LEHRPLAN = "1 Zahlen und Operationen"
 
 
+def heim_url(programm):
+    return "/mathe/" if programm == "mathe2" else f"/mathe/?programm={programm}"
+
+
 def lehrplan_zeile(aufgabe):
+    if "folge" not in aufgabe and "op" not in aufgabe:
+        return "Bezug zum LehrplanPLUS: vom Content-Chat zu ergänzen"
     if aufgabe.get("folge"):
         schritt = abs(aufgabe["schritte"][0])
         richtung = "vorwärts" if aufgabe["schritte"][0] > 0 else "rückwärts"
@@ -35,7 +41,7 @@ def lehrplan_zeile(aufgabe):
 def seite(vorlage, g, titelbild):
     ende = g.get('finale_bild', titelbild)
     e = html.escape
-    s = vorlage
+    s = re.sub(r'data-heim="[^"]*"', f'data-heim="{heim_url(g.get("programm", "mathe2"))}"', vorlage)
     s = s.replace('href="./style.css"', 'href="/mika/style.css"').replace('src="./app.mjs"', 'src="/mika/app.mjs"')
     s = re.sub(r"<title>.*?</title>", f"<title>{e(g['titel'])}</title>", s, flags=re.S)
     s = re.sub(r'<meta name="description" content=".*?">', f'<meta name="description" content="{e(g["staffel_titel"])} · {e(g["titel"])}">', s)
@@ -59,6 +65,7 @@ def pruefe(ordner, public):
     fehler = []
     ordner = Path(ordner)
     vorlage = public / "mika" / "index.html"
+    katalog_pruef = json.loads((public / "katalog.json").read_text(encoding="utf-8"))
     if not vorlage.is_file():
         fehler.append("Die Spielseite fehlt auf dem Gerät (public/mika/index.html).")
     for d in finde(ordner):
@@ -69,6 +76,11 @@ def pruefe(ordner, public):
         except ValueError as e:
             fehler.append(f"{name}: kein gültiges JSON ({e})")
             continue
+        programm = next((x for x in katalog_pruef["programme"] if x["id"] == g.get("programm", "mathe2")), None)
+        if not programm:
+            fehler.append(f"{name}/geschichte.json: programm {g.get('programm')!r} unbekannt")
+        elif g.get("kategorie") not in [t["id"] for t in programm["themengebiete"]]:
+            fehler.append(f"{name}/geschichte.json: kategorie {g.get('kategorie')!r} gibt es in {programm['id']} nicht")
         for feld in ("kategorie", "kategorie_titel", "staffel", "staffel_titel", "hauptfigur", "folge", "titel", "start", "bild_intro"):
             if g.get(feld) in (None, ""):
                 fehler.append(f"{name}/geschichte.json: Feld \"{feld}\" fehlt")
@@ -131,7 +143,7 @@ def uebernimm(paket, public, quelle="basis"):
             f"# {g['titel']}\n\nThemengebiet: {g['kategorie_titel']}. Der Bezug ist aus Rechenart und Zahlenraum abgeleitet "
             f"und vom Content-Chat noch zu bestätigen.\n\n| Aufgabe | Bezug zum LehrplanPLUS |\n| --- | --- |\n{zeilen}", encoding="utf-8")
         kurz = g["titel"].split("·", 1)[-1].strip()
-        neu.append({"id": gid, "programm": "mathe2", "thema": g["kategorie"], "titel": kurz,
+        neu.append({"id": gid, "programm": g.get("programm", "mathe2"), "thema": g["kategorie"], "titel": kurz,
                     "untertitel": f"{g['staffel_titel']} · Folge {g['folge']}", "figur": g["hauptfigur"].capitalize(),
                     "pfad": f"/inhalte/{gid}/?start=1", "bild": f"/inhalte/{gid}/{g['bild_intro'][2:]}", "aufgaben": len(aufgaben), "quelle": quelle})
         print("übernommen:", gid, len(aufgaben), "Aufgaben")
