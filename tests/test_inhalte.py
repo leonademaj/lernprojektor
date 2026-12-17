@@ -19,7 +19,7 @@ def loesung(aufgabe):
 
 
 FOLGEN = sorted(f"inhalte/{p.name}" for p in (PUBLIC / "inhalte").glob("*-s*-f*") if (p / "geschichte.json").is_file())
-MODULE = ("mika", "muster", *FOLGEN)
+MODULE = ("mika", *FOLGEN)
 
 
 class Inhalte(unittest.TestCase):

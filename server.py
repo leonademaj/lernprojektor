@@ -143,9 +143,7 @@ def karten_ziel(uid_fach, uid_story):
         return story[0] if fach[1] in (None, story[1]) else fach[0]
     if fach:
         return fach[0]
-    if story and story[2] == "story" and story[1]:
-        return f"/mathe/?thema={story[1]}"   # Story-Figur allein: Geschichten des Fachs
-    return story[0] if story else None
+    return story[0] if story else None   # Story-Figur allein startet die Story
 
 
 def card_config():

@@ -59,17 +59,6 @@
    "aufgaben": 10
   },
   {
-   "id": "muster",
-   "programm": "mathe2",
-   "thema": "zahlen",
-   "titel": "Nora und das Rad fürs Werkstattfest",
-   "untertitel": "Zahlenfolgen mit 2, 5 und 10",
-   "figur": "Nora",
-   "pfad": "/muster/?start=1",
-   "bild": "/muster/bilder/nora-01-werksbank.webp",
-   "aufgaben": 6
-  },
-  {
    "id": "fino-ep02",
    "programm": "mathe2",
    "thema": "einmaleins",

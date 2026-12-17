@@ -145,9 +145,9 @@ class Dienst(unittest.TestCase):
         self.state.scan("ready", None, 1)
         self.state.scan("ready", "FACH0001", 1)
         self.assertEqual(self.state.card["url"], "/mathe/?thema=einmaleins")
-        # Story allein oeffnet das Thema der Story
+        # Story-Figur allein startet die Story
         self.state.scan("ready", None, 1)
-        self.assertEqual(self.state.card["url"], "/mathe/?thema=plusminus")
+        self.assertEqual(self.state.card["url"], "/inhalte/leuchtturm-s1-f1/?start=1")
         # Nach Abnehmen beider: keine Karte
         self.state.scan("ready", None, 2)
         self.assertIsNone(self.state.card)
