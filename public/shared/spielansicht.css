@@ -530,3 +530,12 @@ html[data-eingabe="mikro"] body.spielansicht #punktebild,
 html[data-eingabe="mikro"] .fino.spielansicht #fino-material { grid-column: 1; grid-row: 3; }
 /* Ohne Rechnung und Hilfe (Nora: Zahlen stehen im Bild) bliebe ohne Karten eine leere Leiste. */
 html[data-eingabe="mikro"] body.spielansicht #game .hero-copy:has(.spiel-rechnung[hidden], .spiel-rechnung:empty):has(#punktebild[hidden]):has(.feedback:empty) { display: none; }
+
+/* Erzählszenen (ablauf): Untertitel unten im Bild, groß genug für die letzte Reihe. */
+.spielansicht .szenentext { position: absolute; left: 3%; right: 3%; bottom: 4%; z-index: 3; margin: 0; padding: .55em .9em;
+  border-radius: 14px; background: rgba(20, 28, 44, .78); color: #fff; font: 700 clamp(1.2rem, 3.3vmin, 2.3rem)/1.3 system-ui, sans-serif;
+  text-align: center; text-wrap: balance; }
+.spielansicht .szenentext[hidden] { display: none; }
+.spielansicht .szenentext b { color: #ffd76a; }
+.spielansicht .szenentext[data-sprecher="erzaehler"] { font-style: italic; font-weight: 600; }
+.spielansicht.erzaehlt #game .spielbild { position: relative; }

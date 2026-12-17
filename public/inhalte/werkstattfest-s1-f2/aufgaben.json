@@ -1,0 +1,128 @@
+[
+ {
+  "folge": [
+   5,
+   10,
+   15
+  ],
+  "schritte": [
+   5
+  ],
+  "szene": "In jedem Kästchen liegen fünf Schrauben. Fino zählt die Kästchen zusammen.",
+  "frage": "Welche Zahl kommt als Nächstes?",
+  "hinweis": "Schau auf die Zahlen: Von 5 zu 10 sind es 5 mehr. Zähl von 15 noch 5 weiter.",
+  "weg": "Zähl in 5er-Schritten: 15, 20. 15 plus 5 sind 20.",
+  "weitere_antworten": [
+   16,
+   25,
+   19
+  ],
+  "ergebnis": "Die nächste Zahl ist 20.",
+  "bild": "./bilder/z1f2-1-schrauben.webp"
+ },
+ {
+  "folge": [
+   40,
+   35,
+   30
+  ],
+  "schritte": [
+   -5
+  ],
+  "szene": "Ben räumt die übrigen Kästchen ins Regal. Darauf steht vierzig, fünfunddreißig, dreißig.",
+  "frage": "Welche Zahl kommt als Nächstes?",
+  "hinweis": "Schau auf die Zahlen: Von 40 zu 35 sind es 5 weniger. Zähl von 30 noch 5 zurück.",
+  "weg": "Zähl in 5er-Schritten: 30, 25. 30 minus 5 sind 25.",
+  "weitere_antworten": [
+   26,
+   20,
+   35
+  ],
+  "ergebnis": "Die nächste Zahl ist 25.",
+  "bild": "./bilder/z1f2-1-schrauben.webp"
+ },
+ {
+  "folge": [
+   30,
+   25,
+   20
+  ],
+  "schritte": [
+   -5
+  ],
+  "szene": "Auf dem Weg stehen Steine. Sie zeigen, wie viele Schritte es noch bis zur Brücke sind.",
+  "frage": "Welche Zahl kommt als Nächstes?",
+  "hinweis": "Schau auf die Zahlen: Von 30 zu 25 sind es 5 weniger. Zähl von 20 noch 5 zurück.",
+  "weg": "Zähl in 5er-Schritten: 20, 15. 20 minus 5 sind 15.",
+  "weitere_antworten": [
+   16,
+   10,
+   25
+  ],
+  "ergebnis": "Die nächste Zahl ist 15.",
+  "bild": "./bilder/z1f2-3-wegsteine.webp"
+ },
+ {
+  "folge": [
+   25,
+   30,
+   35
+  ],
+  "schritte": [
+   5
+  ],
+  "szene": "Auf den richtigen Brettern stehen Zahlen in Fünferschritten.",
+  "frage": "Welche Zahl kommt als Nächstes?",
+  "hinweis": "Schau auf die Zahlen: Von 25 zu 30 sind es 5 mehr. Zähl von 35 noch 5 weiter.",
+  "weg": "Zähl in 5er-Schritten: 35, 40. 35 plus 5 sind 40.",
+  "weitere_antworten": [
+   36,
+   45,
+   30
+  ],
+  "ergebnis": "Die nächste Zahl ist 40.",
+  "bild": "./bilder/z1f2-4-bruecke.webp"
+ },
+ {
+  "folge": [
+   45,
+   50,
+   55
+  ],
+  "schritte": [
+   5
+  ],
+  "szene": "Fino ist schon in der Mitte der Brücke.",
+  "frage": "Welche Zahl kommt als Nächstes?",
+  "hinweis": "Schau auf die Zahlen: Von 45 zu 50 sind es 5 mehr. Zähl von 55 noch 5 weiter.",
+  "weg": "Zähl in 5er-Schritten: 55, 60. 55 plus 5 sind 60.",
+  "weitere_antworten": [
+   56,
+   65,
+   50
+  ],
+  "ergebnis": "Die nächste Zahl ist 60.",
+  "bild": "./bilder/z1f2-4-bruecke.webp"
+ },
+ {
+  "folge": [
+   80,
+   85,
+   90
+  ],
+  "schritte": [
+   5
+  ],
+  "szene": "An jeder Lichterkette hängt ein Schild. Achtzig, fünfundachtzig, neunzig.",
+  "frage": "Welche Zahl kommt als Nächstes?",
+  "hinweis": "Schau auf die Zahlen: Von 80 zu 85 sind es 5 mehr. Zähl von 90 noch 5 weiter.",
+  "weg": "Zähl in 5er-Schritten: 90, 95. 90 plus 5 sind 95.",
+  "weitere_antworten": [
+   96,
+   100,
+   91
+  ],
+  "ergebnis": "Die nächste Zahl ist 95.",
+  "bild": "./bilder/z1f2-6-lichterkette.webp"
+ }
+]

@@ -1,0 +1,184 @@
+{
+ "kategorie": "zahlen",
+ "kategorie_titel": "Zählen und Zahlenfolgen",
+ "staffel": 1,
+ "staffel_titel": "Fino und das Rad fürs Werkstattfest",
+ "hauptfigur": "fino",
+ "begleiter": "nora",
+ "stimmen": {
+  "erzaehler": "Erzähler",
+  "fino": "Fino (kindlich)",
+  "nora": "Nora"
+ },
+ "lob": [
+  "Prima gezählt!",
+  "Das stimmt genau!",
+  "Super, weiter so!",
+  "Richtig, gut gemacht!"
+ ],
+ "folge": 3,
+ "titel": "Folge 3 · Das Windrad dreht sich",
+ "illustrationen": false,
+ "start": "Was bisher geschah: Fino und Nora haben das Zahnrad, die Schrauben und den Wagen zum Windrad gebracht. Jetzt muss das Zahnrad ganz nach oben.",
+ "bild_intro": "./bilder/z1f3-titel.webp",
+ "kapitel": [
+  {
+   "ab": 0,
+   "titel": "Die Leiter",
+   "auftakt": ""
+  },
+  {
+   "ab": 2,
+   "titel": "Ganz oben",
+   "auftakt": ""
+  },
+  {
+   "ab": 3,
+   "titel": "Der Start",
+   "auftakt": ""
+  }
+ ],
+ "ende_titel": "Das Windrad dreht sich!",
+ "ende": "",
+ "finale_bild": "./bilder/z1f3-ende.webp",
+ "ablauf": [
+  {
+   "typ": "szene",
+   "bild": "./bilder/z1f2-ende.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Was bisher geschah: Fino und Nora haben das Zahnrad, die Schrauben und den Wagen zum Windrad gebracht. Jetzt muss das Zahnrad ganz nach oben."
+    }
+   ],
+   "id": "szene1"
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/z1f3-titel.webp",
+   "zeilen": [
+    {
+     "sprecher": "nora",
+     "text": "Das ist Opas lange Leiter. An jeder zehnten Sprosse hängt ein Schild."
+    },
+    {
+     "sprecher": "fino",
+     "text": "Ich klettere hinauf. Halt du die Leiter fest!"
+    }
+   ],
+   "id": "szene2"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 1
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 2
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/z1f3-e1-oben.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Fino ist ganz oben. Der Wind pfeift um seine Ohren."
+    },
+    {
+     "sprecher": "fino",
+     "text": "Nora, ich sehe das ganze Dorf!"
+    },
+    {
+     "sprecher": "nora",
+     "text": "Schnell, setz das Zahnrad ein!"
+    }
+   ],
+   "id": "szene3"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 3
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/z1f3-e2-hinunter.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Das Zahnrad sitzt fest. Fino klettert vorsichtig hinunter."
+    },
+    {
+     "sprecher": "nora",
+     "text": "Jetzt fehlt nur noch der Start! Alle Gäste zählen mit."
+    }
+   ],
+   "id": "szene4"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 4
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 5
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/z1f3-5-dreht.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Nora zieht den Hebel. Das Zahnrad greift, und das Windrad dreht sich!"
+    },
+    {
+     "sprecher": "fino",
+     "text": "Es dreht sich! Schau, die Lichterketten leuchten!"
+    }
+   ],
+   "id": "szene5"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 6
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/z1f3-ende.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Das Werkstattfest beginnt. Es gibt Musik, Kuchen und Tanz unter dem Windrad."
+    },
+    {
+     "sprecher": "nora",
+     "text": "Danke, Fino! Ohne dich hätte sich heute nichts gedreht."
+    },
+    {
+     "sprecher": "fino",
+     "text": "Das haben wir zusammen geschafft. Und du hast mitgezählt!"
+    }
+   ],
+   "id": "szene6"
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/z1f3-e3-abend.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Am Abend sitzen Fino und Nora am Fluss. Die Lichter des Windrads spiegeln sich im Wasser."
+    },
+    {
+     "sprecher": "nora",
+     "text": "Fino, morgen bauen wir etwas ganz Neues. Kommst du wieder?"
+    },
+    {
+     "sprecher": "erzaehler",
+     "text": "Aber das ist eine neue Geschichte."
+    }
+   ],
+   "id": "szene7"
+  }
+ ],
+ "praefix": "werkstattfest"
+}

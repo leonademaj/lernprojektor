@@ -70,6 +70,18 @@
    "aufgaben": 6
   },
   {
+   "id": "fino-ep02",
+   "programm": "mathe2",
+   "thema": "einmaleins",
+   "titel": "Die Nebelbucht",
+   "untertitel": "Fino und Pip · Einmaleins mit 3 und 4",
+   "figur": "Fino",
+   "pfad": "/fino/?ep=fino-ep02&start=1",
+   "bild": "/inhalte/fino-ep02/bilder/ep02_b1.jpg",
+   "aufgaben": 10,
+   "quelle": "paket"
+  },
+  {
    "id": "leuchtturm-s1-f1",
    "programm": "mathe2",
    "thema": "plusminus",
@@ -106,16 +118,40 @@
    "quelle": "basis"
   },
   {
-   "id": "fino-ep02",
+   "id": "werkstattfest-s1-f1",
    "programm": "mathe2",
-   "thema": "einmaleins",
-   "titel": "Die Nebelbucht",
-   "untertitel": "Fino und Pip · Einmaleins mit 3 und 4",
+   "thema": "zahlen",
+   "titel": "Das Zahnrad",
+   "untertitel": "Fino und das Rad fürs Werkstattfest · Folge 1",
    "figur": "Fino",
-   "pfad": "/fino/?ep=fino-ep02&start=1",
-   "bild": "/inhalte/fino-ep02/bilder/ep02_b1.jpg",
-   "aufgaben": 10,
-   "quelle": "paket"
+   "pfad": "/inhalte/werkstattfest-s1-f1/?start=1",
+   "bild": "/inhalte/werkstattfest-s1-f1/bilder/z1f1-titel.webp",
+   "aufgaben": 6,
+   "quelle": "basis"
+  },
+  {
+   "id": "werkstattfest-s1-f2",
+   "programm": "mathe2",
+   "thema": "zahlen",
+   "titel": "Der Weg zum Windrad",
+   "untertitel": "Fino und das Rad fürs Werkstattfest · Folge 2",
+   "figur": "Fino",
+   "pfad": "/inhalte/werkstattfest-s1-f2/?start=1",
+   "bild": "/inhalte/werkstattfest-s1-f2/bilder/z1f2-titel.webp",
+   "aufgaben": 6,
+   "quelle": "basis"
+  },
+  {
+   "id": "werkstattfest-s1-f3",
+   "programm": "mathe2",
+   "thema": "zahlen",
+   "titel": "Das Windrad dreht sich",
+   "untertitel": "Fino und das Rad fürs Werkstattfest · Folge 3",
+   "figur": "Fino",
+   "pfad": "/inhalte/werkstattfest-s1-f3/?start=1",
+   "bild": "/inhalte/werkstattfest-s1-f3/bilder/z1f3-titel.webp",
+   "aufgaben": 6,
+   "quelle": "basis"
   }
  ]
 }

@@ -43,7 +43,13 @@ let vorlaufTimer;
 let mikaPhase;
 let mikaHintPlaying = false;
 let station = null;
+// Erzählszenen aus "ablauf": Bild im Vollbild, die Zeilen werden nacheinander vorgelesen und eingeblendet.
+let szene = null, szenenSchlange = [], szenenDanach = null, szenenFuer = -1, endeSzenenGespielt = false;
+const szenentext = byId("szenentext");
+const SPRECHER = { fino: "Fino", mika: "Mika", nora: "Nora", ben: "Ben", opa: "Opa Biber" };
 const heim = istEinstieg ? "/" : document.body.dataset.heim || "/";
+// Am Folgenende bietet Grün die nächste Folge an, sonst geht es zurück zur Auswahl.
+const nachEnde = () => story?.naechste || heim;
 const modul = location.pathname.match(/^\/inhalte\/([a-z0-9-]+)\//)?.[1] ?? (location.pathname.includes("muster") ? "muster" : istEinstieg ? "einstieg" : "mika");
 const vonVorn = byId("von-vorn");
 let gespeichert = null;
@@ -61,7 +67,7 @@ const navigation = erstelleSpielmenue({
   zurueckTaste: menuTaste,
   tonTaste: sound,
   wiederholen: wiederholeAudio,
-  weiter: () => !intro.hidden ? begin() : station ? endeStation() : round.feedback?.advance ? weiterZurNaechstenSzene() : goNext(true),
+  weiter: () => !intro.hidden ? begin() : szene ? naechsteZeile(true) : station ? endeStation() : round.feedback?.advance ? weiterZurNaechstenSzene() : goNext(true),
   kannWiederholen: () => lastSpokenParts.length > 0,
   kannWeiter: () => finish.hidden && Boolean(tasks),
   weiterHinweis: () => !finish.hidden ? "Blättere zurück oder gehe zum Hauptmenü."
@@ -80,6 +86,10 @@ const navigation = erstelleSpielmenue({
     if (vorlauf) spieleAuftakt();
     const video = finish.hidden ? chapterVideo : finishVideo;
     if (!video.hidden && intro.hidden) video.play().catch(() => {});
+    if (szene) {
+      spieleZeile();
+      return;
+    }
     if (station) {
       spieleStation();
       return;
@@ -402,6 +412,11 @@ function zeigeTeller(bild, teller, werte, { ergebnis = false, schritt = "" } = {
 
 function showQuestion() {
   const task = tasks[round.position];
+  if (task.szenenVor?.length && szenenFuer !== round.position) {
+    szenenFuer = round.position;
+    spieleSzenen(task.szenenVor, showQuestion);
+    return;
+  }
   const chapter = chapterIndex(story.kapitel, round.position);
   const place = story.kapitel[chapter];
   const auftakt = round.position === place.ab ? place.auftakt : "";
@@ -452,7 +467,76 @@ function showQuestion() {
   byId("chapter").focus({ preventScroll: true });
 }
 
+function spieleSzenen(liste, danach) {
+  szenenSchlange = [...liste];
+  szenenDanach = danach;
+  clearTimeout(advanceTimer);
+  voice.setReady(false);
+  naechsteSzene();
+}
+
+function naechsteSzene() {
+  const neu = szenenSchlange.shift();
+  if (!neu) {
+    const danach = szenenDanach;
+    beendeSzenen();
+    danach?.();
+    return;
+  }
+  szene = { ...neu, nr: 0 };
+  station = szene.zeilen.map((zeile) => zeile.text);
+  document.body.classList.add("erzaehlt");
+  mikaLayer.hidden = true;
+  zeigeTeller(gameFallbackImg, null, []);
+  byId("punktebild").hidden = true;
+  gameFallbackImg.hidden = false;
+  chapterVideo.pause();
+  chapterVideo.hidden = true;
+  currentChapterVideoSrc = "";
+  if (szene.bild) gameFallbackImg.src = szene.bild;
+  spieleZeile();
+}
+
+function beendeSzenen() {
+  szene = null;
+  szenenSchlange = [];
+  szenenDanach = null;
+  station = null;
+  szenentext.hidden = true;
+  document.body.classList.remove("erzaehlt");
+}
+
+function spieleZeile() {
+  if (!szene) return;
+  clearTimeout(advanceTimer);
+  const zeile = szene.zeilen[szene.nr];
+  const name = SPRECHER[zeile.sprecher];
+  szenentext.replaceChildren(...(name ? [Object.assign(document.createElement("b"), { textContent: `${name}: ` })] : []), zeile.text);
+  szenentext.dataset.sprecher = zeile.sprecher ?? "erzaehler";
+  szenentext.hidden = false;
+  const hatTon = soundEnabled && Boolean(recordings[narrationText(zeile.text)]);
+  const aktuelle = szene;
+  const weiter = () => { if (szene === aktuelle && !navigation.istOffen()) naechsteZeile(); };
+  advanceTimer = setTimeout(weiter, hatTon ? 20000 : Math.max(3500, zeile.text.length * 95));
+  const beginn = Date.now();
+  speak(zeile.text, () => {
+    if (!(hatTon || (soundEnabled && Date.now() - beginn > 1500))) return;
+    clearTimeout(advanceTimer);
+    advanceTimer = setTimeout(weiter, 450);
+  });
+}
+
+function naechsteZeile(ueberspringen = false) {
+  if (!szene || navigation.istOffen()) return;
+  clearTimeout(advanceTimer);
+  stopSpeech();
+  szene.nr += 1;
+  if (szene.nr < szene.zeilen.length) spieleZeile();
+  else naechsteSzene();
+}
+
 function spieleStation() {
+  if (szene) return spieleZeile();
   clearTimeout(advanceTimer);
   // Ohne Aufnahme bleibt die Szene so lange stehen, wie man zum Lesen braucht.
   const texte = (Array.isArray(station) ? station : [station]).filter(Boolean);
@@ -467,6 +551,7 @@ function spieleStation() {
 
 function endeStation() {
   if (!station || navigation.istOffen()) return;
+  if (szene) return naechsteZeile(true);
   clearTimeout(advanceTimer);
   station = null;
   fragezeit = performance.now();
@@ -536,7 +621,7 @@ async function begin() {
   startLaeuft = true;
   if (!soundPreferenceChosen) await enableSound();
   startLaeuft = false;
-  if (story.bild_intro && !gespeichert) {
+  if (story.bild_intro && !gespeichert && !story.ablauf) {
     vorlauf = true;
     start.textContent = "1 · ▲ Grün · Weiter zu den Aufgaben";
     document.body.classList.add("erzaehlt");
@@ -547,7 +632,9 @@ async function begin() {
 function starteAufgaben() {
   if (!game.hidden || navigation.istOffen()) return;
   vorlauf = false;
-  document.body.classList.remove("erzaehlt");
+  szenenFuer = -1;
+  endeSzenenGespielt = false;
+  beendeSzenen();
   clearTimeout(vorlaufTimer);
   clearTimeout(advanceTimer);
   finishVideo.pause();
@@ -575,7 +662,7 @@ function verwirfStand() {
   begin();
 }
 vonVorn.addEventListener("click", verwirfStand);
-byId("restart").addEventListener("click", () => location.assign(heim));
+byId("restart").addEventListener("click", () => location.assign(nachEnde()));
 
 function spielHinweis() {
   const givenRound = round;
@@ -711,7 +798,13 @@ function goNext(ueberspringen = false) {
   typedAnswer = "";
   if (round.position < tasks.length) {
     showQuestion();
-  } else {
+  } else if (story.endeSzenen?.length && !endeSzenenGespielt) {
+    endeSzenenGespielt = true;
+    spieleSzenen(story.endeSzenen, zeigeEnde);
+  } else zeigeEnde();
+  window.scrollTo(0, 0);
+}
+function zeigeEnde() {
     game.hidden = true;
     window.lern.protokoll("ende");
     window.lern.merke(modul, null);
@@ -722,6 +815,7 @@ function goNext(ueberspringen = false) {
     byId("final-stars").textContent += ` · ${window.sterneBuch?.zeile(buchEintrag) ?? ""}`;
     window.lern.sterneMerken(modul, round.stars, tasks.length);
     byId("ending").textContent = story.ende;
+    byId("restart").firstChild.textContent = story.naechste ? "1 · ▲ Grün · Nächste Folge " : "1 · ▲ Grün · Zurück zur Auswahl ";
     setRoute(-1, true);
     if (story.finale_bild) finishFallbackImg.src = story.finale_bild;
     zeigeTeller(finishFallbackImg, story.finale_teller, story.finale_zahlen ?? []);
@@ -736,9 +830,9 @@ function goNext(ueberspringen = false) {
     byId("finish-title").textContent = endeTitel;
     speak([endeTitel, story.ende], undefined, 840);
     byId("finish-title").focus({ preventScroll: true });
-  }
-  window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
 }
+
 function weiterZurNaechstenSzene() {
   const task = tasks[round.position];
   if (mikaPhase === "solution") mikaAbschnitt("result");
@@ -750,7 +844,7 @@ registerActionKey(() => {
   if (navigation.istOffen()) return;
   if (!intro.hidden) begin();
   else if (!advance.hidden && !game.hidden) weiterZurNaechstenSzene();
-  else if (!finish.hidden) location.assign(heim);
+  else if (!finish.hidden) location.assign(nachEnde());
 });
 
 sound.addEventListener("click", async () => {
@@ -758,6 +852,7 @@ sound.addEventListener("click", async () => {
   if (!soundEnabled) {
     await enableSound();
     if (vorlauf) spieleAuftakt();
+    else if (szene) spieleZeile();
     else if (visualMika() && mikaPhase) mikaAbschnitt(mikaPhase);
     else if (mikaHintPlaying) spielHinweis();
     else if (lastSpokenParts.length) speak(lastSpokenParts);
@@ -766,6 +861,7 @@ sound.addEventListener("click", async () => {
     stopSpeech();
     updateSoundUI();
     if (vorlauf) starteAufgaben();
+    else if (szene) spieleZeile();
     else if (station) endeStation();
     else if (visualMika() && mikaPhase) mikaAbschnitt(mikaPhase);
     else if (mikaHintPlaying) spielHinweis();
@@ -778,6 +874,7 @@ function wiederholeAudio() {
     window.lern.protokoll("wiederholt", { aufgabe: round.position + 1 });
   }
   if (vorlauf) spieleAuftakt();
+  else if (szene) spieleZeile();
   else if (station) spieleStation();
   else if (mikaPhase) mikaAbschnitt(mikaPhase);
   else if (mikaHintPlaying) spielHinweis();
@@ -808,7 +905,7 @@ function projektionEingabe(befehl) {
   } else if (navigation.istOffen()) return;
   else if (befehl === "ok") {
     if (!intro.hidden) begin();
-    else if (!finish.hidden) location.assign(heim);
+    else if (!finish.hidden) location.assign(nachEnde());
     else if (round.feedback?.advance) weiterZurNaechstenSzene();
     else submitAnswer(typedAnswer);
   } else if (!game.hidden && !choices.hidden) {
@@ -833,7 +930,11 @@ function controller(number) {
     return;
   }
   if (number === 1 && !finish.hidden && story.bild_intro) {
-    location.assign(heim);
+    location.assign(nachEnde());
+    return;
+  }
+  if (szene && (number === 1 || number === 4)) {
+    naechsteZeile(true);
     return;
   }
   if (game.hidden || station) return;
@@ -849,6 +950,19 @@ try {
     readContent(datenpfad + "geschichte.json"),
     readContent(datenpfad + "narration.json").catch(() => ({})),
   ]);
+  if (story.ablauf?.length) {
+    // Szenen vor jeder Aufgabe; was nach der letzten Aufgabe kommt, spielt am Ende.
+    let vor = [];
+    for (const eintrag of story.ablauf) {
+      if (eintrag.typ === "szene") vor.push(eintrag);
+      else if (eintrag.typ === "aufgabe" && tasks[eintrag.nr - 1]) {
+        tasks[eintrag.nr - 1].szenenVor = vor;
+        vor = [];
+      }
+    }
+    story.endeSzenen = vor;
+    for (const bild of new Set(story.ablauf.map((e) => e.bild).filter(Boolean))) new Image().src = bild;
+  }
   if (visualMika()) {
     document.body.classList.add("mika-lichtsteine");
     const bilder = new Set(tasks.flatMap(({ bild, uebergang }) => [bild, uebergang?.bild]).filter(Boolean));

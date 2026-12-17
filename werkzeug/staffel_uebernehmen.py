@@ -17,6 +17,11 @@ LEHRPLAN = "1 Zahlen und Operationen"
 
 
 def lehrplan_zeile(aufgabe):
+    if aufgabe.get("folge"):
+        schritt = abs(aufgabe["schritte"][0])
+        richtung = "vorwärts" if aufgabe["schritte"][0] > 0 else "rückwärts"
+        raum = "bis 20" if max(aufgabe["folge"]) <= 20 else "bis 100"
+        return f"{LEHRPLAN} · Zahlenfolgen in {schritt}er-Schritten {richtung}, Zahlenraum {raum}"
     if aufgabe.get("op") not in ("+", "−"):
         return f"{LEHRPLAN} · Rechnen im Zahlenraum bis 100"
     ergebnis = aufgabe["a"] + aufgabe["b"] if aufgabe["op"] == "+" else aufgabe["a"] - aufgabe["b"]
@@ -52,14 +57,26 @@ def main():
     katalog_datei = public / "katalog.json"
     katalog = json.loads(katalog_datei.read_text(encoding="utf-8"))
     neu = []
-    for geschichte_datei in sorted(Path(a.paket).glob("inhalte/*/s*/folge*/geschichte.json")):
+    dateien = sorted(Path(a.paket).glob("inhalte/*/s*/folge*/geschichte.json"))
+
+    def kennung(g):
+        return f"{g.get('praefix', 'leuchtturm')}-s{g['staffel']}-f{g['folge']}"
+    alle = {(g["kategorie"], g["staffel"], g["folge"]): kennung(g)
+            for g in (json.loads(d.read_text(encoding="utf-8")) for d in dateien)}
+    for geschichte_datei in dateien:
         quelle = geschichte_datei.parent
         g = json.loads(geschichte_datei.read_text(encoding="utf-8"))
         aufgaben = json.loads((quelle / "aufgaben.json").read_text(encoding="utf-8"))
-        gid = f"leuchtturm-s{g['staffel']}-f{g['folge']}"
+        gid = kennung(g)
         ziel = public / "inhalte" / gid
         shutil.rmtree(ziel, ignore_errors=True)
         shutil.copytree(quelle, ziel)
+        # Am Folgenende bietet Grün die nächste Folge derselben Staffel an.
+        folge_weiter = alle.get((g["kategorie"], g["staffel"], g["folge"] + 1))
+        g.pop("naechste", None)
+        if folge_weiter:
+            g["naechste"] = f"/inhalte/{folge_weiter}/?start=1"
+        (ziel / "geschichte.json").write_text(json.dumps(g, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         (ziel / "narration.json").write_text("{}\n", encoding="utf-8")
         (ziel / "index.html").write_text(seite(vorlage, g, g["bild_intro"]), encoding="utf-8")
         zeilen = "".join(f"| {i} | {lehrplan_zeile(t)} |\n" for i, t in enumerate(aufgaben, 1))

@@ -1,58 +1,74 @@
 id;sprecher;rolle;text
-start;erzaehlerin;start;Fino besucht seinen Freund Mika auf der Leuchtturminsel. Doch heute ist der Leuchtturm dunkel. Der Sturm hat die Lichtsteine verstreut. Fino hat eine Idee: Wir sammeln sie wieder ein! Hilfst du Fino?
-kapitel2;erzaehlerin;auftakt;Fino und Mika gehen zum Steg. Dort glitzert etwas im Netz.
-a1_szene;erzaehlerin;szene;Im Korb sind zwölf Lichtsteine. Fino findet drei am Strand.
+szene1_1;erzaehler;erzaehlung;Es ist Abend am Meer. Fino rudert mit seinem kleinen Boot zur Leuchtturminsel.
+szene1_2;fino;erzaehlung;Heute besuche ich Mika! Er passt auf den Leuchtturm auf.
+szene1_3;erzaehler;erzaehlung;Gestern gab es einen großen Sturm. Die Wellen sind noch ganz unruhig.
+szene2_1;erzaehler;erzaehlung;Am Strand wartet Mika, der Dachs. Er sieht traurig aus.
+szene2_2;mika;erzaehlung;Fino! Gut, dass du da bist. Der Leuchtturm ist dunkel.
+szene2_3;fino;erzaehlung;Oh nein! Warum denn?
+szene3_1;mika;erzaehlung;Der Sturm hat meine Lichtsteine überall verstreut. Ohne sie leuchtet die Lampe nicht.
+szene3_2;erzaehler;erzaehlung;Heute Nacht kommen die Fischerboote heim. Ohne Licht finden sie den Hafen nicht.
+szene3_3;fino;erzaehlung;Dann sammeln wir die Lichtsteine wieder ein! Hilfst du uns?
+szene4_1;erzaehler;erzaehlung;Am Strand ist kein Stein mehr zu sehen. Fino und Mika laufen zum Steg.
+szene4_2;fino;erzaehlung;Schau mal, Mika! Da glitzert etwas im Fischernetz!
+szene5_1;erzaehler;erzaehlung;Die Laternen am Steg leuchten jetzt. Das sieht schön aus.
+szene5_2;mika;erzaehlung;Warte! In meinem alten Boot liegen noch Steine von gestern.
+szene6_1;erzaehler;erzaehlung;Fino und Mika zählen alle Steine im Korb. Es sind neunzehn.
+szene6_2;fino;erzaehlung;Neunzehn! Das reicht doch bestimmt!
+szene6_3;mika;erzaehlung;Leider nicht. Die große Lampe braucht dreißig Lichtsteine.
+szene7_1;erzaehler;erzaehlung;Fino schaut zum Turm hinüber. Unten im Sand glitzert etwas.
+szene7_2;fino;erzaehlung;Mika, schau! Da liegen noch mehr!
+szene7_3;erzaehler;erzaehlung;Was Fino dort findet, erfahrt ihr in der nächsten Folge.
+a1_szene;erzaehler;szene;Im Korb sind zwölf Lichtsteine. Fino findet drei am Strand.
 a1_frage;fino;frage;Wie viele Lichtsteine sind jetzt im Korb?
 a1_tipp;fino;tipp;Fang bei zwölf an. Zähl für jeden neuen Stein eins weiter.
 a1_tipp_lang;fino;tipp;Probier’s mal so: Fang bei zwölf an. Zähl für jeden neuen Stein eins weiter.
 a1_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei zwölf an. Zähl für jeden neuen Stein eins weiter.
 a1_weg;fino;weg;Zwölf, dreizehn, vierzehn, fünfzehn. Zwölf plus drei sind fünfzehn.
 a1_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Zwölf, dreizehn, vierzehn, fünfzehn. Zwölf plus drei sind fünfzehn.
-a1_ergebnis;erzaehlerin;ergebnis;Jetzt sind fünfzehn Lichtsteine im Korb.
-a2_szene;erzaehlerin;szene;Fino stolpert über eine Muschel. vier Lichtsteine rollen aus dem Korb.
+a1_ergebnis;erzaehler;ergebnis;Jetzt sind fünfzehn Lichtsteine im Korb.
+a2_szene;erzaehler;szene;Fino stolpert über eine Muschel. vier Lichtsteine rollen aus dem Korb.
 a2_frage;fino;frage;Wie viele Lichtsteine sind noch im Korb?
 a2_tipp;fino;tipp;Fang bei fünfzehn an. Geh für jeden Stein eins zurück.
 a2_tipp_lang;fino;tipp;Probier’s mal so: Fang bei fünfzehn an. Geh für jeden Stein eins zurück.
 a2_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei fünfzehn an. Geh für jeden Stein eins zurück.
 a2_weg;fino;weg;Fünfzehn, vierzehn, dreizehn, zwölf, elf. Fünfzehn minus vier sind elf.
 a2_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Fünfzehn, vierzehn, dreizehn, zwölf, elf. Fünfzehn minus vier sind elf.
-a2_ergebnis;erzaehlerin;ergebnis;Noch elf Lichtsteine sind im Korb.
-a3_szene;erzaehlerin;szene;Fino sammelt die vier Lichtsteine wieder ein.
+a2_ergebnis;erzaehler;ergebnis;Noch elf Lichtsteine sind im Korb.
+a3_szene;erzaehler;szene;Fino sammelt die vier Lichtsteine wieder ein.
 a3_frage;fino;frage;Wie viele Lichtsteine sind jetzt wieder im Korb?
 a3_tipp;fino;tipp;Fino legt genau die Steine zurück, die weggerollt sind. Wie viele waren vorher im Korb?
 a3_tipp_lang;fino;tipp;Probier’s mal so: Fino legt genau die Steine zurück, die weggerollt sind. Wie viele waren vorher im Korb?
 a3_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fino legt genau die Steine zurück, die weggerollt sind. Wie viele waren vorher im Korb?
 a3_weg;fino;weg;Elf plus vier sind fünfzehn. Das ist die Umkehraufgabe zu fünfzehn minus vier.
 a3_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Elf plus vier sind fünfzehn. Das ist die Umkehraufgabe zu fünfzehn minus vier.
-a3_ergebnis;erzaehlerin;ergebnis;Alle fünfzehn sind wieder da!
-a4_szene;erzaehlerin;szene;Im Fischernetz am Steg hängen drei Lichtsteine. Fino legt sie in den Korb.
+a3_ergebnis;erzaehler;ergebnis;Alle fünfzehn sind wieder da!
+a4_szene;erzaehler;szene;Im Fischernetz am Steg hängen drei Lichtsteine. Fino legt sie in den Korb.
 a4_tipp;fino;tipp;Rechne erst fünf plus drei. Der Zehner bleibt.
 a4_tipp_lang;fino;tipp;Probier’s mal so: Rechne erst fünf plus drei. Der Zehner bleibt.
 a4_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Rechne erst fünf plus drei. Der Zehner bleibt.
 a4_weg;fino;weg;Fünf plus drei sind acht. Also sind fünfzehn plus drei achtzehn.
 a4_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Fünf plus drei sind acht. Also sind fünfzehn plus drei achtzehn.
-a4_ergebnis;erzaehlerin;ergebnis;achtzehn Lichtsteine! Der Korb wird schwer.
-a5_szene;erzaehlerin;szene;Am Steg sind die Laternen dunkel. Fino legt sechs Lichtsteine hinein.
+a4_ergebnis;erzaehler;ergebnis;achtzehn Lichtsteine! Der Korb wird schwer.
+a5_szene;erzaehler;szene;Am Steg sind die Laternen dunkel. Fino legt sechs Lichtsteine hinein.
 a5_frage;fino;frage;Wie viele Lichtsteine bleiben im Korb?
 a5_tipp;fino;tipp;Rechne erst acht minus sechs. Der Zehner bleibt.
 a5_tipp_lang;fino;tipp;Probier’s mal so: Rechne erst acht minus sechs. Der Zehner bleibt.
 a5_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Rechne erst acht minus sechs. Der Zehner bleibt.
 a5_weg;fino;weg;Acht minus sechs sind zwei. Also sind achtzehn minus sechs zwölf.
 a5_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Acht minus sechs sind zwei. Also sind achtzehn minus sechs zwölf.
-a5_ergebnis;erzaehlerin;ergebnis;Die Laternen leuchten. zwölf Lichtsteine bleiben im Korb.
-a6_szene;erzaehlerin;szene;Im Boot liegen noch sieben Lichtsteine von gestern. Fino holt sie dazu.
+a5_ergebnis;erzaehler;ergebnis;Die Laternen leuchten. zwölf Lichtsteine bleiben im Korb.
+a6_szene;erzaehler;szene;Im Boot liegen noch sieben Lichtsteine von gestern. Fino holt sie dazu.
 a6_frage;fino;frage;Wie viele Lichtsteine hat Fino jetzt?
 a6_tipp;fino;tipp;Rechne erst zwei plus sieben. Der Zehner bleibt.
 a6_tipp_lang;fino;tipp;Probier’s mal so: Rechne erst zwei plus sieben. Der Zehner bleibt.
 a6_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Rechne erst zwei plus sieben. Der Zehner bleibt.
 a6_weg;fino;weg;Zwei plus sieben sind neun. Also sind zwölf plus sieben neunzehn.
 a6_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Zwei plus sieben sind neun. Also sind zwölf plus sieben neunzehn.
-a6_ergebnis;erzaehlerin;ergebnis;neunzehn Lichtsteine! Fino ist stolz.
+a6_ergebnis;erzaehler;ergebnis;Fino legt sie alle in den Korb.
 richtig;mika;lob;Richtig!
 lob_fest;mika;lob;Genau, das stimmt! Dafür bekommst du einen Stern.
 eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein.
 lob1;mika;lob;Prima gerechnet!
 lob2;mika;lob;Das stimmt genau!
 lob3;mika;lob;Toll, Fino!
-ende_titel;erzaehlerin;ende;Neunzehn Lichtsteine!
-ende;erzaehlerin;ende;Doch Mika schüttelt den Kopf. Die große Lampe braucht dreißig. Fino schaut zum Turm. Dort unten glitzert etwas im Sand.
+ende_titel;erzaehler;ende;Neunzehn Lichtsteine!

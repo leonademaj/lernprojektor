@@ -1,0 +1,190 @@
+{
+ "kategorie": "zahlen",
+ "kategorie_titel": "Zählen und Zahlenfolgen",
+ "staffel": 1,
+ "staffel_titel": "Fino und das Rad fürs Werkstattfest",
+ "hauptfigur": "fino",
+ "begleiter": "nora",
+ "stimmen": {
+  "erzaehler": "Erzähler",
+  "fino": "Fino (kindlich)",
+  "nora": "Nora"
+ },
+ "lob": [
+  "Prima gezählt!",
+  "Das stimmt genau!",
+  "Super, weiter so!",
+  "Richtig, gut gemacht!"
+ ],
+ "folge": 1,
+ "titel": "Folge 1 · Das Zahnrad",
+ "illustrationen": false,
+ "start": "Am Fluss liegt das Dorf der Biber. Heute ist dort Werkstattfest. Fino wandert über die kleine Holzbrücke.",
+ "bild_intro": "./bilder/z1f1-titel.webp",
+ "kapitel": [
+  {
+   "ab": 0,
+   "titel": "Zur Scheune",
+   "auftakt": ""
+  },
+  {
+   "ab": 2,
+   "titel": "Auf dem Dachboden",
+   "auftakt": ""
+  },
+  {
+   "ab": 4,
+   "titel": "Mit dem Aufzug",
+   "auftakt": ""
+  }
+ ],
+ "ende_titel": "Das Zahnrad ist gefunden!",
+ "ende": "",
+ "finale_bild": "./bilder/z1f1-ende.webp",
+ "ablauf": [
+  {
+   "typ": "szene",
+   "bild": "./bilder/z1f1-e1-ankunft.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Am Fluss liegt das Dorf der Biber. Heute ist dort Werkstattfest."
+    },
+    {
+     "sprecher": "erzaehler",
+     "text": "Fino wandert über die kleine Holzbrücke."
+    },
+    {
+     "sprecher": "fino",
+     "text": "Hier riecht es nach frischem Holz! Und nach Kuchen!"
+    }
+   ],
+   "id": "szene1"
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/z1f1-titel.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Mitten im Hof steht ein großes Windrad. Aber es bewegt sich nicht. Daneben steht Nora, die Biberin."
+    },
+    {
+     "sprecher": "nora",
+     "text": "Hallo Fino! Unser Windrad dreht sich nicht. Dabei soll es heute die Lichterketten antreiben!"
+    },
+    {
+     "sprecher": "fino",
+     "text": "Oh! Was ist denn kaputt?"
+    }
+   ],
+   "id": "szene2"
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/z1f1-e2-loch.webp",
+   "zeilen": [
+    {
+     "sprecher": "nora",
+     "text": "Schau, hier oben fehlt ein Zahnrad. Ohne Zahnrad dreht sich nichts."
+    },
+    {
+     "sprecher": "nora",
+     "text": "Opa Biber hat ein neues gebaut. Es liegt auf dem Dachboden der Scheune."
+    },
+    {
+     "sprecher": "fino",
+     "text": "Dann holen wir es! Komm, Nora!"
+    }
+   ],
+   "id": "szene3"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 1
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 2
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/z1f1-e3-dachboden.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Oben auf dem Dachboden ist es staubig. Überall stehen Kisten."
+    },
+    {
+     "sprecher": "nora",
+     "text": "Opa schreibt auf jede Kiste eine Nummer. Immer in Zweierschritten."
+    },
+    {
+     "sprecher": "fino",
+     "text": "Dann finden wir die richtige Kiste bestimmt!"
+    }
+   ],
+   "id": "szene4"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 3
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 4
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/z1f1-e4-zahnrad.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "In Kiste siebzehn glänzt etwas Goldenes."
+    },
+    {
+     "sprecher": "fino",
+     "text": "Das Zahnrad! Wir haben es!"
+    },
+    {
+     "sprecher": "nora",
+     "text": "Super! Aber es ist schwer. Wir bringen es mit dem Aufzug nach unten."
+    }
+   ],
+   "id": "szene5"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 5
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 6
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/z1f1-ende.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Unten in der Scheune liegt das Zahnrad. Nora putzt es blank."
+    },
+    {
+     "sprecher": "nora",
+     "text": "Jetzt brauchen wir noch Schrauben und einen Wagen."
+    },
+    {
+     "sprecher": "fino",
+     "text": "Und dann ab zum Windrad!"
+    },
+    {
+     "sprecher": "erzaehler",
+     "text": "Wie es weitergeht, erfahrt ihr in der nächsten Folge."
+    }
+   ],
+   "id": "szene6"
+  }
+ ],
+ "praefix": "werkstattfest",
+ "naechste": "/inhalte/werkstattfest-s1-f2/?start=1"
+}

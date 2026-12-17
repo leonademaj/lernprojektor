@@ -171,3 +171,19 @@ Bei offener Aufgabe versteht der Pi jede Zahl von 0 bis 100, nicht nur die angeb
 
 Ist am Gerät „Mikrofon“ als Antwort eingestellt, zeigen alle Spielseiten keine Farbkarten und keinen Fragetext. Zu sehen sind nur der Rechenschritt und
 die Hilfe der Geschichte (Zählfeld mit Steinen, Seil, Boote usw. oder das Zählbild). Das braucht kein besonderes Paketformat.
+
+## Erzählszenen und Staffeln (Pi-Basis)
+
+Folgen einer Staffel liegen unter `public/inhalte/<kurzname>-s<N>-f<M>/` und werden mit `werkzeug/staffel_uebernehmen.py` aus einem Staffel-Paket
+(`inhalte/<kategorie>/s<N>/folge<M>/`) übernommen. Das Feld `ablauf` in `geschichte.json` legt die Reihenfolge fest:
+
+- `{"typ": "szene", "id": "szene1", "bild": "./bilder/x.webp", "zeilen": [{"sprecher": "erzaehler", "text": "…"}]}` zeigt das Bild im Vollbild,
+  liest die Zeilen nacheinander vor und blendet die gesprochene Zeile als Untertitel ein. Weiter geht es automatisch, mit Grün oder Gelb überspringt man eine Zeile.
+- `{"typ": "aufgabe", "nr": 3}` ist die dritte Aufgabe aus `aufgaben.json`. Szenen vor einer Aufgabe laufen vor ihr, Szenen nach der letzten Aufgabe vor dem Endbildschirm.
+- Jeder Sprecher braucht einen Eintrag in `stimmen`. Die Texte müssen mit `.`, `!` oder `?` enden, sonst werden sie nicht vertont.
+- Die nächste Folge derselben Staffel trägt `staffel_uebernehmen.py` als `naechste` ein: Am Ende der Folge bietet Grün „Nächste Folge“ an, bei der letzten Folge geht es zur Auswahl.
+- Das Sternenbuch (bis zu drei Sterne je Folge) wird nach jedem Durchlauf gespeichert, auch bei Staffelfolgen.
+
+Zahlenfolgen („Zählen und Muster“) haben je Aufgabe `folge` (die gezeigten Zahlen) und `schritte`. `werkzeug/drehbuch_bauen.py` erzeugt solche Folgen aus einem
+Drehbuch in Markdown (`docs/drehbuch-werkstattfest-s1.md`): Frage, Tipp und Lösungsweg entstehen aus der Folge, Bilder werden auf 1920 × 1080 webp gebracht.
+

@@ -1,0 +1,128 @@
+[
+ {
+  "folge": [
+   10,
+   20,
+   30
+  ],
+  "schritte": [
+   10
+  ],
+  "szene": "An jeder zehnten Sprosse hängt ein Schild. Zehn, zwanzig, dreißig.",
+  "frage": "Welche Zahl kommt als Nächstes?",
+  "hinweis": "Schau auf die Zahlen: Von 10 zu 20 sind es 10 mehr. Zähl von 30 noch 10 weiter.",
+  "weg": "Zähl in 10er-Schritten: 30, 40. 30 plus 10 sind 40.",
+  "weitere_antworten": [
+   31,
+   50,
+   41
+  ],
+  "ergebnis": "Die nächste Zahl ist 40.",
+  "bild": "./bilder/z1f3-1-leiter.webp"
+ },
+ {
+  "folge": [
+   40,
+   50,
+   60
+  ],
+  "schritte": [
+   10
+  ],
+  "szene": "Fino klettert immer höher. Vierzig, fünfzig, sechzig.",
+  "frage": "Welche Zahl kommt als Nächstes?",
+  "hinweis": "Schau auf die Zahlen: Von 40 zu 50 sind es 10 mehr. Zähl von 60 noch 10 weiter.",
+  "weg": "Zähl in 10er-Schritten: 60, 70. 60 plus 10 sind 70.",
+  "weitere_antworten": [
+   61,
+   80,
+   71
+  ],
+  "ergebnis": "Die nächste Zahl ist 70.",
+  "bild": "./bilder/z1f3-1-leiter.webp"
+ },
+ {
+  "folge": [
+   13,
+   23,
+   33
+  ],
+  "schritte": [
+   10
+  ],
+  "szene": "Von oben sieht Fino die Festbänke. Ihre Nummern sind dreizehn, dreiundzwanzig, dreiunddreißig.",
+  "frage": "Welche Zahl kommt als Nächstes?",
+  "hinweis": "Schau auf die Zahlen: Von 13 zu 23 sind es 10 mehr. Zähl von 33 noch 10 weiter.",
+  "weg": "Zähl in 10er-Schritten: 33, 43. 33 plus 10 sind 43.",
+  "weitere_antworten": [
+   34,
+   44,
+   53
+  ],
+  "ergebnis": "Die nächste Zahl ist 43.",
+  "bild": "./bilder/z1f3-3-baenke.webp"
+ },
+ {
+  "folge": [
+   100,
+   90,
+   80
+  ],
+  "schritte": [
+   -10
+  ],
+  "szene": "Alle Gäste zählen den Start in Zehnerschritten rückwärts. Hundert, neunzig, achtzig.",
+  "frage": "Welche Zahl kommt als Nächstes?",
+  "hinweis": "Schau auf die Zahlen: Von 100 zu 90 sind es 10 weniger. Zähl von 80 noch 10 zurück.",
+  "weg": "Zähl in 10er-Schritten: 80, 70. 80 minus 10 sind 70.",
+  "weitere_antworten": [
+   79,
+   60,
+   71
+  ],
+  "ergebnis": "Die nächste Zahl ist 70.",
+  "bild": "./bilder/z1f3-4-countdown.webp"
+ },
+ {
+  "folge": [
+   50,
+   40,
+   30
+  ],
+  "schritte": [
+   -10
+  ],
+  "szene": "Es ist gleich so weit. Fünfzig, vierzig, dreißig.",
+  "frage": "Welche Zahl kommt als Nächstes?",
+  "hinweis": "Schau auf die Zahlen: Von 50 zu 40 sind es 10 weniger. Zähl von 30 noch 10 zurück.",
+  "weg": "Zähl in 10er-Schritten: 30, 20. 30 minus 10 sind 20.",
+  "weitere_antworten": [
+   29,
+   10,
+   21
+  ],
+  "ergebnis": "Die nächste Zahl ist 20.",
+  "bild": "./bilder/z1f3-4-countdown.webp"
+ },
+ {
+  "folge": [
+   25,
+   35,
+   45
+  ],
+  "schritte": [
+   10
+  ],
+  "szene": "An der Lichterkette leuchten Lampions mit Zahlen. Fünfundzwanzig, fünfunddreißig, fünfundvierzig.",
+  "frage": "Welche Zahl kommt als Nächstes?",
+  "hinweis": "Schau auf die Zahlen: Von 25 zu 35 sind es 10 mehr. Zähl von 45 noch 10 weiter.",
+  "weg": "Zähl in 10er-Schritten: 45, 55. 45 plus 10 sind 55.",
+  "weitere_antworten": [
+   56,
+   46,
+   65
+  ],
+  "ergebnis": "Die nächste Zahl ist 55.",
+  "bild": "./bilder/z1f3-6-lampions.webp"
+ }
+]

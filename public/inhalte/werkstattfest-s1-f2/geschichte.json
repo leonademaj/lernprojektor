@@ -1,0 +1,178 @@
+{
+ "kategorie": "zahlen",
+ "kategorie_titel": "Zählen und Zahlenfolgen",
+ "staffel": 1,
+ "staffel_titel": "Fino und das Rad fürs Werkstattfest",
+ "hauptfigur": "fino",
+ "begleiter": "nora",
+ "stimmen": {
+  "erzaehler": "Erzähler",
+  "fino": "Fino (kindlich)",
+  "nora": "Nora"
+ },
+ "lob": [
+  "Prima gezählt!",
+  "Das stimmt genau!",
+  "Super, weiter so!",
+  "Richtig, gut gemacht!"
+ ],
+ "folge": 2,
+ "titel": "Folge 2 · Der Weg zum Windrad",
+ "illustrationen": false,
+ "start": "Was bisher geschah: Fino hilft Nora beim Werkstattfest der Biber. Das Zahnrad haben sie gefunden. Jetzt muss es zum Windrad.",
+ "bild_intro": "./bilder/z1f2-titel.webp",
+ "kapitel": [
+  {
+   "ab": 0,
+   "titel": "In der Werkstatt",
+   "auftakt": ""
+  },
+  {
+   "ab": 2,
+   "titel": "Weg und Brücke",
+   "auftakt": ""
+  },
+  {
+   "ab": 5,
+   "titel": "Beim Windrad",
+   "auftakt": ""
+  }
+ ],
+ "ende_titel": "Das Zahnrad ist am Windrad!",
+ "ende": "",
+ "finale_bild": "./bilder/z1f2-ende.webp",
+ "ablauf": [
+  {
+   "typ": "szene",
+   "bild": "./bilder/z1f1-ende.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Was bisher geschah: Fino hilft Nora beim Werkstattfest der Biber. Das Zahnrad haben sie gefunden. Jetzt muss es zum Windrad."
+    }
+   ],
+   "id": "szene1"
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/z1f2-titel.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "In der Werkstatt hängen Sägen, Hämmer und Zangen. Ben, Noras kleiner Bruder, sortiert Schrauben."
+    },
+    {
+     "sprecher": "nora",
+     "text": "Für das Zahnrad brauchen wir genau zwanzig Schrauben."
+    },
+    {
+     "sprecher": "fino",
+     "text": "In jedem Kästchen liegen fünf. Lass uns zählen!"
+    }
+   ],
+   "id": "szene2"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 1
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 2
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/z1f2-e1-wagen.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Das Zahnrad ist schwer. Nora holt den alten Bollerwagen."
+    },
+    {
+     "sprecher": "nora",
+     "text": "Ups, die Räder wackeln!"
+    },
+    {
+     "sprecher": "fino",
+     "text": "Kein Problem. Wir ziehen ihn ganz vorsichtig."
+    }
+   ],
+   "id": "szene3"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 3
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/z1f2-4-bruecke.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Am Weg fließt ein kleiner Bach. Die Brücke hat lose Bretter."
+    },
+    {
+     "sprecher": "nora",
+     "text": "Wir dürfen nur auf die richtigen Bretter treten!"
+    },
+    {
+     "sprecher": "fino",
+     "text": "Die richtigen Bretter haben Zahlen in Fünferschritten."
+    }
+   ],
+   "id": "szene4"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 4
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 5
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/z1f2-6-lichterkette.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Endlich sind sie am Windrad. Überall hängen Lichterketten für das Fest."
+    },
+    {
+     "sprecher": "nora",
+     "text": "Opa hat an jede Lichterkette ein Schild gehängt."
+    }
+   ],
+   "id": "szene5"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 6
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/z1f2-ende.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Fino schaut am Windrad hinauf. Die Achse ist ganz weit oben."
+    },
+    {
+     "sprecher": "fino",
+     "text": "Wie kommen wir da hinauf?"
+    },
+    {
+     "sprecher": "nora",
+     "text": "Mit Opas langer Leiter!"
+    },
+    {
+     "sprecher": "erzaehler",
+     "text": "Ob Fino das Zahnrad einbauen kann, erfahrt ihr in der nächsten Folge."
+    }
+   ],
+   "id": "szene6"
+  }
+ ],
+ "praefix": "werkstattfest",
+ "naechste": "/inhalte/werkstattfest-s1-f3/?start=1"
+}

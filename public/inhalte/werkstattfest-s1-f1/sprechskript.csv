@@ -1,0 +1,72 @@
+id;sprecher;rolle;text
+szene1_1;erzaehler;erzaehlung;Am Fluss liegt das Dorf der Biber. Heute ist dort Werkstattfest.
+szene1_2;erzaehler;erzaehlung;Fino wandert über die kleine Holzbrücke.
+szene1_3;fino;erzaehlung;Hier riecht es nach frischem Holz! Und nach Kuchen!
+szene2_1;erzaehler;erzaehlung;Mitten im Hof steht ein großes Windrad. Aber es bewegt sich nicht. Daneben steht Nora, die Biberin.
+szene2_2;nora;erzaehlung;Hallo Fino! Unser Windrad dreht sich nicht. Dabei soll es heute die Lichterketten antreiben!
+szene2_3;fino;erzaehlung;Oh! Was ist denn kaputt?
+szene3_1;nora;erzaehlung;Schau, hier oben fehlt ein Zahnrad. Ohne Zahnrad dreht sich nichts.
+szene3_2;nora;erzaehlung;Opa Biber hat ein neues gebaut. Es liegt auf dem Dachboden der Scheune.
+szene3_3;fino;erzaehlung;Dann holen wir es! Komm, Nora!
+szene4_1;erzaehler;erzaehlung;Oben auf dem Dachboden ist es staubig. Überall stehen Kisten.
+szene4_2;nora;erzaehlung;Opa schreibt auf jede Kiste eine Nummer. Immer in Zweierschritten.
+szene4_3;fino;erzaehlung;Dann finden wir die richtige Kiste bestimmt!
+szene5_1;erzaehler;erzaehlung;In Kiste siebzehn glänzt etwas Goldenes.
+szene5_2;fino;erzaehlung;Das Zahnrad! Wir haben es!
+szene5_3;nora;erzaehlung;Super! Aber es ist schwer. Wir bringen es mit dem Aufzug nach unten.
+szene6_1;erzaehler;erzaehlung;Unten in der Scheune liegt das Zahnrad. Nora putzt es blank.
+szene6_2;nora;erzaehlung;Jetzt brauchen wir noch Schrauben und einen Wagen.
+szene6_3;fino;erzaehlung;Und dann ab zum Windrad!
+szene6_4;erzaehler;erzaehlung;Wie es weitergeht, erfahrt ihr in der nächsten Folge.
+start;erzaehler;start;Am Fluss liegt das Dorf der Biber. Heute ist dort Werkstattfest. Fino wandert über die kleine Holzbrücke.
+a1_szene;erzaehler;szene;Die Treppe zum Dachboden ist steil. Fino springt immer zwei Stufen auf einmal. Die Zahlen sind: vier, sechs, acht.
+a1_frage;fino;frage;Welche Zahl kommt als Nächstes?
+a1_tipp;fino;tipp;Schau auf die Zahlen: Von vier zu sechs sind es zwei mehr. Zähl von acht noch zwei weiter.
+a1_tipp_lang;fino;tipp;Probier’s mal so: Schau auf die Zahlen: Von vier zu sechs sind es zwei mehr. Zähl von acht noch zwei weiter.
+a1_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Schau auf die Zahlen: Von vier zu sechs sind es zwei mehr. Zähl von acht noch zwei weiter.
+a1_weg;fino;weg;acht, neun, zehn. acht plus zwei sind zehn.
+a1_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. acht, neun, zehn. acht plus zwei sind zehn.
+a1_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist zehn.
+a2_szene;erzaehler;szene;Fino springt weiter, immer zwei Stufen auf einmal. Die Zahlen sind: zehn, zwölf, vierzehn.
+a2_tipp;fino;tipp;Schau auf die Zahlen: Von zehn zu zwölf sind es zwei mehr. Zähl von vierzehn noch zwei weiter.
+a2_tipp_lang;fino;tipp;Probier’s mal so: Schau auf die Zahlen: Von zehn zu zwölf sind es zwei mehr. Zähl von vierzehn noch zwei weiter.
+a2_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Schau auf die Zahlen: Von zehn zu zwölf sind es zwei mehr. Zähl von vierzehn noch zwei weiter.
+a2_weg;fino;weg;vierzehn, fünfzehn, sechzehn. vierzehn plus zwei sind sechzehn.
+a2_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. vierzehn, fünfzehn, sechzehn. vierzehn plus zwei sind sechzehn.
+a2_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist sechzehn.
+a3_szene;erzaehler;szene;Die Kisten stehen in einer Reihe. Ihre Nummern werden immer um zwei kleiner. Die Zahlen sind: zwanzig, achtzehn, sechzehn.
+a3_tipp;fino;tipp;Schau auf die Zahlen: Von zwanzig zu achtzehn sind es zwei weniger. Zähl von sechzehn noch zwei zurück.
+a3_tipp_lang;fino;tipp;Probier’s mal so: Schau auf die Zahlen: Von zwanzig zu achtzehn sind es zwei weniger. Zähl von sechzehn noch zwei zurück.
+a3_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Schau auf die Zahlen: Von zwanzig zu achtzehn sind es zwei weniger. Zähl von sechzehn noch zwei zurück.
+a3_weg;fino;weg;sechzehn, fünfzehn, vierzehn. sechzehn minus zwei sind vierzehn.
+a3_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. sechzehn, fünfzehn, vierzehn. sechzehn minus zwei sind vierzehn.
+a3_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist vierzehn.
+a4_szene;erzaehler;szene;In der Ecke stehen Kisten mit anderen Nummern. Elf, dreizehn, fünfzehn. Die Zahlen sind: elf, dreizehn, fünfzehn.
+a4_tipp;fino;tipp;Schau auf die Zahlen: Von elf zu dreizehn sind es zwei mehr. Zähl von fünfzehn noch zwei weiter.
+a4_tipp_lang;fino;tipp;Probier’s mal so: Schau auf die Zahlen: Von elf zu dreizehn sind es zwei mehr. Zähl von fünfzehn noch zwei weiter.
+a4_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Schau auf die Zahlen: Von elf zu dreizehn sind es zwei mehr. Zähl von fünfzehn noch zwei weiter.
+a4_weg;fino;weg;fünfzehn, sechzehn, siebzehn. fünfzehn plus zwei sind siebzehn.
+a4_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. fünfzehn, sechzehn, siebzehn. fünfzehn plus zwei sind siebzehn.
+a4_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist siebzehn.
+a5_szene;erzaehler;szene;Das Zahnrad ist schwer. Nora lässt es mit dem Aufzug nach unten. Die Zahlen sind: achtzehn, sechzehn, vierzehn.
+a5_tipp;fino;tipp;Schau auf die Zahlen: Von achtzehn zu sechzehn sind es zwei weniger. Zähl von vierzehn noch zwei zurück.
+a5_tipp_lang;fino;tipp;Probier’s mal so: Schau auf die Zahlen: Von achtzehn zu sechzehn sind es zwei weniger. Zähl von vierzehn noch zwei zurück.
+a5_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Schau auf die Zahlen: Von achtzehn zu sechzehn sind es zwei weniger. Zähl von vierzehn noch zwei zurück.
+a5_weg;fino;weg;vierzehn, dreizehn, zwölf. vierzehn minus zwei sind zwölf.
+a5_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. vierzehn, dreizehn, zwölf. vierzehn minus zwei sind zwölf.
+a5_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist zwölf.
+a6_szene;erzaehler;szene;Der Aufzug ruckelt weiter nach unten. Die Zahlen sind: acht, sechs, vier.
+a6_tipp;fino;tipp;Schau auf die Zahlen: Von acht zu sechs sind es zwei weniger. Zähl von vier noch zwei zurück.
+a6_tipp_lang;fino;tipp;Probier’s mal so: Schau auf die Zahlen: Von acht zu sechs sind es zwei weniger. Zähl von vier noch zwei zurück.
+a6_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Schau auf die Zahlen: Von acht zu sechs sind es zwei weniger. Zähl von vier noch zwei zurück.
+a6_weg;fino;weg;vier, drei, zwei. vier minus zwei sind zwei.
+a6_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. vier, drei, zwei. vier minus zwei sind zwei.
+a6_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist zwei.
+richtig;nora;lob;Richtig!
+lob_fest;nora;lob;Genau, das stimmt! Dafür bekommst du einen Stern.
+eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein.
+lob1;nora;lob;Prima gezählt!
+lob2;nora;lob;Das stimmt genau!
+lob3;nora;lob;Super, weiter so!
+lob4;nora;lob;Richtig, gut gemacht!
+ende_titel;erzaehler;ende;Das Zahnrad ist gefunden!

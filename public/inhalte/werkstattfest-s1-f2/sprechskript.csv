@@ -1,0 +1,68 @@
+id;sprecher;rolle;text
+szene1_1;erzaehler;erzaehlung;Was bisher geschah: Fino hilft Nora beim Werkstattfest der Biber. Das Zahnrad haben sie gefunden. Jetzt muss es zum Windrad.
+szene2_1;erzaehler;erzaehlung;In der Werkstatt hängen Sägen, Hämmer und Zangen. Ben, Noras kleiner Bruder, sortiert Schrauben.
+szene2_2;nora;erzaehlung;Für das Zahnrad brauchen wir genau zwanzig Schrauben.
+szene2_3;fino;erzaehlung;In jedem Kästchen liegen fünf. Lass uns zählen!
+szene3_1;erzaehler;erzaehlung;Das Zahnrad ist schwer. Nora holt den alten Bollerwagen.
+szene3_2;nora;erzaehlung;Ups, die Räder wackeln!
+szene3_3;fino;erzaehlung;Kein Problem. Wir ziehen ihn ganz vorsichtig.
+szene4_1;erzaehler;erzaehlung;Am Weg fließt ein kleiner Bach. Die Brücke hat lose Bretter.
+szene4_2;nora;erzaehlung;Wir dürfen nur auf die richtigen Bretter treten!
+szene4_3;fino;erzaehlung;Die richtigen Bretter haben Zahlen in Fünferschritten.
+szene5_1;erzaehler;erzaehlung;Endlich sind sie am Windrad. Überall hängen Lichterketten für das Fest.
+szene5_2;nora;erzaehlung;Opa hat an jede Lichterkette ein Schild gehängt.
+szene6_1;erzaehler;erzaehlung;Fino schaut am Windrad hinauf. Die Achse ist ganz weit oben.
+szene6_2;fino;erzaehlung;Wie kommen wir da hinauf?
+szene6_3;nora;erzaehlung;Mit Opas langer Leiter!
+szene6_4;erzaehler;erzaehlung;Ob Fino das Zahnrad einbauen kann, erfahrt ihr in der nächsten Folge.
+a1_szene;erzaehler;szene;In jedem Kästchen liegen fünf Schrauben. Fino zählt die Kästchen zusammen. Die Zahlen sind: fünf, zehn, fünfzehn.
+a1_frage;fino;frage;Welche Zahl kommt als Nächstes?
+a1_tipp;fino;tipp;Schau auf die Zahlen: Von fünf zu zehn sind es fünf mehr. Zähl von fünfzehn noch fünf weiter.
+a1_tipp_lang;fino;tipp;Probier’s mal so: Schau auf die Zahlen: Von fünf zu zehn sind es fünf mehr. Zähl von fünfzehn noch fünf weiter.
+a1_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Schau auf die Zahlen: Von fünf zu zehn sind es fünf mehr. Zähl von fünfzehn noch fünf weiter.
+a1_weg;fino;weg;Zähl in 5er-Schritten: fünfzehn, zwanzig. fünfzehn plus fünf sind zwanzig.
+a1_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Zähl in 5er-Schritten: fünfzehn, zwanzig. fünfzehn plus fünf sind zwanzig.
+a1_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist zwanzig.
+a2_szene;erzaehler;szene;Ben räumt die übrigen Kästchen ins Regal. Darauf steht vierzig, fünfunddreißig, dreißig. Die Zahlen sind: vierzig, fünfunddreißig, dreißig.
+a2_tipp;fino;tipp;Schau auf die Zahlen: Von vierzig zu fünfunddreißig sind es fünf weniger. Zähl von dreißig noch fünf zurück.
+a2_tipp_lang;fino;tipp;Probier’s mal so: Schau auf die Zahlen: Von vierzig zu fünfunddreißig sind es fünf weniger. Zähl von dreißig noch fünf zurück.
+a2_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Schau auf die Zahlen: Von vierzig zu fünfunddreißig sind es fünf weniger. Zähl von dreißig noch fünf zurück.
+a2_weg;fino;weg;Zähl in 5er-Schritten: dreißig, fünfundzwanzig. dreißig minus fünf sind fünfundzwanzig.
+a2_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Zähl in 5er-Schritten: dreißig, fünfundzwanzig. dreißig minus fünf sind fünfundzwanzig.
+a2_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist fünfundzwanzig.
+a3_szene;erzaehler;szene;Auf dem Weg stehen Steine. Sie zeigen, wie viele Schritte es noch bis zur Brücke sind. Die Zahlen sind: dreißig, fünfundzwanzig, zwanzig.
+a3_tipp;fino;tipp;Schau auf die Zahlen: Von dreißig zu fünfundzwanzig sind es fünf weniger. Zähl von zwanzig noch fünf zurück.
+a3_tipp_lang;fino;tipp;Probier’s mal so: Schau auf die Zahlen: Von dreißig zu fünfundzwanzig sind es fünf weniger. Zähl von zwanzig noch fünf zurück.
+a3_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Schau auf die Zahlen: Von dreißig zu fünfundzwanzig sind es fünf weniger. Zähl von zwanzig noch fünf zurück.
+a3_weg;fino;weg;Zähl in 5er-Schritten: zwanzig, fünfzehn. zwanzig minus fünf sind fünfzehn.
+a3_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Zähl in 5er-Schritten: zwanzig, fünfzehn. zwanzig minus fünf sind fünfzehn.
+a3_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist fünfzehn.
+a4_szene;erzaehler;szene;Auf den richtigen Brettern stehen Zahlen in Fünferschritten. Die Zahlen sind: fünfundzwanzig, dreißig, fünfunddreißig.
+a4_tipp;fino;tipp;Schau auf die Zahlen: Von fünfundzwanzig zu dreißig sind es fünf mehr. Zähl von fünfunddreißig noch fünf weiter.
+a4_tipp_lang;fino;tipp;Probier’s mal so: Schau auf die Zahlen: Von fünfundzwanzig zu dreißig sind es fünf mehr. Zähl von fünfunddreißig noch fünf weiter.
+a4_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Schau auf die Zahlen: Von fünfundzwanzig zu dreißig sind es fünf mehr. Zähl von fünfunddreißig noch fünf weiter.
+a4_weg;fino;weg;Zähl in 5er-Schritten: fünfunddreißig, vierzig. fünfunddreißig plus fünf sind vierzig.
+a4_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Zähl in 5er-Schritten: fünfunddreißig, vierzig. fünfunddreißig plus fünf sind vierzig.
+a4_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist vierzig.
+a5_szene;erzaehler;szene;Fino ist schon in der Mitte der Brücke. Die Zahlen sind: fünfundvierzig, fünfzig, fünfundfünfzig.
+a5_tipp;fino;tipp;Schau auf die Zahlen: Von fünfundvierzig zu fünfzig sind es fünf mehr. Zähl von fünfundfünfzig noch fünf weiter.
+a5_tipp_lang;fino;tipp;Probier’s mal so: Schau auf die Zahlen: Von fünfundvierzig zu fünfzig sind es fünf mehr. Zähl von fünfundfünfzig noch fünf weiter.
+a5_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Schau auf die Zahlen: Von fünfundvierzig zu fünfzig sind es fünf mehr. Zähl von fünfundfünfzig noch fünf weiter.
+a5_weg;fino;weg;Zähl in 5er-Schritten: fünfundfünfzig, sechzig. fünfundfünfzig plus fünf sind sechzig.
+a5_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Zähl in 5er-Schritten: fünfundfünfzig, sechzig. fünfundfünfzig plus fünf sind sechzig.
+a5_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist sechzig.
+a6_szene;erzaehler;szene;An jeder Lichterkette hängt ein Schild. Achtzig, fünfundachtzig, neunzig. Die Zahlen sind: achtzig, fünfundachtzig, neunzig.
+a6_tipp;fino;tipp;Schau auf die Zahlen: Von achtzig zu fünfundachtzig sind es fünf mehr. Zähl von neunzig noch fünf weiter.
+a6_tipp_lang;fino;tipp;Probier’s mal so: Schau auf die Zahlen: Von achtzig zu fünfundachtzig sind es fünf mehr. Zähl von neunzig noch fünf weiter.
+a6_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Schau auf die Zahlen: Von achtzig zu fünfundachtzig sind es fünf mehr. Zähl von neunzig noch fünf weiter.
+a6_weg;fino;weg;Zähl in 5er-Schritten: neunzig, fünfundneunzig. neunzig plus fünf sind fünfundneunzig.
+a6_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Zähl in 5er-Schritten: neunzig, fünfundneunzig. neunzig plus fünf sind fünfundneunzig.
+a6_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist fünfundneunzig.
+richtig;nora;lob;Richtig!
+lob_fest;nora;lob;Genau, das stimmt! Dafür bekommst du einen Stern.
+eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein.
+lob1;nora;lob;Prima gezählt!
+lob2;nora;lob;Das stimmt genau!
+lob3;nora;lob;Super, weiter so!
+lob4;nora;lob;Richtig, gut gemacht!
+ende_titel;erzaehler;ende;Das Zahnrad ist am Windrad!

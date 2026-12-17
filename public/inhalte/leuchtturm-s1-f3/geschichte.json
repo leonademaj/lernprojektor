@@ -1,33 +1,174 @@
 {
-  "kategorie": "plusminus",
-  "kategorie_titel": "Plus und Minus",
-  "staffel": 1,
-  "staffel_titel": "Fino und der Sternenleuchtturm",
-  "folge": 3,
-  "titel": "Folge 3 · Das Leuchtfeuer",
-  "hauptfigur": "fino",
-  "begleiter": "mika",
-  "illustrationen": true,
-  "start": "Fino und Mika stehen vor der großen Lampe. Sie braucht 30 Lichtsteine, immer zehn in einer Reihe. In der Truhe sind 23.",
-  "bild_intro": "./bilder/s1f3-titel.webp",
-  "kapitel": [
+ "kategorie": "plusminus",
+ "kategorie_titel": "Plus und Minus",
+ "staffel": 1,
+ "staffel_titel": "Fino und der Sternenleuchtturm",
+ "folge": 3,
+ "titel": "Folge 3 · Das Leuchtfeuer",
+ "hauptfigur": "fino",
+ "begleiter": "mika",
+ "illustrationen": true,
+ "start": "Was bisher geschah: Fino und Mika haben die Truhe in den Turm gebracht. Darin sind dreiundzwanzig Lichtsteine. Die Lampe braucht dreißig.",
+ "bild_intro": "./bilder/s1f3-titel.webp",
+ "kapitel": [
+  {
+   "ab": 0,
+   "titel": "Die Lampe",
+   "auftakt": ""
+  },
+  {
+   "ab": 4,
+   "titel": "Das Leuchtfeuer",
+   "auftakt": ""
+  }
+ ],
+ "ende_titel": "Das Licht ist zurück!",
+ "ende": "",
+ "finale_bild": "./bilder/s1f3-ende.webp",
+ "lob": [
+  "Prima gerechnet!",
+  "Das stimmt genau!",
+  "Toll, Fino!"
+ ],
+ "ablauf": [
+  {
+   "typ": "szene",
+   "bild": "./bilder/s1f2-ende.webp",
+   "zeilen": [
     {
-      "ab": 0,
-      "titel": "Die Lampe",
-      "auftakt": ""
+     "sprecher": "erzaehler",
+     "text": "Was bisher geschah: Fino und Mika haben die Truhe in den Turm gebracht. Darin sind dreiundzwanzig Lichtsteine. Die Lampe braucht dreißig."
+    }
+   ],
+   "id": "szene1"
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/s1f3-titel.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Draußen wird es dunkel. Weit draußen auf dem Meer blinken kleine Lichter."
     },
     {
-      "ab": 4,
-      "titel": "Das Leuchtfeuer",
-      "auftakt": "Jetzt schauen Fino und Mika aufs Meer hinaus."
+     "sprecher": "mika",
+     "text": "Das sind die Fischerboote! Sie kommen bald heim."
+    },
+    {
+     "sprecher": "fino",
+     "text": "Dann müssen wir uns beeilen! Wie kommen die Steine in die Lampe?"
+    },
+    {
+     "sprecher": "mika",
+     "text": "Immer zehn in eine Reihe. Drei Reihen, dann leuchtet sie."
     }
-  ],
-  "ende_titel": "Das Licht ist zurück!",
-  "ende": "Alle Boote sind sicher im Hafen. Mika strahlt, und Fino schaut stolz auf das Leuchtfeuer.",
-  "finale_bild": "./bilder/s1f3-ende.webp",
-  "lob": [
-    "Prima gerechnet!",
-    "Das stimmt genau!",
-    "Toll, Fino!"
-  ]
+   ],
+   "id": "szene2"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 1
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 2
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/s1f3-e1-truhe-leer.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Fino schaut in die Truhe. Da liegen nur noch drei Steine."
+    },
+    {
+     "sprecher": "fino",
+     "text": "Oh nein! Das reicht nicht für die dritte Reihe!"
+    },
+    {
+     "sprecher": "mika",
+     "text": "Moment! In meinem Schrank habe ich doch noch welche."
+    }
+   ],
+   "id": "szene3"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 3
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 4
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/s1f3-4b-leuchtfeuer.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Fino zieht den großen Hebel. Die Lampe leuchtet hell über das Meer."
+    },
+    {
+     "sprecher": "fino",
+     "text": "Es leuchtet! Mika, es leuchtet!"
+    },
+    {
+     "sprecher": "mika",
+     "text": "Hurra! Jetzt finden die Boote den Weg."
+    }
+   ],
+   "id": "szene4"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 5
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 6
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/s1f3-ende.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Alle zwölf Boote sind sicher im Hafen. Die Fischer winken zum Leuchtturm hinauf."
+    },
+    {
+     "sprecher": "mika",
+     "text": "Danke, Fino! Ohne dich wäre es heute dunkel geblieben."
+    },
+    {
+     "sprecher": "fino",
+     "text": "Das haben wir zusammen geschafft. Und du hast mitgerechnet!"
+    }
+   ],
+   "id": "szene5"
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/s1f3-e2-sterne.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Fino und Mika sitzen noch lange oben auf dem Turm. Sie trinken Kakao und schauen in die Sterne."
+    },
+    {
+     "sprecher": "mika",
+     "text": "Du, Fino? Morgen zeige ich dir etwas Besonderes."
+    },
+    {
+     "sprecher": "erzaehler",
+     "text": "Aber das ist eine neue Geschichte."
+    }
+   ],
+   "id": "szene6"
+  }
+ ],
+ "stimmen": {
+  "erzaehler": "Erzähler",
+  "fino": "Fino (kindlich)",
+  "mika": "Mika"
+ }
 }

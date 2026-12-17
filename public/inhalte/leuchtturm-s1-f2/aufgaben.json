@@ -112,13 +112,9 @@
       35
     ],
     "bild": "./bilder/s1f2-5-fenster.webp",
-    "ergebnis": "Noch 5 Meter. Hau ruck! Die Truhe ist oben am Fenster.",
+    "ergebnis": "Noch 5 Meter. Fino zieht ein letztes Mal.",
     "darstellung": "meter-ergaenzen",
     "einheit": "m",
-    "uebergang": {
-      "bild": "./bilder/s1f2-5b-treppe.webp",
-      "text": "Die Truhe ist oben. Jetzt laufen Fino und Mika die Treppe hinauf."
-    },
     "feld": [
       0.4,
       0.05,

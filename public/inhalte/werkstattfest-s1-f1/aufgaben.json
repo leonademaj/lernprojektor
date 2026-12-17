@@ -1,0 +1,128 @@
+[
+ {
+  "folge": [
+   4,
+   6,
+   8
+  ],
+  "schritte": [
+   2
+  ],
+  "szene": "Die Treppe zum Dachboden ist steil. Fino springt immer zwei Stufen auf einmal.",
+  "frage": "Welche Zahl kommt als Nächstes?",
+  "hinweis": "Schau auf die Zahlen: Von 4 zu 6 sind es 2 mehr. Zähl von 8 noch 2 weiter.",
+  "weg": "8, 9, 10. 8 plus 2 sind 10.",
+  "weitere_antworten": [
+   9,
+   12,
+   6
+  ],
+  "ergebnis": "Die nächste Zahl ist 10.",
+  "bild": "./bilder/z1f1-1-treppe.webp"
+ },
+ {
+  "folge": [
+   10,
+   12,
+   14
+  ],
+  "schritte": [
+   2
+  ],
+  "szene": "Fino springt weiter, immer zwei Stufen auf einmal.",
+  "frage": "Welche Zahl kommt als Nächstes?",
+  "hinweis": "Schau auf die Zahlen: Von 10 zu 12 sind es 2 mehr. Zähl von 14 noch 2 weiter.",
+  "weg": "14, 15, 16. 14 plus 2 sind 16.",
+  "weitere_antworten": [
+   15,
+   18,
+   24
+  ],
+  "ergebnis": "Die nächste Zahl ist 16.",
+  "bild": "./bilder/z1f1-1-treppe.webp"
+ },
+ {
+  "folge": [
+   20,
+   18,
+   16
+  ],
+  "schritte": [
+   -2
+  ],
+  "szene": "Die Kisten stehen in einer Reihe. Ihre Nummern werden immer um zwei kleiner.",
+  "frage": "Welche Zahl kommt als Nächstes?",
+  "hinweis": "Schau auf die Zahlen: Von 20 zu 18 sind es 2 weniger. Zähl von 16 noch 2 zurück.",
+  "weg": "16, 15, 14. 16 minus 2 sind 14.",
+  "weitere_antworten": [
+   15,
+   12,
+   18
+  ],
+  "ergebnis": "Die nächste Zahl ist 14.",
+  "bild": "./bilder/z1f1-3-kisten.webp"
+ },
+ {
+  "folge": [
+   11,
+   13,
+   15
+  ],
+  "schritte": [
+   2
+  ],
+  "szene": "In der Ecke stehen Kisten mit anderen Nummern. Elf, dreizehn, fünfzehn.",
+  "frage": "Welche Zahl kommt als Nächstes?",
+  "hinweis": "Schau auf die Zahlen: Von 11 zu 13 sind es 2 mehr. Zähl von 15 noch 2 weiter.",
+  "weg": "15, 16, 17. 15 plus 2 sind 17.",
+  "weitere_antworten": [
+   16,
+   19,
+   13
+  ],
+  "ergebnis": "Die nächste Zahl ist 17.",
+  "bild": "./bilder/z1f1-3-kisten.webp"
+ },
+ {
+  "folge": [
+   18,
+   16,
+   14
+  ],
+  "schritte": [
+   -2
+  ],
+  "szene": "Das Zahnrad ist schwer. Nora lässt es mit dem Aufzug nach unten.",
+  "frage": "Welche Zahl kommt als Nächstes?",
+  "hinweis": "Schau auf die Zahlen: Von 18 zu 16 sind es 2 weniger. Zähl von 14 noch 2 zurück.",
+  "weg": "14, 13, 12. 14 minus 2 sind 12.",
+  "weitere_antworten": [
+   13,
+   10,
+   16
+  ],
+  "ergebnis": "Die nächste Zahl ist 12.",
+  "bild": "./bilder/z1f1-5-aufzug.webp"
+ },
+ {
+  "folge": [
+   8,
+   6,
+   4
+  ],
+  "schritte": [
+   -2
+  ],
+  "szene": "Der Aufzug ruckelt weiter nach unten.",
+  "frage": "Welche Zahl kommt als Nächstes?",
+  "hinweis": "Schau auf die Zahlen: Von 8 zu 6 sind es 2 weniger. Zähl von 4 noch 2 zurück.",
+  "weg": "4, 3, 2. 4 minus 2 sind 2.",
+  "weitere_antworten": [
+   3,
+   0,
+   6
+  ],
+  "ergebnis": "Die nächste Zahl ist 2.",
+  "bild": "./bilder/z1f1-5-aufzug.webp"
+ }
+]

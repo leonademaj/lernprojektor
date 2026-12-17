@@ -1,33 +1,190 @@
 {
-  "kategorie": "plusminus",
-  "kategorie_titel": "Plus und Minus",
-  "staffel": 1,
-  "staffel_titel": "Fino und der Sternenleuchtturm",
-  "folge": 1,
-  "titel": "Folge 1 · Die Lichtsteine",
-  "hauptfigur": "fino",
-  "begleiter": "mika",
-  "illustrationen": true,
-  "start": "Fino besucht seinen Freund Mika auf der Leuchtturminsel. Doch heute ist der Leuchtturm dunkel. Der Sturm hat die Lichtsteine verstreut. Fino hat eine Idee: Wir sammeln sie wieder ein! Hilfst du Fino?",
-  "bild_intro": "./bilder/s1f1-titel.webp",
-  "kapitel": [
+ "kategorie": "plusminus",
+ "kategorie_titel": "Plus und Minus",
+ "staffel": 1,
+ "staffel_titel": "Fino und der Sternenleuchtturm",
+ "folge": 1,
+ "titel": "Folge 1 · Die Lichtsteine",
+ "hauptfigur": "fino",
+ "begleiter": "mika",
+ "illustrationen": true,
+ "start": "Es ist Abend am Meer. Fino rudert mit seinem kleinen Boot zur Leuchtturminsel.",
+ "bild_intro": "./bilder/s1f1-titel.webp",
+ "kapitel": [
+  {
+   "ab": 0,
+   "titel": "Am Strand",
+   "auftakt": ""
+  },
+  {
+   "ab": 3,
+   "titel": "Am Steg",
+   "auftakt": ""
+  }
+ ],
+ "ende_titel": "Neunzehn Lichtsteine!",
+ "ende": "",
+ "finale_bild": "./bilder/s1f1-ende.webp",
+ "lob": [
+  "Prima gerechnet!",
+  "Das stimmt genau!",
+  "Toll, Fino!"
+ ],
+ "ablauf": [
+  {
+   "typ": "szene",
+   "bild": "./bilder/s1f1-e1-anfahrt.webp",
+   "zeilen": [
     {
-      "ab": 0,
-      "titel": "Am Strand",
-      "auftakt": ""
+     "sprecher": "erzaehler",
+     "text": "Es ist Abend am Meer. Fino rudert mit seinem kleinen Boot zur Leuchtturminsel."
     },
     {
-      "ab": 3,
-      "titel": "Am Steg",
-      "auftakt": "Fino und Mika gehen zum Steg. Dort glitzert etwas im Netz."
+     "sprecher": "fino",
+     "text": "Heute besuche ich Mika! Er passt auf den Leuchtturm auf."
+    },
+    {
+     "sprecher": "erzaehler",
+     "text": "Gestern gab es einen großen Sturm. Die Wellen sind noch ganz unruhig."
     }
-  ],
-  "ende_titel": "Neunzehn Lichtsteine!",
-  "ende": "Doch Mika schüttelt den Kopf. Die große Lampe braucht dreißig. Fino schaut zum Turm. Dort unten glitzert etwas im Sand.",
-  "finale_bild": "./bilder/s1f1-ende.webp",
-  "lob": [
-    "Prima gerechnet!",
-    "Das stimmt genau!",
-    "Toll, Fino!"
-  ]
+   ],
+   "id": "szene1"
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/s1f1-titel.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Am Strand wartet Mika, der Dachs. Er sieht traurig aus."
+    },
+    {
+     "sprecher": "mika",
+     "text": "Fino! Gut, dass du da bist. Der Leuchtturm ist dunkel."
+    },
+    {
+     "sprecher": "fino",
+     "text": "Oh nein! Warum denn?"
+    }
+   ],
+   "id": "szene2"
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/s1f1-e2-sturm.webp",
+   "zeilen": [
+    {
+     "sprecher": "mika",
+     "text": "Der Sturm hat meine Lichtsteine überall verstreut. Ohne sie leuchtet die Lampe nicht."
+    },
+    {
+     "sprecher": "erzaehler",
+     "text": "Heute Nacht kommen die Fischerboote heim. Ohne Licht finden sie den Hafen nicht."
+    },
+    {
+     "sprecher": "fino",
+     "text": "Dann sammeln wir die Lichtsteine wieder ein! Hilfst du uns?"
+    }
+   ],
+   "id": "szene3"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 1
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 2
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 3
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/s1f1-e3-steg.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Am Strand ist kein Stein mehr zu sehen. Fino und Mika laufen zum Steg."
+    },
+    {
+     "sprecher": "fino",
+     "text": "Schau mal, Mika! Da glitzert etwas im Fischernetz!"
+    }
+   ],
+   "id": "szene4"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 4
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 5
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/s1f1-5-laternen.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Die Laternen am Steg leuchten jetzt. Das sieht schön aus."
+    },
+    {
+     "sprecher": "mika",
+     "text": "Warte! In meinem alten Boot liegen noch Steine von gestern."
+    }
+   ],
+   "id": "szene5"
+  },
+  {
+   "typ": "aufgabe",
+   "nr": 6
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/s1f1-ende.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Fino und Mika zählen alle Steine im Korb. Es sind neunzehn."
+    },
+    {
+     "sprecher": "fino",
+     "text": "Neunzehn! Das reicht doch bestimmt!"
+    },
+    {
+     "sprecher": "mika",
+     "text": "Leider nicht. Die große Lampe braucht dreißig Lichtsteine."
+    }
+   ],
+   "id": "szene6"
+  },
+  {
+   "typ": "szene",
+   "bild": "./bilder/s1f1-e4-glitzern.webp",
+   "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Fino schaut zum Turm hinüber. Unten im Sand glitzert etwas."
+    },
+    {
+     "sprecher": "fino",
+     "text": "Mika, schau! Da liegen noch mehr!"
+    },
+    {
+     "sprecher": "erzaehler",
+     "text": "Was Fino dort findet, erfahrt ihr in der nächsten Folge."
+    }
+   ],
+   "id": "szene7"
+  }
+ ],
+ "stimmen": {
+  "erzaehler": "Erzähler",
+  "fino": "Fino (kindlich)",
+  "mika": "Mika"
+ },
+ "naechste": "/inhalte/leuchtturm-s1-f2/?start=1"
 }

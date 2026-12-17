@@ -1,0 +1,67 @@
+id;sprecher;rolle;text
+szene1_1;erzaehler;erzaehlung;Was bisher geschah: Fino und Nora haben das Zahnrad, die Schrauben und den Wagen zum Windrad gebracht. Jetzt muss das Zahnrad ganz nach oben.
+szene2_1;nora;erzaehlung;Das ist Opas lange Leiter. An jeder zehnten Sprosse hängt ein Schild.
+szene2_2;fino;erzaehlung;Ich klettere hinauf. Halt du die Leiter fest!
+szene3_1;erzaehler;erzaehlung;Fino ist ganz oben. Der Wind pfeift um seine Ohren.
+szene3_2;fino;erzaehlung;Nora, ich sehe das ganze Dorf!
+szene3_3;nora;erzaehlung;Schnell, setz das Zahnrad ein!
+szene4_1;erzaehler;erzaehlung;Das Zahnrad sitzt fest. Fino klettert vorsichtig hinunter.
+szene4_2;nora;erzaehlung;Jetzt fehlt nur noch der Start! Alle Gäste zählen mit.
+szene5_1;erzaehler;erzaehlung;Nora zieht den Hebel. Das Zahnrad greift, und das Windrad dreht sich!
+szene5_2;fino;erzaehlung;Es dreht sich! Schau, die Lichterketten leuchten!
+szene6_1;erzaehler;erzaehlung;Das Werkstattfest beginnt. Es gibt Musik, Kuchen und Tanz unter dem Windrad.
+szene6_2;nora;erzaehlung;Danke, Fino! Ohne dich hätte sich heute nichts gedreht.
+szene6_3;fino;erzaehlung;Das haben wir zusammen geschafft. Und du hast mitgezählt!
+szene7_1;erzaehler;erzaehlung;Am Abend sitzen Fino und Nora am Fluss. Die Lichter des Windrads spiegeln sich im Wasser.
+szene7_2;nora;erzaehlung;Fino, morgen bauen wir etwas ganz Neues. Kommst du wieder?
+szene7_3;erzaehler;erzaehlung;Aber das ist eine neue Geschichte.
+a1_szene;erzaehler;szene;An jeder zehnten Sprosse hängt ein Schild. Zehn, zwanzig, dreißig. Die Zahlen sind: zehn, zwanzig, dreißig.
+a1_frage;fino;frage;Welche Zahl kommt als Nächstes?
+a1_tipp;fino;tipp;Schau auf die Zahlen: Von zehn zu zwanzig sind es zehn mehr. Zähl von dreißig noch zehn weiter.
+a1_tipp_lang;fino;tipp;Probier’s mal so: Schau auf die Zahlen: Von zehn zu zwanzig sind es zehn mehr. Zähl von dreißig noch zehn weiter.
+a1_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Schau auf die Zahlen: Von zehn zu zwanzig sind es zehn mehr. Zähl von dreißig noch zehn weiter.
+a1_weg;fino;weg;Zähl in 10er-Schritten: dreißig, vierzig. dreißig plus zehn sind vierzig.
+a1_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Zähl in 10er-Schritten: dreißig, vierzig. dreißig plus zehn sind vierzig.
+a1_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist vierzig.
+a2_szene;erzaehler;szene;Fino klettert immer höher. Vierzig, fünfzig, sechzig. Die Zahlen sind: vierzig, fünfzig, sechzig.
+a2_tipp;fino;tipp;Schau auf die Zahlen: Von vierzig zu fünfzig sind es zehn mehr. Zähl von sechzig noch zehn weiter.
+a2_tipp_lang;fino;tipp;Probier’s mal so: Schau auf die Zahlen: Von vierzig zu fünfzig sind es zehn mehr. Zähl von sechzig noch zehn weiter.
+a2_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Schau auf die Zahlen: Von vierzig zu fünfzig sind es zehn mehr. Zähl von sechzig noch zehn weiter.
+a2_weg;fino;weg;Zähl in 10er-Schritten: sechzig, siebzig. sechzig plus zehn sind siebzig.
+a2_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Zähl in 10er-Schritten: sechzig, siebzig. sechzig plus zehn sind siebzig.
+a2_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist siebzig.
+a3_szene;erzaehler;szene;Von oben sieht Fino die Festbänke. Ihre Nummern sind dreizehn, dreiundzwanzig, dreiunddreißig. Die Zahlen sind: dreizehn, dreiundzwanzig, dreiunddreißig.
+a3_tipp;fino;tipp;Schau auf die Zahlen: Von dreizehn zu dreiundzwanzig sind es zehn mehr. Zähl von dreiunddreißig noch zehn weiter.
+a3_tipp_lang;fino;tipp;Probier’s mal so: Schau auf die Zahlen: Von dreizehn zu dreiundzwanzig sind es zehn mehr. Zähl von dreiunddreißig noch zehn weiter.
+a3_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Schau auf die Zahlen: Von dreizehn zu dreiundzwanzig sind es zehn mehr. Zähl von dreiunddreißig noch zehn weiter.
+a3_weg;fino;weg;Zähl in 10er-Schritten: dreiunddreißig, dreiundvierzig. dreiunddreißig plus zehn sind dreiundvierzig.
+a3_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Zähl in 10er-Schritten: dreiunddreißig, dreiundvierzig. dreiunddreißig plus zehn sind dreiundvierzig.
+a3_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist dreiundvierzig.
+a4_szene;erzaehler;szene;Alle Gäste zählen den Start in Zehnerschritten rückwärts. Hundert, neunzig, achtzig. Die Zahlen sind: hundert, neunzig, achtzig.
+a4_tipp;fino;tipp;Schau auf die Zahlen: Von hundert zu neunzig sind es zehn weniger. Zähl von achtzig noch zehn zurück.
+a4_tipp_lang;fino;tipp;Probier’s mal so: Schau auf die Zahlen: Von hundert zu neunzig sind es zehn weniger. Zähl von achtzig noch zehn zurück.
+a4_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Schau auf die Zahlen: Von hundert zu neunzig sind es zehn weniger. Zähl von achtzig noch zehn zurück.
+a4_weg;fino;weg;Zähl in 10er-Schritten: achtzig, siebzig. achtzig minus zehn sind siebzig.
+a4_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Zähl in 10er-Schritten: achtzig, siebzig. achtzig minus zehn sind siebzig.
+a5_szene;erzaehler;szene;Es ist gleich so weit. Fünfzig, vierzig, dreißig. Die Zahlen sind: fünfzig, vierzig, dreißig.
+a5_tipp;fino;tipp;Schau auf die Zahlen: Von fünfzig zu vierzig sind es zehn weniger. Zähl von dreißig noch zehn zurück.
+a5_tipp_lang;fino;tipp;Probier’s mal so: Schau auf die Zahlen: Von fünfzig zu vierzig sind es zehn weniger. Zähl von dreißig noch zehn zurück.
+a5_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Schau auf die Zahlen: Von fünfzig zu vierzig sind es zehn weniger. Zähl von dreißig noch zehn zurück.
+a5_weg;fino;weg;Zähl in 10er-Schritten: dreißig, zwanzig. dreißig minus zehn sind zwanzig.
+a5_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Zähl in 10er-Schritten: dreißig, zwanzig. dreißig minus zehn sind zwanzig.
+a5_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist zwanzig.
+a6_szene;erzaehler;szene;An der Lichterkette leuchten Lampions mit Zahlen. Fünfundzwanzig, fünfunddreißig, fünfundvierzig. Die Zahlen sind: fünfundzwanzig, fünfunddreißig, fünfundvierzig.
+a6_tipp;fino;tipp;Schau auf die Zahlen: Von fünfundzwanzig zu fünfunddreißig sind es zehn mehr. Zähl von fünfundvierzig noch zehn weiter.
+a6_tipp_lang;fino;tipp;Probier’s mal so: Schau auf die Zahlen: Von fünfundzwanzig zu fünfunddreißig sind es zehn mehr. Zähl von fünfundvierzig noch zehn weiter.
+a6_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Schau auf die Zahlen: Von fünfundzwanzig zu fünfunddreißig sind es zehn mehr. Zähl von fünfundvierzig noch zehn weiter.
+a6_weg;fino;weg;Zähl in 10er-Schritten: fünfundvierzig, fünfundfünfzig. fünfundvierzig plus zehn sind fünfundfünfzig.
+a6_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Zähl in 10er-Schritten: fünfundvierzig, fünfundfünfzig. fünfundvierzig plus zehn sind fünfundfünfzig.
+a6_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist fünfundfünfzig.
+richtig;nora;lob;Richtig!
+lob_fest;nora;lob;Genau, das stimmt! Dafür bekommst du einen Stern.
+eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein.
+lob1;nora;lob;Prima gezählt!
+lob2;nora;lob;Das stimmt genau!
+lob3;nora;lob;Super, weiter so!
+lob4;nora;lob;Richtig, gut gemacht!
+ende_titel;erzaehler;ende;Das Windrad dreht sich!

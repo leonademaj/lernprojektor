@@ -87,11 +87,6 @@
     "bild": "./bilder/s1f3-4-voll.webp",
     "ergebnis": "30 Lichtsteine! Die Lampe ist voll.",
     "darstellung": "reihen-dazu",
-    "uebergang": {
-      "bild": "./bilder/s1f3-4b-leuchtfeuer.webp",
-      "text": "Fino drückt den Hebel. Die Lampe leuchtet hell über das Meer.",
-      "lichtstrahl": false
-    },
     "feld": [
       0.62,
       0.06,
@@ -138,7 +133,7 @@
       6
     ],
     "bild": "./bilder/s1f3-6-hafen.webp",
-    "ergebnis": "Alle 12 Boote sind im Hafen!",
+    "ergebnis": "Das letzte Boot legt an.",
     "darstellung": "boote-dazu",
     "feld": [
       0.02,
