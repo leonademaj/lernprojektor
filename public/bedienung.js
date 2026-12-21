@@ -13,6 +13,8 @@ function zeigeZuhoeren(daten) {
   const mikro = daten.eingabe === "mikro";
   // Mit Mikrofon antwortet das Kind laut: keine Farbkarten, kein Fragetext, nur Rechenschritt und Hilfe (CSS: spielansicht.css).
   document.documentElement.dataset.eingabe = mikro ? "mikro" : "tasten";
+  // Untertitel (Einstellungen): aus = Erzähl- und Rückmeldetexte nicht im Bild, nur zu hören
+  document.documentElement.dataset.untertitel = daten.untertitel === "an" ? "an" : "aus";
   let text = "";
   if (daten.verstanden) text = `✓ Verstanden: ${daten.verstanden.text}`;
   else if (mikro && daten.sprechbereit && !daten.sprache) text = "Mikrofon nicht eingerichtet";

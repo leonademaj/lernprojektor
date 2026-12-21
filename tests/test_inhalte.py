@@ -184,3 +184,21 @@ class Massbild(unittest.TestCase):
         ergebnis = subprocess.run(["node", "--input-type=module", "-e", code], cwd=Path(__file__).resolve().parent.parent,
                                   capture_output=True, text=True)
         self.assertEqual(ergebnis.stdout.strip(), "20+10 5+2+2 50+20+5 1 10+5+1")
+
+
+class Sonderrunde(unittest.TestCase):
+    """Leuchtturm: je Folge zehn Sonderaufgaben (sonder.json) mit stimmenden Lösungen."""
+
+    def test_zehn_aufgaben_je_folge(self):
+        import json
+        from pathlib import Path
+        for f in (1, 2, 3):
+            ordner = Path(__file__).resolve().parent.parent / "public" / "inhalte" / f"leuchtturm-s1-f{f}"
+            daten = json.loads((ordner / "sonder.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(daten["aufgaben"]), 10)
+            for t in daten["aufgaben"]:
+                ergebnis = t["a"] - t["b"] if t["op"] == "−" else t["a"] + t["b"]
+                self.assertNotIn(ergebnis, t["weitere_antworten"])
+                self.assertEqual(len(set(t["weitere_antworten"])), 3)
+                self.assertTrue(0 <= ergebnis <= 30)
+                self.assertTrue((ordner / t["bild"]).is_file(), t["bild"])

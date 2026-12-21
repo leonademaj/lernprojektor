@@ -74,13 +74,22 @@ window.lern = (() => {
       schreiben("lern:stand", alle);
     },
     // Sternenbuch: bleibt dauerhaft, zählt den besten Durchlauf je Geschichte.
-    sterneMerken(name, sterne, von) {
+    // modell 2 (Leuchtturm): Durchspielen gibt zwei Sterne, den dritten gibt die Sonderrunde (sonderMerken).
+    sterneMerken(name, sterne, von, modell) {
       if (!(von >= 1 && sterne >= 0)) return Promise.resolve();
       sterne = Math.min(sterne, von);
-      if (window.projektorLokal) return sende("/api/sterne", { modul: name, sterne, von });
+      if (window.projektorLokal) return sende("/api/sterne", modell ? { modul: name, sterne, von, modell } : { modul: name, sterne, von });
       const alle = lesen("lern:sterne", {});
       const alt = alle[name] || {};
-      alle[name] = { beste: alt.von === von ? Math.max(sterne, alt.beste || 0) : sterne, von, mal: (alt.mal || 0) + 1 };
+      alle[name] = { beste: alt.von === von ? Math.max(sterne, alt.beste || 0) : sterne, von, mal: (alt.mal || 0) + 1,
+        ...(modell ? { modell, ...(alt.sonder ? { sonder: true } : {}) } : {}) };
+      schreiben("lern:sterne", alle);
+      return Promise.resolve();
+    },
+    sonderMerken(name) {
+      if (window.projektorLokal) return sende("/api/sterne", { modul: name, sonder: true });
+      const alle = lesen("lern:sterne", {});
+      alle[name] = { beste: 0, von: 1, ...(alle[name] || {}), modell: 2, sonder: true };
       schreiben("lern:sterne", alle);
       return Promise.resolve();
     },
@@ -96,13 +105,14 @@ window.lern = (() => {
 window.sterneBuch = (() => {
   const stufe = (e) => {
     if (!e || !(e.von >= 1)) return 0;
+    if (e.modell === 2) return e.sonder ? 3 : 2;
     const anteil = e.beste / e.von;
     return anteil >= 0.9 ? 3 : anteil >= 0.6 ? 2 : 1;
   };
   const zeile = (e) => { const n = stufe(e); return "★".repeat(n) + "☆".repeat(3 - n); };
   const himmel = (alle) => Object.values(alle || {}).reduce((s, e) => s + stufe(e), 0);
   // Sichtbare Sternenbühne fürs Folgenende: drei große Sterne, die nacheinander aufleuchten; bei drei Sternen Sternschnuppen.
-  const buehne = (n, davor, nochmal, feier) => {
+  const buehne = (n, davor, nochmal, feier, hinweisText) => {
     document.querySelector(".sternenbuehne")?.remove();
     const b = document.createElement("div");
     b.className = "sternenbuehne" + (n >= 3 ? " alle" : "");
@@ -125,7 +135,7 @@ window.sterneBuch = (() => {
     if (nochmal && n < 3) {
       const t = document.createElement("p");
       t.className = "sternhinweis";
-      t.textContent = n === 0 ? "" : "Mit 4 · ★ Gelb noch einmal spielen: Für den dritten Stern!";
+      t.textContent = n === 0 ? "" : (hinweisText || "Mit 4 · ★ Gelb noch einmal spielen: Für den dritten Stern!");
       b.append(t);
     }
     if (feier && n >= 1) {

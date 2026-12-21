@@ -81,6 +81,19 @@ def schreibe(ordner):
     g = json.loads((ordner / "geschichte.json").read_text(encoding="utf-8"))
     a = json.loads((ordner / "aufgaben.json").read_text(encoding="utf-8"))
     liste = saetze(g, a)
+    sonder = ordner / "sonder.json"
+    if sonder.is_file():
+        d = json.loads(sonder.read_text(encoding="utf-8"))
+        ohne = {**g, "ablauf": [], "start": None, "kapitel": [], "lob": [], "ende_titel": None, "ende": None}
+        gesehen = {vorlesetext(t) for _, _, _, t in liste}
+        for i, s, r, t in saetze(ohne, d.get("aufgaben", [])):
+            if i in ("richtig", "lob_fest", "eingabe") or vorlesetext(t) in gesehen:
+                continue
+            gesehen.add(vorlesetext(t))
+            liste.append(("s" + i, s, r, t))
+        for i, t in (("sonder_ende_titel", d.get("ende_titel")), ("sonder_ende", d.get("ende"))):
+            if t:
+                liste.append((i, "erzaehler", "ende", t))
     with open(ordner / "sprechskript.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, delimiter=";")
         w.writerow(["id", "sprecher", "rolle", "text"])

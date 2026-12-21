@@ -8,6 +8,9 @@ import { sprechformen } from "./wortantwort.mjs";
 
 const byId = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
+const sonderModus = params.get("sonder") === "1";   // Sonderrunde: 10 Extra-Aufgaben für den dritten Stern (sonder.json)
+let hatSonder = false;
+const mikroModus = () => document.documentElement.dataset.eingabe === "mikro";
 const istEinstieg = params.get("runde") === "einstieg" && Boolean(byId("intro-level"));
 const datenpfad = istEinstieg ? "./einstieg/" : "./";
 const intro = byId("intro");
@@ -28,6 +31,7 @@ const stops = [...document.querySelectorAll(".stops li")];
 
 let tasks;
 let story;
+if (sonderModus && window.lern) { window.lern.merke = () => {}; window.lern.stand = async () => null; }
 let recordings = {};
 let round = initialRound();
 let audio;
@@ -113,6 +117,7 @@ const navigation = erstelleSpielmenue({
 });
 
 function updateSoundUI() {
+  document.documentElement.dataset.ton = soundEnabled ? "an" : "aus";
   sound.setAttribute("aria-pressed", String(soundEnabled));
   sound.textContent = soundEnabled ? "Ton an" : "Ton aus";
   replayAudio.hidden = !soundEnabled || !lastSpokenParts.length ||
@@ -149,6 +154,7 @@ function stopSpeech() {
 const gemeldet = new Set();
 // Lob nach richtigen Antworten: reihum ein Satz aus geschichte.lob, sonst "Richtig!".
 function lobFuer(position) {
+  if (mikroModus()) return "";   // Mikrofon: statt Lobtext gibt es die Jubel-Animation
   return story?.lob?.length ? story.lob[position % story.lob.length] : "Richtig!";
 }
 function meldeLuecken(parts, gefunden) {
@@ -475,9 +481,30 @@ function zeigeAnzeige(task, geloest = false) {
 let anzeigeBeobachter = null;
 let gefeiert = "";
 
+/** Mikrofon-Modus: ohne Text, dafür ein großer springender Stern mit Ringen und Funken, der Lust auf die nächste Aufgabe macht. */
+function jubel() {
+  const alt = document.querySelector(".jubel");
+  alt?.remove();
+  const b = document.createElement("div");
+  b.className = "jubel";
+  b.setAttribute("aria-hidden", "true");
+  b.innerHTML = '<i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i><b class="grossstern">★</b>';
+  const farben = ["#f3b81f", "#ff8fb1", "#7fd1ff", "#9be58f", "#ffe27a"];
+  for (let i = 0; i < 14; i++) {
+    const f = document.createElement("u");
+    f.textContent = i % 2 ? "✦" : "★";
+    const winkel = (i / 14) * 2 * Math.PI;
+    f.style.cssText = `--dx:${Math.round(Math.cos(winkel) * 34)}vmin;--dy:${Math.round(Math.sin(winkel) * 34)}vmin;color:${farben[i % farben.length]}`;
+    b.append(f);
+  }
+  document.body.append(b);
+  setTimeout(() => b.remove(), 2400);
+}
+
 /** Kurzer Sternenregen bei einer richtigen Antwort (ohne Bewegung, wenn das System sie abschaltet). */
 function feiere() {
   if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  if (mikroModus()) jubel();
   const ebene = tellerEbene(gameFallbackImg, "konfetti-ebene");
   ebene.replaceChildren();
   const farben = ["#f4c542", "#e8743b", "#4aa56b", "#4f86c6", "#d9534f"];
@@ -671,6 +698,7 @@ function spieleZeile() {
   szenentext.dataset.sprecher = zeile.sprecher ?? "erzaehler";
   szenentext.hidden = false;
   const hatTon = soundEnabled && Boolean(recordings[narrationText(zeile.text)]);
+  szenentext.toggleAttribute("data-ohne-ton", !hatTon);
   const aktuelle = szene;
   const weiter = () => { if (szene === aktuelle && !navigation.istOffen()) naechsteZeile(); };
   advanceTimer = setTimeout(weiter, hatTon ? 20000 : Math.max(3500, zeile.text.length * 95));
@@ -858,7 +886,7 @@ function mikaAbschnitt(phase) {
     if (givenRound !== round || phase !== mikaPhase || navigation.istOffen()) return;
     if (phase === "solution") mikaAbschnitt("result");
     // Nach dem Lösungsweg wartet das Spiel auf Gelb, wie bei Fino und Nora.
-    else if (phase === "result" && round.feedback?.kind === "solution") return;
+    else if (phase === "result" && round.feedback?.kind === "solution" && !mikroModus()) return;
     else if (!transition && task.uebergang) mikaAbschnitt("transition");
     else goNext();
   };
@@ -930,9 +958,12 @@ function submitAnswer(input, eingabe = "taste") {
     const parts = task.folge && completed.feedback.kind === "solution"
       ? [task.weg, task.ergebnis]
       : completed.feedback.text;
-    speak(parts, undefined, 480);
+    speak(parts, mikroModus() ? () => {
+      clearTimeout(advanceTimer);
+      advanceTimer = setTimeout(() => { if (round === completed) goNext(); }, 2500);
+    } : undefined, 480);
   }
-  if (round.feedback.advance) advance.focus();
+  if (round.feedback.advance && !mikroModus()) advance.focus();
   else byId("chapter").focus({ preventScroll: true });
   return true;
 }
@@ -975,11 +1006,26 @@ function zeigeEnde() {
     chapterVideo.pause();
     finish.hidden = false;
     byId("final-stars").textContent = `✦ ${starCount(round.stars)} gesammelt`;
-    const buchEintrag = { beste: round.stars, von: tasks.length };
-    byId("final-stars").textContent += ` · ${window.sterneBuch?.zeile(buchEintrag) ?? ""}`;
-    nochmalMoeglich = (window.sterneBuch?.stufe(buchEintrag) ?? 3) < 3;
-    window.sterneBuch?.buehne(window.sterneBuch.stufe(buchEintrag), byId("restart"), nochmalMoeglich, true);
-    window.lern.sterneMerken(modul, round.stars, tasks.length);
+    if (hatSonder) {
+      // Modell 2: Durchspielen gibt zwei Sterne, die Sonderrunde mit 10 Aufgaben den dritten.
+      const gemerkt = sonderModus ? window.lern.sonderMerken(modul) : window.lern.sterneMerken(modul, round.stars, tasks.length, 2);
+      nochmalMoeglich = false;
+      Promise.resolve(gemerkt).then(() => window.lern.sterneLesen()).catch(() => ({})).then((alle) => {
+        const eintrag = alle?.[modul] ?? { modell: 2, beste: 0, von: 1, ...(sonderModus ? { sonder: true } : {}) };
+        const n = window.sterneBuch.stufe(eintrag);
+        byId("final-stars").textContent = `✦ ${starCount(round.stars)} gesammelt · ${window.sterneBuch.zeile(eintrag)}`;
+        nochmalMoeglich = n < 3;
+        window.sterneBuch.buehne(n, byId("restart"), n < 3, true, "Mit 4 · ★ Gelb: 10 Sonderaufgaben für den dritten Stern!");
+        sternenFanfare(n);
+      });
+    } else {
+      const buchEintrag = { beste: round.stars, von: tasks.length };
+      byId("final-stars").textContent += ` · ${window.sterneBuch?.zeile(buchEintrag) ?? ""}`;
+      nochmalMoeglich = (window.sterneBuch?.stufe(buchEintrag) ?? 3) < 3;
+      window.sterneBuch?.buehne(window.sterneBuch.stufe(buchEintrag), byId("restart"), nochmalMoeglich, true);
+      window.lern.sterneMerken(modul, round.stars, tasks.length);
+      sternenFanfare(window.sterneBuch?.stufe(buchEintrag) ?? 1);
+    }
     byId("ending").textContent = story.ende;
     byId("restart").firstChild.textContent = story.naechste ? "1 · ▲ Grün · Nächste Folge " : "1 · ▲ Grün · Zurück zur Auswahl ";
     setRoute(-1, true);
@@ -992,7 +1038,6 @@ function zeigeEnde() {
       paintMikaFinal(finale);
     }
     playEffect("finale");
-    sternenFanfare(window.sterneBuch?.stufe(buchEintrag) ?? 1);
     const endeTitel = story.ende_titel ?? "Das Licht ist zurück!";
     byId("finish-title").textContent = endeTitel;
     speak([endeTitel, story.ende], undefined, 840);
@@ -1098,7 +1143,7 @@ function controller(number) {
   }
   if (number === 4 && !finish.hidden && nochmalMoeglich) {
     window.lern.merke(modul, null);
-    location.assign(location.pathname + "?start=1");
+    location.assign(location.pathname + (hatSonder && !sonderModus ? "?sonder=1&start=1" : "?start=1"));
     return;
   }
   if (number === 1 && !finish.hidden && story.bild_intro) {
@@ -1122,6 +1167,14 @@ try {
     readContent(datenpfad + "geschichte.json"),
     readContent(datenpfad + "narration.json").catch(() => ({})),
   ]);
+  const sonder = await readContent("./sonder.json").catch(() => null);
+  hatSonder = Array.isArray(sonder?.aufgaben) && sonder.aufgaben.length > 0;
+  if (sonderModus && hatSonder) {
+    tasks = sonder.aufgaben;
+    story = { ...story, ablauf: undefined, kapitel: [{ ab: 0, auftakt: story.kapitel?.[0]?.auftakt ?? "" }],
+      ende_titel: sonder.ende_titel ?? "Sonderrunde geschafft!", ende: sonder.ende ?? "Der dritte Stern gehört dir!", naechste: story.naechste };
+    document.title = `${document.title} · Sonderaufgaben`;
+  }
   if (story.ablauf?.length) {
     // Szenen vor jeder Aufgabe; was nach der letzten Aufgabe kommt, spielt am Ende.
     let vor = [];

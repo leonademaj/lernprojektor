@@ -72,3 +72,71 @@ lob1;mika;lob;Prima gerechnet!
 lob2;mika;lob;Das stimmt genau!
 lob3;mika;lob;Toll, Fino!
 ende_titel;erzaehler;ende;Neunzehn Lichtsteine!
+sa1_szene;erzaehler;szene;Im Korb sind vierzehn Lichtsteine. Fino findet fünf dazu.
+sa1_tipp;fino;tipp;Fang bei vierzehn an. Zähl fünf weiter.
+sa1_tipp_lang;fino;tipp;Probier’s mal so: Fang bei vierzehn an. Zähl fünf weiter.
+sa1_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei vierzehn an. Zähl fünf weiter.
+sa1_weg;fino;weg;vierzehn plus fünf sind neunzehn.
+sa1_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. vierzehn plus fünf sind neunzehn.
+sa1_ergebnis;erzaehler;ergebnis;Jetzt sind neunzehn Lichtsteine im Korb.
+sa2_szene;erzaehler;szene;Im Korb sind siebzehn Lichtsteine. fünf rollen heraus.
+sa2_tipp;fino;tipp;Fang bei siebzehn an. Geh fünf zurück.
+sa2_tipp_lang;fino;tipp;Probier’s mal so: Fang bei siebzehn an. Geh fünf zurück.
+sa2_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei siebzehn an. Geh fünf zurück.
+sa2_weg;fino;weg;siebzehn minus fünf sind zwölf.
+sa2_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. siebzehn minus fünf sind zwölf.
+sa2_ergebnis;erzaehler;ergebnis;Noch zwölf Lichtsteine im Korb.
+sa3_szene;erzaehler;szene;Im Korb sind neun Lichtsteine. Fino findet acht dazu.
+sa3_tipp;fino;tipp;Fang bei neun an. Zähl acht weiter.
+sa3_tipp_lang;fino;tipp;Probier’s mal so: Fang bei neun an. Zähl acht weiter.
+sa3_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei neun an. Zähl acht weiter.
+sa3_weg;fino;weg;neun plus acht sind siebzehn.
+sa3_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. neun plus acht sind siebzehn.
+sa3_ergebnis;erzaehler;ergebnis;Jetzt sind siebzehn Lichtsteine im Korb.
+sa4_szene;erzaehler;szene;Im Korb sind neunzehn Lichtsteine. sieben rollen heraus.
+sa4_tipp;fino;tipp;Fang bei neunzehn an. Geh sieben zurück.
+sa4_tipp_lang;fino;tipp;Probier’s mal so: Fang bei neunzehn an. Geh sieben zurück.
+sa4_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei neunzehn an. Geh sieben zurück.
+sa4_weg;fino;weg;neunzehn minus sieben sind zwölf.
+sa4_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. neunzehn minus sieben sind zwölf.
+sa5_szene;erzaehler;szene;Im Korb sind dreizehn Lichtsteine. Fino findet sechs dazu.
+sa5_tipp;fino;tipp;Fang bei dreizehn an. Zähl sechs weiter.
+sa5_tipp_lang;fino;tipp;Probier’s mal so: Fang bei dreizehn an. Zähl sechs weiter.
+sa5_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei dreizehn an. Zähl sechs weiter.
+sa5_weg;fino;weg;dreizehn plus sechs sind neunzehn.
+sa5_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. dreizehn plus sechs sind neunzehn.
+sa6_szene;erzaehler;szene;Im Korb sind sechzehn Lichtsteine. neun rollen heraus.
+sa6_tipp;fino;tipp;Fang bei sechzehn an. Geh neun zurück.
+sa6_tipp_lang;fino;tipp;Probier’s mal so: Fang bei sechzehn an. Geh neun zurück.
+sa6_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei sechzehn an. Geh neun zurück.
+sa6_weg;fino;weg;sechzehn minus neun sind sieben.
+sa6_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. sechzehn minus neun sind sieben.
+sa6_ergebnis;erzaehler;ergebnis;Noch sieben Lichtsteine im Korb.
+sa7_szene;erzaehler;szene;Im Korb sind acht Lichtsteine. Fino findet sieben dazu.
+sa7_tipp;fino;tipp;Fang bei acht an. Zähl sieben weiter.
+sa7_tipp_lang;fino;tipp;Probier’s mal so: Fang bei acht an. Zähl sieben weiter.
+sa7_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei acht an. Zähl sieben weiter.
+sa7_weg;fino;weg;acht plus sieben sind fünfzehn.
+sa7_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. acht plus sieben sind fünfzehn.
+sa8_szene;erzaehler;szene;Im Korb sind zwanzig Lichtsteine. acht rollen heraus.
+sa8_tipp;fino;tipp;Fang bei zwanzig an. Geh acht zurück.
+sa8_tipp_lang;fino;tipp;Probier’s mal so: Fang bei zwanzig an. Geh acht zurück.
+sa8_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei zwanzig an. Geh acht zurück.
+sa8_weg;fino;weg;zwanzig minus acht sind zwölf.
+sa8_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. zwanzig minus acht sind zwölf.
+sa9_szene;erzaehler;szene;Im Korb sind elf Lichtsteine. Fino findet neun dazu.
+sa9_tipp;fino;tipp;Fang bei elf an. Zähl neun weiter.
+sa9_tipp_lang;fino;tipp;Probier’s mal so: Fang bei elf an. Zähl neun weiter.
+sa9_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei elf an. Zähl neun weiter.
+sa9_weg;fino;weg;elf plus neun sind zwanzig.
+sa9_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. elf plus neun sind zwanzig.
+sa9_ergebnis;erzaehler;ergebnis;Jetzt sind zwanzig Lichtsteine im Korb.
+sa10_szene;erzaehler;szene;Im Korb sind achtzehn Lichtsteine. zwölf rollen heraus.
+sa10_tipp;fino;tipp;Fang bei achtzehn an. Geh zwölf zurück.
+sa10_tipp_lang;fino;tipp;Probier’s mal so: Fang bei achtzehn an. Geh zwölf zurück.
+sa10_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei achtzehn an. Geh zwölf zurück.
+sa10_weg;fino;weg;achtzehn minus zwölf sind sechs.
+sa10_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. achtzehn minus zwölf sind sechs.
+sa10_ergebnis;erzaehler;ergebnis;Noch sechs Lichtsteine im Korb.
+sonder_ende_titel;erzaehler;ende;Sonderrunde geschafft!
+sonder_ende;erzaehler;ende;Zehn Sonderaufgaben gelöst. Der dritte Stern gehört dir!

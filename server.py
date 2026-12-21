@@ -99,7 +99,7 @@ def reihe_geschichte(prefix):
     sterne = lese_sterne()
     for g in folgen:
         e = sterne.get(g["id"])
-        if not (isinstance(e, dict) and e.get("von") and e.get("beste", 0) / e["von"] >= 0.9):
+        if stufe_von(e) < 3:
             return g
     return folgen[0]
 
@@ -202,6 +202,7 @@ EINSTELLUNGEN = {
     "lautstaerke": (int, range(10, 101), 100),
     "eingabe": (str, ("tasten", "mikro"), "tasten"),    # Wie antwortet das Kind?
     "sprechen": (str, ("taste", "dauer"), "taste"),     # Mikrofon: Weiß halten oder immer offen
+    "untertitel": (str, ("aus", "an"), "aus"),          # Erzähl- und Rückmeldetexte im Bild
 }
 
 
@@ -334,6 +335,7 @@ class State:
                 "hoert": self.ohr is not None and self.ohr.hoert,
                 "eingabe": e["eingabe"],
                 "sprechen": e["sprechen"],
+                "untertitel": e["untertitel"],
                 "ptt": self.ptt,
                 "sprechbereit": bool(self.offen and not self.offen[2] and time.monotonic() - self.offen[1] < 8),
                 "mikrofonFehler": self.ohr is not None and self.ohr.gestoert_bis > 0,
@@ -355,22 +357,52 @@ def lese_stand():
     return lese_json(DATEN / "stand.json")
 
 
+def stufe_von(e):
+    """Sterne einer Geschichte: Modell 2 (Sonderrunde): durchgespielt = 2, mit Sonderaufgaben = 3; sonst nach Genauigkeit."""
+    if not isinstance(e, dict) or not e.get("von"):
+        return 0
+    if e.get("modell") == 2:
+        return 3 if e.get("sonder") else 2
+    anteil = e.get("beste", 0) / e["von"]
+    return 3 if anteil >= 0.9 else 2 if anteil >= 0.6 else 1
+
+
 def lese_sterne():
     return lese_json(DATEN / "sterne.json")
 
 
 def speichere_sterne(daten):
-    """Sternenbuch: pro Geschichte bester Stand und Anzahl Durchläufe. Keine Namen, nur Zahlen."""
-    modul, sterne, von = daten.get("modul"), daten.get("sterne"), daten.get("von")
-    if modul not in module() or set(daten) - {"modul", "sterne", "von"}:
+    """Sternenbuch: pro Geschichte bester Stand und Anzahl Durchläufe. Keine Namen, nur Zahlen.
+    {"modul", "sonder": true} meldet die geschaffte Sonderrunde (dritter Stern, Modell 2)."""
+    modul = daten.get("modul")
+    if modul not in module():
+        return False
+    if daten.get("sonder") is True:
+        if set(daten) != {"modul", "sonder"}:
+            return False
+        with DATEI_LOCK:
+            alle = lese_sterne()
+            alt = alle.get(modul) if isinstance(alle.get(modul), dict) else {}
+            alle[modul] = {**alt, "modell": 2, "sonder": True, "zeit": int(time.time())}
+            alle[modul].setdefault("beste", 0)
+            alle[modul].setdefault("von", 1)
+            schreibe_json("sterne.json", alle)
+        return True
+    sterne, von, modell = daten.get("sterne"), daten.get("von"), daten.get("modell")
+    if set(daten) - {"modul", "sterne", "von", "modell"} or modell not in (None, 2):
         return False
     if not all(type(x) is int for x in (sterne, von)) or not 1 <= von <= 200 or not 0 <= sterne <= von:
         return False
     with DATEI_LOCK:
         alle = lese_sterne()
         alt = alle.get(modul) if isinstance(alle.get(modul), dict) else {}
-        alle[modul] = {"beste": max(sterne, alt.get("beste", 0)) if alt.get("von") == von else sterne,
-                       "von": von, "mal": alt.get("mal", 0) + 1, "zeit": int(time.time())}
+        neu = {"beste": max(sterne, alt.get("beste", 0)) if alt.get("von") == von else sterne,
+               "von": von, "mal": alt.get("mal", 0) + 1, "zeit": int(time.time())}
+        if modell == 2:
+            neu["modell"] = 2
+            if alt.get("sonder"):
+                neu["sonder"] = True
+        alle[modul] = neu
         schreibe_json("sterne.json", alle)
     return True
 

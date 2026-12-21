@@ -84,9 +84,14 @@ def sammle(ordner):
     """Alle Sätze der Geschichte in der Reihenfolge, in der sie vorkommen."""
     aufgaben = lade(ordner / "aufgaben.json", [])
     geschichte = lade(ordner / "geschichte.json", {})
+    sonder = lade(ordner / "sonder.json", {})   # Sonderrunde (dritter Stern): wird mitvertont
+    anzahl_haupt = len(aufgaben) if isinstance(aufgaben, list) else 0
+    aufgaben = (aufgaben if isinstance(aufgaben, list) else []) + (sonder.get("aufgaben", []) if isinstance(sonder, dict) else [])
     saetze = list(FESTE_SAETZE)
+    if isinstance(sonder, dict):
+        saetze.extend(alle_texte({k: v for k, v in sonder.items() if k != "aufgaben"}))
     kapitel = geschichte.get("kapitel") or [{"ab": 0, "auftakt": geschichte.get("start", "")}]
-    for position, aufgabe in enumerate(aufgaben if isinstance(aufgaben, list) else []):
+    for position, aufgabe in enumerate(aufgaben):
         hinweise = [aufgabe.get("hinweis", "")] + [aufgabe.get("extra_hinweis", {}).get("text", "")]
         for hinweis in filter(None, hinweise):
             saetze.append(f"Probier’s mal so: {hinweis}")

@@ -71,6 +71,22 @@ class Dienst(unittest.TestCase):
         self.assertEqual(self.sende("/api/protokoll", {"loeschen": True}), 200)
         self.assertEqual(self.hole("/api/protokoll"), [])
 
+    def test_sonderrunde_dritter_stern(self):
+        # Modell 2: Durchspielen gibt zwei Sterne, erst die Sonderrunde den dritten
+        modul = "leuchtturm-s1-f1"
+        self.assertEqual(self.sende("/api/sterne", {"modul": modul, "sterne": 1, "von": 6, "modell": 2}), 200)
+        self.assertEqual(server.stufe_von(self.hole("/api/sterne")[modul]), 2)
+        self.assertEqual(self.sende("/api/sterne", {"modul": modul, "sonder": True}), 200)
+        self.assertEqual(server.stufe_von(self.hole("/api/sterne")[modul]), 3)
+        # erneutes Durchspielen nimmt den dritten Stern nicht weg
+        self.assertEqual(self.sende("/api/sterne", {"modul": modul, "sterne": 6, "von": 6, "modell": 2}), 200)
+        self.assertEqual(server.stufe_von(self.hole("/api/sterne")[modul]), 3)
+        self.assertEqual(self.sende("/api/sterne", {"modul": modul, "sonder": True, "sterne": 1}), 400)
+        self.assertEqual(self.sende("/api/sterne", {"modul": modul, "sterne": 1, "von": 6, "modell": 3}), 400)
+        # altes Modell (Fino): nach Genauigkeit
+        self.assertEqual(server.stufe_von({"beste": 9, "von": 10}), 3)
+        self.assertEqual(server.stufe_von({"beste": 3, "von": 10}), 1)
+
     def test_sternenbuch(self):
         self.assertEqual(self.sende("/api/sterne", {"modul": "fino", "sterne": 5, "von": 10}), 200)
         self.assertEqual(self.sende("/api/sterne", {"modul": "fino", "sterne": 3, "von": 10}), 200)  # schlechter: bleibt bei 5
@@ -409,9 +425,11 @@ class Sprache(unittest.TestCase):
 
     def test_einstellungen_nur_gueltige_werte(self):
         with tempfile.TemporaryDirectory() as ordner, mock.patch.object(server, "DATEN", Path(ordner)):
-            self.assertEqual(server.einstellungen(), {"lautstaerke": 100, "eingabe": "tasten", "sprechen": "taste"})
+            self.assertEqual(server.einstellungen(), {"lautstaerke": 100, "eingabe": "tasten", "sprechen": "taste", "untertitel": "aus"})
             server.schreibe_json("einstellungen.json", {"lautstaerke": 7, "eingabe": "mikro", "sprechen": "x"})
-            self.assertEqual(server.einstellungen(), {"lautstaerke": 100, "eingabe": "mikro", "sprechen": "taste"})
+            self.assertEqual(server.einstellungen(), {"lautstaerke": 100, "eingabe": "mikro", "sprechen": "taste", "untertitel": "aus"})
+            server.schreibe_json("einstellungen.json", {"untertitel": "an"})
+            self.assertEqual(server.einstellungen()["untertitel"], "an")
 
     def test_ohne_meldung_endet_es(self):
         ohr, _ = self.ohr([], dauer=0.3)

@@ -80,7 +80,7 @@ function pruefeKarte(karte) {
 }
 
 // Einstellungen am Gerät, nur mit den Tasten bedienbar: Dreieck hoch, Kreis runter, Viereck ändern, Stern wählen, Weiß zurück.
-const werte = { eingabe: "tasten", sprechen: "taste", lautstaerke: 100 };
+const werte = { eingabe: "tasten", sprechen: "taste", lautstaerke: 100, untertitel: "aus" };
 const modusKnopf = document.querySelector("#modus-knopf");
 const panel = document.createElement("section");
 panel.id = "einstellungen";
@@ -95,6 +95,8 @@ const ZEILEN = [
     aendern: () => speichere({ eingabe: werte.eingabe === "mikro" ? "tasten" : "mikro" }) },
   { name: "Mikrofon hört zu", text: () => werte.sprechen === "taste" ? "nach Druck auf Weiß, 15 Sekunden" : "immer bei offener Aufgabe",
     aendern: () => speichere({ sprechen: werte.sprechen === "taste" ? "dauer" : "taste" }) },
+  { name: "Untertitel", text: () => werte.untertitel === "an" ? "an: Texte im Bild" : "aus",
+    aendern: () => speichere({ untertitel: werte.untertitel === "an" ? "aus" : "an" }) },
   { name: "Lautstärke", text: () => werte.lautstaerke + " %",
     aendern: () => speichere({ lautstaerke: werte.lautstaerke >= 100 ? 20 : werte.lautstaerke + 20 }) },
   { name: "Zurück", text: () => "zum Startbildschirm", aendern: () => schliesseEinstellungen() },
@@ -201,7 +203,7 @@ function zeigeStatus(daten) {
   }
   const karte = daten.card;
   if (!einstellungenOffen) {
-    for (const name of ["eingabe", "sprechen", "lautstaerke"]) if (daten[name] != null) werte[name] = daten[name];
+    for (const name of ["eingabe", "sprechen", "lautstaerke", "untertitel"]) if (daten[name] != null) werte[name] = daten[name];
     zeigeEinstellungen();
   }
   pruefeKarte(karte);

@@ -239,3 +239,17 @@ bash /opt/lernprojektor/paket-einspielen.sh --alle ~/pakete
 ```
 
 Jedes Paket wird einzeln geprüft und eingespielt. Ein fehlerhaftes Paket stoppt die anderen nicht, am Ende steht, wie viele geklappt haben. Neu eingespielte Geschichten ohne eigenen Ton werden danach automatisch vertont. Bereits vorhandene Geschichten, Tasten, Sterne und Einstellungen bleiben unverändert. Dieselbe Geschichte noch einmal einzuspielen ersetzt sie.
+
+## Sonderrunde (dritter Stern)
+
+Liegt in einer Folge eine `sonder.json`, gilt dort das Sternesystem mit Sonderrunde: Durchspielen gibt zwei Sterne, zehn Sonderaufgaben geben den dritten. Am Folgenende startet Gelb die Sonderrunde (`?sonder=1`).
+
+```json
+{"titel": "Sonderaufgaben", "ende_titel": "Sonderrunde geschafft!", "ende": "…", "aufgaben": [ …10 Aufgaben wie in aufgaben.json… ]}
+```
+
+Die Aufgaben haben dieselben Felder wie in `aufgaben.json` (Bild und Darstellung von einer Aufgabe der Folge). Für Plus und Minus erzeugt `python3 werkzeug/sonder_bauen.py <Folgenordner>` die zehn Aufgaben. Die Sätze werden beim Vertonen mitgesprochen. Folgen ohne `sonder.json` behalten die Sterne nach Genauigkeit.
+
+## Untertitel und Mikrofon
+
+Einstellungen am Gerät: **Untertitel** aus (Standard) oder an. Aus heißt: Erzähl- und Rückmeldetexte stehen nicht im Bild, sondern sind nur zu hören. Fehlt der Ton oder eine Aufnahme, bleibt der Text sichtbar. Im Mikrofon-Modus gibt es kein „Gelb · Weiter“: Lösungswege laufen von selbst weiter, statt eines Lobtextes erscheint eine Jubel-Animation.

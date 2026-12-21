@@ -629,3 +629,23 @@ html[data-eingabe="mikro"] body.spielansicht #game .hero-copy:has(.spiel-rechnun
 .spielansicht .massfeld.weiter { opacity: .45; }
 .spielansicht .massskala { position: relative; width: min(72cqw, calc(var(--n) * 4.4cqw)); height: 3cqw; }
 .spielansicht .massskala span { position: absolute; top: 0; transform: translateX(-50%); font-size: 2cqw; border-left: .2cqw solid #7a5a18; padding-top: .9cqw; }
+
+
+/* Untertitel (Einstellungen, Standard aus): Erzähl- und Rückmeldetexte nur zu hören. Ohne Ton oder ohne Aufnahme bleibt der Text sichtbar. */
+html[data-untertitel="aus"][data-ton="an"] body.spielansicht:not(.fino) .szenentext:not([data-ohne-ton]),
+html[data-untertitel="aus"][data-ton="an"] body.spielansicht:not(.fino) #feedback { display: none !important; }
+/* Mikrofon: kein Gelb-Weiter, die Folge geht von selbst weiter */
+html[data-eingabe="mikro"] body.spielansicht:not(.fino) #continue { display: none !important; }
+html[data-eingabe="mikro"][data-untertitel="aus"] body.spielansicht:not(.fino) #feedback { display: none !important; }
+
+/* Jubel im Mikrofon-Modus: großer Stern, Ringe, Funken */
+.jubel { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; pointer-events: none; }
+.jubel .grossstern { grid-area: 1 / 1; font: 900 clamp(8rem, 38vmin, 24rem)/1 system-ui, sans-serif; color: #f3b81f;
+  text-shadow: 0 0 .2em rgba(255, 226, 122, .95), 0 .03em 0 #a8760a; animation: jubel-stern 2.2s cubic-bezier(.2, 1.5, .4, 1) forwards; }
+.jubel .ring { grid-area: 1 / 1; width: 20vmin; height: 20vmin; border-radius: 50%; border: 1.4vmin solid #ffe27a; opacity: 0; animation: jubel-ring 1.8s ease-out forwards; }
+.jubel .r2 { animation-delay: .25s; border-color: #ff8fb1; } .jubel .r3 { animation-delay: .5s; border-color: #7fd1ff; }
+.jubel u { grid-area: 1 / 1; text-decoration: none; font-size: 6vmin; opacity: 0; animation: jubel-funke 1.6s ease-out .15s forwards; text-shadow: 0 0 .4em #fff; }
+@keyframes jubel-stern { 0% { transform: scale(.1) rotate(-60deg); opacity: 0; } 30% { transform: scale(1.1) rotate(8deg); opacity: 1; } 55% { transform: scale(.95) rotate(-4deg); } 75% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1.4) rotate(0); opacity: 0; } }
+@keyframes jubel-ring { 0% { transform: scale(.3); opacity: .9; } 100% { transform: scale(4.5); opacity: 0; } }
+@keyframes jubel-funke { 0% { transform: translate(0, 0) scale(.3); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.3) rotate(200deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .jubel .ring, .jubel u { display: none; } .jubel .grossstern { animation: none; opacity: .9; } }
