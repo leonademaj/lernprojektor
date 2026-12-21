@@ -56,7 +56,7 @@ function zeige() {
     if (e.art === "thema") {
       const sym = document.createElement("span");
       sym.className = "symbol";
-      sym.textContent = e.t.symbol;
+      if (window.symbole?.svg(e.t.id)) sym.innerHTML = window.symbole.svg(e.t.id); else sym.textContent = "★";
       const titel = document.createElement("strong");
       titel.textContent = e.t.titel;
       const klein = document.createElement("small");

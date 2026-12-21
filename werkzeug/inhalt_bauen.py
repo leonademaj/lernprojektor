@@ -312,8 +312,8 @@ def seite(p, bilder):
       <a class="brand back-link spiel-zurueck" href="/mathe/"><span class="brand-icon spiel-zurueck-icon" aria-hidden="true">←</span><span>Zurück</span></a>
       <div class="audio-controls spiel-aktionen">
         <button class="weisse-taste" id="spielmenue" type="button">5 · Weiß · Zurück &amp; Menü</button>
-        <button class="sound spiel-ton" id="replay-audio" type="button" hidden>🔊 Nochmal vorlesen</button>
-        <button class="sound spiel-ton" id="sound" type="button" aria-pressed="false">🔇 Ton aus</button>
+        <button class="sound spiel-ton" id="replay-audio" type="button" hidden>Nochmal vorlesen</button>
+        <button class="sound spiel-ton" id="sound" type="button" aria-pressed="false">Ton aus</button>
       </div>
     </header>
     <main>

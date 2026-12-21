@@ -34,6 +34,7 @@ body:has(.path-home, .mathe)::after { width: 7vmin; height: 3.4vmin; left: 52vw;
   display: inline-flex; align-items: center; gap: .6em; margin: .6rem auto 1.4rem; padding: .35em 1.1em; color: var(--tinte);
   background: #fff; border-radius: 99px; font-weight: 800; box-shadow: 0 .25em 0 #2b3a6722; animation: none;
 }
+.figur-hinweis svg { font-size: 1.6em; display: inline-block; animation: kinder-wackeln 2.6s ease-in-out infinite; }
 .figur-hinweis span { font-size: 1.6em; display: inline-block; animation: kinder-wackeln 2.6s ease-in-out infinite; }
 @keyframes kinder-wackeln { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg) translateY(-.12em); } }
 
@@ -57,6 +58,7 @@ body:has(.path-home, .mathe)::after { width: 7vmin; height: 3.4vmin; left: 52vw;
 .mathe .choice.yellow > span:first-child, .path-home .choice.yellow > span:first-child { color: var(--tinte); text-shadow: none; }
 .path-home .choice > strong, .mathe .choice > strong { color: var(--tinte); }
 .path-home .choice > span:not(:first-child), .mathe .choice small, .mathe .choice > span:not(:first-child) { color: var(--tinte-weich); font-weight: 700; }
+.mathe .choice .symbol svg { width: 1.2em; height: 1.2em; }
 .mathe .choice .symbol {
   display: grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; background: color-mix(in srgb, var(--c) 22%, #fff);
   font-size: clamp(2.6rem, 9vmin, 5rem); align-self: center; justify-self: center; animation: kinder-wackeln 4s ease-in-out infinite;
@@ -83,7 +85,7 @@ body:has(.path-home, .mathe)::after { width: 7vmin; height: 3.4vmin; left: 52vw;
 #zuordnung { background: #fff; color: var(--tinte); border: .2em solid #ffc933; box-shadow: 0 .4rem 0 #c99700, 0 1rem 2rem #2b3a6744; }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before, body::after, .figur-hinweis span, .mathe .choice .symbol, .path-home .choice, .mathe .choice { animation: none !important; }
+  body::before, body::after, .figur-hinweis span, .figur-hinweis svg, .mathe .choice .symbol, .path-home .choice, .mathe .choice { animation: none !important; }
 }
 
 .mathe .farbfelder.auswahl { grid-template-columns: repeat(auto-fit, minmax(14rem, 24rem)); justify-content: center; }

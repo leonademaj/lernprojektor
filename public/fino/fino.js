@@ -644,7 +644,7 @@ if (projektion) {
     tonAn = !tonAn;
     if (aktuellerTon) aktuellerTon.muted = !tonAn;
     tonSchalter.setAttribute("aria-pressed", String(tonAn));
-    tonSchalter.textContent = tonAn ? "🔊 Ton an" : "🔇 Ton aus";
+    tonSchalter.textContent = tonAn ? "Ton an" : "Ton aus";
   });
   document.getElementById("spielmenue").hidden = false;
   navigation = erstelleSpielmenue({

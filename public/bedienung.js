@@ -15,10 +15,10 @@ function zeigeZuhoeren(daten) {
   document.documentElement.dataset.eingabe = mikro ? "mikro" : "tasten";
   let text = "";
   if (daten.verstanden) text = `✓ Verstanden: ${daten.verstanden.text}`;
-  else if (mikro && daten.sprechbereit && !daten.sprache) text = "🎤 Mikrofon nicht eingerichtet";
-  else if (mikro && daten.mikrofonFehler) text = "🎤 Mikrofon liefert keinen Ton";
-  else if (daten.hoert) text = "🎤 Ich höre zu";
-  else if (mikro && daten.sprechen === "taste" && daten.sprechbereit) text = "🎤 Weiß drücken, dann sprechen";
+  else if (mikro && daten.sprechbereit && !daten.sprache) text = "Mikrofon nicht eingerichtet";
+  else if (mikro && daten.mikrofonFehler) text = "Mikrofon liefert keinen Ton";
+  else if (daten.hoert) text = "Ich höre zu";
+  else if (mikro && daten.sprechen === "taste" && daten.sprechbereit) text = "Weiß drücken, dann sprechen";
   let zeichen = document.getElementById("hoert");
   if (!zeichen && text) {
     zeichen = document.createElement("div");

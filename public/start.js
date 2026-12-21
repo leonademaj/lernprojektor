@@ -91,7 +91,7 @@ let einstellungenOffen = false;
 let zeile = 0;
 
 const ZEILEN = [
-  { name: "Antworten mit", text: () => werte.eingabe === "mikro" ? "🎤 Mikrofon" : "Tasten",
+  { name: "Antworten mit", text: () => werte.eingabe === "mikro" ? "Mikrofon" : "Tasten",
     aendern: () => speichere({ eingabe: werte.eingabe === "mikro" ? "tasten" : "mikro" }) },
   { name: "Mikrofon hört zu", text: () => werte.sprechen === "taste" ? "nach Druck auf Weiß, 15 Sekunden" : "immer bei offener Aufgabe",
     aendern: () => speichere({ sprechen: werte.sprechen === "taste" ? "dauer" : "taste" }) },
@@ -116,7 +116,7 @@ function hinweis() {
 }
 
 function zeigeEinstellungen() {
-  modusKnopf.textContent = "2 · ■ Orange · Einstellungen (" + (werte.eingabe === "mikro" ? "🎤 Mikrofon" : "Tasten") + ")";
+  modusKnopf.textContent = "2 · ■ Orange · Einstellungen (" + (werte.eingabe === "mikro" ? "Mikrofon" : "Tasten") + ")";
   panel.replaceChildren();
   const titel = document.createElement("h2");
   titel.textContent = "Einstellungen";

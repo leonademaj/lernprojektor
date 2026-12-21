@@ -39,7 +39,7 @@ const voice = connectVoice(form, answer, {
 
 function updateSoundUI() {
   sound.setAttribute("aria-pressed", String(soundEnabled));
-  sound.textContent = soundEnabled ? "🔊 Ton an" : "🔇 Ton aus";
+  sound.textContent = soundEnabled ? "Ton an" : "Ton aus";
   replayAudio.hidden = !soundEnabled || !lastSpokenParts.length || !("speechSynthesis" in window);
 }
 
