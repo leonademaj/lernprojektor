@@ -93,3 +93,14 @@ body:has(.path-home, .mathe)::after { width: 7vmin; height: 3.4vmin; left: 52vw;
 .mathe p.tastenhinweis { color: var(--tinte); opacity: 1; margin-top: 1.6rem; }
 .mathe .choice img { height: clamp(100px, 24vh, 220px); }
 #schnelltest { margin-top: 1.4rem; }
+
+/* Sternenhimmel auf Start- und Themenseite */
+.sternenhimmel { display: block; position: relative; width: min(92vw, 52rem); margin: .3rem auto; }
+.sternenhimmel .himmel-titel { position: absolute; left: .9rem; bottom: .5rem; z-index: 2; margin: 0; color: #fff; font-weight: 800; font-size: clamp(.95rem, 2.4vmin, 1.5rem); text-shadow: 0 .1em .3em #000a; background: #141c4acc; padding: .15em .7em; border-radius: 1em; }
+.himmel-feld { position: relative; height: clamp(4.5rem, 13vmin, 9rem); border-radius: 1.2rem; overflow: hidden; border: .25rem solid #ffffff55;
+  background: radial-gradient(ellipse at 85% 20%, #fff6c244 0, transparent 22%), linear-gradient(#141c4a, #3b3f86 70%, #6f5a96); }
+.himmel-feld span { position: absolute; font-size: var(--g, 1.4rem); color: #ffe27a; text-shadow: 0 0 .5em #f3b81f; animation: himmel-funkeln 3s ease-in-out var(--d, 0s) infinite; }
+.himmel-feld span.neu { font-size: calc(var(--g, 1.4rem) * 1.7); color: #fff; animation: himmel-neu 1.6s ease-in-out infinite; }
+@keyframes himmel-funkeln { 0%, 100% { opacity: .55; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }
+@keyframes himmel-neu { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.25) rotate(12deg); } }
+@media (prefers-reduced-motion: reduce) { .himmel-feld span { animation: none; opacity: 1; } }

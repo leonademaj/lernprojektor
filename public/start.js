@@ -271,6 +271,6 @@ if (!window.projektorLokal && new URLSearchParams(location.search).has("nfc-test
 window.lern.sterneLesen().then(alle => {
   const summe = window.sterneBuch.himmel(alle), h = document.querySelector("#himmel");
   if (!h || !summe) return;
-  h.textContent = `✦ Dein Sternenhimmel: ${summe} ${summe === 1 ? "Stern" : "Sterne"}`;
+  window.sternenhimmel.zeichne(h, summe);
   h.hidden = false;
 });

@@ -37,7 +37,7 @@ function zeige() {
   el("unter").textContent = thema ? thema.lehrplan : "Wähle ein Themengebiet";
   const summe = window.sterneBuch.himmel(sterne);
   el("himmel").hidden = !summe;
-  el("himmel").textContent = `✦ Dein Sternenhimmel: ${summe} ${summe === 1 ? "Stern" : "Sterne"}`;
+  if (summe) window.sternenhimmel.zeichne(el("himmel"), summe);
   const box = el("auswahl");
   box.replaceChildren();
   if (!sichtbar.length) {
