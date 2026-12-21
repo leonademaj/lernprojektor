@@ -102,7 +102,7 @@ window.sterneBuch = (() => {
   const zeile = (e) => { const n = stufe(e); return "★".repeat(n) + "☆".repeat(3 - n); };
   const himmel = (alle) => Object.values(alle || {}).reduce((s, e) => s + stufe(e), 0);
   // Sichtbare Sternenbühne fürs Folgenende: drei große Sterne, die nacheinander aufleuchten; bei drei Sternen Sternschnuppen.
-  const buehne = (n, davor, nochmal) => {
+  const buehne = (n, davor, nochmal, feier) => {
     document.querySelector(".sternenbuehne")?.remove();
     const b = document.createElement("div");
     b.className = "sternenbuehne" + (n >= 3 ? " alle" : "");
@@ -127,6 +127,27 @@ window.sterneBuch = (() => {
       t.className = "sternhinweis";
       t.textContent = n === 0 ? "" : "Mit 4 · ★ Gelb noch einmal spielen: Für den dritten Stern!";
       b.append(t);
+    }
+    if (feier && n >= 1) {
+      b.classList.add("feier");
+      // Funkeln rund um die verdienten Sterne, bei drei Sternen zusätzlich ein Sternenregen über der Bühne
+      for (let i = 1; i <= n; i++) for (let k = 0; k < 4; k++) {
+        const f = document.createElement("span");
+        f.className = "funke";
+        f.style.cssText = `--i:${i};--k:${k};left:${((i - 0.5) / 3) * 100 + (k % 2 ? 7 : -7)}%;top:${k < 2 ? 8 : 78}%`;
+        f.textContent = "✦";
+        b.append(f);
+      }
+      if (n >= 3 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const farben = ["#f3b81f", "#ffe27a", "#ff8fb1", "#7fd1ff", "#9be58f"];
+        for (let i = 0; i < 28; i++) {
+          const r = document.createElement("span");
+          r.className = "regen";
+          r.textContent = i % 3 === 0 ? "✦" : "★";
+          r.style.cssText = `left:${Math.round(Math.random() * 100)}vw;color:${farben[i % farben.length]};animation-delay:${(1.2 + Math.random() * 2.2).toFixed(2)}s;font-size:${(1.6 + Math.random() * 2.4).toFixed(1)}vmin`;
+          b.append(r);
+        }
+      }
     }
     davor.before(b);
     return b;

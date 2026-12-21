@@ -553,6 +553,17 @@ html[data-eingabe="mikro"] body.spielansicht #game .hero-copy:has(.spiel-rechnun
   opacity: 0; animation: schnuppe 1.8s ease-in calc(var(--i) * .35s + 1.9s) 2 forwards; pointer-events: none; }
 @keyframes stern-ein { to { opacity: 1; transform: scale(1) rotate(0); } }
 @keyframes schnuppe { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(70vmin, 22vmin); } }
+/* Feier: Funkeln um die Sterne, Pulsieren, Sternenregen bei drei Sternen */
+.sternenbuehne.feier .stern.an { animation: stern-ein .7s cubic-bezier(.2, 1.6, .4, 1) calc(var(--i) * .55s + .3s) forwards,
+  stern-puls 1.8s ease-in-out calc(var(--i) * .55s + 1.2s) infinite; }
+.sternenbuehne .funke { position: absolute; color: #fff6c2; font-size: clamp(1rem, 3vmin, 2rem); opacity: 0; pointer-events: none;
+  text-shadow: 0 0 .5em #f3b81f; animation: funkeln 1.4s ease-in-out calc(var(--i) * .55s + var(--k) * .3s + .9s) infinite; }
+.sternenbuehne .regen { position: fixed; top: -6vmin; opacity: 0; pointer-events: none; z-index: 5; text-shadow: 0 0 .4em rgba(255, 255, 255, .9);
+  animation: regen 3.2s ease-in forwards; }
+@keyframes stern-puls { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12) rotate(4deg); } }
+@keyframes funkeln { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 50% { opacity: 1; transform: scale(1.2) rotate(45deg); } }
+@keyframes regen { 0% { opacity: 1; transform: translateY(0) rotate(0); } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(112vh) rotate(260deg); } }
+@media (prefers-reduced-motion: reduce) { .sternenbuehne .funke, .sternenbuehne .regen { display: none; } .sternenbuehne.feier .stern.an { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .sternenbuehne .stern { animation: none; opacity: 1; transform: none; } .sternenbuehne .schnuppe { display: none; } }
 
 /* Deutsch: Wort oder Satz groß in der Textfläche des Bildes, Wort-Antworten auf den Karten */

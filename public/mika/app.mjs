@@ -248,6 +248,13 @@ function playEffect(kind) {
   }
 }
 
+/** Jeder verdiente Stern bekommt einen eigenen hellen Ton nach der Fanfare; drei Sterne enden mit einem Glitzerlauf. */
+function sternenFanfare(n) {
+  const noten = [[783.99, 0.3], [987.77, 0.3], [1318.51, 0.7]];
+  playToneSequence(noten.slice(0, Math.max(0, Math.min(3, n))).map(([f, d], i) => [f, d, 0.9 + i * 0.55]), "sine", 0.08);
+  if (n >= 3) playToneSequence([1568, 1760, 2093, 2349, 2637].map((f, i) => [f, 0.18, 2.7 + i * 0.09]), "triangle", 0.04);
+}
+
 function setStageMedia(videoEl, fallbackImgEl, src) {
   if (!src || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     videoEl.hidden = true;
@@ -971,7 +978,7 @@ function zeigeEnde() {
     const buchEintrag = { beste: round.stars, von: tasks.length };
     byId("final-stars").textContent += ` · ${window.sterneBuch?.zeile(buchEintrag) ?? ""}`;
     nochmalMoeglich = (window.sterneBuch?.stufe(buchEintrag) ?? 3) < 3;
-    window.sterneBuch?.buehne(window.sterneBuch.stufe(buchEintrag), byId("restart"), nochmalMoeglich);
+    window.sterneBuch?.buehne(window.sterneBuch.stufe(buchEintrag), byId("restart"), nochmalMoeglich, true);
     window.lern.sterneMerken(modul, round.stars, tasks.length);
     byId("ending").textContent = story.ende;
     byId("restart").firstChild.textContent = story.naechste ? "1 · ▲ Grün · Nächste Folge " : "1 · ▲ Grün · Zurück zur Auswahl ";
@@ -985,6 +992,7 @@ function zeigeEnde() {
       paintMikaFinal(finale);
     }
     playEffect("finale");
+    sternenFanfare(window.sterneBuch?.stufe(buchEintrag) ?? 1);
     const endeTitel = story.ende_titel ?? "Das Licht ist zurück!";
     byId("finish-title").textContent = endeTitel;
     speak([endeTitel, story.ende], undefined, 840);
