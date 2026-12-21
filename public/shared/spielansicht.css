@@ -568,6 +568,13 @@ html[data-eingabe="mikro"] body.spielansicht #game .hero-copy:has(.spiel-rechnun
 .spielansicht .anzeige-feld ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .2em; max-width: 100%; }
 .spielansicht .anzeige-feld ul.zweispaltig { grid-template-columns: repeat(2, auto); column-gap: 1.2em; }
 .spielansicht .anzeige-feld li { overflow-wrap: normal; white-space: nowrap; }
+.spielansicht .silben { margin: 0; display: flex; justify-content: center; align-items: flex-start; gap: .12em; max-width: 100%; white-space: nowrap; }
+.spielansicht .silbenbogen { display: inline-block; padding: 0 .12em .38em; border-bottom: .09em solid #1f6b3a; border-radius: 0 0 55% 55%; color: #26313a; }
+.spielansicht .silbenbogen:nth-child(even) { border-bottom-color: #b3541e; }
+.spielansicht .konfetti-ebene { position: absolute; container-type: size; pointer-events: none; z-index: 4; overflow: hidden; }
+.spielansicht .konfetti-ebene span { position: absolute; top: -8cqh; animation: konfetti-fall 2.1s ease-in forwards; text-shadow: 0 0 .3em rgba(255, 255, 255, .9); }
+@keyframes konfetti-fall { 0% { transform: translateY(0) rotate(0); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(112cqh) rotate(220deg); opacity: 0; } }
+.spielansicht .fortschrittspunkte { letter-spacing: .08em; color: #1f6b3a; white-space: nowrap; }
 .spielansicht .anzeige-luecke { display: inline-block; min-width: 1.1em; border-bottom: .09em solid #b3541e; margin: 0 .08em; color: #1f6b3a; animation: teller-puls 1.6s ease-in-out infinite; }
 .spielansicht .anzeige-luecke.gefuellt { border-bottom-color: #1f6b3a; animation: none; }
 .spielansicht .spiel-antworten > .choice.wortkarte > strong { font-size: clamp(1.05rem, 3.2vmin, 2rem); overflow-wrap: normal; line-height: 1.15; }

@@ -404,6 +404,25 @@ function zeigeAnzeige(task, geloest = false) {
   feld.className = "anzeige-feld";
   feld.style.cssText = `left:${x * 100}%;top:${y * 100}%;width:${breite * 100}%;height:${hoehe * 100}%`;
   const text = String(task.anzeige);
+  if (geloest && Array.isArray(task.silben)) {
+    // Silbenbögen: jede Silbe sitzt in einem Bogen, so sieht man das Klatschen.
+    const silben = document.createElement("p");
+    silben.className = "silben";
+    for (const silbe of task.silben) {
+      const bogen = document.createElement("span");
+      bogen.className = "silbenbogen";
+      bogen.textContent = silbe;
+      silben.append(bogen);
+    }
+    feld.append(silben);
+    feld.setAttribute("role", "img");
+    feld.setAttribute("aria-label", task.silben.join(", "));
+    ebene.append(feld);
+    const passeSilben = () => passeSchrift(feld, ebene);
+    passeSilben();
+    requestAnimationFrame(passeSilben);
+    return;
+  }
   const woerter = text.includes("·") ? text.split("·").map((t) => t.trim()) : null;
   const fuelle = (t) => {
     const teile = t.split(/(_+)/);
@@ -447,6 +466,22 @@ function zeigeAnzeige(task, geloest = false) {
 }
 
 let anzeigeBeobachter = null;
+let gefeiert = "";
+
+/** Kurzer Sternenregen bei einer richtigen Antwort (ohne Bewegung, wenn das System sie abschaltet). */
+function feiere() {
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  const ebene = tellerEbene(gameFallbackImg, "konfetti-ebene");
+  ebene.replaceChildren();
+  const farben = ["#f4c542", "#e8743b", "#4aa56b", "#4f86c6", "#d9534f"];
+  for (let i = 0; i < 18; i++) {
+    const stern = document.createElement("span");
+    stern.textContent = i % 3 === 0 ? "✦" : "★";
+    stern.style.cssText = `left:${6 + Math.random() * 88}%;color:${farben[i % farben.length]};animation-delay:${(Math.random() * 0.5).toFixed(2)}s;font-size:${(2.6 + Math.random() * 2.6).toFixed(1)}cqw`;
+    ebene.append(stern);
+  }
+  setTimeout(() => ebene.replaceChildren(), 2600);
+}
 
 function zeigeMass(task, geloest) {
   const ebene = tellerEbene(gameFallbackImg, "mass-ebene");
@@ -522,7 +557,13 @@ function showQuestion() {
   document.body.classList.toggle("erzaehlt", Boolean(station));
 
   byId("chapter").textContent = place.titel;
-  byId("question-number").textContent = `Aufgabe ${round.position + 1} von ${tasks.length}`;
+  const nummer = byId("question-number");
+  nummer.textContent = `Aufgabe ${round.position + 1} von ${tasks.length} `;
+  const punkte = document.createElement("span");
+  punkte.className = "fortschrittspunkte";
+  punkte.setAttribute("aria-hidden", "true");
+  punkte.textContent = tasks.map((_, i) => (i < round.position ? "●" : i === round.position ? "◉" : "○")).join(" ");
+  nummer.append(punkte);
   byId("scene").textContent = visualMika() || task.folge ? task.szene : sceneText;
   byId("question").textContent = task.frage;
   const werte = answerChoices(task);
@@ -688,6 +729,10 @@ function renderFeedback() {
   const equation = byId("equation");
   equation.hidden = Boolean(task.folge) || Boolean(task.typ) || transition;
   const geloest = Boolean(result?.advance);
+  if (result?.kind === "correct" && gefeiert !== `${modul}:${round.position}`) {
+    gefeiert = `${modul}:${round.position}`;
+    feiere();
+  }
   if (task.typ) zeigeAnzeige(task, geloest);
   zeigeMass(istMassaufgabe(task) && !transition ? task : null, geloest);
   if (!task.folge) {

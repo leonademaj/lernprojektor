@@ -228,3 +228,14 @@ Aufgaben mit `einheit: "Euro"` oder `"Cent"` zeigen die Einheit an Antwort und E
 ### Figuren und Leser
 
 Dieselbe Figur kann an Leser 1 (Themengebiet) und Leser 2 (Programm) etwas Verschiedenes starten, zum Beispiel Pip: Leser 1 = Einmaleins, Leser 2 = Deutsch 2. Klasse. Gespeichert wird Leser 2 unter `2:<UID>`.
+
+
+## Mehrere Pakete auf einmal einspielen
+
+Alle Zips in einen Ordner legen (zum Beispiel `~/pakete`) und einmal starten:
+
+```
+bash /opt/lernprojektor/paket-einspielen.sh --alle ~/pakete
+```
+
+Jedes Paket wird einzeln geprüft und eingespielt. Ein fehlerhaftes Paket stoppt die anderen nicht, am Ende steht, wie viele geklappt haben. Neu eingespielte Geschichten ohne eigenen Ton werden danach automatisch vertont. Bereits vorhandene Geschichten, Tasten, Sterne und Einstellungen bleiben unverändert. Dieselbe Geschichte noch einmal einzuspielen ersetzt sie.

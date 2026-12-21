@@ -21,7 +21,12 @@
    0.62
   ],
   "karte": "unten rechts",
-  "lehrplan": "D1/2 4.3 Sprachliche Strukturen untersuchen: Silben"
+  "lehrplan": "D1/2 4.3 Sprachliche Strukturen untersuchen: Silben",
+  "silben": [
+   "Fla",
+   "schen",
+   "post"
+  ]
  },
  {
   "typ": "zahl",
@@ -45,7 +50,11 @@
    0.34
   ],
   "karte": "unten rechts",
-  "lehrplan": "D1/2 4.3 Sprachliche Strukturen untersuchen: Silben"
+  "lehrplan": "D1/2 4.3 Sprachliche Strukturen untersuchen: Silben",
+  "silben": [
+   "Rob",
+   "be"
+  ]
  },
  {
   "typ": "auswahl",
@@ -60,7 +69,7 @@
   "szene": "Am Anfang eines Wortes fehlt ein Buchstabe. Dort steht: isscholle.",
   "frage": "Mit welchem Buchstaben beginnt das Wort Eisscholle: A, E, I oder O?",
   "hinweis": "Sprich das Wort langsam. Was hörst du ganz am Anfang?",
-  "weg": "Eisscholle beginnt mit E und i, man spricht es Ei. Der erste Buchstabe ist E.",
+  "weg": "Eisscholle: Ei-scholle. Am Anfang hörst du Ei. Das schreibt man mit E. Der erste Buchstabe ist E.",
   "ergebnis": "Eisscholle! Jetzt kann Pip das Wort lesen.",
   "bild": "./bilder/d1f1-1-brief.webp",
   "feld": [

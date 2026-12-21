@@ -33,8 +33,8 @@ a3_frage;pip;frage;Mit welchem Buchstaben beginnt das Wort Eisscholle: A, E, I o
 a3_tipp;pip;tipp;Sprich das Wort langsam. Was hörst du ganz am Anfang?
 a3_tipp_lang;pip;tipp;Probier’s mal so: Sprich das Wort langsam. Was hörst du ganz am Anfang?
 a3_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Sprich das Wort langsam. Was hörst du ganz am Anfang?
-a3_weg;pip;weg;Eisscholle beginnt mit E und i, man spricht es Ei. Der erste Buchstabe ist E.
-a3_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Eisscholle beginnt mit E und i, man spricht es Ei. Der erste Buchstabe ist E.
+a3_weg;pip;weg;Eisscholle: Ei-scholle. Am Anfang hörst du Ei. Das schreibt man mit E. Der erste Buchstabe ist E.
+a3_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Eisscholle: Ei-scholle. Am Anfang hörst du Ei. Das schreibt man mit E. Der erste Buchstabe ist E.
 a3_ergebnis;erzaehler;ergebnis;Eisscholle! Jetzt kann Pip das Wort lesen.
 a4_szene;erzaehler;szene;Lotti malt ein Iglu ins Eis und schreibt das Wort darunter.
 a4_frage;pip;frage;Wie viele Selbstlaute hat das Wort Iglu?
