@@ -201,4 +201,4 @@ class Sonderrunde(unittest.TestCase):
                 self.assertNotIn(ergebnis, t["weitere_antworten"])
                 self.assertEqual(len(set(t["weitere_antworten"])), 3)
                 self.assertTrue(0 <= ergebnis <= 30)
-                self.assertTrue((ordner / t["bild"]).is_file(), t["bild"])
+                self.assertTrue((ordner.parent.parent / t["bild"].lstrip("/")).is_file(), t["bild"])

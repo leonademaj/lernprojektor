@@ -7,8 +7,8 @@
    "a": 14,
    "b": 5,
    "op": "+",
-   "szene": "Im Korb sind 14 Lichtsteine. Fino findet 5 dazu.",
-   "frage": "Wie viele Lichtsteine sind jetzt im Korb?",
+   "szene": "",
+   "frage": "vierzehn plus fünf. Wie viel ist das?",
    "hinweis": "Fang bei vierzehn an. Zähl fünf weiter.",
    "weg": "vierzehn plus fünf sind neunzehn.",
    "weitere_antworten": [
@@ -16,23 +16,22 @@
     20,
     9
    ],
-   "bild": "./bilder/s1f1-1-strand.webp",
-   "ergebnis": "Jetzt sind 19 Lichtsteine im Korb.",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "vierzehn plus fünf sind neunzehn.",
    "darstellung": "steine-dazu",
    "feld": [
     0.03,
     0.05,
     0.62,
     0.32
-   ],
-   "karte": "unten rechts"
+   ]
   },
   {
    "a": 17,
    "b": 5,
    "op": "−",
-   "szene": "Im Korb sind 17 Lichtsteine. 5 rollen heraus.",
-   "frage": "Wie viele Lichtsteine sind noch im Korb?",
+   "szene": "",
+   "frage": "siebzehn minus fünf. Wie viel ist das?",
    "hinweis": "Fang bei siebzehn an. Geh fünf zurück.",
    "weg": "siebzehn minus fünf sind zwölf.",
    "weitere_antworten": [
@@ -40,23 +39,22 @@
     13,
     22
    ],
-   "bild": "./bilder/s1f1-2-stolpern.webp",
-   "ergebnis": "Noch 12 Lichtsteine im Korb.",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "siebzehn minus fünf sind zwölf.",
    "darstellung": "steine-weg",
    "feld": [
     0.03,
     0.05,
     0.62,
     0.32
-   ],
-   "karte": "unten rechts"
+   ]
   },
   {
    "a": 9,
    "b": 8,
    "op": "+",
-   "szene": "Im Korb sind 9 Lichtsteine. Fino findet 8 dazu.",
-   "frage": "Wie viele Lichtsteine sind jetzt im Korb?",
+   "szene": "",
+   "frage": "neun plus acht. Wie viel ist das?",
    "hinweis": "Fang bei neun an. Zähl acht weiter.",
    "weg": "neun plus acht sind siebzehn.",
    "weitere_antworten": [
@@ -64,23 +62,22 @@
     18,
     1
    ],
-   "bild": "./bilder/s1f1-1-strand.webp",
-   "ergebnis": "Jetzt sind 17 Lichtsteine im Korb.",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "neun plus acht sind siebzehn.",
    "darstellung": "steine-dazu",
    "feld": [
     0.03,
     0.05,
     0.62,
     0.32
-   ],
-   "karte": "unten rechts"
+   ]
   },
   {
    "a": 19,
    "b": 7,
    "op": "−",
-   "szene": "Im Korb sind 19 Lichtsteine. 7 rollen heraus.",
-   "frage": "Wie viele Lichtsteine sind noch im Korb?",
+   "szene": "",
+   "frage": "neunzehn minus sieben. Wie viel ist das?",
    "hinweis": "Fang bei neunzehn an. Geh sieben zurück.",
    "weg": "neunzehn minus sieben sind zwölf.",
    "weitere_antworten": [
@@ -88,23 +85,22 @@
     13,
     26
    ],
-   "bild": "./bilder/s1f1-2-stolpern.webp",
-   "ergebnis": "Noch 12 Lichtsteine im Korb.",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "neunzehn minus sieben sind zwölf.",
    "darstellung": "steine-weg",
    "feld": [
     0.03,
     0.05,
     0.62,
     0.32
-   ],
-   "karte": "unten rechts"
+   ]
   },
   {
    "a": 13,
    "b": 6,
    "op": "+",
-   "szene": "Im Korb sind 13 Lichtsteine. Fino findet 6 dazu.",
-   "frage": "Wie viele Lichtsteine sind jetzt im Korb?",
+   "szene": "",
+   "frage": "dreizehn plus sechs. Wie viel ist das?",
    "hinweis": "Fang bei dreizehn an. Zähl sechs weiter.",
    "weg": "dreizehn plus sechs sind neunzehn.",
    "weitere_antworten": [
@@ -112,23 +108,22 @@
     20,
     7
    ],
-   "bild": "./bilder/s1f1-1-strand.webp",
-   "ergebnis": "Jetzt sind 19 Lichtsteine im Korb.",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "dreizehn plus sechs sind neunzehn.",
    "darstellung": "steine-dazu",
    "feld": [
     0.03,
     0.05,
     0.62,
     0.32
-   ],
-   "karte": "unten rechts"
+   ]
   },
   {
    "a": 16,
    "b": 9,
    "op": "−",
-   "szene": "Im Korb sind 16 Lichtsteine. 9 rollen heraus.",
-   "frage": "Wie viele Lichtsteine sind noch im Korb?",
+   "szene": "",
+   "frage": "sechzehn minus neun. Wie viel ist das?",
    "hinweis": "Fang bei sechzehn an. Geh neun zurück.",
    "weg": "sechzehn minus neun sind sieben.",
    "weitere_antworten": [
@@ -136,23 +131,22 @@
     8,
     25
    ],
-   "bild": "./bilder/s1f1-2-stolpern.webp",
-   "ergebnis": "Noch 7 Lichtsteine im Korb.",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "sechzehn minus neun sind sieben.",
    "darstellung": "steine-weg",
    "feld": [
     0.03,
     0.05,
     0.62,
     0.32
-   ],
-   "karte": "unten rechts"
+   ]
   },
   {
    "a": 8,
    "b": 7,
    "op": "+",
-   "szene": "Im Korb sind 8 Lichtsteine. Fino findet 7 dazu.",
-   "frage": "Wie viele Lichtsteine sind jetzt im Korb?",
+   "szene": "",
+   "frage": "acht plus sieben. Wie viel ist das?",
    "hinweis": "Fang bei acht an. Zähl sieben weiter.",
    "weg": "acht plus sieben sind fünfzehn.",
    "weitere_antworten": [
@@ -160,23 +154,22 @@
     16,
     1
    ],
-   "bild": "./bilder/s1f1-1-strand.webp",
-   "ergebnis": "Jetzt sind 15 Lichtsteine im Korb.",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "acht plus sieben sind fünfzehn.",
    "darstellung": "steine-dazu",
    "feld": [
     0.03,
     0.05,
     0.62,
     0.32
-   ],
-   "karte": "unten rechts"
+   ]
   },
   {
    "a": 20,
    "b": 8,
    "op": "−",
-   "szene": "Im Korb sind 20 Lichtsteine. 8 rollen heraus.",
-   "frage": "Wie viele Lichtsteine sind noch im Korb?",
+   "szene": "",
+   "frage": "zwanzig minus acht. Wie viel ist das?",
    "hinweis": "Fang bei zwanzig an. Geh acht zurück.",
    "weg": "zwanzig minus acht sind zwölf.",
    "weitere_antworten": [
@@ -184,23 +177,22 @@
     13,
     28
    ],
-   "bild": "./bilder/s1f1-2-stolpern.webp",
-   "ergebnis": "Noch 12 Lichtsteine im Korb.",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "zwanzig minus acht sind zwölf.",
    "darstellung": "steine-weg",
    "feld": [
     0.03,
     0.05,
     0.62,
     0.32
-   ],
-   "karte": "unten rechts"
+   ]
   },
   {
    "a": 11,
    "b": 9,
    "op": "+",
-   "szene": "Im Korb sind 11 Lichtsteine. Fino findet 9 dazu.",
-   "frage": "Wie viele Lichtsteine sind jetzt im Korb?",
+   "szene": "",
+   "frage": "elf plus neun. Wie viel ist das?",
    "hinweis": "Fang bei elf an. Zähl neun weiter.",
    "weg": "elf plus neun sind zwanzig.",
    "weitere_antworten": [
@@ -208,23 +200,22 @@
     21,
     2
    ],
-   "bild": "./bilder/s1f1-1-strand.webp",
-   "ergebnis": "Jetzt sind 20 Lichtsteine im Korb.",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "elf plus neun sind zwanzig.",
    "darstellung": "steine-dazu",
    "feld": [
     0.03,
     0.05,
     0.62,
     0.32
-   ],
-   "karte": "unten rechts"
+   ]
   },
   {
    "a": 18,
    "b": 12,
    "op": "−",
-   "szene": "Im Korb sind 18 Lichtsteine. 12 rollen heraus.",
-   "frage": "Wie viele Lichtsteine sind noch im Korb?",
+   "szene": "",
+   "frage": "achtzehn minus zwölf. Wie viel ist das?",
    "hinweis": "Fang bei achtzehn an. Geh zwölf zurück.",
    "weg": "achtzehn minus zwölf sind sechs.",
    "weitere_antworten": [
@@ -232,16 +223,15 @@
     7,
     30
    ],
-   "bild": "./bilder/s1f1-2-stolpern.webp",
-   "ergebnis": "Noch 6 Lichtsteine im Korb.",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "achtzehn minus zwölf sind sechs.",
    "darstellung": "steine-weg",
    "feld": [
     0.03,
     0.05,
     0.62,
     0.32
-   ],
-   "karte": "unten rechts"
+   ]
   }
  ]
 }

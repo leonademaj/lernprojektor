@@ -7,8 +7,8 @@
    "a": 18,
    "b": 6,
    "op": "+",
-   "szene": "Das Seil ist 18 Meter lang. Fino knotet 6 Meter an.",
-   "frage": "Wie lang ist das Seil jetzt?",
+   "szene": "",
+   "frage": "achtzehn plus sechs. Wie viel ist das?",
    "hinweis": "Fang bei achtzehn an. Zähl sechs weiter.",
    "weg": "achtzehn plus sechs sind vierundzwanzig.",
    "weitere_antworten": [
@@ -16,24 +16,22 @@
     25,
     12
    ],
-   "bild": "./bilder/s1f2-3-knoten.webp",
-   "ergebnis": "Das Seil ist 24 Meter lang.",
-   "darstellung": "seil-dazu",
-   "einheit": "m",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "achtzehn plus sechs sind vierundzwanzig.",
+   "darstellung": "steine-dazu",
    "feld": [
     0.03,
-    0.04,
+    0.05,
     0.62,
-    0.22
-   ],
-   "karte": "unten rechts"
+    0.32
+   ]
   },
   {
    "a": 25,
    "b": 8,
    "op": "−",
-   "szene": "Das Seil ist 25 Meter lang. Mika schneidet 8 Meter ab.",
-   "frage": "Wie lang ist das Seil noch?",
+   "szene": "",
+   "frage": "fünfundzwanzig minus acht. Wie viel ist das?",
    "hinweis": "Fang bei fünfundzwanzig an. Geh acht zurück.",
    "weg": "fünfundzwanzig minus acht sind siebzehn.",
    "weitere_antworten": [
@@ -41,24 +39,22 @@
     18,
     33
    ],
-   "bild": "./bilder/s1f2-2-schere.webp",
-   "ergebnis": "Das Seil ist noch 17 Meter lang.",
-   "darstellung": "seil-weg",
-   "einheit": "m",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "fünfundzwanzig minus acht sind siebzehn.",
+   "darstellung": "steine-weg",
    "feld": [
-    0.3,
-    0.04,
-    0.38,
-    0.24
-   ],
-   "karte": "unten rechts"
+    0.03,
+    0.05,
+    0.62,
+    0.32
+   ]
   },
   {
    "a": 9,
    "b": 8,
    "op": "+",
-   "szene": "Die Truhe hängt bei 9 Metern. Mika zieht sie 8 Meter höher.",
-   "frage": "Wie hoch hängt die Truhe jetzt?",
+   "szene": "",
+   "frage": "neun plus acht. Wie viel ist das?",
    "hinweis": "Fang bei neun an. Zähl acht weiter.",
    "weg": "neun plus acht sind siebzehn.",
    "weitere_antworten": [
@@ -66,49 +62,45 @@
     18,
     1
    ],
-   "bild": "./bilder/s1f2-4-ziehen.webp",
-   "ergebnis": "Die Truhe hängt bei 17 Metern.",
-   "darstellung": "meter-dazu",
-   "einheit": "m",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "neun plus acht sind siebzehn.",
+   "darstellung": "steine-dazu",
    "feld": [
-    0.4,
+    0.03,
     0.05,
-    0.08,
-    0.8
-   ],
-   "karte": "unten links"
+    0.62,
+    0.32
+   ]
   },
   {
    "a": 20,
    "b": 13,
    "op": "−",
-   "szene": "Die Truhe soll auf 20 Meter. Sie hängt erst bei 13 Metern.",
-   "frage": "Wie viele Meter fehlen noch?",
-   "hinweis": "Zähl von dreizehn bis zwanzig weiter.",
-   "weg": "dreizehn plus sieben sind zwanzig. Es fehlen sieben Meter.",
+   "szene": "",
+   "frage": "zwanzig minus dreizehn. Wie viel ist das?",
+   "hinweis": "Fang bei zwanzig an. Geh dreizehn zurück.",
+   "weg": "zwanzig minus dreizehn sind sieben.",
    "weitere_antworten": [
     6,
     8,
     33
    ],
-   "bild": "./bilder/s1f2-5-fenster.webp",
-   "ergebnis": "Es fehlen noch 7 Meter.",
-   "darstellung": "meter-ergaenzen",
-   "einheit": "m",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "zwanzig minus dreizehn sind sieben.",
+   "darstellung": "steine-weg",
    "feld": [
-    0.4,
+    0.03,
     0.05,
-    0.07,
-    0.78
-   ],
-   "karte": "unten links"
+    0.62,
+    0.32
+   ]
   },
   {
    "a": 25,
    "b": 4,
    "op": "+",
-   "szene": "Im Korb sind 25 Lichtsteine. Fino findet 4 dazu.",
-   "frage": "Wie viele Lichtsteine sind jetzt im Korb?",
+   "szene": "",
+   "frage": "fünfundzwanzig plus vier. Wie viel ist das?",
    "hinweis": "Fang bei fünfundzwanzig an. Zähl vier weiter.",
    "weg": "fünfundzwanzig plus vier sind neunundzwanzig.",
    "weitere_antworten": [
@@ -116,47 +108,45 @@
     30,
     21
    ],
-   "bild": "./bilder/s1f2-1-sand.webp",
-   "ergebnis": "Jetzt sind 29 Lichtsteine im Korb.",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "fünfundzwanzig plus vier sind neunundzwanzig.",
    "darstellung": "steine-dazu",
    "feld": [
     0.03,
     0.05,
-    0.48,
-    0.28
-   ],
-   "karte": "unten rechts"
+    0.62,
+    0.32
+   ]
   },
   {
    "a": 30,
    "b": 22,
    "op": "−",
-   "szene": "Der Turm hat 30 Stufen. 22 Stufen sind schon geschafft.",
-   "frage": "Wie viele Stufen fehlen noch?",
-   "hinweis": "Zähl von zweiundzwanzig bis dreißig weiter.",
-   "weg": "zweiundzwanzig plus acht sind dreißig. Es fehlen acht Stufen.",
+   "szene": "",
+   "frage": "dreißig minus zweiundzwanzig. Wie viel ist das?",
+   "hinweis": "Fang bei dreißig an. Geh zweiundzwanzig zurück.",
+   "weg": "dreißig minus zweiundzwanzig sind acht.",
    "weitere_antworten": [
     7,
     9,
     52
    ],
-   "bild": "./bilder/s1f2-6-treppe.webp",
-   "ergebnis": "Es fehlen noch 8 Stufen.",
-   "darstellung": "stufen-ergaenzen",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "dreißig minus zweiundzwanzig sind acht.",
+   "darstellung": "steine-weg",
    "feld": [
+    0.03,
+    0.05,
     0.62,
-    0.06,
-    0.35,
-    0.18
-   ],
-   "karte": "unten rechts"
+    0.32
+   ]
   },
   {
    "a": 15,
    "b": 9,
    "op": "+",
-   "szene": "Das Seil ist 15 Meter lang. Fino knotet 9 Meter an.",
-   "frage": "Wie lang ist das Seil jetzt?",
+   "szene": "",
+   "frage": "fünfzehn plus neun. Wie viel ist das?",
    "hinweis": "Fang bei fünfzehn an. Zähl neun weiter.",
    "weg": "fünfzehn plus neun sind vierundzwanzig.",
    "weitere_antworten": [
@@ -164,49 +154,45 @@
     25,
     6
    ],
-   "bild": "./bilder/s1f2-3-knoten.webp",
-   "ergebnis": "Das Seil ist 24 Meter lang.",
-   "darstellung": "seil-dazu",
-   "einheit": "m",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "fünfzehn plus neun sind vierundzwanzig.",
+   "darstellung": "steine-dazu",
    "feld": [
     0.03,
-    0.04,
+    0.05,
     0.62,
-    0.22
-   ],
-   "karte": "unten rechts"
+    0.32
+   ]
   },
   {
    "a": 25,
    "b": 17,
    "op": "−",
-   "szene": "Die Truhe soll auf 25 Meter. Sie hängt erst bei 17 Metern.",
-   "frage": "Wie viele Meter fehlen noch?",
-   "hinweis": "Zähl von siebzehn bis fünfundzwanzig weiter.",
-   "weg": "siebzehn plus acht sind fünfundzwanzig. Es fehlen acht Meter.",
+   "szene": "",
+   "frage": "fünfundzwanzig minus siebzehn. Wie viel ist das?",
+   "hinweis": "Fang bei fünfundzwanzig an. Geh siebzehn zurück.",
+   "weg": "fünfundzwanzig minus siebzehn sind acht.",
    "weitere_antworten": [
     7,
     9,
     42
    ],
-   "bild": "./bilder/s1f2-5-fenster.webp",
-   "ergebnis": "Es fehlen noch 8 Meter.",
-   "darstellung": "meter-ergaenzen",
-   "einheit": "m",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "fünfundzwanzig minus siebzehn sind acht.",
+   "darstellung": "steine-weg",
    "feld": [
-    0.4,
+    0.03,
     0.05,
-    0.07,
-    0.78
-   ],
-   "karte": "unten links"
+    0.62,
+    0.32
+   ]
   },
   {
    "a": 28,
    "b": 9,
    "op": "−",
-   "szene": "Das Seil ist 28 Meter lang. Mika schneidet 9 Meter ab.",
-   "frage": "Wie lang ist das Seil noch?",
+   "szene": "",
+   "frage": "achtundzwanzig minus neun. Wie viel ist das?",
    "hinweis": "Fang bei achtundzwanzig an. Geh neun zurück.",
    "weg": "achtundzwanzig minus neun sind neunzehn.",
    "weitere_antworten": [
@@ -214,24 +200,22 @@
     20,
     37
    ],
-   "bild": "./bilder/s1f2-2-schere.webp",
-   "ergebnis": "Das Seil ist noch 19 Meter lang.",
-   "darstellung": "seil-weg",
-   "einheit": "m",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "achtundzwanzig minus neun sind neunzehn.",
+   "darstellung": "steine-weg",
    "feld": [
-    0.3,
-    0.04,
-    0.38,
-    0.24
-   ],
-   "karte": "unten rechts"
+    0.03,
+    0.05,
+    0.62,
+    0.32
+   ]
   },
   {
    "a": 19,
    "b": 8,
    "op": "+",
-   "szene": "Im Korb sind 19 Lichtsteine. Fino findet 8 dazu.",
-   "frage": "Wie viele Lichtsteine sind jetzt im Korb?",
+   "szene": "",
+   "frage": "neunzehn plus acht. Wie viel ist das?",
    "hinweis": "Fang bei neunzehn an. Zähl acht weiter.",
    "weg": "neunzehn plus acht sind siebenundzwanzig.",
    "weitere_antworten": [
@@ -239,16 +223,15 @@
     28,
     11
    ],
-   "bild": "./bilder/s1f2-1-sand.webp",
-   "ergebnis": "Jetzt sind 27 Lichtsteine im Korb.",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "neunzehn plus acht sind siebenundzwanzig.",
    "darstellung": "steine-dazu",
    "feld": [
     0.03,
     0.05,
-    0.48,
-    0.28
-   ],
-   "karte": "unten rechts"
+    0.62,
+    0.32
+   ]
   }
  ]
 }

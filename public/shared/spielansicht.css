@@ -649,3 +649,11 @@ html[data-eingabe="mikro"][data-untertitel="aus"] body.spielansicht:not(.fino) #
 @keyframes jubel-ring { 0% { transform: scale(.3); opacity: .9; } 100% { transform: scale(4.5); opacity: 0; } }
 @keyframes jubel-funke { 0% { transform: translate(0, 0) scale(.3); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.3) rotate(200deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .jubel .ring, .jubel u { display: none; } .jubel .grossstern { animation: none; opacity: .9; } }
+
+/* Sonderrunde: nur Aufgabe, ruhiger Hintergrund, Fino und Mika als Köpfe */
+.sonder-figuren { position: fixed; left: 4vmin; top: 39vh; z-index: 6; display: flex; gap: 1.5vmin; pointer-events: none; }
+.sonder-figuren img { width: clamp(60px, 16vmin, 150px); height: auto; border-radius: 50%; border: .8vmin solid #fff; box-shadow: 0 .6vmin 1.6vmin #0006; animation: sonder-hupf 2.4s ease-in-out infinite; }
+.sonder-figuren img:nth-child(2) { animation-delay: .5s; }
+@keyframes sonder-hupf { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6vmin); } }
+body.sonderrunde #scene { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .sonder-figuren img { animation: none; } }

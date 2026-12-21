@@ -70,78 +70,65 @@ lob1;mika;lob;Prima gerechnet!
 lob2;mika;lob;Das stimmt genau!
 lob3;mika;lob;Toll, Fino!
 ende_titel;erzaehler;ende;Oben angekommen!
-sa1_szene;erzaehler;szene;Das Seil ist achtzehn Meter lang. Fino knotet sechs Meter an.
+sa1_frage;fino;frage;achtzehn plus sechs. Wie viel ist das?
 sa1_tipp;fino;tipp;Fang bei achtzehn an. Zähl sechs weiter.
 sa1_tipp_lang;fino;tipp;Probier’s mal so: Fang bei achtzehn an. Zähl sechs weiter.
 sa1_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei achtzehn an. Zähl sechs weiter.
 sa1_weg;fino;weg;achtzehn plus sechs sind vierundzwanzig.
 sa1_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. achtzehn plus sechs sind vierundzwanzig.
-sa1_ergebnis;erzaehler;ergebnis;Das Seil ist vierundzwanzig Meter lang.
-sa2_szene;erzaehler;szene;Das Seil ist fünfundzwanzig Meter lang. Mika schneidet acht Meter ab.
-sa2_frage;fino;frage;Wie lang ist das Seil noch?
+sa2_frage;fino;frage;fünfundzwanzig minus acht. Wie viel ist das?
 sa2_tipp;fino;tipp;Fang bei fünfundzwanzig an. Geh acht zurück.
 sa2_tipp_lang;fino;tipp;Probier’s mal so: Fang bei fünfundzwanzig an. Geh acht zurück.
 sa2_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei fünfundzwanzig an. Geh acht zurück.
 sa2_weg;fino;weg;fünfundzwanzig minus acht sind siebzehn.
 sa2_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. fünfundzwanzig minus acht sind siebzehn.
-sa2_ergebnis;erzaehler;ergebnis;Das Seil ist noch siebzehn Meter lang.
-sa3_szene;erzaehler;szene;Die Truhe hängt bei neun Metern. Mika zieht sie acht Meter höher.
+sa3_frage;fino;frage;neun plus acht. Wie viel ist das?
 sa3_tipp;fino;tipp;Fang bei neun an. Zähl acht weiter.
 sa3_tipp_lang;fino;tipp;Probier’s mal so: Fang bei neun an. Zähl acht weiter.
 sa3_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei neun an. Zähl acht weiter.
 sa3_weg;fino;weg;neun plus acht sind siebzehn.
 sa3_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. neun plus acht sind siebzehn.
-sa3_ergebnis;erzaehler;ergebnis;Die Truhe hängt bei siebzehn Metern.
-sa4_szene;erzaehler;szene;Die Truhe soll auf zwanzig Meter. Sie hängt erst bei dreizehn Metern.
-sa4_frage;fino;frage;Wie viele Meter fehlen noch?
-sa4_tipp;fino;tipp;Zähl von dreizehn bis zwanzig weiter.
-sa4_tipp_lang;fino;tipp;Probier’s mal so: Zähl von dreizehn bis zwanzig weiter.
-sa4_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Zähl von dreizehn bis zwanzig weiter.
-sa4_weg;fino;weg;dreizehn plus sieben sind zwanzig. Es fehlen sieben Meter.
-sa4_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. dreizehn plus sieben sind zwanzig. Es fehlen sieben Meter.
-sa4_ergebnis;erzaehler;ergebnis;Es fehlen noch sieben Meter.
-sa5_szene;erzaehler;szene;Im Korb sind fünfundzwanzig Lichtsteine. Fino findet vier dazu.
-sa5_frage;fino;frage;Wie viele Lichtsteine sind jetzt im Korb?
+sa4_frage;fino;frage;zwanzig minus dreizehn. Wie viel ist das?
+sa4_tipp;fino;tipp;Fang bei zwanzig an. Geh dreizehn zurück.
+sa4_tipp_lang;fino;tipp;Probier’s mal so: Fang bei zwanzig an. Geh dreizehn zurück.
+sa4_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei zwanzig an. Geh dreizehn zurück.
+sa4_weg;fino;weg;zwanzig minus dreizehn sind sieben.
+sa4_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. zwanzig minus dreizehn sind sieben.
+sa5_frage;fino;frage;fünfundzwanzig plus vier. Wie viel ist das?
 sa5_tipp;fino;tipp;Fang bei fünfundzwanzig an. Zähl vier weiter.
 sa5_tipp_lang;fino;tipp;Probier’s mal so: Fang bei fünfundzwanzig an. Zähl vier weiter.
 sa5_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei fünfundzwanzig an. Zähl vier weiter.
 sa5_weg;fino;weg;fünfundzwanzig plus vier sind neunundzwanzig.
 sa5_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. fünfundzwanzig plus vier sind neunundzwanzig.
-sa5_ergebnis;erzaehler;ergebnis;Jetzt sind neunundzwanzig Lichtsteine im Korb.
-sa6_szene;erzaehler;szene;Der Turm hat dreißig Stufen. zweiundzwanzig Stufen sind schon geschafft.
-sa6_frage;fino;frage;Wie viele Stufen fehlen noch?
-sa6_tipp;fino;tipp;Zähl von zweiundzwanzig bis dreißig weiter.
-sa6_tipp_lang;fino;tipp;Probier’s mal so: Zähl von zweiundzwanzig bis dreißig weiter.
-sa6_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Zähl von zweiundzwanzig bis dreißig weiter.
-sa6_weg;fino;weg;zweiundzwanzig plus acht sind dreißig. Es fehlen acht Stufen.
-sa6_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. zweiundzwanzig plus acht sind dreißig. Es fehlen acht Stufen.
-sa6_ergebnis;erzaehler;ergebnis;Es fehlen noch acht Stufen.
-sa7_szene;erzaehler;szene;Das Seil ist fünfzehn Meter lang. Fino knotet neun Meter an.
+sa6_frage;fino;frage;dreißig minus zweiundzwanzig. Wie viel ist das?
+sa6_tipp;fino;tipp;Fang bei dreißig an. Geh zweiundzwanzig zurück.
+sa6_tipp_lang;fino;tipp;Probier’s mal so: Fang bei dreißig an. Geh zweiundzwanzig zurück.
+sa6_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei dreißig an. Geh zweiundzwanzig zurück.
+sa6_weg;fino;weg;dreißig minus zweiundzwanzig sind acht.
+sa6_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. dreißig minus zweiundzwanzig sind acht.
+sa7_frage;fino;frage;fünfzehn plus neun. Wie viel ist das?
 sa7_tipp;fino;tipp;Fang bei fünfzehn an. Zähl neun weiter.
 sa7_tipp_lang;fino;tipp;Probier’s mal so: Fang bei fünfzehn an. Zähl neun weiter.
 sa7_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei fünfzehn an. Zähl neun weiter.
 sa7_weg;fino;weg;fünfzehn plus neun sind vierundzwanzig.
 sa7_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. fünfzehn plus neun sind vierundzwanzig.
-sa8_szene;erzaehler;szene;Die Truhe soll auf fünfundzwanzig Meter. Sie hängt erst bei siebzehn Metern.
-sa8_tipp;fino;tipp;Zähl von siebzehn bis fünfundzwanzig weiter.
-sa8_tipp_lang;fino;tipp;Probier’s mal so: Zähl von siebzehn bis fünfundzwanzig weiter.
-sa8_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Zähl von siebzehn bis fünfundzwanzig weiter.
-sa8_weg;fino;weg;siebzehn plus acht sind fünfundzwanzig. Es fehlen acht Meter.
-sa8_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. siebzehn plus acht sind fünfundzwanzig. Es fehlen acht Meter.
-sa8_ergebnis;erzaehler;ergebnis;Es fehlen noch acht Meter.
-sa9_szene;erzaehler;szene;Das Seil ist achtundzwanzig Meter lang. Mika schneidet neun Meter ab.
+sa8_frage;fino;frage;fünfundzwanzig minus siebzehn. Wie viel ist das?
+sa8_tipp;fino;tipp;Fang bei fünfundzwanzig an. Geh siebzehn zurück.
+sa8_tipp_lang;fino;tipp;Probier’s mal so: Fang bei fünfundzwanzig an. Geh siebzehn zurück.
+sa8_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei fünfundzwanzig an. Geh siebzehn zurück.
+sa8_weg;fino;weg;fünfundzwanzig minus siebzehn sind acht.
+sa8_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. fünfundzwanzig minus siebzehn sind acht.
+sa9_frage;fino;frage;achtundzwanzig minus neun. Wie viel ist das?
 sa9_tipp;fino;tipp;Fang bei achtundzwanzig an. Geh neun zurück.
 sa9_tipp_lang;fino;tipp;Probier’s mal so: Fang bei achtundzwanzig an. Geh neun zurück.
 sa9_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei achtundzwanzig an. Geh neun zurück.
 sa9_weg;fino;weg;achtundzwanzig minus neun sind neunzehn.
 sa9_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. achtundzwanzig minus neun sind neunzehn.
-sa9_ergebnis;erzaehler;ergebnis;Das Seil ist noch neunzehn Meter lang.
-sa10_szene;erzaehler;szene;Im Korb sind neunzehn Lichtsteine. Fino findet acht dazu.
+sa10_frage;fino;frage;neunzehn plus acht. Wie viel ist das?
 sa10_tipp;fino;tipp;Fang bei neunzehn an. Zähl acht weiter.
 sa10_tipp_lang;fino;tipp;Probier’s mal so: Fang bei neunzehn an. Zähl acht weiter.
 sa10_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei neunzehn an. Zähl acht weiter.
 sa10_weg;fino;weg;neunzehn plus acht sind siebenundzwanzig.
 sa10_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. neunzehn plus acht sind siebenundzwanzig.
-sa10_ergebnis;erzaehler;ergebnis;Jetzt sind siebenundzwanzig Lichtsteine im Korb.
 sonder_ende_titel;erzaehler;ende;Sonderrunde geschafft!
 sonder_ende;erzaehler;ende;Zehn Sonderaufgaben gelöst. Der dritte Stern gehört dir!

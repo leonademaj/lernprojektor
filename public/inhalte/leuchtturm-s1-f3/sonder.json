@@ -7,8 +7,8 @@
    "a": 30,
    "b": 10,
    "op": "−",
-   "szene": "In der Lampe sind 30 Lichtsteine. Mika nimmt 10 heraus.",
-   "frage": "Wie viele Lichtsteine bleiben in der Lampe?",
+   "szene": "",
+   "frage": "dreißig minus zehn. Wie viel ist das?",
    "hinweis": "Fang bei dreißig an. Geh zehn zurück.",
    "weg": "dreißig minus zehn sind zwanzig.",
    "weitere_antworten": [
@@ -16,23 +16,22 @@
     21,
     40
    ],
-   "bild": "./bilder/s1f3-1-lampe.webp",
-   "ergebnis": "Noch 20 Lichtsteine in der Lampe.",
-   "darstellung": "reihen-weg",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "dreißig minus zehn sind zwanzig.",
+   "darstellung": "steine-weg",
    "feld": [
+    0.03,
+    0.05,
     0.62,
-    0.06,
-    0.35,
-    0.38
-   ],
-   "karte": "unten links"
+    0.32
+   ]
   },
   {
    "a": 4,
    "b": 6,
    "op": "+",
-   "szene": "In der Lampe sind 4 Lichtsteine. Fino legt 6 dazu.",
-   "frage": "Wie viele Lichtsteine sind in der Lampe?",
+   "szene": "",
+   "frage": "vier plus sechs. Wie viel ist das?",
    "hinweis": "Fang bei vier an. Zähl sechs weiter.",
    "weg": "vier plus sechs sind zehn.",
    "weitere_antworten": [
@@ -40,23 +39,22 @@
     11,
     2
    ],
-   "bild": "./bilder/s1f3-3-schrank.webp",
-   "ergebnis": "Jetzt sind 10 Lichtsteine in der Lampe.",
-   "darstellung": "reihen-dazu",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "vier plus sechs sind zehn.",
+   "darstellung": "steine-dazu",
    "feld": [
-    0.33,
-    0.06,
-    0.28,
-    0.38
-   ],
-   "karte": "unten rechts"
+    0.03,
+    0.05,
+    0.62,
+    0.32
+   ]
   },
   {
    "a": 8,
    "b": 5,
    "op": "+",
-   "szene": "Im Hafen liegen 8 Boote. 5 Boote kommen dazu.",
-   "frage": "Wie viele Boote liegen jetzt im Hafen?",
+   "szene": "",
+   "frage": "acht plus fünf. Wie viel ist das?",
    "hinweis": "Fang bei acht an. Zähl fünf weiter.",
    "weg": "acht plus fünf sind dreizehn.",
    "weitere_antworten": [
@@ -64,23 +62,22 @@
     14,
     3
    ],
-   "bild": "./bilder/s1f3-6-hafen.webp",
-   "ergebnis": "Jetzt liegen 13 Boote im Hafen.",
-   "darstellung": "boote-dazu",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "acht plus fünf sind dreizehn.",
+   "darstellung": "steine-dazu",
    "feld": [
-    0.02,
     0.03,
-    0.33,
-    0.24
-   ],
-   "karte": "unten rechts"
+    0.05,
+    0.62,
+    0.32
+   ]
   },
   {
    "a": 25,
    "b": 10,
    "op": "−",
-   "szene": "In der Lampe sind 25 Lichtsteine. Mika nimmt 10 heraus.",
-   "frage": "Wie viele Lichtsteine bleiben in der Lampe?",
+   "szene": "",
+   "frage": "fünfundzwanzig minus zehn. Wie viel ist das?",
    "hinweis": "Fang bei fünfundzwanzig an. Geh zehn zurück.",
    "weg": "fünfundzwanzig minus zehn sind fünfzehn.",
    "weitere_antworten": [
@@ -88,23 +85,22 @@
     16,
     35
    ],
-   "bild": "./bilder/s1f3-1-lampe.webp",
-   "ergebnis": "Noch 15 Lichtsteine in der Lampe.",
-   "darstellung": "reihen-weg",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "fünfundzwanzig minus zehn sind fünfzehn.",
+   "darstellung": "steine-weg",
    "feld": [
+    0.03,
+    0.05,
     0.62,
-    0.06,
-    0.35,
-    0.38
-   ],
-   "karte": "unten links"
+    0.32
+   ]
   },
   {
    "a": 14,
    "b": 8,
    "op": "−",
-   "szene": "Im Hafen liegen 14 Boote. 8 Boote fahren hinaus.",
-   "frage": "Wie viele Boote liegen noch im Hafen?",
+   "szene": "",
+   "frage": "vierzehn minus acht. Wie viel ist das?",
    "hinweis": "Fang bei vierzehn an. Geh acht zurück.",
    "weg": "vierzehn minus acht sind sechs.",
    "weitere_antworten": [
@@ -112,23 +108,22 @@
     7,
     22
    ],
-   "bild": "./bilder/s1f3-5-boote.webp",
-   "ergebnis": "Noch 6 Boote im Hafen.",
-   "darstellung": "boote-weg",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "vierzehn minus acht sind sechs.",
+   "darstellung": "steine-weg",
    "feld": [
-    0.5,
-    0.04,
-    0.46,
-    0.22
-   ],
-   "karte": "unten rechts"
+    0.03,
+    0.05,
+    0.62,
+    0.32
+   ]
   },
   {
    "a": 20,
    "b": 5,
    "op": "+",
-   "szene": "In der Lampe sind 20 Lichtsteine. Fino legt 5 dazu.",
-   "frage": "Wie viele Lichtsteine sind in der Lampe?",
+   "szene": "",
+   "frage": "zwanzig plus fünf. Wie viel ist das?",
    "hinweis": "Fang bei zwanzig an. Zähl fünf weiter.",
    "weg": "zwanzig plus fünf sind fünfundzwanzig.",
    "weitere_antworten": [
@@ -136,23 +131,22 @@
     26,
     15
    ],
-   "bild": "./bilder/s1f3-3-schrank.webp",
-   "ergebnis": "Jetzt sind 25 Lichtsteine in der Lampe.",
-   "darstellung": "reihen-dazu",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "zwanzig plus fünf sind fünfundzwanzig.",
+   "darstellung": "steine-dazu",
    "feld": [
-    0.33,
-    0.06,
-    0.28,
-    0.38
-   ],
-   "karte": "unten rechts"
+    0.03,
+    0.05,
+    0.62,
+    0.32
+   ]
   },
   {
    "a": 7,
    "b": 6,
    "op": "+",
-   "szene": "Im Hafen liegen 7 Boote. 6 Boote kommen dazu.",
-   "frage": "Wie viele Boote liegen jetzt im Hafen?",
+   "szene": "",
+   "frage": "sieben plus sechs. Wie viel ist das?",
    "hinweis": "Fang bei sieben an. Zähl sechs weiter.",
    "weg": "sieben plus sechs sind dreizehn.",
    "weitere_antworten": [
@@ -160,23 +154,22 @@
     14,
     1
    ],
-   "bild": "./bilder/s1f3-6-hafen.webp",
-   "ergebnis": "Jetzt liegen 13 Boote im Hafen.",
-   "darstellung": "boote-dazu",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "sieben plus sechs sind dreizehn.",
+   "darstellung": "steine-dazu",
    "feld": [
-    0.02,
     0.03,
-    0.33,
-    0.24
-   ],
-   "karte": "unten rechts"
+    0.05,
+    0.62,
+    0.32
+   ]
   },
   {
    "a": 15,
    "b": 7,
    "op": "−",
-   "szene": "Im Hafen liegen 15 Boote. 7 Boote fahren hinaus.",
-   "frage": "Wie viele Boote liegen noch im Hafen?",
+   "szene": "",
+   "frage": "fünfzehn minus sieben. Wie viel ist das?",
    "hinweis": "Fang bei fünfzehn an. Geh sieben zurück.",
    "weg": "fünfzehn minus sieben sind acht.",
    "weitere_antworten": [
@@ -184,23 +177,22 @@
     9,
     22
    ],
-   "bild": "./bilder/s1f3-5-boote.webp",
-   "ergebnis": "Noch 8 Boote im Hafen.",
-   "darstellung": "boote-weg",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "fünfzehn minus sieben sind acht.",
+   "darstellung": "steine-weg",
    "feld": [
-    0.5,
-    0.04,
-    0.46,
-    0.22
-   ],
-   "karte": "unten rechts"
+    0.03,
+    0.05,
+    0.62,
+    0.32
+   ]
   },
   {
    "a": 28,
    "b": 10,
    "op": "−",
-   "szene": "In der Lampe sind 28 Lichtsteine. Mika nimmt 10 heraus.",
-   "frage": "Wie viele Lichtsteine bleiben in der Lampe?",
+   "szene": "",
+   "frage": "achtundzwanzig minus zehn. Wie viel ist das?",
    "hinweis": "Fang bei achtundzwanzig an. Geh zehn zurück.",
    "weg": "achtundzwanzig minus zehn sind achtzehn.",
    "weitere_antworten": [
@@ -208,23 +200,22 @@
     19,
     38
    ],
-   "bild": "./bilder/s1f3-1-lampe.webp",
-   "ergebnis": "Noch 18 Lichtsteine in der Lampe.",
-   "darstellung": "reihen-weg",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "achtundzwanzig minus zehn sind achtzehn.",
+   "darstellung": "steine-weg",
    "feld": [
+    0.03,
+    0.05,
     0.62,
-    0.06,
-    0.35,
-    0.38
-   ],
-   "karte": "unten links"
+    0.32
+   ]
   },
   {
    "a": 12,
    "b": 8,
    "op": "+",
-   "szene": "In der Lampe sind 12 Lichtsteine. Fino legt 8 dazu.",
-   "frage": "Wie viele Lichtsteine sind in der Lampe?",
+   "szene": "",
+   "frage": "zwölf plus acht. Wie viel ist das?",
    "hinweis": "Fang bei zwölf an. Zähl acht weiter.",
    "weg": "zwölf plus acht sind zwanzig.",
    "weitere_antworten": [
@@ -232,16 +223,15 @@
     21,
     4
    ],
-   "bild": "./bilder/s1f3-3-schrank.webp",
-   "ergebnis": "Jetzt sind 20 Lichtsteine in der Lampe.",
-   "darstellung": "reihen-dazu",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "ergebnis": "zwölf plus acht sind zwanzig.",
+   "darstellung": "steine-dazu",
    "feld": [
-    0.33,
-    0.06,
-    0.28,
-    0.38
-   ],
-   "karte": "unten rechts"
+    0.03,
+    0.05,
+    0.62,
+    0.32
+   ]
   }
  ]
 }

@@ -1174,6 +1174,13 @@ try {
     story = { ...story, ablauf: undefined, kapitel: [{ ab: 0, auftakt: story.kapitel?.[0]?.auftakt ?? "" }],
       ende_titel: sonder.ende_titel ?? "Sonderrunde geschafft!", ende: sonder.ende ?? "Der dritte Stern gehört dir!", naechste: story.naechste };
     document.title = `${document.title} · Sonderaufgaben`;
+    // Ohne Geschichte: ruhiger Nachthintergrund, dazu die Köpfe von Fino und Mika
+    document.body.classList.add("sonderrunde");
+    const figuren = document.createElement("div");
+    figuren.className = "sonder-figuren";
+    figuren.setAttribute("aria-hidden", "true");
+    figuren.innerHTML = '<img src="/mika/assets/kopf-fino.webp" alt=""><img src="/mika/assets/kopf-mika.webp" alt="">';
+    document.body.append(figuren);
   }
   if (story.ablauf?.length) {
     // Szenen vor jeder Aufgabe; was nach der letzten Aufgabe kommt, spielt am Ende.

@@ -70,76 +70,65 @@ lob1;mika;lob;Prima gerechnet!
 lob2;mika;lob;Das stimmt genau!
 lob3;mika;lob;Toll, Fino!
 ende_titel;erzaehler;ende;Das Licht ist zurück!
-sa1_szene;erzaehler;szene;In der Lampe sind dreißig Lichtsteine. Mika nimmt zehn heraus.
-sa1_frage;fino;frage;Wie viele Lichtsteine bleiben in der Lampe?
+sa1_frage;fino;frage;dreißig minus zehn. Wie viel ist das?
 sa1_tipp;fino;tipp;Fang bei dreißig an. Geh zehn zurück.
 sa1_tipp_lang;fino;tipp;Probier’s mal so: Fang bei dreißig an. Geh zehn zurück.
 sa1_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei dreißig an. Geh zehn zurück.
 sa1_weg;fino;weg;dreißig minus zehn sind zwanzig.
 sa1_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. dreißig minus zehn sind zwanzig.
-sa1_ergebnis;erzaehler;ergebnis;Noch zwanzig Lichtsteine in der Lampe.
-sa2_szene;erzaehler;szene;In der Lampe sind vier Lichtsteine. Fino legt sechs dazu.
+sa2_frage;fino;frage;vier plus sechs. Wie viel ist das?
 sa2_tipp;fino;tipp;Fang bei vier an. Zähl sechs weiter.
 sa2_tipp_lang;fino;tipp;Probier’s mal so: Fang bei vier an. Zähl sechs weiter.
 sa2_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei vier an. Zähl sechs weiter.
 sa2_weg;fino;weg;vier plus sechs sind zehn.
 sa2_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. vier plus sechs sind zehn.
-sa2_ergebnis;erzaehler;ergebnis;Jetzt sind zehn Lichtsteine in der Lampe.
-sa3_szene;erzaehler;szene;Im Hafen liegen acht Boote. fünf Boote kommen dazu.
+sa3_frage;fino;frage;acht plus fünf. Wie viel ist das?
 sa3_tipp;fino;tipp;Fang bei acht an. Zähl fünf weiter.
 sa3_tipp_lang;fino;tipp;Probier’s mal so: Fang bei acht an. Zähl fünf weiter.
 sa3_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei acht an. Zähl fünf weiter.
 sa3_weg;fino;weg;acht plus fünf sind dreizehn.
 sa3_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. acht plus fünf sind dreizehn.
-sa3_ergebnis;erzaehler;ergebnis;Jetzt liegen dreizehn Boote im Hafen.
-sa4_szene;erzaehler;szene;In der Lampe sind fünfundzwanzig Lichtsteine. Mika nimmt zehn heraus.
+sa4_frage;fino;frage;fünfundzwanzig minus zehn. Wie viel ist das?
 sa4_tipp;fino;tipp;Fang bei fünfundzwanzig an. Geh zehn zurück.
 sa4_tipp_lang;fino;tipp;Probier’s mal so: Fang bei fünfundzwanzig an. Geh zehn zurück.
 sa4_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei fünfundzwanzig an. Geh zehn zurück.
 sa4_weg;fino;weg;fünfundzwanzig minus zehn sind fünfzehn.
 sa4_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. fünfundzwanzig minus zehn sind fünfzehn.
-sa4_ergebnis;erzaehler;ergebnis;Noch fünfzehn Lichtsteine in der Lampe.
-sa5_szene;erzaehler;szene;Im Hafen liegen vierzehn Boote. acht Boote fahren hinaus.
-sa5_frage;fino;frage;Wie viele Boote liegen noch im Hafen?
+sa5_frage;fino;frage;vierzehn minus acht. Wie viel ist das?
 sa5_tipp;fino;tipp;Fang bei vierzehn an. Geh acht zurück.
 sa5_tipp_lang;fino;tipp;Probier’s mal so: Fang bei vierzehn an. Geh acht zurück.
 sa5_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei vierzehn an. Geh acht zurück.
 sa5_weg;fino;weg;vierzehn minus acht sind sechs.
 sa5_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. vierzehn minus acht sind sechs.
-sa5_ergebnis;erzaehler;ergebnis;Noch sechs Boote im Hafen.
-sa6_szene;erzaehler;szene;In der Lampe sind zwanzig Lichtsteine. Fino legt fünf dazu.
+sa6_frage;fino;frage;zwanzig plus fünf. Wie viel ist das?
 sa6_tipp;fino;tipp;Fang bei zwanzig an. Zähl fünf weiter.
 sa6_tipp_lang;fino;tipp;Probier’s mal so: Fang bei zwanzig an. Zähl fünf weiter.
 sa6_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei zwanzig an. Zähl fünf weiter.
 sa6_weg;fino;weg;zwanzig plus fünf sind fünfundzwanzig.
 sa6_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. zwanzig plus fünf sind fünfundzwanzig.
-sa6_ergebnis;erzaehler;ergebnis;Jetzt sind fünfundzwanzig Lichtsteine in der Lampe.
-sa7_szene;erzaehler;szene;Im Hafen liegen sieben Boote. sechs Boote kommen dazu.
+sa7_frage;fino;frage;sieben plus sechs. Wie viel ist das?
 sa7_tipp;fino;tipp;Fang bei sieben an. Zähl sechs weiter.
 sa7_tipp_lang;fino;tipp;Probier’s mal so: Fang bei sieben an. Zähl sechs weiter.
 sa7_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei sieben an. Zähl sechs weiter.
 sa7_weg;fino;weg;sieben plus sechs sind dreizehn.
 sa7_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. sieben plus sechs sind dreizehn.
-sa8_szene;erzaehler;szene;Im Hafen liegen fünfzehn Boote. sieben Boote fahren hinaus.
+sa8_frage;fino;frage;fünfzehn minus sieben. Wie viel ist das?
 sa8_tipp;fino;tipp;Fang bei fünfzehn an. Geh sieben zurück.
 sa8_tipp_lang;fino;tipp;Probier’s mal so: Fang bei fünfzehn an. Geh sieben zurück.
 sa8_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei fünfzehn an. Geh sieben zurück.
 sa8_weg;fino;weg;fünfzehn minus sieben sind acht.
 sa8_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. fünfzehn minus sieben sind acht.
-sa8_ergebnis;erzaehler;ergebnis;Noch acht Boote im Hafen.
-sa9_szene;erzaehler;szene;In der Lampe sind achtundzwanzig Lichtsteine. Mika nimmt zehn heraus.
+sa9_frage;fino;frage;achtundzwanzig minus zehn. Wie viel ist das?
 sa9_tipp;fino;tipp;Fang bei achtundzwanzig an. Geh zehn zurück.
 sa9_tipp_lang;fino;tipp;Probier’s mal so: Fang bei achtundzwanzig an. Geh zehn zurück.
 sa9_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei achtundzwanzig an. Geh zehn zurück.
 sa9_weg;fino;weg;achtundzwanzig minus zehn sind achtzehn.
 sa9_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. achtundzwanzig minus zehn sind achtzehn.
-sa9_ergebnis;erzaehler;ergebnis;Noch achtzehn Lichtsteine in der Lampe.
-sa10_szene;erzaehler;szene;In der Lampe sind zwölf Lichtsteine. Fino legt acht dazu.
+sa10_frage;fino;frage;zwölf plus acht. Wie viel ist das?
 sa10_tipp;fino;tipp;Fang bei zwölf an. Zähl acht weiter.
 sa10_tipp_lang;fino;tipp;Probier’s mal so: Fang bei zwölf an. Zähl acht weiter.
 sa10_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei zwölf an. Zähl acht weiter.
 sa10_weg;fino;weg;zwölf plus acht sind zwanzig.
 sa10_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. zwölf plus acht sind zwanzig.
-sa10_ergebnis;erzaehler;ergebnis;Jetzt sind zwanzig Lichtsteine in der Lampe.
 sonder_ende_titel;erzaehler;ende;Sonderrunde geschafft!
 sonder_ende;erzaehler;ende;Zehn Sonderaufgaben gelöst. Der dritte Stern gehört dir!
