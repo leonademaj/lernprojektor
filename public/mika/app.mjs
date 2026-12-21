@@ -404,8 +404,6 @@ function zeigeAnzeige(task, geloest = false) {
   feld.style.cssText = `left:${x * 100}%;top:${y * 100}%;width:${breite * 100}%;height:${hoehe * 100}%`;
   const text = String(task.anzeige);
   const woerter = text.includes("·") ? text.split("·").map((t) => t.trim()) : null;
-  const laenge = woerter ? Math.max(...woerter.map((w) => w.length)) * Math.max(1, Math.min(woerter.length, 4)) / 1.6 : text.length;
-  feld.style.fontSize = `${Math.max(2.4, Math.min(9, 150 / Math.max(laenge, 6) * (breite * 100) / 30 + 1.2))}cqw`;
   const fuelle = (t) => {
     const teile = t.split(/(_+)/);
     return teile.map((teil) => {
@@ -425,6 +423,8 @@ function zeigeAnzeige(task, geloest = false) {
       li.append(...fuelle(w));
       liste.append(li);
     }
+    // Breite Felder mit vielen Wörtern: zwei Spalten, damit die Schrift größer bleibt.
+    if (woerter.length >= 4 && breite / hoehe > 1.1) liste.classList.add("zweispaltig");
     feld.append(liste);
   } else {
     const p = document.createElement("p");
@@ -434,6 +434,36 @@ function zeigeAnzeige(task, geloest = false) {
   feld.setAttribute("role", "img");
   feld.setAttribute("aria-label", text.replaceAll("_", "Lücke"));
   ebene.append(feld);
+  const passe = () => passeSchrift(feld, ebene);
+  passe();
+  requestAnimationFrame(passe);
+  anzeigeBeobachter?.disconnect();
+  if (window.ResizeObserver) {
+    anzeigeBeobachter = new ResizeObserver(passe);
+    anzeigeBeobachter.observe(ebene);
+  }
+}
+
+let anzeigeBeobachter = null;
+
+/** Größte Schrift, bei der der Text noch ganz in sein Feld passt (höchstens 13 % der Bildhöhe, damit einzelne Wörter nicht überladen wirken). */
+function passeSchrift(feld, ebene) {
+  const inhalt = feld.firstElementChild;
+  const stil = getComputedStyle(feld);
+  const breiteMax = feld.clientWidth - parseFloat(stil.paddingLeft) - parseFloat(stil.paddingRight);
+  const hoeheMax = feld.clientHeight - parseFloat(stil.paddingTop) - parseFloat(stil.paddingBottom);
+  if (!inhalt || breiteMax <= 0 || hoeheMax <= 0) return;
+  let klein = 8, gross = Math.min(hoeheMax, ebene.clientHeight * 0.13);
+  const passt = (px) => {
+    feld.style.fontSize = `${px}px`;
+    return inhalt.scrollWidth <= breiteMax + 1 && inhalt.offsetHeight <= hoeheMax + 1;
+  };
+  if (passt(gross)) return;
+  for (let i = 0; i < 12; i++) {
+    const mitte = (klein + gross) / 2;
+    if (passt(mitte)) klein = mitte; else gross = mitte;
+  }
+  feld.style.fontSize = `${klein}px`;
 }
 
 function zeigeTeller(bild, teller, werte, { ergebnis = false, schritt = "" } = {}) {
@@ -489,6 +519,7 @@ function showQuestion() {
     button.hidden = index >= werte.length;
     delete button.dataset.woerter;
     button.classList.remove("wortkarte");
+    button.querySelector("strong").style.fontSize = "";
   });
   werte.forEach((value, index) => {
     const button = choiceButtons[index];
@@ -499,6 +530,9 @@ function showQuestion() {
     if (istAuswahl(task)) {
       button.dataset.woerter = JSON.stringify(sprechformen(task.optionen[index]));
       button.classList.add("wortkarte");
+      // Lange Wörter bekommen eine kleinere Schrift, damit sie ganz auf die Karte passen.
+      const laenge = Math.max(...text.split(" ").map((w) => w.length));
+      if (laenge > 5) button.querySelector("strong").style.fontSize = `${Math.max(1.5, 17 / laenge).toFixed(2)}vmin`;
     }
     button.disabled = false;
   });
