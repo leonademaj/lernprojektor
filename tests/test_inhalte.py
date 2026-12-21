@@ -171,3 +171,16 @@ class FolgeEinspielen(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Massbild(unittest.TestCase):
+    def test_zerlegung_in_muenzen_und_scheine(self):
+        import shutil, subprocess
+        if not shutil.which("node"):
+            self.skipTest("Node fehlt")
+        code = ("import {zerlege} from './public/mika/massbild.mjs';"
+                "const f=(b,e)=>zerlege(b,e).map(s=>s.wert).join('+');"
+                "console.log([f(30,'Euro'),f(9,'Euro'),f(75,'Cent'),f(100,'Cent'),f(16,'Euro')].join(' '))")
+        ergebnis = subprocess.run(["node", "--input-type=module", "-e", code], cwd=Path(__file__).resolve().parent.parent,
+                                  capture_output=True, text=True)
+        self.assertEqual(ergebnis.stdout.strip(), "20+10 5+2+2 50+20+5 1 10+5+1")

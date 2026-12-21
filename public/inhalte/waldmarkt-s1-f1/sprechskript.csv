@@ -2,10 +2,11 @@ id;sprecher;rolle;text
 szene1_1;erzaehler;erzaehlung;Es ist Herbst im Wald. Bunte Blätter fallen von den Bäumen.
 szene1_2;fino;erzaehlung;Heute besuche ich meine Freundin Hanna. Sie wohnt in der großen Eiche.
 szene2_1;erzaehler;erzaehlung;Hanna, das Eichhörnchen, sitzt vor ihrer Baumhöhle. Neben ihr steht eine große Dose.
-szene2_2;hanna;erzaehlung;Fino! Morgen ist der große Waldmarkt. Und übermorgen hat Oma Eichhorn Geburtstag!
-szene2_3;fino;erzaehlung;Und was ist in der Dose?
-szene2_4;hanna;erzaehlung;Mein ganzes gespartes Geld! Aber ich weiß nicht, wie viel es ist.
-szene3_1;erzaehler;erzaehlung;Hanna schüttet die Dose auf den Tisch. Münzen und Scheine purzeln heraus.
+szene2_2;erzaehler;erzaehlung;Es klimpert geheimnisvoll in der Dose.
+szene2_3;hanna;erzaehlung;Fino! Morgen ist der große Waldmarkt. Und übermorgen hat Oma Eichhorn Geburtstag!
+szene2_4;fino;erzaehlung;Und was ist in der Dose?
+szene2_5;hanna;erzaehlung;Mein ganzes gespartes Geld! Aber ich weiß nicht, wie viel es ist.
+szene3_1;erzaehler;erzaehlung;Hanna schüttet die Dose auf den Tisch. Klirr! Klimper! Münzen und Scheine purzeln heraus. Eine Münze rollt davon, und Fino fängt sie gerade noch auf.
 szene3_2;fino;erzaehlung;Wir sortieren alles und zählen. Aufgepasst: Eine Münze ist nicht immer ein Euro!
 szene3_3;hanna;erzaehlung;Hilfst du uns beim Zählen?
 szene4_1;erzaehler;erzaehlung;Jetzt liegen nur noch kleine Münzen auf dem Tisch.
@@ -18,7 +19,7 @@ szene6_1;erzaehler;erzaehlung;Hanna steckt die dreißig Euro in ihren Geldbeutel
 szene6_2;hanna;erzaehlung;Davon kaufe ich Vorräte für den Winter. Und ein Geschenk für Oma!
 szene6_3;fino;erzaehlung;Und die achtzig Cent?
 szene6_4;hanna;erzaehlung;Die sind für etwas Süßes auf dem Markt!
-szene7_1;erzaehler;erzaehlung;Am Abend schläft Hanna mit dem Geldbeutel unter dem Kopfkissen ein. Morgen ist Markttag.
+szene7_1;erzaehler;erzaehlung;Am Abend schläft Hanna mit dem Geldbeutel unter dem Kopfkissen ein. Draußen raschelt der Wind. Morgen ist Markttag!
 szene7_2;erzaehler;erzaehlung;Was Fino und Hanna auf dem Waldmarkt erleben, erfahrt ihr in der nächsten Folge.
 start;erzaehler;start;Es ist Herbst im Wald. Fino besucht seine Freundin Hanna, das Eichhörnchen. Sie hat ihr ganzes Erspartes in einer Dose.
 a1_szene;erzaehler;szene;Fino legt eine Zwei-Euro-Münze und drei Ein-Euro-Münzen auf einen Haufen.

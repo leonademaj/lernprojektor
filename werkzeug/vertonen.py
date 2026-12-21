@@ -40,6 +40,7 @@ FESTE_SAETZE = [
     "Schauen wir uns den Rechenweg gemeinsam an.",
     "Schauen wir uns das gemeinsam an.",
 ]
+SATZPAUSE = 0.7   # Sekunden Stille zwischen zwei Sätzen
 STANDARD_SPRECHER = "erzaehlerin"
 
 
@@ -192,7 +193,9 @@ class Stimmen:
             karte = getattr(getattr(stimme, "config", None), "speaker_id_map", None) or {}
             sprecher_id = karte.get(k["sprecher"], 0)
         # length_scale > 1 = langsamer. Tempo 1.1 heißt: 10 % schneller.
-        config = self.piper.SynthesisConfig(length_scale=1.0 / tempo, speaker_id=sprecher_id)
+        # Für Kinder: deutliche Pausen zwischen den Sätzen, etwas ruhigere Betonung (weniger Rauschen in der Stimme).
+        config = self.piper.SynthesisConfig(length_scale=1.0 / tempo, speaker_id=sprecher_id, noise_scale=0.55, noise_w_scale=0.7,
+                                            sentence_silence=SATZPAUSE)
         with wave.open(str(ziel_wav), "wb") as wav:
             stimme.synthesize_wav(text, wav, syn_config=config)
         return float(k.get("tonhoehe", 0))
@@ -201,7 +204,7 @@ class Stimmen:
 def zu_mp3(wav, mp3, tonhoehe=0.0):
     if not shutil.which("ffmpeg"):
         return None
-    filt = "loudnorm=I=-16:TP=-1.5"
+    filt = "loudnorm=I=-16:TP=-1.5,apad=pad_dur=0.35"
     if tonhoehe:
         with wave.open(str(wav)) as w:
             rate = w.getframerate()

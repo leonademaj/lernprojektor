@@ -48,7 +48,7 @@
    "zeilen": [
     {
      "sprecher": "erzaehler",
-     "text": "Am Morgen stapfen Pip und Lotti durch den Schnee. Der Wind pfeift."
+     "text": "Am Morgen stapfen Pip und Lotti durch den Schnee. Der Wind pfeift laut. Der Schnee knirscht bei jedem Schritt. Da bleibt Pip plötzlich stehen."
     },
     {
      "sprecher": "pip",
@@ -65,6 +65,10 @@
    "typ": "szene",
    "bild": "./bilder/d1f2-1-eisbloecke.webp",
    "zeilen": [
+    {
+     "sprecher": "erzaehler",
+     "text": "Die Eisblöcke stehen da wie eine Mauer. Etwas schimmert in ihrem Inneren. Was ist darin versteckt?"
+    },
     {
      "sprecher": "lotti",
      "text": "Ich glaube, die Blöcke gehen nur auf, wenn wir die richtigen Wörter finden."
@@ -94,7 +98,7 @@
    "zeilen": [
     {
      "sprecher": "erzaehler",
-     "text": "Hinter den Eisblöcken sitzt Opa Walross an seinem Fischloch."
+     "text": "Da hört man ein tiefes Brummen. Hinter den Eisblöcken sitzt Opa Walross an seinem Fischloch."
     },
     {
      "sprecher": "pip",
@@ -125,7 +129,7 @@
    "zeilen": [
     {
      "sprecher": "erzaehler",
-     "text": "Am Abend erreichen Pip und Lotti die große Eisscholle. Darauf steht ein Iglu mit einer verschlossenen Tür."
+     "text": "Am Abend erreichen Pip und Lotti die große Eisscholle. Der Wind wird still. Vor ihnen glänzt ein Iglu aus Eis. Die Tür ist verschlossen!"
     },
     {
      "sprecher": "pip",

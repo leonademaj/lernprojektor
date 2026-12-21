@@ -1,3 +1,4 @@
+import { istMassaufgabe, baueGeld, baueMassband } from "./massbild.mjs";
 import { connectAnswerVoice } from "/shared/sprachantwort.mjs";
 import { paintMika, paintMikaFinal } from "./lichtsteine.mjs";
 import { narrationText, registerActionKey } from "./sprache.mjs";
@@ -429,6 +430,7 @@ function zeigeAnzeige(task, geloest = false) {
   } else {
     const p = document.createElement("p");
     p.append(...fuelle(text));
+    if (!text.trim().includes(" ")) p.style.whiteSpace = "nowrap";   // einzelnes Wort mit Lücke bleibt in einer Zeile
     feld.append(p);
   }
   feld.setAttribute("role", "img");
@@ -445,6 +447,15 @@ function zeigeAnzeige(task, geloest = false) {
 }
 
 let anzeigeBeobachter = null;
+
+function zeigeMass(task, geloest) {
+  const ebene = tellerEbene(gameFallbackImg, "mass-ebene");
+  ebene.replaceChildren();
+  ebene.hidden = !task;
+  if (!task) return;
+  const ergebnis = solutionFor(task);
+  ebene.append(["m", "cm"].includes(task.einheit) ? baueMassband(task, geloest, ergebnis) : baueGeld(task, geloest, ergebnis));
+}
 
 /** Größte Schrift, bei der der Text noch ganz in sein Feld passt (höchstens 13 % der Bildhöhe, damit einzelne Wörter nicht überladen wirken). */
 function passeSchrift(feld, ebene) {
@@ -545,7 +556,7 @@ function showQuestion() {
 
   if (task.bild || place.bild) gameFallbackImg.src = task.bild || place.bild;
   if (visualMika()) {
-    mikaLayer.hidden = Boolean(station);
+    mikaLayer.hidden = Boolean(station) || istMassaufgabe(task);
     paintMika(mikaLayer, task);
   }
   const chapterVideoSrc = place.video ?? "";
@@ -619,7 +630,7 @@ function spieleZeile() {
   speak(zeile.text, () => {
     if (!(hatTon || (soundEnabled && Date.now() - beginn > 1500))) return;
     clearTimeout(advanceTimer);
-    advanceTimer = setTimeout(weiter, 450);
+    advanceTimer = setTimeout(weiter, 1100);
   });
 }
 
@@ -678,6 +689,7 @@ function renderFeedback() {
   equation.hidden = Boolean(task.folge) || Boolean(task.typ) || transition;
   const geloest = Boolean(result?.advance);
   if (task.typ) zeigeAnzeige(task, geloest);
+  zeigeMass(istMassaufgabe(task) && !transition ? task : null, geloest);
   if (!task.folge) {
     equation.textContent = equationFor(task, geloest) + (geloest && task.einheit ? ` ${task.einheit}` : "");
   }
@@ -691,6 +703,7 @@ function renderFeedback() {
   }
   if (task.teller) { /* Zahlen stehen im Bild */ }
   else if (task.folge) zeigeMusterbild(task, geloest, round.failures > 0);
+  else if (istMassaufgabe(task)) byId("punktebild").hidden = true;   // Münzen, Scheine oder Maßband liegen über dem Bild
   else if (visualMika() || istEinstieg) {
     const bild = byId("punktebild");
     if (transition || task.feld) bild.hidden = true;

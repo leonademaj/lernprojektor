@@ -1,12 +1,13 @@
 id;sprecher;rolle;text
 szene1_1;erzaehler;erzaehlung;Was bisher geschah: Hanna hat ihr Geld gezählt. Sie hat dreißig Euro für den Waldmarkt.
 szene2_1;erzaehler;erzaehlung;Auf der Lichtung ist der Waldmarkt aufgebaut. Überall gibt es Stände mit Äpfeln, Honig und Nüssen.
-szene2_2;fino;erzaehlung;Hier riecht es nach Bratäpfeln!
-szene2_3;hanna;erzaehlung;Zuerst kaufe ich Vorräte für den Winter.
+szene2_2;erzaehler;erzaehlung;Überall rufen die Händler. Kleine Glocken bimmeln.
+szene2_3;fino;erzaehlung;Hier riecht es nach Bratäpfeln!
+szene2_4;hanna;erzaehlung;Zuerst kaufe ich Vorräte für den Winter.
 szene3_1;erzaehler;erzaehlung;Am Nussstand von Frau Maus türmen sich Haselnüsse und Walnüsse.
 szene3_2;hanna;erzaehlung;Nüsse! Ohne Nüsse komme ich nicht durch den Winter.
 szene3_3;fino;erzaehlung;Schau, die Nüsse kosten unterschiedlich viel.
-szene4_1;erzaehler;erzaehlung;Ganz hinten steht ein Stand mit schönen Sachen. Tassen, Schals und Kerzen.
+szene4_1;erzaehler;erzaehlung;Ganz hinten steht ein Stand mit schönen Sachen. Etwas funkelt dort ganz besonders. Tassen, Schals und Kerzen!
 szene4_2;hanna;erzaehlung;Hier finde ich ein Geschenk für Oma!
 szene4_3;fino;erzaehlung;Wie viel Geld hast du denn noch?
 szene5_1;erzaehler;erzaehlung;Hanna packt die Kerze in ihren gelben Rucksack.

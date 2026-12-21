@@ -1,14 +1,15 @@
 id;sprecher;rolle;text
 szene1_1;erzaehler;erzaehlung;Was bisher geschah: Pip hat eine Flaschenpost gefunden. Darin steht: Komm zur großen Eisscholle!
-szene2_1;erzaehler;erzaehlung;Am Morgen stapfen Pip und Lotti durch den Schnee. Der Wind pfeift.
+szene2_1;erzaehler;erzaehlung;Am Morgen stapfen Pip und Lotti durch den Schnee. Der Wind pfeift laut. Der Schnee knirscht bei jedem Schritt. Da bleibt Pip plötzlich stehen.
 szene2_2;pip;erzaehlung;Schau mal, Lotti! Da stehen große Eisblöcke im Weg.
 szene2_3;lotti;erzaehlung;In jedem Block steckt etwas. Und darauf stehen Wörter!
-szene3_1;lotti;erzaehlung;Ich glaube, die Blöcke gehen nur auf, wenn wir die richtigen Wörter finden.
-szene3_2;pip;erzaehlung;Dann los! Wir sind ein gutes Team.
-szene4_1;erzaehler;erzaehlung;Hinter den Eisblöcken sitzt Opa Walross an seinem Fischloch.
+szene3_1;erzaehler;erzaehlung;Die Eisblöcke stehen da wie eine Mauer. Etwas schimmert in ihrem Inneren. Was ist darin versteckt?
+szene3_2;lotti;erzaehlung;Ich glaube, die Blöcke gehen nur auf, wenn wir die richtigen Wörter finden.
+szene3_3;pip;erzaehlung;Dann los! Wir sind ein gutes Team.
+szene4_1;erzaehler;erzaehlung;Da hört man ein tiefes Brummen. Hinter den Eisblöcken sitzt Opa Walross an seinem Fischloch.
 szene4_2;pip;erzaehlung;Guten Morgen, Opa Walross! Weißt du, wo die große Eisscholle ist?
 szene4_3;lotti;erzaehlung;Er sagt, er hilft uns. Aber erst sollen wir ihm bei den Wörtern helfen.
-szene5_1;erzaehler;erzaehlung;Am Abend erreichen Pip und Lotti die große Eisscholle. Darauf steht ein Iglu mit einer verschlossenen Tür.
+szene5_1;erzaehler;erzaehlung;Am Abend erreichen Pip und Lotti die große Eisscholle. Der Wind wird still. Vor ihnen glänzt ein Iglu aus Eis. Die Tür ist verschlossen!
 szene5_2;pip;erzaehlung;Da drin ist bestimmt die Überraschung!
 szene5_3;lotti;erzaehlung;Aber an der Tür ist ein Buchstabenschloss.
 szene5_4;erzaehler;erzaehlung;Wie Pip die Tür öffnet, erfahrt ihr in der nächsten Folge.

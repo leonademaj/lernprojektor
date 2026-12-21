@@ -1,10 +1,51 @@
 {
-  "_hinweis": "Piper-Stimmen je Sprecher. tempo: >1 schneller, <1 langsamer. tonhoehe: Halbtöne (+ höher, - tiefer, braucht ffmpeg). sprecher: Name im Mehrsprecher-Modell, sonst null.",
-  "erzaehlerin": {"stimme": "de_DE-kerstin-low", "sprecher": null, "tempo": 0.95, "tonhoehe": 0},
-  "fino": {"stimme": "de_DE-thorsten_emotional-medium", "sprecher": "amused", "tempo": 1.05, "tonhoehe": 2},
-  "mika": {"stimme": "de_DE-karlsson-low", "sprecher": null, "tempo": 0.91, "tonhoehe": -1},
-  "nora": {"stimme": "de_DE-ramona-low", "sprecher": null, "tempo": 1.05, "tonhoehe": 0},
-  "hanna": {"stimme": "de_DE-ramona-low", "sprecher": null, "tempo": 1.0, "tonhoehe": 2},
-  "pip": {"stimme": "de_DE-eva_k-x_low", "sprecher": null, "tempo": 1.1, "tonhoehe": 4},
-  "lotti": {"stimme": "de_DE-kerstin-low", "sprecher": null, "tempo": 1.0, "tonhoehe": 1}
+  "_hinweis": "Piper-Stimmen je Sprecher. tempo: >1 schneller, <1 langsamer (für Kinder bewusst ruhig). tonhoehe: Halbtöne (+ höher, - tiefer, braucht ffmpeg). sprecher: Name im Mehrsprecher-Modell, sonst null.",
+  "erzaehlerin": {
+    "stimme": "de_DE-kerstin-low",
+    "sprecher": null,
+    "tempo": 0.88,
+    "tonhoehe": 0
+  },
+  "erzaehler": {
+    "stimme": "de_DE-kerstin-low",
+    "sprecher": null,
+    "tempo": 0.88,
+    "tonhoehe": 0
+  },
+  "fino": {
+    "stimme": "de_DE-thorsten_emotional-medium",
+    "sprecher": "amused",
+    "tempo": 0.95,
+    "tonhoehe": 2
+  },
+  "mika": {
+    "stimme": "de_DE-karlsson-low",
+    "sprecher": null,
+    "tempo": 0.88,
+    "tonhoehe": -1
+  },
+  "nora": {
+    "stimme": "de_DE-ramona-low",
+    "sprecher": null,
+    "tempo": 0.92,
+    "tonhoehe": 0
+  },
+  "hanna": {
+    "stimme": "de_DE-ramona-low",
+    "sprecher": null,
+    "tempo": 0.9,
+    "tonhoehe": 1
+  },
+  "pip": {
+    "stimme": "de_DE-ramona-low",
+    "sprecher": null,
+    "tempo": 0.9,
+    "tonhoehe": 3
+  },
+  "lotti": {
+    "stimme": "de_DE-kerstin-low",
+    "sprecher": null,
+    "tempo": 0.9,
+    "tonhoehe": 2
+  }
 }

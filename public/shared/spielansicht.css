@@ -572,3 +572,42 @@ html[data-eingabe="mikro"] body.spielansicht #game .hero-copy:has(.spiel-rechnun
 .spielansicht .anzeige-luecke.gefuellt { border-bottom-color: #1f6b3a; animation: none; }
 .spielansicht .spiel-antworten > .choice.wortkarte > strong { font-size: clamp(1.05rem, 3.2vmin, 2rem); overflow-wrap: normal; line-height: 1.15; }
 .spielansicht .spiel-antworten > .choice[hidden] { display: none; }
+
+/* Größen: Münzen, Scheine und Maßband über dem Bild */
+.spielansicht .mass-ebene { position: absolute; container-type: size; pointer-events: none; z-index: 3; }
+.spielansicht .mass-ebene[hidden] { display: none; }
+.spielansicht .mass-tafel {
+  position: absolute; left: 50%; top: 2.5cqh; transform: translateX(-50%); max-width: 78cqw; box-sizing: border-box;
+  display: grid; gap: .8cqw; justify-items: center; padding: 1.2cqw 2cqw; border-radius: 2cqw;
+  background: rgba(255, 251, 238, .93); box-shadow: 0 .6cqw 2cqw rgba(32, 44, 56, .28);
+  color: #26313a; font-family: "Andika", "Century Gothic", "Trebuchet MS", "Verdana", system-ui, sans-serif; font-weight: 700;
+}
+.spielansicht .mass-reihe { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1cqw 1.2cqw; }
+.spielansicht .geld-gruppe { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5cqw; max-width: 32cqw; }
+.spielansicht .geld-gruppe.weg .geld { opacity: .55; filter: grayscale(.4); outline: .3cqw dashed #b3321e; outline-offset: .2cqw; }
+.spielansicht .mass-zeichen { font-size: 4.2cqw; line-height: 1; color: #1f6b3a; }
+.spielansicht .mass-hinweis { margin: 0; font-size: 2.3cqw; text-align: center; }
+.spielansicht .geld { display: inline-grid; place-items: center; box-sizing: border-box; font-weight: 800; line-height: 1; position: relative; }
+.spielansicht .geld.muenze { border-radius: 50%; width: calc(var(--d, 4.5) * 1cqw); height: calc(var(--d, 4.5) * 1cqw); font-size: calc(var(--d, 4.5) * .46cqw); border: .35cqw solid; }
+.spielansicht .geld.muenze::after { content: attr(data-einheit); position: absolute; bottom: 8%; font-size: .45em; font-weight: 700; opacity: .8; }
+.spielansicht .geld.cent { background: radial-gradient(circle at 35% 30%, #f5d890, #d4a548); border-color: #b9852e; color: #4d3410; }
+.spielansicht .geld.cent.w1, .spielansicht .geld.cent.w2, .spielansicht .geld.cent.w5 { background: radial-gradient(circle at 35% 30%, #f0a77a, #c4673a); border-color: #9c4a24; color: #46200c; }
+.spielansicht .geld.cent.w1 { --d: 3.4; } .spielansicht .geld.cent.w2 { --d: 3.9; } .spielansicht .geld.cent.w5 { --d: 4.4; }
+.spielansicht .geld.cent.w10 { --d: 4.1; } .spielansicht .geld.cent.w20 { --d: 4.6; } .spielansicht .geld.cent.w50 { --d: 5; }
+.spielansicht .geld.euro.w1 { --d: 4.8; background: radial-gradient(circle, #dfe4e8 52%, #e3b94f 54%); border-color: #c79a2c; color: #3a3f44; }
+.spielansicht .geld.euro.w2 { --d: 5.3; background: radial-gradient(circle, #e3b94f 52%, #dfe4e8 54%); border-color: #aab3ba; color: #4d3410; }
+.spielansicht .geld.schein { display: inline-flex; align-items: center; justify-content: center; gap: .15em; width: calc(var(--b, 9) * 1cqw); height: calc(var(--b, 9) * .52cqw); border-radius: .5cqw; font-size: 2.8cqw; border: .25cqw solid rgba(0, 0, 0, .35); color: #fff; }
+.spielansicht .geld.schein::after { content: "€"; position: static; }
+.spielansicht .geld.schein.w5 { --b: 8; background: linear-gradient(135deg, #8c9aa0, #6d7c82); }
+.spielansicht .geld.schein.w10 { --b: 9; background: linear-gradient(135deg, #d85a52, #b73a35); }
+.spielansicht .geld.schein.w20 { --b: 10; background: linear-gradient(135deg, #4f86c6, #2f64a3); }
+.spielansicht .massband { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); width: min(72cqw, calc(var(--n) * 4.4cqw)); border: .35cqw solid #7a5a18; border-radius: .6cqw; background: #f3d57a; overflow: hidden; }
+.spielansicht .massfeld { height: 4.2cqw; border-right: .25cqw solid rgba(122, 90, 24, .65); box-sizing: border-box; }
+.spielansicht .massfeld:last-child { border-right: 0; }
+.spielansicht .massfeld.stueck-a { background: #6aa6d6; }
+.spielansicht .massfeld.stueck-b { background: #f0a24a; }
+.spielansicht .massfeld.stueck-weg { background: repeating-linear-gradient(45deg, #f0a24a, #f0a24a .8cqw, #fff3d6 .8cqw, #fff3d6 1.6cqw); }
+.spielansicht .massfeld.gefunden { background: #6ec27a; }
+.spielansicht .massfeld.weiter { opacity: .45; }
+.spielansicht .massskala { position: relative; width: min(72cqw, calc(var(--n) * 4.4cqw)); height: 3cqw; }
+.spielansicht .massskala span { position: absolute; top: 0; transform: translateX(-50%); font-size: 2cqw; border-left: .2cqw solid #7a5a18; padding-top: .9cqw; }

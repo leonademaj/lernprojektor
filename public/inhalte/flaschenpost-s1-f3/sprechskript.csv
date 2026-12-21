@@ -1,12 +1,13 @@
 id;sprecher;rolle;text
 szene1_1;erzaehler;erzaehlung;Was bisher geschah: Pip und Lotti haben die große Eisscholle gefunden. Das Iglu darauf hat ein Buchstabenschloss.
-szene2_1;pip;erzaehlung;So ein Schloss habe ich noch nie gesehen. Da sind Buchstaben drauf!
-szene2_2;lotti;erzaehlung;Das ist ein ABC-Schloss. Wir drehen die Räder auf die richtigen Buchstaben.
+szene2_1;erzaehler;erzaehlung;Pip und Lotti stehen vor der Tür aus Eis. Sie hat ein Schloss mit Rädern. Ob sie wohl aufgeht?
+szene2_2;pip;erzaehlung;So ein Schloss habe ich noch nie gesehen. Da sind Buchstaben drauf!
+szene2_3;lotti;erzaehlung;Das ist ein ABC-Schloss. Wir drehen die Räder auf die richtigen Buchstaben.
 szene3_1;erzaehler;erzaehlung;Im Iglu ist es hell und still. An der Wand steht eine große Tafel aus Eis.
 szene3_2;lotti;erzaehlung;Hallo? Ist hier jemand?
 szene4_1;erzaehler;erzaehlung;Unten an der Rutsche hängt ein Brief an einer Schnur.
 szene4_2;pip;erzaehlung;Noch ein Brief! Jetzt erfahren wir, wer uns eingeladen hat.
-szene5_1;erzaehler;erzaehlung;Da springen alle hinter einer Schneewand hervor. Fino, Opa Walross und viele Pinguine.
+szene5_1;erzaehler;erzaehlung;Es raschelt hinter der Schneewand. Pip hält den Atem an. Da springen alle hervor: Fino, Opa Walross und viele Pinguine!
 szene5_2;erzaehler;erzaehlung;Überraschung! Willkommen zu Hause, Pip!
 szene5_3;pip;erzaehlung;Fino! Du bist ja da!
 szene5_4;lotti;erzaehlung;Deshalb sollten wir so viel lesen. Damit wir den Weg zu deinem Fest finden!

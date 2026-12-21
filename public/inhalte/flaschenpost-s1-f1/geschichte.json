@@ -52,7 +52,7 @@
    "zeilen": [
     {
      "sprecher": "erzaehler",
-     "text": "Am Strand glitzert etwas zwischen den Eisbrocken. Es ist eine Flasche mit einem Zettel darin."
+     "text": "Am Strand glitzert etwas zwischen den Eisbrocken. Pip schleicht näher. Was ist das? Es ist eine Flasche mit einem Zettel darin!"
     },
     {
      "sprecher": "pip",
@@ -71,7 +71,7 @@
    "zeilen": [
     {
      "sprecher": "erzaehler",
-     "text": "Pip zieht den Zettel aus der Flasche. Das Meerwasser hat manche Buchstaben verwischt."
+     "text": "Pip zieht den Zettel ganz vorsichtig aus der Flasche. Oje! Das Meerwasser hat manche Buchstaben verwischt."
     },
     {
      "sprecher": "lotti",
@@ -125,7 +125,7 @@
    "zeilen": [
     {
      "sprecher": "erzaehler",
-     "text": "Pip und Lotti schauen auf das Meer. Ganz hinten treibt eine riesige Eisscholle."
+     "text": "Pip und Lotti schauen auf das Meer. Ganz hinten treibt eine riesige Eisscholle. Dort blinkt ein kleines Licht. Wer wartet da auf sie?"
     },
     {
      "sprecher": "pip",

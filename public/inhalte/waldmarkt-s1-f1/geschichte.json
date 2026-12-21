@@ -67,6 +67,10 @@
      "text": "Hanna, das Eichhörnchen, sitzt vor ihrer Baumhöhle. Neben ihr steht eine große Dose."
     },
     {
+     "sprecher": "erzaehler",
+     "text": "Es klimpert geheimnisvoll in der Dose."
+    },
+    {
      "sprecher": "hanna",
      "text": "Fino! Morgen ist der große Waldmarkt. Und übermorgen hat Oma Eichhorn Geburtstag!"
     },
@@ -87,7 +91,7 @@
    "zeilen": [
     {
      "sprecher": "erzaehler",
-     "text": "Hanna schüttet die Dose auf den Tisch. Münzen und Scheine purzeln heraus."
+     "text": "Hanna schüttet die Dose auf den Tisch. Klirr! Klimper! Münzen und Scheine purzeln heraus. Eine Münze rollt davon, und Fino fängt sie gerade noch auf."
     },
     {
      "sprecher": "fino",
@@ -191,7 +195,7 @@
    "zeilen": [
     {
      "sprecher": "erzaehler",
-     "text": "Am Abend schläft Hanna mit dem Geldbeutel unter dem Kopfkissen ein. Morgen ist Markttag."
+     "text": "Am Abend schläft Hanna mit dem Geldbeutel unter dem Kopfkissen ein. Draußen raschelt der Wind. Morgen ist Markttag!"
     },
     {
      "sprecher": "erzaehler",

@@ -47,6 +47,10 @@
    "bild": "./bilder/d1f3-titel.webp",
    "zeilen": [
     {
+     "sprecher": "erzaehler",
+     "text": "Pip und Lotti stehen vor der Tür aus Eis. Sie hat ein Schloss mit Rädern. Ob sie wohl aufgeht?"
+    },
+    {
      "sprecher": "pip",
      "text": "So ein Schloss habe ich noch nie gesehen. Da sind Buchstaben drauf!"
     },
@@ -117,7 +121,7 @@
    "zeilen": [
     {
      "sprecher": "erzaehler",
-     "text": "Da springen alle hinter einer Schneewand hervor. Fino, Opa Walross und viele Pinguine."
+     "text": "Es raschelt hinter der Schneewand. Pip hält den Atem an. Da springen alle hervor: Fino, Opa Walross und viele Pinguine!"
     },
     {
      "sprecher": "erzaehler",

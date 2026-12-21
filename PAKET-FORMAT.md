@@ -219,7 +219,11 @@ Per Mikrofon gilt das gesprochene Wort, der Buchstabenname, der Name des Satzzei
 
 ### Geld und Größen
 
-Aufgaben mit `einheit: "Euro"` oder `"Cent"` zeigen die Einheit an Antwort und Ergebnis. Beispiel: Staffel „Fino und der Waldmarkt“ (Themengebiet `groessen`).
+Aufgaben mit `einheit: "Euro"` oder `"Cent"` zeigen die Einheit an Antwort und Ergebnis. Dazu legt das Spiel automatisch Münzen und Scheine über das Bild (zerlegt in möglichst wenige Stücke; 100 Cent = 1 Euro, bei Subtraktion sind die weggenommenen Stücke gestrichelt). Bei `einheit: "m"` erscheint ein Maßband mit Skala. Beispiel: Staffel „Fino und der Waldmarkt“ (Themengebiet `groessen`). Die Bilder der Geschichte bleiben unverändert.
+
+### Stimmen für Kinder
+
+`werkzeug/stimmen.json`: ruhiges Tempo (0,88 bis 0,95), 0,7 Sekunden Pause zwischen Sätzen, am Ende 0,35 Sekunden Stille. Geändertes Tempo gilt nur für neu gesprochene Sätze; alles neu sprechen: `bash vertonen.sh --neu`.
 
 ### Figuren und Leser
 

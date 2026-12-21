@@ -1,14 +1,14 @@
 id;sprecher;rolle;text
 szene1_1;erzaehler;erzaehlung;Weit im Süden liegt die Eisinsel. Hier wohnen die Pinguine.
 szene1_2;pip;erzaehlung;Ich bin Pip! Ich bin wieder zu Hause. Und heute ist alles so schön weiß!
-szene2_1;erzaehler;erzaehlung;Am Strand glitzert etwas zwischen den Eisbrocken. Es ist eine Flasche mit einem Zettel darin.
+szene2_1;erzaehler;erzaehlung;Am Strand glitzert etwas zwischen den Eisbrocken. Pip schleicht näher. Was ist das? Es ist eine Flasche mit einem Zettel darin!
 szene2_2;pip;erzaehlung;Eine Flaschenpost! Für wen die wohl ist?
 szene2_3;lotti;erzaehlung;Hallo Pip! Ich bin Lotti. Komm, wir lesen sie zusammen!
-szene3_1;erzaehler;erzaehlung;Pip zieht den Zettel aus der Flasche. Das Meerwasser hat manche Buchstaben verwischt.
+szene3_1;erzaehler;erzaehlung;Pip zieht den Zettel ganz vorsichtig aus der Flasche. Oje! Das Meerwasser hat manche Buchstaben verwischt.
 szene3_2;lotti;erzaehlung;Wir lesen langsam. Silbe für Silbe!
 szene4_1;erzaehler;erzaehlung;Lotti rutscht zu einer glatten Eisfläche. Mit der Flosse kann sie darauf schreiben.
 szene4_2;lotti;erzaehlung;Hier üben wir! Erst klatschen, dann lesen.
-szene5_1;erzaehler;erzaehlung;Pip und Lotti schauen auf das Meer. Ganz hinten treibt eine riesige Eisscholle.
+szene5_1;erzaehler;erzaehlung;Pip und Lotti schauen auf das Meer. Ganz hinten treibt eine riesige Eisscholle. Dort blinkt ein kleines Licht. Wer wartet da auf sie?
 szene5_2;pip;erzaehlung;Wer hat uns den Brief geschickt?
 szene5_3;lotti;erzaehlung;Das finden wir heraus! Morgen früh gehen wir los.
 szene5_4;erzaehler;erzaehlung;Was Pip und Lotti unterwegs erleben, erfahrt ihr in der nächsten Folge.

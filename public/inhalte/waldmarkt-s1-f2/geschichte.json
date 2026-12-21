@@ -63,6 +63,10 @@
      "text": "Auf der Lichtung ist der Waldmarkt aufgebaut. Überall gibt es Stände mit Äpfeln, Honig und Nüssen."
     },
     {
+     "sprecher": "erzaehler",
+     "text": "Überall rufen die Händler. Kleine Glocken bimmeln."
+    },
+    {
      "sprecher": "fino",
      "text": "Hier riecht es nach Bratäpfeln!"
     },
@@ -114,7 +118,7 @@
    "zeilen": [
     {
      "sprecher": "erzaehler",
-     "text": "Ganz hinten steht ein Stand mit schönen Sachen. Tassen, Schals und Kerzen."
+     "text": "Ganz hinten steht ein Stand mit schönen Sachen. Etwas funkelt dort ganz besonders. Tassen, Schals und Kerzen!"
     },
     {
      "sprecher": "hanna",

@@ -1,150 +1,150 @@
 [
-  {
-    "typ": "zahl",
-    "loesung": 3,
-    "weitere_antworten": [
-      2,
-      4,
-      1
-    ],
-    "anzeige": "Flaschenpost",
-    "szene": "Auf dem Zettel steht ein langes Wort: Flaschenpost. Pip klatscht es in Silben.",
-    "frage": "Wie viele Silben hat das Wort Flaschenpost?",
-    "hinweis": "Sprich langsam und klatsch bei jeder Silbe einmal: Fla, schen …",
-    "weg": "Fla, schen, post. Dreimal geklatscht, also drei Silben.",
-    "ergebnis": "Drei Silben! Pip hat richtig geklatscht.",
-    "bild": "./bilder/d1f1-1-brief.webp",
-    "feld": [
-      0.34,
-      0.08,
-      0.31,
-      0.62
-    ],
-    "karte": "unten rechts",
-    "lehrplan": "D1/2 4.3 Sprachliche Strukturen untersuchen: Silben"
-  },
-  {
-    "typ": "zahl",
-    "loesung": 2,
-    "weitere_antworten": [
-      1,
-      3,
-      4
-    ],
-    "anzeige": "Robbe",
-    "szene": "Lotti schreibt ihren Lieblingsnamen ins Eis: Robbe.",
-    "frage": "Wie viele Silben hat das Wort Robbe?",
-    "hinweis": "Klatsch mit: Rob …",
-    "weg": "Rob, be. Zweimal geklatscht, also zwei Silben.",
-    "ergebnis": "Zwei Silben. Lotti klatscht mit ihren Flossen.",
-    "bild": "./bilder/d1f1-2-eisbrett.webp",
-    "feld": [
-      0.2,
-      0.14,
-      0.34,
-      0.34
-    ],
-    "karte": "unten rechts",
-    "lehrplan": "D1/2 4.3 Sprachliche Strukturen untersuchen: Silben"
-  },
-  {
-    "typ": "auswahl",
-    "loesung": "E",
-    "optionen": [
-      "A",
-      "E",
-      "I",
-      "O"
-    ],
-    "anzeige": "_isscholle",
-    "szene": "Am Anfang eines Wortes fehlt ein Buchstabe. Dort steht: isscholle.",
-    "frage": "Mit welchem Buchstaben beginnt das Wort Eisscholle: A, E, I oder O?",
-    "hinweis": "Sprich das Wort langsam. Was hörst du ganz am Anfang?",
-    "weg": "Eisscholle beginnt mit E und i, man spricht es Ei. Der erste Buchstabe ist E.",
-    "ergebnis": "Eisscholle! Jetzt kann Pip das Wort lesen.",
-    "bild": "./bilder/d1f1-1-brief.webp",
-    "feld": [
-      0.34,
-      0.08,
-      0.31,
-      0.62
-    ],
-    "karte": "unten rechts",
-    "lehrplan": "D1/2 4.4 Richtig schreiben: lauttreues Schreiben, ei",
-    "optionen_vorlesen": true
-  },
-  {
-    "typ": "zahl",
-    "loesung": 2,
-    "weitere_antworten": [
-      3,
-      1,
-      4
-    ],
-    "anzeige": "Iglu",
-    "szene": "Lotti malt ein Iglu ins Eis und schreibt das Wort darunter.",
-    "frage": "Wie viele Selbstlaute hat das Wort Iglu?",
-    "hinweis": "Selbstlaute sind a, e, i, o und u. Such sie im Wort.",
-    "weg": "I und u sind Selbstlaute. Das sind zwei.",
-    "ergebnis": "Zwei Selbstlaute: I und u.",
-    "bild": "./bilder/d1f1-2-eisbrett.webp",
-    "feld": [
-      0.2,
-      0.14,
-      0.34,
-      0.34
-    ],
-    "karte": "unten rechts",
-    "lehrplan": "D1/2 4.3 Sprachliche Strukturen untersuchen: Vokale und Konsonanten"
-  },
-  {
-    "typ": "auswahl",
-    "loesung": "Hase",
-    "optionen": [
-      "Ball",
-      "Hase",
-      "Kamm",
-      "Hand"
-    ],
-    "anzeige": "Hase · Ball · Kamm · Hand",
-    "szene": "Lotti spielt ein Hörspiel. Sie sagt vier Wörter: Hase, Ball, Kamm, Hand.",
-    "frage": "In welchem Wort hörst du ein langes a: Ball, Hase, Kamm oder Hand?",
-    "hinweis": "Sprich die Wörter laut. Bei welchem Wort ziehst du das a lang?",
-    "weg": "Haaase. Bei Hase ist das a lang. Bei Ball, Kamm und Hand ist es kurz.",
-    "ergebnis": "Hase hat ein langes a.",
-    "bild": "./bilder/d1f1-2-eisbrett.webp",
-    "feld": [
-      0.2,
-      0.14,
-      0.34,
-      0.34
-    ],
-    "karte": "unten rechts",
-    "lehrplan": "D1/2 4.4 Richtig schreiben: lange und kurze Vokale",
-    "optionen_vorlesen": true
-  },
-  {
-    "typ": "zahl",
-    "loesung": 4,
-    "weitere_antworten": [
-      5,
-      3,
-      6
-    ],
-    "anzeige": "Komm zur großen Eisscholle!",
-    "szene": "Jetzt kann Pip den ganzen Satz lesen: Komm zur großen Eisscholle!",
-    "frage": "Wie viele Wörter hat der Satz?",
-    "hinweis": "Zeig auf jedes Wort und zähl mit.",
-    "weg": "Komm, zur, großen, Eisscholle. Das sind vier Wörter.",
-    "ergebnis": "Vier Wörter. Jetzt weiß Pip, wohin er muss!",
-    "bild": "./bilder/d1f1-1-brief.webp",
-    "feld": [
-      0.34,
-      0.08,
-      0.31,
-      0.62
-    ],
-    "karte": "unten rechts",
-    "lehrplan": "D1/2 4.3 Sprachliche Strukturen untersuchen: Satz als Sinneinheit"
-  }
+ {
+  "typ": "zahl",
+  "loesung": 3,
+  "weitere_antworten": [
+   2,
+   4,
+   1
+  ],
+  "anzeige": "Flaschenpost",
+  "szene": "Auf dem Zettel steht ein langes Wort: Flaschenpost. Pip klatscht es in Silben.",
+  "frage": "Wie viele Silben hat das Wort Flaschenpost?",
+  "hinweis": "Sprich langsam und klatsch bei jeder Silbe einmal: Fla, schen …",
+  "weg": "Fla, schen, post. Dreimal geklatscht, also drei Silben.",
+  "ergebnis": "Drei Silben! Pip hat richtig geklatscht.",
+  "bild": "./bilder/d1f1-1-brief.webp",
+  "feld": [
+   0.355,
+   0.08,
+   0.255,
+   0.62
+  ],
+  "karte": "unten rechts",
+  "lehrplan": "D1/2 4.3 Sprachliche Strukturen untersuchen: Silben"
+ },
+ {
+  "typ": "zahl",
+  "loesung": 2,
+  "weitere_antworten": [
+   1,
+   3,
+   4
+  ],
+  "anzeige": "Robbe",
+  "szene": "Lotti schreibt ihren Lieblingsnamen ins Eis: Robbe.",
+  "frage": "Wie viele Silben hat das Wort Robbe?",
+  "hinweis": "Klatsch mit: Rob …",
+  "weg": "Rob, be. Zweimal geklatscht, also zwei Silben.",
+  "ergebnis": "Zwei Silben. Lotti klatscht mit ihren Flossen.",
+  "bild": "./bilder/d1f1-2-eisbrett.webp",
+  "feld": [
+   0.2,
+   0.14,
+   0.34,
+   0.34
+  ],
+  "karte": "unten rechts",
+  "lehrplan": "D1/2 4.3 Sprachliche Strukturen untersuchen: Silben"
+ },
+ {
+  "typ": "auswahl",
+  "loesung": "E",
+  "optionen": [
+   "A",
+   "E",
+   "I",
+   "O"
+  ],
+  "anzeige": "_isscholle",
+  "szene": "Am Anfang eines Wortes fehlt ein Buchstabe. Dort steht: isscholle.",
+  "frage": "Mit welchem Buchstaben beginnt das Wort Eisscholle: A, E, I oder O?",
+  "hinweis": "Sprich das Wort langsam. Was hörst du ganz am Anfang?",
+  "weg": "Eisscholle beginnt mit E und i, man spricht es Ei. Der erste Buchstabe ist E.",
+  "ergebnis": "Eisscholle! Jetzt kann Pip das Wort lesen.",
+  "bild": "./bilder/d1f1-1-brief.webp",
+  "feld": [
+   0.355,
+   0.08,
+   0.255,
+   0.62
+  ],
+  "karte": "unten rechts",
+  "lehrplan": "D1/2 4.4 Richtig schreiben: lauttreues Schreiben, ei",
+  "optionen_vorlesen": true
+ },
+ {
+  "typ": "zahl",
+  "loesung": 2,
+  "weitere_antworten": [
+   3,
+   1,
+   4
+  ],
+  "anzeige": "Iglu",
+  "szene": "Lotti malt ein Iglu ins Eis und schreibt das Wort darunter.",
+  "frage": "Wie viele Selbstlaute hat das Wort Iglu?",
+  "hinweis": "Selbstlaute sind a, e, i, o und u. Such sie im Wort.",
+  "weg": "I und u sind Selbstlaute. Das sind zwei.",
+  "ergebnis": "Zwei Selbstlaute: I und u.",
+  "bild": "./bilder/d1f1-2-eisbrett.webp",
+  "feld": [
+   0.2,
+   0.14,
+   0.34,
+   0.34
+  ],
+  "karte": "unten rechts",
+  "lehrplan": "D1/2 4.3 Sprachliche Strukturen untersuchen: Vokale und Konsonanten"
+ },
+ {
+  "typ": "auswahl",
+  "loesung": "Hase",
+  "optionen": [
+   "Ball",
+   "Hase",
+   "Kamm",
+   "Hand"
+  ],
+  "anzeige": "Hase · Ball · Kamm · Hand",
+  "szene": "Lotti spielt ein Hörspiel. Sie sagt vier Wörter: Hase, Ball, Kamm, Hand.",
+  "frage": "In welchem Wort hörst du ein langes a: Ball, Hase, Kamm oder Hand?",
+  "hinweis": "Sprich die Wörter laut. Bei welchem Wort ziehst du das a lang?",
+  "weg": "Haaase. Bei Hase ist das a lang. Bei Ball, Kamm und Hand ist es kurz.",
+  "ergebnis": "Hase hat ein langes a.",
+  "bild": "./bilder/d1f1-2-eisbrett.webp",
+  "feld": [
+   0.2,
+   0.14,
+   0.34,
+   0.34
+  ],
+  "karte": "unten rechts",
+  "lehrplan": "D1/2 4.4 Richtig schreiben: lange und kurze Vokale",
+  "optionen_vorlesen": true
+ },
+ {
+  "typ": "zahl",
+  "loesung": 4,
+  "weitere_antworten": [
+   5,
+   3,
+   6
+  ],
+  "anzeige": "Komm zur großen Eisscholle!",
+  "szene": "Jetzt kann Pip den ganzen Satz lesen: Komm zur großen Eisscholle!",
+  "frage": "Wie viele Wörter hat der Satz?",
+  "hinweis": "Zeig auf jedes Wort und zähl mit.",
+  "weg": "Komm, zur, großen, Eisscholle. Das sind vier Wörter.",
+  "ergebnis": "Vier Wörter. Jetzt weiß Pip, wohin er muss!",
+  "bild": "./bilder/d1f1-1-brief.webp",
+  "feld": [
+   0.355,
+   0.08,
+   0.255,
+   0.62
+  ],
+  "karte": "unten rechts",
+  "lehrplan": "D1/2 4.3 Sprachliche Strukturen untersuchen: Satz als Sinneinheit"
+ }
 ]

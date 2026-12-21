@@ -15,7 +15,7 @@ fi
 sudo install -d -m 755 "$ziel/stimmen"
 basis=https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE
 fehler=0
-for stimme in kerstin/low thorsten_emotional/medium karlsson/low ramona/low thorsten/medium eva_k/x_low; do
+for stimme in kerstin/low thorsten_emotional/medium karlsson/low ramona/low thorsten/medium; do
     name=${stimme%/*}; q=${stimme#*/}; datei=de_DE-$name-$q
     for endung in onnx onnx.json; do
         [[ -s $ziel/stimmen/$datei.$endung ]] && continue
