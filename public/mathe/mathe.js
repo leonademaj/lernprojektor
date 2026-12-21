@@ -35,9 +35,10 @@ function zeige() {
   el("pfad").textContent = thema ? `${programm.titel} · ${thema.titel}` : programm.titel;
   el("titel").textContent = thema ? "Welche Geschichte?" : "Was möchtest du üben?";
   el("unter").textContent = thema ? thema.lehrplan : "Wähle ein Themengebiet";
-  const summe = window.sterneBuch.himmel(sterne);
-  el("himmel").hidden = !summe;
-  if (summe) window.sternenhimmel.zeichne(el("himmel"), summe);
+  if (!el("himmel").classList.contains("sternenhimmel") || el("himmel").dataset.n !== String(JSON.stringify(sterne).length)) {
+    window.sternenhimmel.zeichne(el("himmel"), sterne);
+    el("himmel").dataset.n = String(JSON.stringify(sterne).length);
+  }
   const box = el("auswahl");
   box.replaceChildren();
   if (!sichtbar.length) {
@@ -96,6 +97,7 @@ function zeige() {
 }
 
 function waehle(nummer) {
+  if (window.sternenhimmel?.offen) { window.sternenhimmel.bedienen(nummer); return; }
   if (nummer === 5) {
     if (thema) { thema = null; seite = 0; try { sessionStorage.removeItem("mathe-thema"); } catch {} zeige(); }
     else oeffne("/");

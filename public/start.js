@@ -169,6 +169,7 @@ if (window.projektorLokal) document.querySelector("#modus").hidden = false;
 zeigeEinstellungen();
 
 function wählePfad(nummer) {
+  if (window.sternenhimmel?.offen) { window.sternenhimmel.bedienen(nummer); return; }
   if (einstellungenOffen) {
     bedieneEinstellungen(nummer);
     return;
@@ -194,6 +195,7 @@ function wählePfad(nummer) {
     return;
   }
   if (nummer === 1) oeffne(document.getElementById("mathe").href);
+  if (nummer === 4 && !zuordnung && !einstellungenOffen) window.sternenhimmel.vollbild(alleSterne);
 }
 
 function zeigeStatus(daten) {
@@ -268,9 +270,9 @@ if (!window.projektorLokal && new URLSearchParams(location.search).has("nfc-test
   document.querySelector("main").append(leiste);
 }
 
+let alleSterne = {};
 window.lern.sterneLesen().then(alle => {
-  const summe = window.sterneBuch.himmel(alle), h = document.querySelector("#himmel");
-  if (!h || !summe) return;
-  window.sternenhimmel.zeichne(h, summe);
-  h.hidden = false;
+  alleSterne = alle || {};
+  const h = document.querySelector("#himmel");
+  if (h) window.sternenhimmel.zeichne(h, alle);
 });
