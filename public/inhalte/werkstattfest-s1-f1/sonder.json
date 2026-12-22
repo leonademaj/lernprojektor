@@ -1,0 +1,217 @@
+{
+ "titel": "Sonderaufgaben",
+ "ende_titel": "Sonderrunde geschafft!",
+ "ende": "Zehn Sonderaufgaben gelöst. Der dritte Stern gehört dir!",
+ "aufgaben": [
+  {
+   "folge": [
+    4,
+    6,
+    8
+   ],
+   "schritte": [
+    2
+   ],
+   "szene": "",
+   "frage": "Welche Zahl kommt als Nächstes?",
+   "hinweis": "Von 4 zu 6 sind es 2 mehr. Zähl von 8 noch 2 weiter.",
+   "weg": "8 plus 2 sind 10.",
+   "weitere_antworten": [
+    9,
+    11,
+    8
+   ],
+   "ergebnis": "Die nächste Zahl ist 10.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "folge": [
+    10,
+    12,
+    14
+   ],
+   "schritte": [
+    2
+   ],
+   "szene": "",
+   "frage": "Welche Zahl kommt als Nächstes?",
+   "hinweis": "Von 10 zu 12 sind es 2 mehr. Zähl von 14 noch 2 weiter.",
+   "weg": "14 plus 2 sind 16.",
+   "weitere_antworten": [
+    15,
+    17,
+    14
+   ],
+   "ergebnis": "Die nächste Zahl ist 16.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "folge": [
+    20,
+    18,
+    16
+   ],
+   "schritte": [
+    -2
+   ],
+   "szene": "",
+   "frage": "Welche Zahl kommt als Nächstes?",
+   "hinweis": "Von 20 zu 18 sind es 2 weniger. Zähl von 16 noch 2 zurück.",
+   "weg": "16 minus 2 sind 14.",
+   "weitere_antworten": [
+    13,
+    15,
+    12
+   ],
+   "ergebnis": "Die nächste Zahl ist 14.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "folge": [
+    11,
+    13,
+    15
+   ],
+   "schritte": [
+    2
+   ],
+   "szene": "",
+   "frage": "Welche Zahl kommt als Nächstes?",
+   "hinweis": "Von 11 zu 13 sind es 2 mehr. Zähl von 15 noch 2 weiter.",
+   "weg": "15 plus 2 sind 17.",
+   "weitere_antworten": [
+    16,
+    18,
+    15
+   ],
+   "ergebnis": "Die nächste Zahl ist 17.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "folge": [
+    19,
+    17,
+    15
+   ],
+   "schritte": [
+    -2
+   ],
+   "szene": "",
+   "frage": "Welche Zahl kommt als Nächstes?",
+   "hinweis": "Von 19 zu 17 sind es 2 weniger. Zähl von 15 noch 2 zurück.",
+   "weg": "15 minus 2 sind 13.",
+   "weitere_antworten": [
+    12,
+    14,
+    11
+   ],
+   "ergebnis": "Die nächste Zahl ist 13.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "folge": [
+    6,
+    8,
+    10
+   ],
+   "schritte": [
+    2
+   ],
+   "szene": "",
+   "frage": "Welche Zahl kommt als Nächstes?",
+   "hinweis": "Von 6 zu 8 sind es 2 mehr. Zähl von 10 noch 2 weiter.",
+   "weg": "10 plus 2 sind 12.",
+   "weitere_antworten": [
+    11,
+    13,
+    10
+   ],
+   "ergebnis": "Die nächste Zahl ist 12.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "folge": [
+    14,
+    12,
+    10
+   ],
+   "schritte": [
+    -2
+   ],
+   "szene": "",
+   "frage": "Welche Zahl kommt als Nächstes?",
+   "hinweis": "Von 14 zu 12 sind es 2 weniger. Zähl von 10 noch 2 zurück.",
+   "weg": "10 minus 2 sind 8.",
+   "weitere_antworten": [
+    7,
+    9,
+    6
+   ],
+   "ergebnis": "Die nächste Zahl ist 8.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "folge": [
+    1,
+    3,
+    5
+   ],
+   "schritte": [
+    2
+   ],
+   "szene": "",
+   "frage": "Welche Zahl kommt als Nächstes?",
+   "hinweis": "Von 1 zu 3 sind es 2 mehr. Zähl von 5 noch 2 weiter.",
+   "weg": "5 plus 2 sind 7.",
+   "weitere_antworten": [
+    6,
+    8,
+    5
+   ],
+   "ergebnis": "Die nächste Zahl ist 7.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "folge": [
+    18,
+    16,
+    14
+   ],
+   "schritte": [
+    -2
+   ],
+   "szene": "",
+   "frage": "Welche Zahl kommt als Nächstes?",
+   "hinweis": "Von 18 zu 16 sind es 2 weniger. Zähl von 14 noch 2 zurück.",
+   "weg": "14 minus 2 sind 12.",
+   "weitere_antworten": [
+    11,
+    13,
+    10
+   ],
+   "ergebnis": "Die nächste Zahl ist 12.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "folge": [
+    13,
+    15,
+    17
+   ],
+   "schritte": [
+    2
+   ],
+   "szene": "",
+   "frage": "Welche Zahl kommt als Nächstes?",
+   "hinweis": "Von 13 zu 15 sind es 2 mehr. Zähl von 17 noch 2 weiter.",
+   "weg": "17 plus 2 sind 19.",
+   "weitere_antworten": [
+    18,
+    20,
+    17
+   ],
+   "ergebnis": "Die nächste Zahl ist 19.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  }
+ ]
+}

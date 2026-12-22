@@ -1,0 +1,177 @@
+{
+ "titel": "Sonderaufgaben",
+ "ende_titel": "Sonderrunde geschafft!",
+ "ende": "Zehn Sonderaufgaben gelöst. Der dritte Stern gehört dir!",
+ "aufgaben": [
+  {
+   "a": 6,
+   "b": 7,
+   "op": "+",
+   "einheit": "Euro",
+   "szene": "",
+   "frage": "Sechs Euro plus sieben Euro. Wie viel Euro sind das?",
+   "hinweis": "Fang bei sechs an. Zähl sieben dazu.",
+   "weg": "Sechs plus sieben sind dreizehn Euro.",
+   "weitere_antworten": [
+    12,
+    14,
+    15
+   ],
+   "ergebnis": "Das sind 13 Euro.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "a": 20,
+   "b": 8,
+   "op": "−",
+   "einheit": "Euro",
+   "szene": "",
+   "frage": "Zwanzig Euro minus acht Euro. Wie viel Euro bleiben?",
+   "hinweis": "Fang bei zwanzig an. Nimm acht weg.",
+   "weg": "Zwanzig minus acht sind zwölf Euro.",
+   "weitere_antworten": [
+    11,
+    13,
+    14
+   ],
+   "ergebnis": "Das sind 12 Euro.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "a": 9,
+   "b": 8,
+   "op": "+",
+   "einheit": "Euro",
+   "szene": "",
+   "frage": "Neun Euro plus acht Euro. Wie viel Euro sind das?",
+   "hinweis": "Fang bei neun an. Zähl acht dazu.",
+   "weg": "Neun plus acht sind siebzehn Euro.",
+   "weitere_antworten": [
+    16,
+    18,
+    19
+   ],
+   "ergebnis": "Das sind 17 Euro.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "a": 30,
+   "b": 12,
+   "op": "−",
+   "einheit": "Euro",
+   "szene": "",
+   "frage": "Dreißig Euro minus zwölf Euro. Wie viel Euro bleiben?",
+   "hinweis": "Fang bei dreißig an. Nimm zwölf weg.",
+   "weg": "Dreißig minus zwölf sind achtzehn Euro.",
+   "weitere_antworten": [
+    17,
+    19,
+    20
+   ],
+   "ergebnis": "Das sind 18 Euro.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "a": 15,
+   "b": 6,
+   "op": "+",
+   "einheit": "Euro",
+   "szene": "",
+   "frage": "Fünfzehn Euro plus sechs Euro. Wie viel Euro sind das?",
+   "hinweis": "Fang bei fünfzehn an. Zähl sechs dazu.",
+   "weg": "Fünfzehn plus sechs sind einundzwanzig Euro.",
+   "weitere_antworten": [
+    20,
+    22,
+    23
+   ],
+   "ergebnis": "Das sind 21 Euro.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "a": 10,
+   "b": 4,
+   "op": "−",
+   "einheit": "Euro",
+   "szene": "",
+   "frage": "Zehn Euro minus vier Euro. Wie viel Euro bleiben?",
+   "hinweis": "Fang bei zehn an. Nimm vier weg.",
+   "weg": "Zehn minus vier sind sechs Euro.",
+   "weitere_antworten": [
+    5,
+    7,
+    8
+   ],
+   "ergebnis": "Das sind 6 Euro.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "a": 7,
+   "b": 9,
+   "op": "+",
+   "einheit": "Euro",
+   "szene": "",
+   "frage": "Sieben Euro plus neun Euro. Wie viel Euro sind das?",
+   "hinweis": "Fang bei sieben an. Zähl neun dazu.",
+   "weg": "Sieben plus neun sind sechzehn Euro.",
+   "weitere_antworten": [
+    15,
+    17,
+    18
+   ],
+   "ergebnis": "Das sind 16 Euro.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "a": 25,
+   "b": 9,
+   "op": "−",
+   "einheit": "Euro",
+   "szene": "",
+   "frage": "Fünfundzwanzig Euro minus neun Euro. Wie viel Euro bleiben?",
+   "hinweis": "Fang bei fünfundzwanzig an. Nimm neun weg.",
+   "weg": "Fünfundzwanzig minus neun sind sechzehn Euro.",
+   "weitere_antworten": [
+    15,
+    17,
+    18
+   ],
+   "ergebnis": "Das sind 16 Euro.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "a": 15,
+   "b": 6,
+   "op": "−",
+   "einheit": "Euro",
+   "szene": "",
+   "frage": "Fünfzehn Euro minus sechs Euro. Wie viel Euro bleiben?",
+   "hinweis": "Fang bei fünfzehn an. Nimm sechs weg.",
+   "weg": "Fünfzehn minus sechs sind neun Euro.",
+   "weitere_antworten": [
+    8,
+    10,
+    11
+   ],
+   "ergebnis": "Das sind 9 Euro.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "a": 18,
+   "b": 5,
+   "op": "+",
+   "einheit": "Euro",
+   "szene": "",
+   "frage": "Achtzehn Euro plus fünf Euro. Wie viel Euro sind das?",
+   "hinweis": "Fang bei achtzehn an. Zähl fünf dazu.",
+   "weg": "Achtzehn plus fünf sind dreiundzwanzig Euro.",
+   "weitere_antworten": [
+    22,
+    24,
+    25
+   ],
+   "ergebnis": "Das sind 23 Euro.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  }
+ ]
+}

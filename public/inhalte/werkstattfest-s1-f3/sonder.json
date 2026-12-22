@@ -1,0 +1,217 @@
+{
+ "titel": "Sonderaufgaben",
+ "ende_titel": "Sonderrunde geschafft!",
+ "ende": "Zehn Sonderaufgaben gelöst. Der dritte Stern gehört dir!",
+ "aufgaben": [
+  {
+   "folge": [
+    10,
+    20,
+    30
+   ],
+   "schritte": [
+    10
+   ],
+   "szene": "",
+   "frage": "Welche Zahl kommt als Nächstes?",
+   "hinweis": "Von 10 zu 20 sind es 10 mehr. Zähl von 30 noch 10 weiter.",
+   "weg": "30 plus 10 sind 40.",
+   "weitere_antworten": [
+    39,
+    41,
+    30
+   ],
+   "ergebnis": "Die nächste Zahl ist 40.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "folge": [
+    100,
+    90,
+    80
+   ],
+   "schritte": [
+    -10
+   ],
+   "szene": "",
+   "frage": "Welche Zahl kommt als Nächstes?",
+   "hinweis": "Von 100 zu 90 sind es 10 weniger. Zähl von 80 noch 10 zurück.",
+   "weg": "80 minus 10 sind 70.",
+   "weitere_antworten": [
+    69,
+    71,
+    60
+   ],
+   "ergebnis": "Die nächste Zahl ist 70.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "folge": [
+    40,
+    50,
+    60
+   ],
+   "schritte": [
+    10
+   ],
+   "szene": "",
+   "frage": "Welche Zahl kommt als Nächstes?",
+   "hinweis": "Von 40 zu 50 sind es 10 mehr. Zähl von 60 noch 10 weiter.",
+   "weg": "60 plus 10 sind 70.",
+   "weitere_antworten": [
+    69,
+    71,
+    60
+   ],
+   "ergebnis": "Die nächste Zahl ist 70.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "folge": [
+    90,
+    80,
+    70
+   ],
+   "schritte": [
+    -10
+   ],
+   "szene": "",
+   "frage": "Welche Zahl kommt als Nächstes?",
+   "hinweis": "Von 90 zu 80 sind es 10 weniger. Zähl von 70 noch 10 zurück.",
+   "weg": "70 minus 10 sind 60.",
+   "weitere_antworten": [
+    59,
+    61,
+    50
+   ],
+   "ergebnis": "Die nächste Zahl ist 60.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "folge": [
+    13,
+    23,
+    33
+   ],
+   "schritte": [
+    10
+   ],
+   "szene": "",
+   "frage": "Welche Zahl kommt als Nächstes?",
+   "hinweis": "Von 13 zu 23 sind es 10 mehr. Zähl von 33 noch 10 weiter.",
+   "weg": "33 plus 10 sind 43.",
+   "weitere_antworten": [
+    42,
+    44,
+    33
+   ],
+   "ergebnis": "Die nächste Zahl ist 43.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "folge": [
+    87,
+    77,
+    67
+   ],
+   "schritte": [
+    -10
+   ],
+   "szene": "",
+   "frage": "Welche Zahl kommt als Nächstes?",
+   "hinweis": "Von 87 zu 77 sind es 10 weniger. Zähl von 67 noch 10 zurück.",
+   "weg": "67 minus 10 sind 57.",
+   "weitere_antworten": [
+    56,
+    58,
+    47
+   ],
+   "ergebnis": "Die nächste Zahl ist 57.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "folge": [
+    25,
+    35,
+    45
+   ],
+   "schritte": [
+    10
+   ],
+   "szene": "",
+   "frage": "Welche Zahl kommt als Nächstes?",
+   "hinweis": "Von 25 zu 35 sind es 10 mehr. Zähl von 45 noch 10 weiter.",
+   "weg": "45 plus 10 sind 55.",
+   "weitere_antworten": [
+    54,
+    56,
+    45
+   ],
+   "ergebnis": "Die nächste Zahl ist 55.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "folge": [
+    60,
+    50,
+    40
+   ],
+   "schritte": [
+    -10
+   ],
+   "szene": "",
+   "frage": "Welche Zahl kommt als Nächstes?",
+   "hinweis": "Von 60 zu 50 sind es 10 weniger. Zähl von 40 noch 10 zurück.",
+   "weg": "40 minus 10 sind 30.",
+   "weitere_antworten": [
+    29,
+    31,
+    20
+   ],
+   "ergebnis": "Die nächste Zahl ist 30.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "folge": [
+    5,
+    15,
+    25
+   ],
+   "schritte": [
+    10
+   ],
+   "szene": "",
+   "frage": "Welche Zahl kommt als Nächstes?",
+   "hinweis": "Von 5 zu 15 sind es 10 mehr. Zähl von 25 noch 10 weiter.",
+   "weg": "25 plus 10 sind 35.",
+   "weitere_antworten": [
+    34,
+    36,
+    25
+   ],
+   "ergebnis": "Die nächste Zahl ist 35.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "folge": [
+    70,
+    60,
+    50
+   ],
+   "schritte": [
+    -10
+   ],
+   "szene": "",
+   "frage": "Welche Zahl kommt als Nächstes?",
+   "hinweis": "Von 70 zu 60 sind es 10 weniger. Zähl von 50 noch 10 zurück.",
+   "weg": "50 minus 10 sind 40.",
+   "weitere_antworten": [
+    39,
+    41,
+    30
+   ],
+   "ergebnis": "Die nächste Zahl ist 40.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  }
+ ]
+}

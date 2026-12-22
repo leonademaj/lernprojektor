@@ -70,3 +70,57 @@ lob1;lotti;lob;Richtig gelesen!
 lob2;lotti;lob;Ja, genau so!
 lob3;lotti;lob;Super, Pip!
 ende_titel;erzaehler;ende;Die Überraschung
+sa1_frage;pip;frage;Welcher Buchstabe kommt nach M?
+sa1_tipp;pip;tipp;Sag das ABC ab K.
+sa1_tipp_lang;pip;tipp;Probier’s mal so: Sag das ABC ab K.
+sa1_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Sag das ABC ab K.
+sa1_weg;pip;weg;Nach M kommt N.
+sa1_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Nach M kommt N.
+sa2_frage;pip;frage;Welches Wort steht im ABC ganz vorne?
+sa2_tipp;pip;tipp;Schau nur auf den ersten Buchstaben.
+sa2_tipp_lang;pip;tipp;Probier’s mal so: Schau nur auf den ersten Buchstaben.
+sa2_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Schau nur auf den ersten Buchstaben.
+sa2_weg;pip;weg;Eis. E kommt vor F, R und S.
+sa2_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Eis. E kommt vor F, R und S.
+sa3_frage;pip;frage;Welches Zeichen gehört ans Ende?
+sa3_tipp;pip;tipp;Ist der Satz eine Frage?
+sa3_tipp_lang;pip;tipp;Probier’s mal so: Ist der Satz eine Frage?
+sa3_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Ist der Satz eine Frage?
+sa3_weg;pip;weg;Das ist eine Frage. Ein Fragezeichen.
+sa3_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Das ist eine Frage. Ein Fragezeichen.
+sa4_frage;pip;frage;Welches Wort ist ein Verb, ein Tuwort?
+sa4_tipp;pip;tipp;Ein Verb sagt, was man tut.
+sa4_tipp_lang;pip;tipp;Probier’s mal so: Ein Verb sagt, was man tut.
+sa4_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Ein Verb sagt, was man tut.
+sa4_weg;pip;weg;Rutschen ist ein Verb.
+sa4_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Rutschen ist ein Verb.
+sa5_frage;pip;frage;Welches Wort passt?
+sa5_tipp;pip;tipp;Sag den ganzen Satz.
+sa5_tipp_lang;pip;tipp;Probier’s mal so: Sag den ganzen Satz.
+sa5_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Sag den ganzen Satz.
+sa5_weg;pip;weg;Pip rutscht über das Eis.
+sa5_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Pip rutscht über das Eis.
+sa6_tipp;pip;tipp;Ich esse. Wer sagt ich?
+sa6_tipp_lang;pip;tipp;Probier’s mal so: Ich esse. Wer sagt ich?
+sa6_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Ich esse. Wer sagt ich?
+sa6_weg;pip;weg;Ich esse einen Fisch.
+sa6_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Ich esse einen Fisch.
+sa8_frage;pip;frage;Welcher Buchstabe fehlt im ABC?
+sa8_tipp;pip;tipp;Sag das ABC: K, L, M, N …
+sa8_tipp_lang;pip;tipp;Probier’s mal so: Sag das ABC: K, L, M, N …
+sa8_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Sag das ABC: K, L, M, N …
+sa8_weg;pip;weg;Nach N kommt O.
+sa8_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Nach N kommt O.
+sa9_frage;pip;frage;Welches Wort ist ein Verb?
+sa9_tipp;pip;tipp;Was kann man tun?
+sa9_tipp_lang;pip;tipp;Probier’s mal so: Was kann man tun?
+sa9_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Was kann man tun?
+sa9_weg;pip;weg;Laufen ist ein Verb.
+sa9_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Laufen ist ein Verb.
+sa10_tipp;pip;tipp;Das ist ein Ruf.
+sa10_tipp_lang;pip;tipp;Probier’s mal so: Das ist ein Ruf.
+sa10_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Das ist ein Ruf.
+sa10_weg;pip;weg;Ein Ausrufezeichen.
+sa10_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Ein Ausrufezeichen.
+sonder_ende_titel;erzaehler;ende;Sonderrunde geschafft!
+sonder_ende;erzaehler;ende;Zehn Sonderaufgaben gelöst. Der dritte Stern gehört dir!

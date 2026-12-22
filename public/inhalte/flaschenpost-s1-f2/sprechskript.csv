@@ -68,3 +68,59 @@ lob1;lotti;lob;Richtig gelesen!
 lob2;lotti;lob;Ja, genau so!
 lob3;lotti;lob;Super, Pip!
 ende_titel;erzaehler;ende;Wörter im Schnee
+sa1_frage;pip;frage;Welcher Begleiter passt zu Fisch?
+sa1_tipp;pip;tipp;Sag es laut: der Fisch, die Fisch, das Fisch.
+sa1_tipp_lang;pip;tipp;Probier’s mal so: Sag es laut: der Fisch, die Fisch, das Fisch.
+sa1_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Sag es laut: der Fisch, die Fisch, das Fisch.
+sa1_weg;pip;weg;Der Fisch.
+sa1_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Der Fisch.
+sa2_frage;pip;frage;Welcher Begleiter passt zu Muschel?
+sa2_tipp;pip;tipp;Probier alle drei aus.
+sa2_tipp_lang;pip;tipp;Probier’s mal so: Probier alle drei aus.
+sa2_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Probier alle drei aus.
+sa2_weg;pip;weg;Die Muschel.
+sa2_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Die Muschel.
+sa3_frage;pip;frage;Welcher Begleiter passt zu Wasser?
+sa3_tipp;pip;tipp;Sag es laut: das Wasser.
+sa3_tipp_lang;pip;tipp;Probier’s mal so: Sag es laut: das Wasser.
+sa3_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Sag es laut: das Wasser.
+sa3_weg;pip;weg;Das Wasser.
+sa3_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Das Wasser.
+sa4_frage;pip;frage;Welches Wort ist ein Nomen?
+sa4_tipp;pip;tipp;Vor ein Nomen kannst du der, die oder das sagen.
+sa4_tipp_lang;pip;tipp;Probier’s mal so: Vor ein Nomen kannst du der, die oder das sagen.
+sa4_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Vor ein Nomen kannst du der, die oder das sagen.
+sa4_weg;pip;weg;Der Hund. Hund ist ein Nomen.
+sa4_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Der Hund. Hund ist ein Nomen.
+sa5_frage;pip;frage;Ein Fisch, zwei … Wie heißt die Mehrzahl?
+sa6_frage;pip;frage;Ein Korb, zwei … Wie heißt die Mehrzahl?
+sa6_tipp;pip;tipp;Aus o wird oft ö.
+sa6_tipp_lang;pip;tipp;Probier’s mal so: Aus o wird oft ö.
+sa6_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Aus o wird oft ö.
+sa6_weg;pip;weg;Ein Korb, zwei Körbe.
+sa6_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Ein Korb, zwei Körbe.
+sa7_frage;pip;frage;Ein Ball, zwei … Wie heißt die Mehrzahl?
+sa7_tipp;pip;tipp;Aus a wird oft ä.
+sa7_tipp_lang;pip;tipp;Probier’s mal so: Aus a wird oft ä.
+sa7_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Aus a wird oft ä.
+sa7_weg;pip;weg;Ein Ball, zwei Bälle.
+sa7_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Ein Ball, zwei Bälle.
+sa8_tipp;pip;tipp;Das Eis. Sag der, die oder das davor.
+sa8_tipp_lang;pip;tipp;Probier’s mal so: Das Eis. Sag der, die oder das davor.
+sa8_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Das Eis. Sag der, die oder das davor.
+sa8_weg;pip;weg;Das Eis.
+sa8_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Das Eis.
+sa9_frage;pip;frage;Welcher Begleiter passt zu Katze?
+sa9_tipp;pip;tipp;Sag es laut: die Katze.
+sa9_tipp_lang;pip;tipp;Probier’s mal so: Sag es laut: die Katze.
+sa9_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Sag es laut: die Katze.
+sa9_weg;pip;weg;Die Katze.
+sa9_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Die Katze.
+sa10_frage;pip;frage;Ein Baum, zwei … Wie heißt die Mehrzahl?
+sa10_tipp;pip;tipp;Aus au wird äu.
+sa10_tipp_lang;pip;tipp;Probier’s mal so: Aus au wird äu.
+sa10_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Aus au wird äu.
+sa10_weg;pip;weg;Ein Baum, zwei Bäume.
+sa10_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Ein Baum, zwei Bäume.
+sonder_ende_titel;erzaehler;ende;Sonderrunde geschafft!
+sonder_ende;erzaehler;ende;Zehn Sonderaufgaben gelöst. Der dritte Stern gehört dir!

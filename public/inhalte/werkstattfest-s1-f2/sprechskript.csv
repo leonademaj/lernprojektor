@@ -66,3 +66,70 @@ lob2;nora;lob;Das stimmt genau!
 lob3;nora;lob;Super, weiter so!
 lob4;nora;lob;Richtig, gut gemacht!
 ende_titel;erzaehler;ende;Das Zahnrad ist am Windrad!
+sa1_szene;erzaehler;szene;Die Zahlen sind: fünf, zehn, fünfzehn.
+sa1_tipp;fino;tipp;Von fünf zu zehn sind es fünf mehr. Zähl von fünfzehn noch fünf weiter.
+sa1_tipp_lang;fino;tipp;Probier’s mal so: Von fünf zu zehn sind es fünf mehr. Zähl von fünfzehn noch fünf weiter.
+sa1_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Von fünf zu zehn sind es fünf mehr. Zähl von fünfzehn noch fünf weiter.
+sa1_weg;fino;weg;fünfzehn plus fünf sind zwanzig.
+sa1_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. fünfzehn plus fünf sind zwanzig.
+sa2_szene;erzaehler;szene;Die Zahlen sind: vierzig, fünfunddreißig, dreißig.
+sa2_tipp;fino;tipp;Von vierzig zu fünfunddreißig sind es fünf weniger. Zähl von dreißig noch fünf zurück.
+sa2_tipp_lang;fino;tipp;Probier’s mal so: Von vierzig zu fünfunddreißig sind es fünf weniger. Zähl von dreißig noch fünf zurück.
+sa2_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Von vierzig zu fünfunddreißig sind es fünf weniger. Zähl von dreißig noch fünf zurück.
+sa2_weg;fino;weg;dreißig minus fünf sind fünfundzwanzig.
+sa2_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. dreißig minus fünf sind fünfundzwanzig.
+sa3_szene;erzaehler;szene;Die Zahlen sind: dreißig, fünfunddreißig, vierzig.
+sa3_tipp;fino;tipp;Von dreißig zu fünfunddreißig sind es fünf mehr. Zähl von vierzig noch fünf weiter.
+sa3_tipp_lang;fino;tipp;Probier’s mal so: Von dreißig zu fünfunddreißig sind es fünf mehr. Zähl von vierzig noch fünf weiter.
+sa3_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Von dreißig zu fünfunddreißig sind es fünf mehr. Zähl von vierzig noch fünf weiter.
+sa3_weg;fino;weg;vierzig plus fünf sind fünfundvierzig.
+sa3_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. vierzig plus fünf sind fünfundvierzig.
+sa3_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist fünfundvierzig.
+sa4_szene;erzaehler;szene;Die Zahlen sind: neunzig, fünfundachtzig, achtzig.
+sa4_tipp;fino;tipp;Von neunzig zu fünfundachtzig sind es fünf weniger. Zähl von achtzig noch fünf zurück.
+sa4_tipp_lang;fino;tipp;Probier’s mal so: Von neunzig zu fünfundachtzig sind es fünf weniger. Zähl von achtzig noch fünf zurück.
+sa4_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Von neunzig zu fünfundachtzig sind es fünf weniger. Zähl von achtzig noch fünf zurück.
+sa4_weg;fino;weg;achtzig minus fünf sind fünfundsiebzig.
+sa4_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. achtzig minus fünf sind fünfundsiebzig.
+sa4_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist fünfundsiebzig.
+sa5_szene;erzaehler;szene;Die Zahlen sind: fünfundvierzig, fünfzig, fünfundfünfzig.
+sa5_tipp;fino;tipp;Von fünfundvierzig zu fünfzig sind es fünf mehr. Zähl von fünfundfünfzig noch fünf weiter.
+sa5_tipp_lang;fino;tipp;Probier’s mal so: Von fünfundvierzig zu fünfzig sind es fünf mehr. Zähl von fünfundfünfzig noch fünf weiter.
+sa5_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Von fünfundvierzig zu fünfzig sind es fünf mehr. Zähl von fünfundfünfzig noch fünf weiter.
+sa5_weg;fino;weg;fünfundfünfzig plus fünf sind sechzig.
+sa5_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. fünfundfünfzig plus fünf sind sechzig.
+sa6_szene;erzaehler;szene;Die Zahlen sind: siebzig, fünfundsechzig, sechzig.
+sa6_tipp;fino;tipp;Von siebzig zu fünfundsechzig sind es fünf weniger. Zähl von sechzig noch fünf zurück.
+sa6_tipp_lang;fino;tipp;Probier’s mal so: Von siebzig zu fünfundsechzig sind es fünf weniger. Zähl von sechzig noch fünf zurück.
+sa6_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Von siebzig zu fünfundsechzig sind es fünf weniger. Zähl von sechzig noch fünf zurück.
+sa6_weg;fino;weg;sechzig minus fünf sind fünfundfünfzig.
+sa6_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. sechzig minus fünf sind fünfundfünfzig.
+sa6_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist fünfundfünfzig.
+sa7_szene;erzaehler;szene;Die Zahlen sind: fünfzehn, zwanzig, fünfundzwanzig.
+sa7_tipp;fino;tipp;Von fünfzehn zu zwanzig sind es fünf mehr. Zähl von fünfundzwanzig noch fünf weiter.
+sa7_tipp_lang;fino;tipp;Probier’s mal so: Von fünfzehn zu zwanzig sind es fünf mehr. Zähl von fünfundzwanzig noch fünf weiter.
+sa7_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Von fünfzehn zu zwanzig sind es fünf mehr. Zähl von fünfundzwanzig noch fünf weiter.
+sa7_weg;fino;weg;fünfundzwanzig plus fünf sind dreißig.
+sa7_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. fünfundzwanzig plus fünf sind dreißig.
+sa7_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist dreißig.
+sa8_szene;erzaehler;szene;Die Zahlen sind: fünfundfünfzig, fünfzig, fünfundvierzig.
+sa8_tipp;fino;tipp;Von fünfundfünfzig zu fünfzig sind es fünf weniger. Zähl von fünfundvierzig noch fünf zurück.
+sa8_tipp_lang;fino;tipp;Probier’s mal so: Von fünfundfünfzig zu fünfzig sind es fünf weniger. Zähl von fünfundvierzig noch fünf zurück.
+sa8_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Von fünfundfünfzig zu fünfzig sind es fünf weniger. Zähl von fünfundvierzig noch fünf zurück.
+sa8_weg;fino;weg;fünfundvierzig minus fünf sind vierzig.
+sa8_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. fünfundvierzig minus fünf sind vierzig.
+sa9_szene;erzaehler;szene;Die Zahlen sind: sechzig, fünfundsechzig, siebzig.
+sa9_tipp;fino;tipp;Von sechzig zu fünfundsechzig sind es fünf mehr. Zähl von siebzig noch fünf weiter.
+sa9_tipp_lang;fino;tipp;Probier’s mal so: Von sechzig zu fünfundsechzig sind es fünf mehr. Zähl von siebzig noch fünf weiter.
+sa9_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Von sechzig zu fünfundsechzig sind es fünf mehr. Zähl von siebzig noch fünf weiter.
+sa9_weg;fino;weg;siebzig plus fünf sind fünfundsiebzig.
+sa9_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. siebzig plus fünf sind fünfundsiebzig.
+sa10_szene;erzaehler;szene;Die Zahlen sind: hundert, fünfundneunzig, neunzig.
+sa10_tipp;fino;tipp;Von hundert zu fünfundneunzig sind es fünf weniger. Zähl von neunzig noch fünf zurück.
+sa10_tipp_lang;fino;tipp;Probier’s mal so: Von hundert zu fünfundneunzig sind es fünf weniger. Zähl von neunzig noch fünf zurück.
+sa10_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Von hundert zu fünfundneunzig sind es fünf weniger. Zähl von neunzig noch fünf zurück.
+sa10_weg;fino;weg;neunzig minus fünf sind fünfundachtzig.
+sa10_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. neunzig minus fünf sind fünfundachtzig.
+sa10_ergebnis;erzaehler;ergebnis;Die nächste Zahl ist fünfundachtzig.
+sonder_ende_titel;erzaehler;ende;Sonderrunde geschafft!
+sonder_ende;erzaehler;ende;Zehn Sonderaufgaben gelöst. Der dritte Stern gehört dir!

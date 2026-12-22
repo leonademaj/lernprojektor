@@ -1,0 +1,269 @@
+{
+ "titel": "Sonderaufgaben",
+ "ende_titel": "Sonderrunde geschafft!",
+ "ende": "Zehn Sonderaufgaben gelöst. Der dritte Stern gehört dir!",
+ "aufgaben": [
+  {
+   "typ": "zahl",
+   "loesung": 3,
+   "weitere_antworten": [
+    1,
+    2,
+    4
+   ],
+   "anzeige": "Eisscholle",
+   "frage": "Wie viele Silben hat das Wort Eisscholle?",
+   "hinweis": "Sprich langsam und klatsch bei jeder Silbe.",
+   "weg": "Eis, schol, le. 3 Silben.",
+   "ergebnis": "Drei Silben!",
+   "silben": [
+    "Eis",
+    "schol",
+    "le"
+   ],
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ]
+  },
+  {
+   "typ": "zahl",
+   "loesung": 3,
+   "weitere_antworten": [
+    1,
+    2,
+    4
+   ],
+   "anzeige": "Pinguin",
+   "frage": "Wie viele Silben hat das Wort Pinguin?",
+   "hinweis": "Sprich langsam und klatsch bei jeder Silbe.",
+   "weg": "Pin, gu, in. 3 Silben.",
+   "ergebnis": "Drei Silben!",
+   "silben": [
+    "Pin",
+    "gu",
+    "in"
+   ],
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ]
+  },
+  {
+   "typ": "zahl",
+   "loesung": 1,
+   "weitere_antworten": [
+    2,
+    3,
+    4
+   ],
+   "anzeige": "Fisch",
+   "frage": "Wie viele Silben hat das Wort Fisch?",
+   "hinweis": "Sprich langsam und klatsch bei jeder Silbe.",
+   "weg": "Fisch. 1 Silben.",
+   "ergebnis": "Eins Silben!",
+   "silben": [
+    "Fisch"
+   ],
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ]
+  },
+  {
+   "typ": "zahl",
+   "loesung": 2,
+   "weitere_antworten": [
+    1,
+    3,
+    4
+   ],
+   "anzeige": "Robbe",
+   "frage": "Wie viele Silben hat das Wort Robbe?",
+   "hinweis": "Sprich langsam und klatsch bei jeder Silbe.",
+   "weg": "Rob, be. 2 Silben.",
+   "ergebnis": "Zwei Silben!",
+   "silben": [
+    "Rob",
+    "be"
+   ],
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ]
+  },
+  {
+   "typ": "zahl",
+   "loesung": 2,
+   "weitere_antworten": [
+    1,
+    3,
+    4
+   ],
+   "anzeige": "Schneemann",
+   "frage": "Wie viele Silben hat das Wort Schneemann?",
+   "hinweis": "Sprich langsam und klatsch bei jeder Silbe.",
+   "weg": "Schnee, mann. 2 Silben.",
+   "ergebnis": "Zwei Silben!",
+   "silben": [
+    "Schnee",
+    "mann"
+   ],
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ]
+  },
+  {
+   "typ": "zahl",
+   "loesung": 3,
+   "weitere_antworten": [
+    1,
+    2,
+    4
+   ],
+   "anzeige": "Flaschenpost",
+   "frage": "Wie viele Silben hat das Wort Flaschenpost?",
+   "hinweis": "Sprich langsam und klatsch bei jeder Silbe.",
+   "weg": "Fla, schen, post. 3 Silben.",
+   "ergebnis": "Drei Silben!",
+   "silben": [
+    "Fla",
+    "schen",
+    "post"
+   ],
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ]
+  },
+  {
+   "typ": "zahl",
+   "loesung": 2,
+   "weitere_antworten": [
+    1,
+    3,
+    4
+   ],
+   "anzeige": "Walross",
+   "frage": "Wie viele Silben hat das Wort Walross?",
+   "hinweis": "Sprich langsam und klatsch bei jeder Silbe.",
+   "weg": "Wal, ross. 2 Silben.",
+   "ergebnis": "Zwei Silben!",
+   "silben": [
+    "Wal",
+    "ross"
+   ],
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ]
+  },
+  {
+   "typ": "zahl",
+   "loesung": 2,
+   "weitere_antworten": [
+    1,
+    3,
+    4
+   ],
+   "anzeige": "Schlittschuh",
+   "frage": "Wie viele Silben hat das Wort Schlittschuh?",
+   "hinweis": "Sprich langsam und klatsch bei jeder Silbe.",
+   "weg": "Schlitt, schuh. 2 Silben.",
+   "ergebnis": "Zwei Silben!",
+   "silben": [
+    "Schlitt",
+    "schuh"
+   ],
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ]
+  },
+  {
+   "typ": "zahl",
+   "loesung": 2,
+   "weitere_antworten": [
+    1,
+    3,
+    4
+   ],
+   "anzeige": "Eisbär",
+   "frage": "Wie viele Silben hat das Wort Eisbär?",
+   "hinweis": "Sprich langsam und klatsch bei jeder Silbe.",
+   "weg": "Eis, bär. 2 Silben.",
+   "ergebnis": "Zwei Silben!",
+   "silben": [
+    "Eis",
+    "bär"
+   ],
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ]
+  },
+  {
+   "typ": "zahl",
+   "loesung": 2,
+   "weitere_antworten": [
+    1,
+    3,
+    4
+   ],
+   "anzeige": "Iglu",
+   "frage": "Wie viele Silben hat das Wort Iglu?",
+   "hinweis": "Sprich langsam und klatsch bei jeder Silbe.",
+   "weg": "Ig, lu. 2 Silben.",
+   "ergebnis": "Zwei Silben!",
+   "silben": [
+    "Ig",
+    "lu"
+   ],
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ]
+  }
+ ]
+}

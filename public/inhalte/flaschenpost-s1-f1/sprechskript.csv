@@ -67,3 +67,39 @@ lob1;lotti;lob;Richtig gelesen!
 lob2;lotti;lob;Ja, genau so!
 lob3;lotti;lob;Super, Pip!
 ende_titel;erzaehler;ende;Die Flaschenpost
+sa1_frage;pip;frage;Wie viele Silben hat das Wort Eisscholle?
+sa1_tipp;pip;tipp;Sprich langsam und klatsch bei jeder Silbe.
+sa1_tipp_lang;pip;tipp;Probier’s mal so: Sprich langsam und klatsch bei jeder Silbe.
+sa1_eingabe;pip;tipp;Gib eine ganze Zahl von null bis hundert ein. Sprich langsam und klatsch bei jeder Silbe.
+sa1_weg;pip;weg;Eis, schol, le. drei Silben.
+sa1_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Eis, schol, le. drei Silben.
+sa1_ergebnis;erzaehler;ergebnis;Drei Silben!
+sa2_frage;pip;frage;Wie viele Silben hat das Wort Pinguin?
+sa2_weg;pip;weg;Pin, gu, in. drei Silben.
+sa2_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Pin, gu, in. drei Silben.
+sa3_frage;pip;frage;Wie viele Silben hat das Wort Fisch?
+sa3_weg;pip;weg;Fisch. eins Silben.
+sa3_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Fisch. eins Silben.
+sa3_ergebnis;erzaehler;ergebnis;Eins Silben!
+sa4_weg;pip;weg;Rob, be. zwei Silben.
+sa4_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Rob, be. zwei Silben.
+sa4_ergebnis;erzaehler;ergebnis;Zwei Silben!
+sa5_frage;pip;frage;Wie viele Silben hat das Wort Schneemann?
+sa5_weg;pip;weg;Schnee, mann. zwei Silben.
+sa5_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Schnee, mann. zwei Silben.
+sa6_weg;pip;weg;Fla, schen, post. drei Silben.
+sa6_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Fla, schen, post. drei Silben.
+sa7_frage;pip;frage;Wie viele Silben hat das Wort Walross?
+sa7_weg;pip;weg;Wal, ross. zwei Silben.
+sa7_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Wal, ross. zwei Silben.
+sa8_frage;pip;frage;Wie viele Silben hat das Wort Schlittschuh?
+sa8_weg;pip;weg;Schlitt, schuh. zwei Silben.
+sa8_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Schlitt, schuh. zwei Silben.
+sa9_frage;pip;frage;Wie viele Silben hat das Wort Eisbär?
+sa9_weg;pip;weg;Eis, bär. zwei Silben.
+sa9_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Eis, bär. zwei Silben.
+sa10_frage;pip;frage;Wie viele Silben hat das Wort Iglu?
+sa10_weg;pip;weg;Ig, lu. zwei Silben.
+sa10_weg_lang;pip;weg;Schauen wir uns das gemeinsam an. Ig, lu. zwei Silben.
+sonder_ende_titel;erzaehler;ende;Sonderrunde geschafft!
+sonder_ende;erzaehler;ende;Zehn Sonderaufgaben gelöst. Der dritte Stern gehört dir!

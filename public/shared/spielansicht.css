@@ -657,3 +657,7 @@ html[data-eingabe="mikro"][data-untertitel="aus"] body.spielansicht:not(.fino) #
 @keyframes sonder-hupf { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6vmin); } }
 body.sonderrunde #scene { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .sonder-figuren img { animation: none; } }
+/* Sonderrunde, Deutsch: Wort hell auf dem Nachthimmel statt dunkel auf Papier */
+body.sonderrunde .anzeige-feld { color: #fff; background: #0000; text-shadow: 0 .05em .25em #000a; }
+body.sonderrunde .silbenbogen { color: #fff; }
+body.sonderrunde .anzeige-luecke { color: #ffe27a; border-bottom-color: #ffe27a; }

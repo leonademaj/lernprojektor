@@ -1,0 +1,254 @@
+{
+ "titel": "Sonderaufgaben",
+ "ende_titel": "Sonderrunde geschafft!",
+ "ende": "Zehn Sonderaufgaben gelöst. Der dritte Stern gehört dir!",
+ "aufgaben": [
+  {
+   "typ": "auswahl",
+   "loesung": "N",
+   "optionen": [
+    "L",
+    "O",
+    "N",
+    "P"
+   ],
+   "anzeige": "A B C … L M ?",
+   "frage": "Welcher Buchstabe kommt nach M?",
+   "hinweis": "Sag das ABC ab K.",
+   "weg": "Nach M kommt N.",
+   "ergebnis": "Nach M kommt N.",
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ],
+   "weitere_antworten": [],
+   "optionen_vorlesen": true
+  },
+  {
+   "typ": "auswahl",
+   "loesung": "Eis",
+   "optionen": [
+    "Robbe",
+    "Fisch",
+    "Eis",
+    "Schnee"
+   ],
+   "anzeige": "Robbe · Fisch · Eis · Schnee",
+   "frage": "Welches Wort steht im ABC ganz vorne?",
+   "hinweis": "Schau nur auf den ersten Buchstaben.",
+   "weg": "Eis. E kommt vor F, R und S.",
+   "ergebnis": "Eis. E kommt vor F, R und S.",
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ],
+   "weitere_antworten": [],
+   "optionen_vorlesen": true
+  },
+  {
+   "typ": "auswahl",
+   "loesung": "?",
+   "optionen": [
+    ".",
+    "!",
+    "?"
+   ],
+   "anzeige": "Wo bist du",
+   "frage": "Welches Zeichen gehört ans Ende?",
+   "hinweis": "Ist der Satz eine Frage?",
+   "weg": "Das ist eine Frage. Ein Fragezeichen.",
+   "ergebnis": "Das ist eine Frage. Ein Fragezeichen.",
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ],
+   "weitere_antworten": [],
+   "optionen_vorlesen": true
+  },
+  {
+   "typ": "auswahl",
+   "loesung": "rutschen",
+   "optionen": [
+    "glatt",
+    "rutschen",
+    "Eis",
+    "der"
+   ],
+   "anzeige": "rutschen · Eis · glatt · der",
+   "frage": "Welches Wort ist ein Verb, ein Tuwort?",
+   "hinweis": "Ein Verb sagt, was man tut.",
+   "weg": "Rutschen ist ein Verb.",
+   "ergebnis": "Rutschen ist ein Verb.",
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ],
+   "weitere_antworten": [],
+   "optionen_vorlesen": true
+  },
+  {
+   "typ": "auswahl",
+   "loesung": "rutscht",
+   "optionen": [
+    "rutscht",
+    "rutschen",
+    "rutsche",
+    "rutschst"
+   ],
+   "anzeige": "Pip ___ über das Eis.",
+   "frage": "Welches Wort passt?",
+   "hinweis": "Sag den ganzen Satz.",
+   "weg": "Pip rutscht über das Eis.",
+   "ergebnis": "Pip rutscht über das Eis.",
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ],
+   "weitere_antworten": [],
+   "optionen_vorlesen": true
+  },
+  {
+   "typ": "auswahl",
+   "loesung": "esse",
+   "optionen": [
+    "esse",
+    "isst",
+    "essen",
+    "esst"
+   ],
+   "anzeige": "Ich ___ einen Fisch.",
+   "frage": "Welches Wort passt?",
+   "hinweis": "Ich esse. Wer sagt ich?",
+   "weg": "Ich esse einen Fisch.",
+   "ergebnis": "Ich esse einen Fisch.",
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ],
+   "weitere_antworten": [],
+   "optionen_vorlesen": true
+  },
+  {
+   "typ": "auswahl",
+   "loesung": "?",
+   "optionen": [
+    ".",
+    "!",
+    "?"
+   ],
+   "anzeige": "Wie geht es dir",
+   "frage": "Welches Zeichen gehört ans Ende?",
+   "hinweis": "Ist der Satz eine Frage?",
+   "weg": "Das ist eine Frage. Ein Fragezeichen.",
+   "ergebnis": "Das ist eine Frage. Ein Fragezeichen.",
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ],
+   "weitere_antworten": [],
+   "optionen_vorlesen": true
+  },
+  {
+   "typ": "auswahl",
+   "loesung": "O",
+   "optionen": [
+    "O",
+    "Q",
+    "A",
+    "R"
+   ],
+   "anzeige": "K L M N ? P",
+   "frage": "Welcher Buchstabe fehlt im ABC?",
+   "hinweis": "Sag das ABC: K, L, M, N …",
+   "weg": "Nach N kommt O.",
+   "ergebnis": "Nach N kommt O.",
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ],
+   "weitere_antworten": [],
+   "optionen_vorlesen": true
+  },
+  {
+   "typ": "auswahl",
+   "loesung": "laufen",
+   "optionen": [
+    "Haus",
+    "laufen",
+    "Baum",
+    "Tisch"
+   ],
+   "anzeige": "laufen · Haus · Baum · Tisch",
+   "frage": "Welches Wort ist ein Verb?",
+   "hinweis": "Was kann man tun?",
+   "weg": "Laufen ist ein Verb.",
+   "ergebnis": "Laufen ist ein Verb.",
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ],
+   "weitere_antworten": [],
+   "optionen_vorlesen": true
+  },
+  {
+   "typ": "auswahl",
+   "loesung": "!",
+   "optionen": [
+    ".",
+    "!",
+    "?"
+   ],
+   "anzeige": "Hilf mir",
+   "frage": "Welches Zeichen gehört ans Ende?",
+   "hinweis": "Das ist ein Ruf.",
+   "weg": "Ein Ausrufezeichen.",
+   "ergebnis": "Ein Ausrufezeichen.",
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ],
+   "weitere_antworten": [],
+   "optionen_vorlesen": true
+  }
+ ]
+}

@@ -69,3 +69,74 @@ lob2;hanna;lob;Das stimmt genau!
 lob3;hanna;lob;Super, weiter so!
 lob4;hanna;lob;Richtig, gut gemacht!
 ende_titel;erzaehler;ende;Eine Kerze für Oma!
+sa1_frage;fino;frage;Sechs Euro plus sieben Euro. Wie viel Euro sind das?
+sa1_tipp;fino;tipp;Fang bei sechs an. Zähl sieben dazu.
+sa1_tipp_lang;fino;tipp;Probier’s mal so: Fang bei sechs an. Zähl sieben dazu.
+sa1_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei sechs an. Zähl sieben dazu.
+sa1_weg;fino;weg;Sechs plus sieben sind dreizehn Euro.
+sa1_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Sechs plus sieben sind dreizehn Euro.
+sa1_ergebnis;erzaehler;ergebnis;Das sind dreizehn Euro.
+sa2_frage;fino;frage;Zwanzig Euro minus acht Euro. Wie viel Euro bleiben?
+sa2_tipp;fino;tipp;Fang bei zwanzig an. Nimm acht weg.
+sa2_tipp_lang;fino;tipp;Probier’s mal so: Fang bei zwanzig an. Nimm acht weg.
+sa2_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei zwanzig an. Nimm acht weg.
+sa2_weg;fino;weg;Zwanzig minus acht sind zwölf Euro.
+sa2_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Zwanzig minus acht sind zwölf Euro.
+sa2_ergebnis;erzaehler;ergebnis;Das sind zwölf Euro.
+sa3_frage;fino;frage;Neun Euro plus acht Euro. Wie viel Euro sind das?
+sa3_tipp;fino;tipp;Fang bei neun an. Zähl acht dazu.
+sa3_tipp_lang;fino;tipp;Probier’s mal so: Fang bei neun an. Zähl acht dazu.
+sa3_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei neun an. Zähl acht dazu.
+sa3_weg;fino;weg;Neun plus acht sind siebzehn Euro.
+sa3_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Neun plus acht sind siebzehn Euro.
+sa3_ergebnis;erzaehler;ergebnis;Das sind siebzehn Euro.
+sa4_frage;fino;frage;Dreißig Euro minus zwölf Euro. Wie viel Euro bleiben?
+sa4_tipp;fino;tipp;Fang bei dreißig an. Nimm zwölf weg.
+sa4_tipp_lang;fino;tipp;Probier’s mal so: Fang bei dreißig an. Nimm zwölf weg.
+sa4_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei dreißig an. Nimm zwölf weg.
+sa4_weg;fino;weg;Dreißig minus zwölf sind achtzehn Euro.
+sa4_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Dreißig minus zwölf sind achtzehn Euro.
+sa4_ergebnis;erzaehler;ergebnis;Das sind achtzehn Euro.
+sa5_frage;fino;frage;Fünfzehn Euro plus sechs Euro. Wie viel Euro sind das?
+sa5_tipp;fino;tipp;Fang bei fünfzehn an. Zähl sechs dazu.
+sa5_tipp_lang;fino;tipp;Probier’s mal so: Fang bei fünfzehn an. Zähl sechs dazu.
+sa5_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei fünfzehn an. Zähl sechs dazu.
+sa5_weg;fino;weg;Fünfzehn plus sechs sind einundzwanzig Euro.
+sa5_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Fünfzehn plus sechs sind einundzwanzig Euro.
+sa5_ergebnis;erzaehler;ergebnis;Das sind einundzwanzig Euro.
+sa6_frage;fino;frage;Zehn Euro minus vier Euro. Wie viel Euro bleiben?
+sa6_tipp;fino;tipp;Fang bei zehn an. Nimm vier weg.
+sa6_tipp_lang;fino;tipp;Probier’s mal so: Fang bei zehn an. Nimm vier weg.
+sa6_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei zehn an. Nimm vier weg.
+sa6_weg;fino;weg;Zehn minus vier sind sechs Euro.
+sa6_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Zehn minus vier sind sechs Euro.
+sa6_ergebnis;erzaehler;ergebnis;Das sind sechs Euro.
+sa7_frage;fino;frage;Sieben Euro plus neun Euro. Wie viel Euro sind das?
+sa7_tipp;fino;tipp;Fang bei sieben an. Zähl neun dazu.
+sa7_tipp_lang;fino;tipp;Probier’s mal so: Fang bei sieben an. Zähl neun dazu.
+sa7_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei sieben an. Zähl neun dazu.
+sa7_weg;fino;weg;Sieben plus neun sind sechzehn Euro.
+sa7_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Sieben plus neun sind sechzehn Euro.
+sa7_ergebnis;erzaehler;ergebnis;Das sind sechzehn Euro.
+sa8_frage;fino;frage;Fünfundzwanzig Euro minus neun Euro. Wie viel Euro bleiben?
+sa8_tipp;fino;tipp;Fang bei fünfundzwanzig an. Nimm neun weg.
+sa8_tipp_lang;fino;tipp;Probier’s mal so: Fang bei fünfundzwanzig an. Nimm neun weg.
+sa8_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei fünfundzwanzig an. Nimm neun weg.
+sa8_weg;fino;weg;Fünfundzwanzig minus neun sind sechzehn Euro.
+sa8_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Fünfundzwanzig minus neun sind sechzehn Euro.
+sa9_frage;fino;frage;Fünfzehn Euro minus sechs Euro. Wie viel Euro bleiben?
+sa9_tipp;fino;tipp;Fang bei fünfzehn an. Nimm sechs weg.
+sa9_tipp_lang;fino;tipp;Probier’s mal so: Fang bei fünfzehn an. Nimm sechs weg.
+sa9_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei fünfzehn an. Nimm sechs weg.
+sa9_weg;fino;weg;Fünfzehn minus sechs sind neun Euro.
+sa9_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Fünfzehn minus sechs sind neun Euro.
+sa9_ergebnis;erzaehler;ergebnis;Das sind neun Euro.
+sa10_frage;fino;frage;Achtzehn Euro plus fünf Euro. Wie viel Euro sind das?
+sa10_tipp;fino;tipp;Fang bei achtzehn an. Zähl fünf dazu.
+sa10_tipp_lang;fino;tipp;Probier’s mal so: Fang bei achtzehn an. Zähl fünf dazu.
+sa10_eingabe;fino;tipp;Gib eine ganze Zahl von null bis hundert ein. Fang bei achtzehn an. Zähl fünf dazu.
+sa10_weg;fino;weg;Achtzehn plus fünf sind dreiundzwanzig Euro.
+sa10_weg_lang;fino;weg;Schauen wir uns den Rechenweg gemeinsam an. Achtzehn plus fünf sind dreiundzwanzig Euro.
+sa10_ergebnis;erzaehler;ergebnis;Das sind dreiundzwanzig Euro.
+sonder_ende_titel;erzaehler;ende;Sonderrunde geschafft!
+sonder_ende;erzaehler;ende;Zehn Sonderaufgaben gelöst. Der dritte Stern gehört dir!

@@ -202,3 +202,28 @@ class Sonderrunde(unittest.TestCase):
                 self.assertEqual(len(set(t["weitere_antworten"])), 3)
                 self.assertTrue(0 <= ergebnis <= 30)
                 self.assertTrue((ordner.parent.parent / t["bild"].lstrip("/")).is_file(), t["bild"])
+
+
+class SonderrundeAlleStaffeln(unittest.TestCase):
+    """Werkstattfest, Waldmarkt, Flaschenpost: je Folge zehn Sonderaufgaben mit genau einer richtigen Lösung."""
+
+    def test_zehn_aufgaben_mit_loesung(self):
+        for staffel in ("werkstattfest", "waldmarkt", "flaschenpost"):
+            for f in (1, 2, 3):
+                modul = f"inhalte/{staffel}-s1-f{f}"
+                daten = lies(f"{modul}/sonder.json")
+                self.assertEqual(len(daten["aufgaben"]), 10, modul)
+                for nr, t in enumerate(daten["aufgaben"], 1):
+                    wo = f"{modul} Sonderaufgabe {nr}"
+                    self.assertEqual(t["szene"], "", wo)
+                    self.assertTrue((PUBLIC / t["bild"].lstrip("/")).is_file(), wo)
+                    if t.get("typ") == "auswahl":
+                        self.assertIn(t["loesung"], t["optionen"], wo)
+                        self.assertEqual(len(set(t["optionen"])), len(t["optionen"]), wo)
+                    elif t.get("typ") == "zahl":
+                        self.assertNotIn(t["loesung"], t["weitere_antworten"], wo)
+                    else:
+                        richtig = loesung(t)
+                        self.assertNotIn(richtig, t["weitere_antworten"], wo)
+                        self.assertEqual(len(set(t["weitere_antworten"])), 3, wo)
+                        self.assertGreaterEqual(richtig, 0, wo)

@@ -1,0 +1,253 @@
+{
+ "titel": "Sonderaufgaben",
+ "ende_titel": "Sonderrunde geschafft!",
+ "ende": "Zehn Sonderaufgaben gelöst. Der dritte Stern gehört dir!",
+ "aufgaben": [
+  {
+   "typ": "auswahl",
+   "loesung": "der",
+   "optionen": [
+    "der",
+    "die",
+    "das"
+   ],
+   "anzeige": "Fisch",
+   "frage": "Welcher Begleiter passt zu Fisch?",
+   "hinweis": "Sag es laut: der Fisch, die Fisch, das Fisch.",
+   "weg": "Der Fisch.",
+   "ergebnis": "Der Fisch.",
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ],
+   "weitere_antworten": [],
+   "optionen_vorlesen": true
+  },
+  {
+   "typ": "auswahl",
+   "loesung": "die",
+   "optionen": [
+    "der",
+    "die",
+    "das"
+   ],
+   "anzeige": "Muschel",
+   "frage": "Welcher Begleiter passt zu Muschel?",
+   "hinweis": "Probier alle drei aus.",
+   "weg": "Die Muschel.",
+   "ergebnis": "Die Muschel.",
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ],
+   "weitere_antworten": [],
+   "optionen_vorlesen": true
+  },
+  {
+   "typ": "auswahl",
+   "loesung": "das",
+   "optionen": [
+    "der",
+    "die",
+    "das"
+   ],
+   "anzeige": "Wasser",
+   "frage": "Welcher Begleiter passt zu Wasser?",
+   "hinweis": "Sag es laut: das Wasser.",
+   "weg": "Das Wasser.",
+   "ergebnis": "Das Wasser.",
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ],
+   "weitere_antworten": [],
+   "optionen_vorlesen": true
+  },
+  {
+   "typ": "auswahl",
+   "loesung": "Hund",
+   "optionen": [
+    "rennen",
+    "Hund",
+    "schnell",
+    "und"
+   ],
+   "anzeige": "rennen · Hund · schnell · und",
+   "frage": "Welches Wort ist ein Nomen?",
+   "hinweis": "Vor ein Nomen kannst du der, die oder das sagen.",
+   "weg": "Der Hund. Hund ist ein Nomen.",
+   "ergebnis": "Der Hund. Hund ist ein Nomen.",
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ],
+   "weitere_antworten": [],
+   "optionen_vorlesen": true
+  },
+  {
+   "typ": "auswahl",
+   "loesung": "Fische",
+   "optionen": [
+    "Fisch",
+    "Fischs",
+    "Fische",
+    "Fischen"
+   ],
+   "anzeige": "ein Fisch · zwei …",
+   "frage": "Ein Fisch, zwei … Wie heißt die Mehrzahl?",
+   "hinweis": "Sag es laut: ein Fisch, zwei …",
+   "weg": "Ein Fisch, zwei Fische.",
+   "ergebnis": "Ein Fisch, zwei Fische.",
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ],
+   "weitere_antworten": [],
+   "optionen_vorlesen": true
+  },
+  {
+   "typ": "auswahl",
+   "loesung": "Körbe",
+   "optionen": [
+    "Korbe",
+    "Körben",
+    "Korbs",
+    "Körbe"
+   ],
+   "anzeige": "ein Korb · zwei …",
+   "frage": "Ein Korb, zwei … Wie heißt die Mehrzahl?",
+   "hinweis": "Aus o wird oft ö.",
+   "weg": "Ein Korb, zwei Körbe.",
+   "ergebnis": "Ein Korb, zwei Körbe.",
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ],
+   "weitere_antworten": [],
+   "optionen_vorlesen": true
+  },
+  {
+   "typ": "auswahl",
+   "loesung": "Bälle",
+   "optionen": [
+    "Balle",
+    "Bälle",
+    "Balls",
+    "Bällen"
+   ],
+   "anzeige": "ein Ball · zwei …",
+   "frage": "Ein Ball, zwei … Wie heißt die Mehrzahl?",
+   "hinweis": "Aus a wird oft ä.",
+   "weg": "Ein Ball, zwei Bälle.",
+   "ergebnis": "Ein Ball, zwei Bälle.",
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ],
+   "weitere_antworten": [],
+   "optionen_vorlesen": true
+  },
+  {
+   "typ": "auswahl",
+   "loesung": "Eis",
+   "optionen": [
+    "Eis",
+    "schwimmen",
+    "kalt",
+    "und"
+   ],
+   "anzeige": "Eis · schwimmen · kalt · und",
+   "frage": "Welches Wort ist ein Nomen?",
+   "hinweis": "Das Eis. Sag der, die oder das davor.",
+   "weg": "Das Eis.",
+   "ergebnis": "Das Eis.",
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ],
+   "weitere_antworten": [],
+   "optionen_vorlesen": true
+  },
+  {
+   "typ": "auswahl",
+   "loesung": "die",
+   "optionen": [
+    "der",
+    "die",
+    "das"
+   ],
+   "anzeige": "Katze",
+   "frage": "Welcher Begleiter passt zu Katze?",
+   "hinweis": "Sag es laut: die Katze.",
+   "weg": "Die Katze.",
+   "ergebnis": "Die Katze.",
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ],
+   "weitere_antworten": [],
+   "optionen_vorlesen": true
+  },
+  {
+   "typ": "auswahl",
+   "loesung": "Bäume",
+   "optionen": [
+    "Baume",
+    "Bäume",
+    "Baums",
+    "Bäumen"
+   ],
+   "anzeige": "ein Baum · zwei …",
+   "frage": "Ein Baum, zwei … Wie heißt die Mehrzahl?",
+   "hinweis": "Aus au wird äu.",
+   "weg": "Ein Baum, zwei Bäume.",
+   "ergebnis": "Ein Baum, zwei Bäume.",
+   "szene": "",
+   "bild": "/mika/assets/sonder-hintergrund.webp",
+   "feld": [
+    0.04,
+    0.06,
+    0.58,
+    0.3
+   ],
+   "weitere_antworten": [],
+   "optionen_vorlesen": true
+  }
+ ]
+}

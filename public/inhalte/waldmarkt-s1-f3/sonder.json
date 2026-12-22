@@ -1,0 +1,177 @@
+{
+ "titel": "Sonderaufgaben",
+ "ende_titel": "Sonderrunde geschafft!",
+ "ende": "Zehn Sonderaufgaben gelöst. Der dritte Stern gehört dir!",
+ "aufgaben": [
+  {
+   "a": 30,
+   "b": 40,
+   "op": "+",
+   "einheit": "Cent",
+   "szene": "",
+   "frage": "Dreißig Cent plus vierzig Cent. Wie viel Cent sind das?",
+   "hinweis": "Fang bei dreißig an. Zähl vierzig dazu.",
+   "weg": "Dreißig plus vierzig sind siebzig Cent.",
+   "weitere_antworten": [
+    69,
+    71,
+    60
+   ],
+   "ergebnis": "Das sind 70 Cent.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "a": 90,
+   "b": 40,
+   "op": "−",
+   "einheit": "Cent",
+   "szene": "",
+   "frage": "Neunzig Cent minus vierzig Cent. Wie viel Cent bleiben?",
+   "hinweis": "Fang bei neunzig an. Nimm vierzig weg.",
+   "weg": "Neunzig minus vierzig sind fünfzig Cent.",
+   "weitere_antworten": [
+    49,
+    51,
+    40
+   ],
+   "ergebnis": "Das sind 50 Cent.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "a": 25,
+   "b": 25,
+   "op": "+",
+   "einheit": "Cent",
+   "szene": "",
+   "frage": "Fünfundzwanzig Cent plus fünfundzwanzig Cent. Wie viel Cent sind das?",
+   "hinweis": "Fang bei fünfundzwanzig an. Zähl fünfundzwanzig dazu.",
+   "weg": "Fünfundzwanzig plus fünfundzwanzig sind fünfzig Cent.",
+   "weitere_antworten": [
+    49,
+    51,
+    40
+   ],
+   "ergebnis": "Das sind 50 Cent.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "a": 100,
+   "b": 60,
+   "op": "−",
+   "einheit": "Cent",
+   "szene": "",
+   "frage": "Hundert Cent minus sechzig Cent. Wie viel Cent bleiben?",
+   "hinweis": "Fang bei hundert an. Nimm sechzig weg.",
+   "weg": "Hundert minus sechzig sind vierzig Cent.",
+   "weitere_antworten": [
+    39,
+    41,
+    30
+   ],
+   "ergebnis": "Das sind 40 Cent.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "a": 35,
+   "b": 20,
+   "op": "+",
+   "einheit": "Cent",
+   "szene": "",
+   "frage": "Fünfunddreißig Cent plus zwanzig Cent. Wie viel Cent sind das?",
+   "hinweis": "Fang bei fünfunddreißig an. Zähl zwanzig dazu.",
+   "weg": "Fünfunddreißig plus zwanzig sind fünfundfünfzig Cent.",
+   "weitere_antworten": [
+    54,
+    56,
+    45
+   ],
+   "ergebnis": "Das sind 55 Cent.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "a": 80,
+   "b": 30,
+   "op": "−",
+   "einheit": "Cent",
+   "szene": "",
+   "frage": "Achtzig Cent minus dreißig Cent. Wie viel Cent bleiben?",
+   "hinweis": "Fang bei achtzig an. Nimm dreißig weg.",
+   "weg": "Achtzig minus dreißig sind fünfzig Cent.",
+   "weitere_antworten": [
+    49,
+    51,
+    40
+   ],
+   "ergebnis": "Das sind 50 Cent.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "a": 45,
+   "b": 30,
+   "op": "+",
+   "einheit": "Cent",
+   "szene": "",
+   "frage": "Fünfundvierzig Cent plus dreißig Cent. Wie viel Cent sind das?",
+   "hinweis": "Fang bei fünfundvierzig an. Zähl dreißig dazu.",
+   "weg": "Fünfundvierzig plus dreißig sind fünfundsiebzig Cent.",
+   "weitere_antworten": [
+    74,
+    76,
+    65
+   ],
+   "ergebnis": "Das sind 75 Cent.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "a": 100,
+   "b": 25,
+   "op": "−",
+   "einheit": "Cent",
+   "szene": "",
+   "frage": "Hundert Cent minus fünfundzwanzig Cent. Wie viel Cent bleiben?",
+   "hinweis": "Fang bei hundert an. Nimm fünfundzwanzig weg.",
+   "weg": "Hundert minus fünfundzwanzig sind fünfundsiebzig Cent.",
+   "weitere_antworten": [
+    74,
+    76,
+    65
+   ],
+   "ergebnis": "Das sind 75 Cent.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "a": 12,
+   "b": 11,
+   "op": "+",
+   "einheit": "Euro",
+   "szene": "",
+   "frage": "Zwölf Euro plus elf Euro. Wie viel Euro sind das?",
+   "hinweis": "Fang bei zwölf an. Zähl elf dazu.",
+   "weg": "Zwölf plus elf sind dreiundzwanzig Euro.",
+   "weitere_antworten": [
+    22,
+    24,
+    25
+   ],
+   "ergebnis": "Das sind 23 Euro.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  },
+  {
+   "a": 20,
+   "b": 7,
+   "op": "−",
+   "einheit": "Euro",
+   "szene": "",
+   "frage": "Zwanzig Euro minus sieben Euro. Wie viel Euro bleiben?",
+   "hinweis": "Fang bei zwanzig an. Nimm sieben weg.",
+   "weg": "Zwanzig minus sieben sind dreizehn Euro.",
+   "weitere_antworten": [
+    12,
+    14,
+    15
+   ],
+   "ergebnis": "Das sind 13 Euro.",
+   "bild": "/mika/assets/sonder-hintergrund.webp"
+  }
+ ]
+}
